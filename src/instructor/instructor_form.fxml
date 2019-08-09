@@ -2,18 +2,36 @@
 
 <?import java.lang.*?>
 <?import java.util.*?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.paint.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
 <?scenebuilder-stylesheet stylecss.css?>
 
 <AnchorPane id="AnchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="738.0" prefWidth="1139.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/2.2">
   <children>
-    <Pane id="dashbord-container" prefHeight="738.0" prefWidth="201.0" AnchorPane.bottomAnchor="0.0" AnchorPane.rightAnchor="938.0" />
+    <Pane id="dashbord-container" prefHeight="738.0" prefWidth="201.0" AnchorPane.bottomAnchor="0.0" AnchorPane.rightAnchor="938.0">
+      <children>
+        <Line endX="100.0" layoutX="101.0" layoutY="62.0" startX="-100.0" />
+        <Label layoutX="30.0" layoutY="14.0" text="GymMan">
+          <font>
+            <Font name="System Italic" size="30.0" />
+          </font>
+        </Label>
+        <ListView editable="false" layoutX="0.0" layoutY="140.0" prefHeight="200.0" prefWidth="200.0" />
+        <Label alignment="CENTER" layoutX="2.0" layoutY="142.0" prefHeight="25.951271874997474" prefWidth="200.0" text="Account" />
+        <Label alignment="CENTER" layoutX="2.0" layoutY="168.0" prefHeight="26.951171875" prefWidth="189.0" text="Your clients" />
+        <Label alignment="CENTER" layoutX="1.0" layoutY="195.0" prefHeight="27.0" prefWidth="201.0" text="Appointments" />
+        <Button layoutX="51.0" layoutY="664.0" mnemonicParsing="false" text="Log out" />
+        <Button layoutX="51.0" layoutY="630.0" mnemonicParsing="false" text="Settings" />
+      </children>
+    </Pane>
     <Pane id="first-row-pane" prefHeight="63.0" prefWidth="938.0" AnchorPane.leftAnchor="201.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
       <children>
-        <ImageView id="back-img-button" fx:id="backBtn" fitHeight="63.75" fitWidth="85.0" layoutX="0.0" layoutY="0.0" pickOnBounds="true" preserveRatio="true">
+        <ImageView id="back-img-button" fx:id="backBtn" fitHeight="45.75" fitWidth="45.75" layoutX="14.0" layoutY="9.0" pickOnBounds="true" preserveRatio="true">
           <image>
             <Image url="file:/C:/Users/sokol/Desktop/OOP18/src/instructor/back-icon.png" />
           </image>
@@ -25,26 +43,20 @@
       <children>
         <GridPane GridPane.columnIndex="0" GridPane.rowIndex="0">
           <children>
-            <Pane prefHeight="63.0" prefWidth="611.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
-              <children>
-                <TextField layoutX="50.0" layoutY="22.0" prefWidth="288.0" text="Insert name or surname" />
-                <Button layoutX="357.0" layoutY="21.0" mnemonicParsing="false" text="Search" />
-              </children>
-            </Pane>
+            <Pane prefHeight="63.0" prefWidth="611.0" GridPane.columnIndex="0" GridPane.rowIndex="0" />
             <Pane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
               <children>
-                <ScrollPane hbarPolicy="NEVER" layoutX="14.0" layoutY="44.0" prefHeight="306.0" prefWidth="583.0" vbarPolicy="ALWAYS">
-                  <content>
-                    <TableView maxHeight="-1.0" prefHeight="306.0" prefWidth="568.0">
-                      <columns>
-                        <TableColumn maxWidth="5000.0" minWidth="10.0" prefWidth="116.0" text="Name" />
-                        <TableColumn maxWidth="5000.0" minWidth="10.0" prefWidth="108.0" text="Surname" />
-                        <TableColumn maxWidth="5000.0" minWidth="10.0" prefWidth="151.0" text="Data di nascita" />
-                        <TableColumn maxWidth="5000.0" minWidth="10.0" prefWidth="186.0" text="Codice Fiscale" />
-                      </columns>
-                    </TableView>
-                  </content>
-                </ScrollPane>
+                <ScrollPane content="$null" hbarPolicy="NEVER" layoutX="14.0" layoutY="44.0" prefHeight="306.0" prefWidth="583.0" vbarPolicy="ALWAYS" />
+                <TextField layoutX="14.0" layoutY="-2.0" prefWidth="288.0" text="Insert name or surname" />
+                <Button layoutX="306.0" layoutY="-3.0" mnemonicParsing="false" text="Search" />
+                <TableView layoutX="14.0" layoutY="33.0" maxHeight="-1.0" prefHeight="306.0" prefWidth="568.0">
+                  <columns>
+                    <TableColumn maxWidth="5000.0" minWidth="10.0" prefWidth="116.0" text="Name" />
+                    <TableColumn maxWidth="5000.0" minWidth="10.0" prefWidth="108.0" text="Surname" />
+                    <TableColumn maxWidth="5000.0" minWidth="10.0" prefWidth="151.0" text="Data di nascita" />
+                    <TableColumn maxWidth="5000.0" minWidth="10.0" prefWidth="186.0" text="Codice Fiscale" />
+                  </columns>
+                </TableView>
               </children>
             </Pane>
           </children>
@@ -53,7 +65,63 @@
           </columnConstraints>
           <rowConstraints>
             <RowConstraints maxHeight="331.0" minHeight="10.0" prefHeight="70.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="331.0" minHeight="10.0" prefHeight="70.0" vgrow="SOMETIMES" />
             <RowConstraints maxHeight="622.0" minHeight="10.0" prefHeight="604.0" vgrow="SOMETIMES" />
+          </rowConstraints>
+        </GridPane>
+        <GridPane id="details-client-pane" prefHeight="635.0" prefWidth="327.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+          <children>
+            <Label prefWidth="144.0" text="Birthday" GridPane.columnIndex="0" GridPane.rowIndex="1">
+              <GridPane.margin>
+                <Insets left="10.0" fx:id="x1" />
+              </GridPane.margin>
+            </Label>
+            <Label prefWidth="130.0" text="Badge Code" GridPane.columnIndex="0" GridPane.margin="$x1" GridPane.rowIndex="2" />
+            <Label prefWidth="116.0" text="Membership" GridPane.columnIndex="0" GridPane.margin="$x1" GridPane.rowIndex="3" />
+            <Label prefWidth="102.0" text="Date" GridPane.columnIndex="0" GridPane.margin="$x1" GridPane.rowIndex="4" />
+            <Label prefWidth="201.0" text="20/20/2000" GridPane.columnIndex="0" GridPane.rowIndex="1">
+              <GridPane.margin>
+                <Insets left="120.0" fx:id="x2" />
+              </GridPane.margin>
+            </Label>
+            <Label prefWidth="201.0" text="10001" GridPane.columnIndex="0" GridPane.margin="$x2" GridPane.rowIndex="2" />
+            <Label prefWidth="201.0" text="100 days" GridPane.columnIndex="0" GridPane.margin="$x2" GridPane.rowIndex="3" />
+            <Label prefWidth="201.0" text="20/20/2005" GridPane.columnIndex="0" GridPane.margin="$x2" GridPane.rowIndex="4" />
+            <Button mnemonicParsing="false" text="Edit traning program" GridPane.columnIndex="0" GridPane.rowIndex="6">
+              <GridPane.margin>
+                <Insets left="70.0" top="-70.0" />
+              </GridPane.margin>
+            </Button>
+            <Button mnemonicParsing="false" prefWidth="165.0" text="BMI details" GridPane.columnIndex="0" GridPane.rowIndex="6">
+              <GridPane.margin>
+                <Insets left="70.0" />
+              </GridPane.margin>
+            </Button>
+            <Line endX="157.2928924560547" endY="0.5644481778144836" startX="-100.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+              <GridPane.margin>
+                <Insets bottom="-40.0" left="20.0" />
+              </GridPane.margin>
+            </Line>
+            <Label alignment="CENTER" prefWidth="258.70703125" text="Mario Rossi" GridPane.columnIndex="0" GridPane.rowIndex="0">
+              <font>
+                <Font size="30.0" />
+              </font>
+              <GridPane.margin>
+                <Insets left="20.0" />
+              </GridPane.margin>
+            </Label>
+          </children>
+          <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+          </columnConstraints>
+          <rowConstraints>
+            <RowConstraints maxHeight="223.0" minHeight="10.0" prefHeight="87.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="381.0" minHeight="10.0" prefHeight="27.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="499.0" minHeight="10.0" prefHeight="29.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="499.0" minHeight="10.0" prefHeight="34.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="499.0" minHeight="10.0" prefHeight="35.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="499.0" minHeight="10.0" prefHeight="318.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="499.0" minHeight="10.0" prefHeight="144.0" vgrow="SOMETIMES" />
           </rowConstraints>
         </GridPane>
       </children>
