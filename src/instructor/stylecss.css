@@ -1,0 +1,31 @@
+@charset "ISO-8859-1";
+
+
+#view-container{
+	-fx-border-color: black;
+}
+
+
+#first-row-pane {
+	-fx-border-color: black;
+}
+
+#dashbord-container {
+	-fx-border-color: black;
+}
+
+#details-client-pane{
+	-fx-border-color: black;
+}
+
+#back-img-button {
+	
+}
+
+#menu-voice {
+	-fx-font-size: 20pt;
+    -fx-font-family: "Segoe UI Semibold",  Helvetica, Arial, sans-serif;
+    -fx-text-fill: black;
+    -fx-opacity: 0.6;
+	-fx-background-color: white;
+}
