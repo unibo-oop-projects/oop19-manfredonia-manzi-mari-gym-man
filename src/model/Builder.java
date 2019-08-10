@@ -1,0 +1,11 @@
+package model;
+
+public interface Builder {
+	
+	Exercise initSets();
+	Exercise initPeso();
+	Exercise initRepetitions();
+	Exercise initName();
+	
+	ExercisePlan getExercise();
+}
