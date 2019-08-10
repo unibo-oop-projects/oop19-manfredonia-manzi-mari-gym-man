@@ -1,9 +1,9 @@
 package model;
 
-import static model.Activity.Type.*;
+import static model.Category.Type.*;
 import java.util.*;
 
-public enum Activity {
+public enum Category {
 	
 	CARDIO(ENDURANCE, "cardio"),
 	CORE(ENDURANCE, "core"),
@@ -17,7 +17,7 @@ public enum Activity {
 	private final Type type;
 	private final String actualName;
 	
-	private Activity(final Type type, final String actualName){
+	private Category(final Type type, final String actualName){
 		this.type = type;
 		this.actualName = actualName;
 	}
@@ -34,9 +34,9 @@ public enum Activity {
 	enum Type {
 		ENDURANCE, STRENGTH, BALANCE, FLEXIBILITY;
 		
-		public List<Activity> getActivities(){
-			final ArrayList<Activity> list=new ArrayList<>();
-			for (final Activity a: Activity.values()){
+		public List<Category> getActivities(){
+			final ArrayList<Category> list=new ArrayList<>();
+			for (final Category a: Category.values()){
 				if (a.getType()==this){
 					list.add(a);
 				}

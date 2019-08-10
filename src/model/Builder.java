@@ -7,5 +7,5 @@ public interface Builder {
 	Exercise initRepetitions();
 	Exercise initName();
 	
-	ExercisePlan getExercise();
+	SimpleExercise getExercise();
 }

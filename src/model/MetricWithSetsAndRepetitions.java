@@ -26,6 +26,4 @@ public class MetricWithSetsAndRepetitions implements Metric{
 		this.repetitions = repetitions;
 	}	
 	
-	
-
 }
