@@ -2,17 +2,17 @@ package model;
 
 public class MetricWithTimer implements Metric{
 	
-	private int minutes;
+	private double minutes;
 	
-	MetricWithTimer(int min){
+	MetricWithTimer(double min){
 		this.minutes = min;
 	}
 
-	public int getMinutes() {
+	public double getMinutes() {
 		return minutes;
 	}
 
-	public void setMinutes(int minutes) {
+	public void setMinutes(double minutes) {
 		this.minutes = minutes;
 	}
 	
