@@ -1,0 +1,41 @@
+package gymman.auth;
+
+public class AuthService {
+	private UserRepository userRepo;
+	
+	private User user;
+	private boolean loggedIn = false;
+	
+	public AuthService(UserRepository userRepo) {
+		this.userRepo = userRepo;
+	}
+	
+	public void login(String username, String password) throws LoginException {
+		if (!this.userRepo.hasUsername(username)) {
+			throw new LoginException(String.format("User '%s' not found", username));
+		}
+		User user = this.userRepo.getByUsername(username);
+		if (!user.verifyPassword(password)) {
+			throw new LoginException(String.format("Invalid password for user '%s'", username));
+		}
+		
+		this.user = user;
+		this.loggedIn = true;
+	}
+	
+	public void logout() {
+		this.user = null;
+		this.loggedIn = false;
+	}
+	
+	public boolean isLoggedIn() {
+		return this.loggedIn;
+	}
+	
+	public User getLoggedInUser() throws NotLoggedInException {
+		if (!this.loggedIn) {
+			throw new NotLoggedInException();
+		}
+		return this.user;
+	}
+}

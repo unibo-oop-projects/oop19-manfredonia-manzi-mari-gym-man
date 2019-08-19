@@ -1,0 +1,49 @@
+package gymman.auth;
+
+import static org.junit.Assert.*;
+
+import org.junit.Before;
+import org.junit.Test;
+
+public class RoleTest {
+	public Role role;
+	
+	@Before
+	public void setUp() throws Exception {
+		this.role = new Role("foo", "bar");
+	}
+
+	@Test
+	public void testShouldNotHavePermissionsOnCreation() {
+		assertTrue(this.role.getPermissionsCount() == 0);
+	}
+	
+	@Test
+	public void testCanAddPermissions() {
+		Permission perm1 = new Permission("perm1", "description 1");
+		Permission perm2 = new Permission("perm2", "description 2");
+		
+		this.role.addPermission(perm1);
+		assertTrue(this.role.hasPermission(perm1));
+		assertTrue(this.role.getPermissions().contains(perm1));
+		assertEquals(1, this.role.getPermissionsCount());
+		
+		this.role.addPermission(perm2);
+		assertTrue(this.role.hasPermission(perm2));
+		assertTrue(this.role.getPermissions().contains(perm2));
+		assertEquals(2, this.role.getPermissionsCount());
+	}
+	
+	@Test
+	public void testCanRemovePermission() {
+		Permission perm1 = new Permission("perm1", "description 1");
+		
+		this.role.addPermission(perm1);
+		assertTrue(this.role.hasPermission(perm1));
+		
+		this.role.removePermission(perm1);
+		assertFalse(this.role.hasPermission(perm1));
+		assertFalse(this.role.getPermissions().contains(perm1));
+		assertEquals(0, this.role.getPermissionsCount());
+	}
+}
