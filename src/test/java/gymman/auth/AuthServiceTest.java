@@ -1,10 +1,13 @@
 package gymman.auth;
 
 import static org.junit.Assert.*;
+import static org.hamcrest.CoreMatchers.*;
 import static org.mockito.Mockito.*;
 
 import org.junit.Before;
 import org.junit.Test;
+
+import java.util.Optional;
 
 public class AuthServiceTest {
 	
@@ -19,13 +22,13 @@ public class AuthServiceTest {
 		user2.setPassword("pass");
 		
 		UserRepository userRepo = mock(UserRepository.class);
-		when(userRepo.get("123")).thenReturn(user1);
+		when(userRepo.get("123")).thenReturn(Optional.of(user1));
 		when(userRepo.hasUsername("pippo")).thenReturn(true);
-		when(userRepo.getByUsername("pippo")).thenReturn(user1);
+		when(userRepo.getByUsername("pippo")).thenReturn(Optional.of(user1));
 		
-		when(userRepo.get("456")).thenReturn(user2);
+		when(userRepo.get("456")).thenReturn(Optional.of(user2));
 		when(userRepo.hasUsername("pluto")).thenReturn(true);
-		when(userRepo.getByUsername("pluto")).thenReturn(user2);
+		when(userRepo.getByUsername("pluto")).thenReturn(Optional.of(user2));
 		
 		
 		this.auth = new AuthService(userRepo);
@@ -35,7 +38,7 @@ public class AuthServiceTest {
 	public void testCanLogin() throws NotLoggedInException, LoginException {
 		this.auth.login("pippo", "pass");
 		assertTrue(this.auth.isLoggedIn());
-		assertEquals("pippo", this.auth.getLoggedInUser().getUsername());
+		assertThat(this.auth.getLoggedInUser().getUsername(), is("pippo"));
 	}
 	
 	@Test

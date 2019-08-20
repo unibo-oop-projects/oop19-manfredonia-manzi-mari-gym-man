@@ -1,8 +1,10 @@
 package gymman.auth;
 
 import static org.junit.Assert.*;
+import static org.hamcrest.CoreMatchers.*;
 
 import java.util.NoSuchElementException;
+import java.util.Optional;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -35,9 +37,10 @@ public class UserRepositoryTest {
 		assertTrue(this.repo.hasUsername("pippo"));
 	}
 	
-	@Test(expected = NoSuchElementException.class)
-	public void testErrorWhenGettingNonexistentUsername() {
-		this.repo.getByUsername("No One");
+	@Test
+	public void testEmptyOptionalOnUsernameNotFound() {
+		Optional<User> user = this.repo.getByUsername("No One");
+		assertThat(user.isPresent(), is(false));
 	}
 	
 	@Test
@@ -50,11 +53,11 @@ public class UserRepositoryTest {
 			fail();
 		}
 		
-		assertEquals("pippo", this.repo.getByUsername("pippo").getUsername());
+		assertThat(this.repo.getByUsername("pippo").get().getUsername(), is("pippo"));
 	}
 	
 	@Test
-	public void testCannotAddUserWithSameUsernameButDifferentId() {
+	public void testPreventAddingUserWithSameUsernameButDifferentId() {
 		User user1 = new User("pippo");
 		User user2 = new User("pippo");
 		

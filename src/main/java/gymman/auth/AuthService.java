@@ -1,9 +1,11 @@
 package gymman.auth;
 
+import java.util.Optional;
+
 public class AuthService {
 	private UserRepository userRepo;
 	
-	private User user;
+	private Optional<User> user;
 	private boolean loggedIn = false;
 	
 	public AuthService(UserRepository userRepo) {
@@ -11,11 +13,12 @@ public class AuthService {
 	}
 	
 	public void login(String username, String password) throws LoginException {
-		if (!this.userRepo.hasUsername(username)) {
+		Optional<User> user = this.userRepo.getByUsername(username);
+		if (!user.isPresent()) {
 			throw new LoginException(String.format("User '%s' not found", username));
 		}
-		User user = this.userRepo.getByUsername(username);
-		if (!user.verifyPassword(password)) {
+		
+		if (!user.get().verifyPassword(password)) {
 			throw new LoginException(String.format("Invalid password for user '%s'", username));
 		}
 		
@@ -24,7 +27,7 @@ public class AuthService {
 	}
 	
 	public void logout() {
-		this.user = null;
+		this.user = Optional.empty();
 		this.loggedIn = false;
 	}
 	
@@ -36,6 +39,6 @@ public class AuthService {
 		if (!this.loggedIn) {
 			throw new NotLoggedInException();
 		}
-		return this.user;
+		return this.user.get();
 	}
 }

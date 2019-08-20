@@ -7,12 +7,16 @@ import gymman.common.BaseEntity;
 
 public class Role extends BaseEntity {
 	private String name;
-	private String description;
+	private String description = "";
 	private Set<Permission> permissions = new HashSet<Permission>();
 	
-	public Role(String name, String description) {
+	public Role(String name) {
 		this.name = name;
-		this.description = description;
+	}
+	
+	public Role(String id, String name) {
+		super(id);
+		this.name = name;
 	}
 
 	public String getName() {

@@ -1,6 +1,7 @@
 package gymman.auth;
 
 import static org.junit.Assert.*;
+import static org.hamcrest.CoreMatchers.*;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -26,12 +27,12 @@ public class RoleTest {
 		this.role.addPermission(perm1);
 		assertTrue(this.role.hasPermission(perm1));
 		assertTrue(this.role.getPermissions().contains(perm1));
-		assertEquals(1, this.role.getPermissionsCount());
+		assertThat(this.role.getPermissionsCount(), is(1));
 		
 		this.role.addPermission(perm2);
 		assertTrue(this.role.hasPermission(perm2));
 		assertTrue(this.role.getPermissions().contains(perm2));
-		assertEquals(2, this.role.getPermissionsCount());
+		assertThat(this.role.getPermissionsCount(), is(2));
 	}
 	
 	@Test
@@ -44,6 +45,6 @@ public class RoleTest {
 		this.role.removePermission(perm1);
 		assertFalse(this.role.hasPermission(perm1));
 		assertFalse(this.role.getPermissions().contains(perm1));
-		assertEquals(0, this.role.getPermissionsCount());
+		assertThat(this.role.getPermissionsCount(), is(0));
 	}
 }

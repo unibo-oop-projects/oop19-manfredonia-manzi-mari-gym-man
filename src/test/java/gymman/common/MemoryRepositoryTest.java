@@ -2,7 +2,9 @@ package gymman.common;
 
 import static org.junit.Assert.*;
 
-import java.util.NoSuchElementException;
+import java.util.Optional;
+
+import static org.hamcrest.CoreMatchers.*;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -28,10 +30,10 @@ public class MemoryRepositoryTest {
 		} catch (DuplicateEntityException e) {
 			fail();
 		}
-		assertEquals("123", this.repo.get("123").getId());
+		assertThat(this.repo.get("123").get().getId(), is("123"));
 		assertTrue(this.repo.contains(dummy1));
 		assertTrue(this.repo.containsId("123"));
-		assertEquals(1, this.repo.getCount());
+		assertThat(this.repo.getCount(), is(1));
 	}
 	
 	@Test
@@ -42,16 +44,17 @@ public class MemoryRepositoryTest {
 			fail();
 		}
 		assertTrue(this.repo.contains(dummy1));
-		assertEquals(1, this.repo.getCount());
+		assertThat(this.repo.getCount(), is(1));
 		
 		this.repo.remove(dummy1);
 		assertFalse(this.repo.contains(dummy1));
-		assertEquals(0, this.repo.getCount());
+		assertThat(this.repo.getCount(), is(0));
 	}
 	
-	@Test(expected = NoSuchElementException.class)
-	public void testExceptionOnItemNotFound() {
-		this.repo.get("123");
+	@Test
+	public void testEmptyOptionalOnItemNotFound() {
+		Optional<DummyEntity> entity = this.repo.get("123");
+		assertThat(entity.isPresent(), is(false));
 	}
 	
 	@Test
@@ -62,8 +65,8 @@ public class MemoryRepositoryTest {
 			fail();
 		}
 		
-		assertEquals("foo", this.repo.get("123").getName());
-		assertEquals(1, this.repo.getCount());
+		assertEquals("foo", this.repo.get("123").get().getName());
+		assertThat(this.repo.getCount(), is(1));
 		
 		try {
 			this.repo.add(dummy1_modified);
@@ -71,7 +74,7 @@ public class MemoryRepositoryTest {
 			fail();
 		}
 		
-		assertEquals("bar", this.repo.get("123").getName());
-		assertEquals(1, this.repo.getCount());
+		assertEquals("bar", this.repo.get("123").get().getName());
+		assertThat(this.repo.getCount(), is(1));
 	}
 }

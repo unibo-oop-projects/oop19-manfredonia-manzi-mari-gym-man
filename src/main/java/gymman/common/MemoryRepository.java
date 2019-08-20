@@ -2,7 +2,7 @@ package gymman.common;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.NoSuchElementException;
+import java.util.Optional;
 
 public class MemoryRepository<T extends Entity> implements Repository<T> {
 	
@@ -10,9 +10,9 @@ public class MemoryRepository<T extends Entity> implements Repository<T> {
 	
 	@Override
 	public void add(T entity) throws DuplicateEntityException {
-		if (this.containsId(entity.getId())) {
-			T existing = this.get(entity.getId());
-			this.items.remove(existing);
+		Optional<T> existing = this.get(entity.getId());
+		if (existing.isPresent()) {
+			this.items.remove(existing.get());
 		}
 		
 		this.items.add(entity);
@@ -34,8 +34,8 @@ public class MemoryRepository<T extends Entity> implements Repository<T> {
 	}
 	
 	@Override
-	public T get(String id) throws NoSuchElementException {
-		return this.items.stream().filter(e -> e.getId().equals(id)).findFirst().get();
+	public Optional<T> get(String id) {
+		return this.items.stream().filter(e -> e.getId().equals(id)).findFirst();
 	}
 
 	@Override
