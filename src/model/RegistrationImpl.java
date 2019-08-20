@@ -1,0 +1,127 @@
+package model;
+
+import java.util.Calendar;
+import java.util.Date;
+import java.util.Locale;
+import java.util.TimeZone;
+
+// TODO: Auto-generated Javadoc
+/**
+ * The Class RegistrationImpl.
+ */
+public class RegistrationImpl extends BaseEntity implements Registration {
+
+    /** The username. */
+    private String username;
+    /** The id. */
+    private String ID;
+
+    /** The ID client. */
+    private String IDClient;
+
+    /** The ID subscription. */
+    private String IDSubscription;
+
+    /** The type. */
+    private SubscriptionType type;
+
+    /** The signing date. */
+    private Date signingDate;
+
+    /** The duration. */
+    private int duration;
+
+    /**
+     * Instantiates a new registration impl.
+     *
+     * @param ID the id
+     * @param username the username
+     * @param IDClient the ID client
+     * @param type the type
+     * @param duration the duration
+     */
+    public RegistrationImpl(String ID, String username, String IDClient, SubscriptionType type, int duration) {
+        super(ID);
+        this.username = username;
+        this.IDClient = IDClient;
+        this.type = type;
+        this.signingDate = new Date();
+        this.duration = duration;
+    }
+
+    /* (non-Javadoc)
+     * @see model.Registration#getID()
+     */
+    @Override
+    public String getID() {
+        return this.ID;
+    }
+
+    /* (non-Javadoc)
+     * @see model.Registration#getIDClient()
+     */
+    @Override
+    public String getIDClient() {
+        return this.IDClient;
+    }
+
+    /* (non-Javadoc)
+     * @see model.Registration#getIDSubscription()
+     */
+    @Override
+    public String getIDSubscription() {
+        return this.IDSubscription;
+    }
+
+    /* (non-Javadoc)
+     * @see model.Registration#getType()
+     */
+    @Override
+    public SubscriptionType getType() {
+        return this.type;
+    }
+
+    /* (non-Javadoc)
+     * @see model.Registration#getSigningDate()
+     */
+    @Override
+    public Date getSigningDate() {
+        return this.signingDate;
+    }
+
+    /* (non-Javadoc)
+     * @see model.Registration#getDuration()
+     */
+    @Override
+    public int getDuration() {
+        return this.duration;
+    }
+
+    /* (non-Javadoc)
+     * @see model.Registration#getPrice()
+     */
+    @Override
+    public double getPrice() {
+        return this.duration * this.type.getUnitPrice();
+    }
+
+    /* (non-Javadoc)
+     * @see model.Registration#isActive()
+     */
+    @Override
+    public boolean isActive() {
+        Calendar c = Calendar.getInstance(TimeZone.getTimeZone("Europe/Rome"), Locale.ITALY);
+        c.setTime(this.signingDate);
+        c.add(Calendar.MONTH, duration - 1);
+        return c.before(Calendar.getInstance());
+    }
+
+    /* (non-Javadoc)
+     * @see model.Registration#getUsername()
+     */
+    @Override
+    public String getUsername() {
+        return this.username;
+    }
+
+}
