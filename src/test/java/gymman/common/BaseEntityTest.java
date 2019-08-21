@@ -14,23 +14,23 @@ public class BaseEntityTest {
 
 	@Test
 	public void testDefaultConstructorShouldSetId() {
-		Entity e = new DummyEntity("pippo");
+		Entity e = new DummyEntity.Builder().name("pippo").build();
 		// System.out.printf("UUID = %s", e.getId());
 		assertTrue(e.getId().length() > 0);
 	}
 	
 	@Test
 	public void testCanOverrideId() {
-		Entity e = new DummyEntity("123", "pippo");
+		Entity e = new DummyEntity.Builder().withId("123").name("pippo").build();
 		// System.out.printf("UUID = %s", e.getId());
 		assertEquals("123", e.getId());
 	}
 	
 	@Test
 	public void testEquals() {
-		Entity a = new DummyEntity("123", "pippo");
-		Entity b = new DummyEntity("456", "pluto");
-		Entity c = new DummyEntity("123", "pippo");
+		Entity a = new DummyEntity.Builder().withId("123").name("pippo").build();
+		Entity b = new DummyEntity.Builder().withId("456").name("pluto").build();
+		Entity c = new DummyEntity.Builder().withId("123").name("pippo").build();
 		Object foo = new Object();
 		
 		assertThat(a.equals(b), is(false));

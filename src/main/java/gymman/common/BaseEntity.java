@@ -13,10 +13,6 @@ public abstract class BaseEntity implements Entity {
 		this.id = entity.getId();
 	}
 	
-	public BaseEntity(String id) {
-		this.id = id;
-	}
-	
 	@Override
 	public String getId() {
 		return this.id;

@@ -14,10 +14,10 @@ public class UserRepositoryImpl extends MemoryRepository<User> implements UserRe
 		if (existing.isPresent()) {
 			throw new DuplicateEntityException(user.toString(), existing.get().toString());
 		}
-		
+
 		super.add(user);
 	}
-	
+
 	@Override
 	public Optional<User> getByUsername(String username) {
 		return this.items.stream()

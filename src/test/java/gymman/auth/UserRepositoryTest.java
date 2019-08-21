@@ -26,7 +26,7 @@ public class UserRepositoryTest {
 	
 	@Test
 	public void testHasUsernameReturnsTrueWhenUsernameFound() {
-		User user = new User("pippo");
+		User user = new User.Builder("pippo").build();
 		
 		try {
 			this.repo.add(user);
@@ -45,7 +45,7 @@ public class UserRepositoryTest {
 	
 	@Test
 	public void testCanGetUserByUsername() {
-		User user = new User("pippo");
+		User user = new User.Builder("pippo").build();
 		
 		try {
 			this.repo.add(user);
@@ -58,8 +58,8 @@ public class UserRepositoryTest {
 	
 	@Test
 	public void testPreventAddingUserWithSameUsernameButDifferentId() {
-		User user1 = new User("pippo");
-		User user2 = new User("pippo");
+		User user1 = new User.Builder("pippo").build();
+		User user2 = new User.Builder("pippo").build();
 		
 		try {
 			this.repo.add(user1);

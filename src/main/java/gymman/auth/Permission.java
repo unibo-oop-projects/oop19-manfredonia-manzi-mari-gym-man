@@ -25,7 +25,7 @@ public class Permission {
 		if (!(other instanceof Permission)) {
 			return false;
 		}
-		return this.name.equals(((Permission)other).getName());
+		return this.name.equals(((Permission) other).getName());
 	}
 	
 	@Override

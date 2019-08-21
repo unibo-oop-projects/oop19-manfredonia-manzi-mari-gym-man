@@ -10,9 +10,9 @@ import org.junit.Before;
 import org.junit.Test;
 
 public class MemoryRepositoryTest {
-	public DummyEntity dummy1 = new DummyEntity("123", "foo");
-	public DummyEntity dummy1_modified = new DummyEntity("123", "bar");
-	public DummyEntity dummy2 = new DummyEntity("456", "foobar");
+	public DummyEntity dummy1 = new DummyEntity.Builder().withId("123").name("foo").build();
+	public DummyEntity dummy1_modified = new DummyEntity.Builder().withId("123").name("bar").build();
+	public DummyEntity dummy2 = new DummyEntity.Builder().withId("456").name("foobar").build();
 	
 	public MemoryRepository<DummyEntity> repo;
 	
