@@ -1,10 +1,12 @@
-package model;
+package gymman.model;
 
-import static model.Category.Type.*;
-import java.util.*;
+import static gymman.model.Category.Type.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public enum Category {
-	
+
 	CARDIO(ENDURANCE, "cardio"),
 	CORE(ENDURANCE, "core"),
 	FULL_BODY(STRENGTH, "full_body"),
@@ -13,10 +15,10 @@ public enum Category {
 	STRETCHING(BALANCE, "stretching"),
 	TONING(BALANCE, "toning");
 
-	
+
 	private final Type type;
 	private final String actualName;
-	
+
 	private Category(final Type type, final String actualName){
 		this.type = type;
 		this.actualName = actualName;
@@ -25,15 +27,16 @@ public enum Category {
 	public Type getType(){
 		return this.type;
 	}
-	
+
+	@Override
 	public String toString(){
 		return this.actualName;
 	}
-	
-	
+
+
 	enum Type {
 		ENDURANCE, STRENGTH, BALANCE, FLEXIBILITY;
-		
+
 		public List<Category> getActivities(){
 			final ArrayList<Category> list=new ArrayList<>();
 			for (final Category a: Category.values()){

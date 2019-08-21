@@ -1,22 +1,23 @@
-package testing;
+package gymman.trainingProgram;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.Assert.*;
 
-import org.junit.jupiter.api.Test;
+import org.junit.Test;
 
-import model.*;
+import gymman.model.ExerciseExecution;
+import gymman.model.MetricWithSetsAndRepetitions;
+import gymman.model.MetricWithTimer;
 
-class WorkoutPlanTest {
+public class WorkoutPlanTest {
 
-	
 	@Test
-	void checkMetricWithTimerExecutionMode() {
+	public void testMetricWithTimerExecutionMode() {
 		MetricWithTimer timerMetric = ExerciseExecution.withTimer(10);
-		
+
 		assertEquals(10, timerMetric.getMinutes());
 		timerMetric.setMinutes(55);
 		assertEquals(55, timerMetric.getMinutes());
-		
+
 		MetricWithSetsAndRepetitions setsAndRep = ExerciseExecution.withSetsAndRepetitions(12, 15);
 	}
 

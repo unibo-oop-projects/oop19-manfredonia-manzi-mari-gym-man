@@ -1,12 +1,12 @@
-package model;
+package gymman.model;
 
 public class Exercise implements SimpleExercise{
-	
+
 	private String name;
 	private Category category;
 	private ExerciseExecution executionMode;
-	
-	
+
+
 	public Exercise(String nameE, Category categoryE, ExerciseExecution executionE) {
 		this.name = nameE;
 		this.category = categoryE;
@@ -14,7 +14,7 @@ public class Exercise implements SimpleExercise{
 	}
 
 
-	
+
 	public String getName() {
 		return name;
 	}
@@ -43,6 +43,6 @@ public class Exercise implements SimpleExercise{
 	@Override
 	public void setExecutionMode(ExerciseExecution execution) {
 		this.executionMode = execution;
-	}	
+	}
 
 }

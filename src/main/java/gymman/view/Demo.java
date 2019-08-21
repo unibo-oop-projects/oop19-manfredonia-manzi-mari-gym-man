@@ -1,4 +1,4 @@
-package view;
+package gymman.view;
 
 public class Demo {
 

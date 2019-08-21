@@ -1,4 +1,4 @@
-package controller;
+package gymman;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -7,7 +7,7 @@ import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
 public class MyApp extends Application {
-	
+
 
     @Override
     public void start(Stage primaryStage) {
@@ -21,7 +21,7 @@ public class MyApp extends Application {
 			e.printStackTrace();
 		}
 	}
-	
+
 	public static void main(String[] args) {
 		launch(args);
 	}

@@ -1,6 +1,6 @@
-package model;
+package gymman.model;
 
 public interface Metric {
-	
+
 }
 

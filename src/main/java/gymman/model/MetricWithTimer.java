@@ -1,9 +1,9 @@
-package model;
+package gymman.model;
 
 public class MetricWithTimer implements Metric{
-	
+
 	private double minutes;
-	
+
 	MetricWithTimer(double min){
 		this.minutes = min;
 	}
@@ -15,6 +15,6 @@ public class MetricWithTimer implements Metric{
 	public void setMinutes(double minutes) {
 		this.minutes = minutes;
 	}
-	
+
 }
 

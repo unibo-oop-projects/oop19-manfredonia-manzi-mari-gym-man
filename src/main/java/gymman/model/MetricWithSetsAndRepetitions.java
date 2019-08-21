@@ -1,10 +1,10 @@
-package model;
+package gymman.model;
 
 public class MetricWithSetsAndRepetitions implements Metric{
-	
+
 	private int sets;
 	private int repetitions;
-	
+
 	MetricWithSetsAndRepetitions(int nrSets, int nrRepetitions){
 		this.sets = nrSets;
 		this.repetitions = nrRepetitions;
@@ -24,6 +24,6 @@ public class MetricWithSetsAndRepetitions implements Metric{
 
 	public void setRepetitions(int repetitions) {
 		this.repetitions = repetitions;
-	}	
-	
+	}
+
 }

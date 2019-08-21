@@ -1,18 +1,12 @@
-package controller;
-
-import javafx.application.Application;
-import javafx.fxml.*;
-import javafx.scene.*;
-import javafx.scene.layout.*;
-import javafx.stage.*;
+package gymman.controller;
 
 
 /**
- * 
+ *
  * @author sokol
  *
  */
 
 public class InstructorFormApplication {
-	
+
 }
