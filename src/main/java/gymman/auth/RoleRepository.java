@@ -1,7 +1,9 @@
 package gymman.auth;
 
-import gymman.common.MemoryRepository;
+import java.util.Optional;
 
-public class RoleRepository extends MemoryRepository<Role> {
+import gymman.common.Repository;
 
+public interface RoleRepository extends Repository<Role> {
+	Optional<Role> getByName(String name);
 }

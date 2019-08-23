@@ -15,10 +15,10 @@ public class AuthServiceTest {
 	
 	@Before
 	public void setUp() throws Exception {
-		User user1 = new User("123", "pippo");
+		User user1 = new User.Builder("pippo").withId("123").build();
 		user1.setPassword("pass");
 		
-		User user2 = new User("456", "pluto");
+		User user2 = new User.Builder("pluto").withId("456").build();
 		user2.setPassword("pass");
 		
 		UserRepository userRepo = mock(UserRepository.class);
