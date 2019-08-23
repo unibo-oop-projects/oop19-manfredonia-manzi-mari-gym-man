@@ -20,13 +20,11 @@ public class SubscriptionTypeImpl extends BaseEntity implements SubscriptionType
     /**
      * Instantiates a new subscription type impl.
      *
-     * @param ID the id
      * @param username the username
      * @param description the description
      * @param unitPrice the unit price
      */
-    public SubscriptionTypeImpl(String ID, String name, String description, double unitPrice) {
-        super(ID);
+    public SubscriptionTypeImpl(String name, String description, double unitPrice) {
         this.name = name;
         this.description = description;
         this.unitPrice = unitPrice;

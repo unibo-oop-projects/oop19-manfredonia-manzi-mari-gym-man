@@ -9,47 +9,50 @@ import javafx.scene.control.MenuButton;
 import javafx.scene.control.TextField;
 
 public class ControllerEasy  {
-	
-	CustomerRepositoryImpl customerRepo;
-	SubscriptionTypeRepositoryImpl subscriptionRepo;
-	RegistrationRepositoryImpl registrationRepo;
-	
-	/*public ControllerEasy(CustomerRepositoryImpl customerRepo, SubscriptionTypeRepositoryImpl subscriptionRepo,
-			RegistrationRepositoryImpl registrationRepo) {
-		//this.customerRepo = customerRepo;
-		//this.subscriptionRepo = subscriptionRepo;
-		//this.registrationRepo = registrationRepo;
-	}*/
-	
 
-	@FXML
+    private CustomerRepositoryImpl customerRepo;
+    private SubscriptionTypeRepositoryImpl subscriptionRepo;
+    private RegistrationRepositoryImpl registrationRepo;
+
+    public ControllerEasy(
+        CustomerRepositoryImpl customerRepo,
+        SubscriptionTypeRepositoryImpl subscriptionRepo,
+        RegistrationRepositoryImpl registrationRepo
+    ) {
+        this.customerRepo = customerRepo;
+        this.subscriptionRepo = subscriptionRepo;
+        this.registrationRepo = registrationRepo;
+    }
+
+
+    @FXML
     private Button btnConferma;
-	
-	@FXML
+
+    @FXML
     private Button btnSearch;
-	
-	@FXML
+
+    @FXML
     private TextField labelForSearch;
-	
-	@FXML
+
+    @FXML
     private MenuButton menuBtnSubscriptionType;
 
-    
-	public void search() {
-		if(this.labelForSearch.getText().isEmpty()){
-			System.out.println("è vuota");
-		}
-		else {
-			System.out.println("non è vuota");
-			 //java.util.Optional<CustomerImpl> cs=customerRepo.getByUsername(this.labelForSearch.getText());
-			// System.out.println(cs.get().getUsername());
-		}
-			
-	}
-	
-	public void stampa(){
-		System.out.println("funziona o no");
-		System.out.println(this.labelForSearch.getText());
-		this.labelForSearch.setText("antonio gay");
-	}
+
+    public void search() {
+        if(this.labelForSearch.getText().isEmpty()) {
+            System.out.println("Ã¨ vuota");
+        }
+        else {
+            System.out.println("non Ã¨ vuota");
+            //java.util.Optional<CustomerImpl> cs=customerRepo.getByUsername(this.labelForSearch.getText());
+            // System.out.println(cs.get().getUsername());
+        }
+
+    }
+
+    public void stampa(){
+        System.out.println("funziona o no");
+        System.out.println(this.labelForSearch.getText());
+        this.labelForSearch.setText("antonio gay");
+    }
 }

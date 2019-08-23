@@ -15,23 +15,26 @@ import javafx.stage.Stage;
 public class App extends Application {
 
     @Override
-    public void start(Stage primaryStage) throws Exception {
-        Parent root = FXMLLoader.load(getClass().getResource("/gymman/customers/view/crea.fxml"));
+	public void start(Stage primaryStage) throws Exception {
+		CustomerRepositoryImpl customerRepo = new CustomerRepositoryImpl();
+		SubscriptionTypeRepositoryImpl subscriptionRepo = new SubscriptionTypeRepositoryImpl();
+		RegistrationRepositoryImpl registrationRepo = new RegistrationRepositoryImpl();
 
-        primaryStage.setScene(new Scene(root));
-        primaryStage.show();
-    }
-    
+		customerRepo.add(new CustomerImpl("dado"));
+		subscriptionRepo.add(new SubscriptionTypeImpl("crossfit", "fai un percorso",10.0));
+
+		ControllerEasy ce = new ControllerEasy(customerRepo, subscriptionRepo, registrationRepo);
+
+		FXMLLoader loader = new FXMLLoader(getClass().getResource("/gymman/customers/view/crea.fxml"));
+		loader.setController(ce);
+		Parent root = loader.load();
+
+		primaryStage.setScene(new Scene(root));
+		primaryStage.show();
+	}
+
 
     public static void main(String[] args) throws DuplicateEntityException {
-    	
-    	CustomerRepositoryImpl customerRepo=new CustomerRepositoryImpl();
-    	SubscriptionTypeRepositoryImpl subscriptionRepo=new SubscriptionTypeRepositoryImpl();
-    	RegistrationRepositoryImpl registrationRepo=new RegistrationRepositoryImpl();
-    	customerRepo.add(new CustomerImpl("abc", "dado"));
-    	subscriptionRepo.add(new SubscriptionTypeImpl("crf", "crossfit", "fai un percorso",10.0));
-    	
-    	//ControllerEasy ce=new ControllerEasy(customerRepo, subscriptionRepo, registrationRepo);
-    	launch(args);
+        launch(args);
     }
 }

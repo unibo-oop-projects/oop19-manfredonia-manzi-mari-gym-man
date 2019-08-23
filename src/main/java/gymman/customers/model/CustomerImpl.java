@@ -14,12 +14,10 @@ public class CustomerImpl extends BaseEntity implements Customer {
     /**
      * Instantiates a new costumer impl.
      *
-     * @param ID the id
      * @param username the username
      * @param myRegistration the my registration
      */
-    public CustomerImpl(String ID, String username) {
-        super(ID);
+    public CustomerImpl(String username) {
         this.username = username;
     }
 

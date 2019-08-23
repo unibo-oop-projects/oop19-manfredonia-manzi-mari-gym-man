@@ -36,14 +36,12 @@ public class RegistrationImpl extends BaseEntity implements Registration {
     /**
      * Instantiates a new registration impl.
      *
-     * @param ID the id
      * @param username the username
      * @param IDClient the ID client
      * @param type the type
      * @param duration the duration
      */
-    public RegistrationImpl(String ID, String username, String IDClient, SubscriptionType type, int duration) {
-        super(ID);
+    public RegistrationImpl(String username, String IDClient, SubscriptionType type, int duration) {
         this.username = username;
         this.IDClient = IDClient;
         this.type = type;
