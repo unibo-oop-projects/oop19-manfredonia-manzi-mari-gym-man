@@ -3,7 +3,7 @@ package gymman.auth;
 import static org.junit.Assert.*;
 import static org.hamcrest.CoreMatchers.*;
 
-import java.util.NoSuchElementException;
+
 import java.util.Optional;
 
 import org.junit.Before;

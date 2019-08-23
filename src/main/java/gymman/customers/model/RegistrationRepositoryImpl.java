@@ -1,4 +1,9 @@
-package model;
+package gymman.customers.model;
+
+import java.util.Optional;
+
+import gymman.common.DuplicateEntityException;
+import gymman.common.MemoryRepository;
 
 // TODO: Auto-generated Javadoc
 /**
@@ -9,14 +14,14 @@ public class RegistrationRepositoryImpl extends MemoryRepository<RegistrationImp
     /* (non-Javadoc)
      * @see model.MemoryRepository#add(model.Entity)
      */
-    public void add(RegistrationImpl registration) throws DuplicateEntityException {
-        if (this.hasUsername(registration.getUsername())) {
-            RegistrationImpl existing = this.getByUsername(registration.getUsername());
-            if (!existing.getId().equals(registration.getId())) {
-                throw new DuplicateEntityException(registration.toString(), existing.toString());
-            }
+	public void add(RegistrationImpl registration) throws DuplicateEntityException {
+        Optional<RegistrationImpl> existing = this.items.stream()
+    		.filter(e -> e.getUsername().equals(registration.getUsername()))
+    		.findFirst();
+        if (existing.isPresent() && existing.get().isActive()) {
+        	throw new DuplicateEntityException(registration.toString(), existing.toString());
         }
-
+        
         super.add(registration);
     }
 
@@ -25,10 +30,10 @@ public class RegistrationRepositoryImpl extends MemoryRepository<RegistrationImp
      * @see model.RegistrationRepository#getByUsername(java.lang.String)
      */
     @Override
-    public RegistrationImpl getByUsername(String username) {
-        return this.items.stream()
+    public Optional<RegistrationImpl> getByUsername(String username) {
+    	return this.items.stream()
                 .filter(e -> e.getUsername().equals(username))
-                .findFirst().get();
+                .findFirst();
     }
 
     /* (non-Javadoc)

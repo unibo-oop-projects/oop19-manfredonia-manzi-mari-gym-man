@@ -1,4 +1,6 @@
-package model;
+package gymman.customers.model;
+
+import gymman.common.BaseEntity;
 
 // TODO: Auto-generated Javadoc
 /**
@@ -7,7 +9,7 @@ package model;
 public class SubscriptionTypeImpl extends BaseEntity implements SubscriptionType {
 
     /** The username. */
-    private String username;
+    private String name;
 
     /** The description. */
     private String description;
@@ -23,9 +25,9 @@ public class SubscriptionTypeImpl extends BaseEntity implements SubscriptionType
      * @param description the description
      * @param unitPrice the unit price
      */
-    public SubscriptionTypeImpl(String ID, String username, String description, double unitPrice) {
+    public SubscriptionTypeImpl(String ID, String name, String description, double unitPrice) {
         super(ID);
-        this.username = username;
+        this.name = name;
         this.description = description;
         this.unitPrice = unitPrice;
     }
@@ -34,8 +36,8 @@ public class SubscriptionTypeImpl extends BaseEntity implements SubscriptionType
      * @see model.SubscriptionType#getUsername()
      */
     @Override
-    public String getUsername() {
-        return this.username;
+    public String getName() {
+        return this.name;
     }
 
     /* (non-Javadoc)

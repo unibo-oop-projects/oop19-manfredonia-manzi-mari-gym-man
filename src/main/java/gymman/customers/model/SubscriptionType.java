@@ -1,4 +1,4 @@
-package model;
+package gymman.customers.model;
 
 // TODO: Auto-generated Javadoc
 /**
@@ -11,7 +11,7 @@ public interface SubscriptionType {
      *
      * @return the username
      */
-    String getUsername();
+    String getName();
 
     /**
      * Gets the description.

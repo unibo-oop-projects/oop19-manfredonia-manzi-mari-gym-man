@@ -1,4 +1,4 @@
-package model;
+package gymman.customers.model;
 
 import java.util.Date;
 
