@@ -1,6 +1,7 @@
 package gymman.auth;
 
 import java.util.HashSet;
+import java.util.Optional;
 import java.util.Set;
 
 import gymman.common.BaseEntity;
@@ -8,10 +9,9 @@ import gymman.common.BaseEntity;
 public class Role extends BaseEntity {
 	private String name;
 	private String description;
-	private Set<Permission> permissions = new HashSet<Permission>();
+	private Set<Permission> permissions;
 
-	private Role() {
-	}
+	private Role() { }
 
 	public String getName() {
 		return this.name;
@@ -46,16 +46,17 @@ public class Role extends BaseEntity {
 	}
 
 	public static class Builder {
-		private String id;
+		private Optional<String> id = Optional.empty();
 		private String name;
 		private String description = "";
+		private Set<Permission> permissions = new HashSet<Permission>();
 
 		public Builder(String name) {
 			this.name = name;
 		}
 
 		public Builder withId(String id) {
-			this.id = id;
+			this.id = Optional.of(id);
 			return this;
 		}
 
@@ -64,17 +65,21 @@ public class Role extends BaseEntity {
 			return this;
 		}
 
+		public Builder permissions(Set<Permission> permissions) {
+			this.permissions = permissions;
+			return this;
+		}
+
 		public Role build() {
 			Role role = new Role();
 
-			// avoid overwriting auto-generated id if not custom id
-			// has been specified
-			if (this.id != null) {
-				role.id = this.id;
+			if (this.id.isPresent()) {
+				role.id = this.id.get();
 			}
 
 			role.name = this.name;
 			role.description = this.description;
+			role.permissions = this.permissions;
 			return role;
 		}
 	}
