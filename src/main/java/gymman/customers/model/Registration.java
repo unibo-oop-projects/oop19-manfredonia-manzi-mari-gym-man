@@ -1,6 +1,6 @@
 package gymman.customers.model;
 
-import java.util.Date;
+import java.time.LocalDate;
 
 // TODO: Auto-generated Javadoc
 /**
@@ -47,7 +47,7 @@ public interface Registration {
      *
      * @return the signing date
      */
-    Date getSigningDate();
+    LocalDate getSigningDate();
 
     /**
      * Gets the duration.
@@ -62,6 +62,8 @@ public interface Registration {
      * @return the price
      */
     double getPrice();
+
+    double getDiscount();
 
     /**
      * Checks if is active.

@@ -1,5 +1,6 @@
 package gymman.customers.model;
 
+import java.util.List;
 import java.util.Optional;
 
 import gymman.common.DuplicateEntityException;
@@ -42,5 +43,12 @@ public class SubscriptionTypeRepositoryImpl extends MemoryRepository<Subscriptio
                 .filter(e -> e.getName().equals(name))
                 .findFirst().isPresent();
     }
+
+    @Override
+    public List<SubscriptionTypeImpl> getItems() {
+        return this.items;
+    }
+
+
 
 }

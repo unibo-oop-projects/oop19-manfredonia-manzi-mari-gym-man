@@ -1,5 +1,7 @@
 package gymman.customers.model;
 
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
@@ -28,10 +30,12 @@ public class RegistrationImpl extends BaseEntity implements Registration {
     private SubscriptionType type;
 
     /** The signing date. */
-    private Date signingDate;
+    private LocalDate signingDate;
 
     /** The duration. */
     private int duration;
+
+    private double discount;
 
     /**
      * Instantiates a new registration impl.
@@ -39,14 +43,16 @@ public class RegistrationImpl extends BaseEntity implements Registration {
      * @param username the username
      * @param IDClient the ID client
      * @param type the type
+     * @param signingDate the start day
      * @param duration the duration
      */
-    public RegistrationImpl(String username, String IDClient, SubscriptionType type, int duration) {
+    public RegistrationImpl(String username, String IDClient, SubscriptionType type, LocalDate signingDate, int duration, double discount) {
         this.username = username;
         this.IDClient = IDClient;
         this.type = type;
-        this.signingDate = new Date();
+        this.signingDate = signingDate;
         this.duration = duration;
+        this.discount=discount;
     }
 
     /* (non-Javadoc)
@@ -85,7 +91,7 @@ public class RegistrationImpl extends BaseEntity implements Registration {
      * @see model.Registration#getSigningDate()
      */
     @Override
-    public Date getSigningDate() {
+    public LocalDate getSigningDate() {
         return this.signingDate;
     }
 
@@ -102,7 +108,7 @@ public class RegistrationImpl extends BaseEntity implements Registration {
      */
     @Override
     public double getPrice() {
-        return this.duration * this.type.getUnitPrice();
+        return this.duration * (this.type.getUnitPrice()*(1-this.getDiscount()/100));
     }
 
     /* (non-Javadoc)
@@ -111,7 +117,7 @@ public class RegistrationImpl extends BaseEntity implements Registration {
     @Override
     public boolean isActive() {
         Calendar c = Calendar.getInstance(TimeZone.getTimeZone("Europe/Rome"), Locale.ITALY);
-        c.setTime(this.signingDate);
+        c.setTime(Date.from(this.signingDate.atStartOfDay(ZoneId.systemDefault()).toInstant()));
         c.add(Calendar.MONTH, duration - 1);
         return c.before(Calendar.getInstance());
     }
@@ -122,6 +128,11 @@ public class RegistrationImpl extends BaseEntity implements Registration {
     @Override
     public String getUsername() {
         return this.username;
+    }
+
+    @Override
+    public double getDiscount() {
+        return this.discount;
     }
 
 }

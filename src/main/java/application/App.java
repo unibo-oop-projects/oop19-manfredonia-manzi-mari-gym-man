@@ -22,6 +22,7 @@ public class App extends Application {
 
 		customerRepo.add(new CustomerImpl("dado"));
 		subscriptionRepo.add(new SubscriptionTypeImpl("crossfit", "fai un percorso",10.0));
+		subscriptionRepo.add(new SubscriptionTypeImpl("zumba", "salta",08.0));
 
 		ControllerEasy ce = new ControllerEasy(customerRepo, subscriptionRepo, registrationRepo);
 
