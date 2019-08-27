@@ -1,4 +1,4 @@
-package gymman.customers.model;
+package gymman.customers;
 
 // TODO: Auto-generated Javadoc
 /**

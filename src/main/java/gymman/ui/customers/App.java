@@ -1,11 +1,11 @@
-package application;
+package gymman.ui.customers;
 
 import gymman.common.DuplicateEntityException;
-import gymman.customers.model.CustomerImpl;
-import gymman.customers.model.CustomerRepositoryImpl;
-import gymman.customers.model.RegistrationRepositoryImpl;
-import gymman.customers.model.SubscriptionTypeImpl;
-import gymman.customers.model.SubscriptionTypeRepositoryImpl;
+import gymman.customers.CustomerImpl;
+import gymman.customers.CustomerRepositoryImpl;
+import gymman.customers.RegistrationRepositoryImpl;
+import gymman.customers.SubscriptionTypeImpl;
+import gymman.customers.SubscriptionTypeRepositoryImpl;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -14,6 +14,7 @@ import javafx.stage.Stage;
 
 public class App extends Application {
 
+
     @Override
 	public void start(Stage primaryStage) throws Exception {
 		CustomerRepositoryImpl customerRepo = new CustomerRepositoryImpl();
@@ -21,13 +22,18 @@ public class App extends Application {
 		RegistrationRepositoryImpl registrationRepo = new RegistrationRepositoryImpl();
 
 		customerRepo.add(new CustomerImpl("dado"));
+		customerRepo.add(new CustomerImpl("anto"));
+		customerRepo.add(new CustomerImpl("matteo"));
+		customerRepo.add(new CustomerImpl("mattia"));
 		subscriptionRepo.add(new SubscriptionTypeImpl("crossfit", "fai un percorso",10.0));
 		subscriptionRepo.add(new SubscriptionTypeImpl("zumba", "salta",08.0));
 
-		ControllerEasy ce = new ControllerEasy(customerRepo, subscriptionRepo, registrationRepo);
+		CreateController cc = new CreateController(customerRepo, subscriptionRepo, registrationRepo);
 
-		FXMLLoader loader = new FXMLLoader(getClass().getResource("/gymman/customers/view/crea.fxml"));
-		loader.setController(ce);
+		// SubscriptionController cs = new SubscriptionController(customerRepo, subscriptionRepo, registrationRepo);
+
+		FXMLLoader loader = new FXMLLoader(getClass().getResource("crea.fxml"));
+		loader.setController(cc);
 		Parent root = loader.load();
 
 		primaryStage.setScene(new Scene(root));

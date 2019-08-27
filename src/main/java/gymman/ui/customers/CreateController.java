@@ -1,15 +1,14 @@
-package application;
+package gymman.ui.customers;
 
-import java.time.LocalDate;
 import java.util.stream.Collectors;
 
 import gymman.common.DuplicateEntityException;
-import gymman.customers.model.CustomerImpl;
-import gymman.customers.model.CustomerRepositoryImpl;
-import gymman.customers.model.RegistrationImpl;
-import gymman.customers.model.RegistrationRepositoryImpl;
-import gymman.customers.model.SubscriptionTypeImpl;
-import gymman.customers.model.SubscriptionTypeRepositoryImpl;
+import gymman.customers.CustomerImpl;
+import gymman.customers.CustomerRepositoryImpl;
+import gymman.customers.RegistrationImpl;
+import gymman.customers.RegistrationRepositoryImpl;
+import gymman.customers.SubscriptionTypeImpl;
+import gymman.customers.SubscriptionTypeRepositoryImpl;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -20,14 +19,14 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextField;
 
-public class ControllerEasy  {
+public class CreateController  {
 
     private CustomerRepositoryImpl customerRepo;
     private SubscriptionTypeRepositoryImpl subscriptionRepo;
     private RegistrationRepositoryImpl registrationRepo;
     private java.util.Optional<CustomerImpl> cs;
 
-    public ControllerEasy(
+    public CreateController(
         CustomerRepositoryImpl customerRepo,
         SubscriptionTypeRepositoryImpl subscriptionRepo,
         RegistrationRepositoryImpl registrationRepo
@@ -60,6 +59,9 @@ public class ControllerEasy  {
     private TextField labelForDiscount;
 
     @FXML
+    private TextField labelForID;
+
+    @FXML
     private DatePicker datePicker;
 
     @FXML
@@ -72,14 +74,6 @@ public class ControllerEasy  {
                         collect(Collectors.toList())));
     }
 
-   public void getData() {
-       datePicker.setOnAction(event -> {
-        LocalDate date = datePicker.getValue();
-       });
-   }
-
-
-
     public void search() {
         if(this.labelForSearch.getText().isEmpty()) {
             Alert alert=new Alert(AlertType.WARNING,"Inserire username",ButtonType.OK);
@@ -89,6 +83,7 @@ public class ControllerEasy  {
             cs=customerRepo.getByUsername(this.labelForSearch.getText());
             if (cs.isPresent()) {
                this.labelForUsername.setText(cs.get().getUsername());
+               this.labelForID.setText(cs.get().getId());
             }else {
                 Alert alert=new Alert(AlertType.WARNING,"Nessuna corrispondenza",ButtonType.OK);
                 alert.showAndWait();
@@ -98,7 +93,10 @@ public class ControllerEasy  {
     }
 
     public void create() throws DuplicateEntityException{
-        if(!this.isFilledOut()) {
+        if (!this.checkValue(this.labelForDuration.getText()) || !this.checkValue(this.labelForDiscount.getText())) {
+            Alert alert = new Alert(AlertType.WARNING, "Inserito valore non valido", ButtonType.OK);
+            alert.showAndWait();
+        }else if(!this.isFilledOut()) {
 
         } else {
             Alert alert = new Alert(AlertType.CONFIRMATION, "confermare iscrizione", ButtonType.YES,ButtonType.NO);
@@ -135,5 +133,9 @@ public class ControllerEasy  {
             return true;
         }
 
+    }
+
+    public boolean checkValue(String text) {
+         return text.matches("[0-9]{1,3}");
     }
 }

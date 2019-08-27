@@ -1,12 +1,12 @@
-package gymman.customers.model;
+package gymman.customers;
 
 import java.util.Optional;
 
 // TODO: Auto-generated Javadoc
 /**
- * The Interface CostumerRepository.
+ * The Interface RegistrationRepository.
  */
-public interface CustomerRepository {
+public interface RegistrationRepository {
 
     /**
      * Gets the by username.
@@ -14,7 +14,7 @@ public interface CustomerRepository {
      * @param username the username
      * @return the by username
      */
-    Optional<CustomerImpl> getByUsername(String username);
+    Optional<RegistrationImpl> getByUsername(String username);
 
     /**
      * Checks for username.

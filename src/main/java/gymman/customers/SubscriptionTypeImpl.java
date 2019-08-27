@@ -1,4 +1,4 @@
-package gymman.customers.model;
+package gymman.customers;
 
 import gymman.common.BaseEntity;
 

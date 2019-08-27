@@ -1,4 +1,4 @@
-package gymman.customers.model;
+package gymman.customers;
 
 import java.time.LocalDate;
 import java.time.ZoneId;

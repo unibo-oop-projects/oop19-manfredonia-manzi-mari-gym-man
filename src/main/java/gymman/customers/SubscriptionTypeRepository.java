@@ -1,4 +1,4 @@
-package gymman.customers.model;
+package gymman.customers;
 
 import java.util.List;
 import java.util.Optional;
