@@ -9,24 +9,19 @@ import gymman.customers.RegistrationImpl;
 import gymman.customers.RegistrationRepositoryImpl;
 import gymman.customers.SubscriptionTypeImpl;
 import gymman.customers.SubscriptionTypeRepositoryImpl;
-import javafx.collections.FXCollections;
-import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
+import javafx.collections.*;
+import javafx.fxml.*;
+import javafx.scene.control.*;
 import javafx.scene.control.Alert.AlertType;
-import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.TextField;
 
-public class CreateController  {
+public class CreateRegistrationController  {
 
     private CustomerRepositoryImpl customerRepo;
     private SubscriptionTypeRepositoryImpl subscriptionRepo;
     private RegistrationRepositoryImpl registrationRepo;
     private java.util.Optional<CustomerImpl> cs;
 
-    public CreateController(
+    public CreateRegistrationController(
         CustomerRepositoryImpl customerRepo,
         SubscriptionTypeRepositoryImpl subscriptionRepo,
         RegistrationRepositoryImpl registrationRepo

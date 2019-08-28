@@ -47,7 +47,7 @@ public class RegistrationImpl extends BaseEntity implements Registration {
      * @param duration the duration
      */
     public RegistrationImpl(String username, String IDClient, SubscriptionType type, LocalDate signingDate, int duration, double discount) {
-        this.username = username;
+    	this.username = username;
         this.IDClient = IDClient;
         this.type = type;
         this.signingDate = signingDate;
@@ -134,5 +134,6 @@ public class RegistrationImpl extends BaseEntity implements Registration {
     public double getDiscount() {
         return this.discount;
     }
+
 
 }
