@@ -1,0 +1,44 @@
+package gymman.ui.customers;
+
+import java.io.IOException;
+
+import gymman.ui.Controller;
+import gymman.ui.Page;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.layout.Pane;
+
+public class RegistrationPage implements Page {
+
+    private FXMLLoader loader;
+
+    public RegistrationPage() {
+        this.loader = new FXMLLoader(getClass().getResource("creazioneIscrizione.fxml"));
+    }
+
+    @Override
+    public String getId() {
+        return "registration_creation";
+    }
+
+    @Override
+    public String getTitle() {
+        return "Create registration";
+    }
+
+    @Override
+    public void setController(Controller controller) {
+        this.loader.setController(controller);
+
+    }
+
+    @Override
+    public Controller getController() {
+        return this.loader.getController();
+    }
+
+    @Override
+    public Pane getContent() throws IOException {
+        return this.loader.load();
+    }
+
+}
