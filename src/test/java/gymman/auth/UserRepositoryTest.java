@@ -3,7 +3,6 @@ package gymman.auth;
 import static org.junit.Assert.*;
 import static org.hamcrest.CoreMatchers.*;
 
-import java.util.NoSuchElementException;
 import java.util.Optional;
 
 import org.junit.Before;
@@ -13,7 +12,7 @@ import gymman.common.DuplicateEntityException;
 
 public class UserRepositoryTest {
 	public UserRepository repo;
-	
+
 	@Before
 	public void setUp() throws Exception {
 		this.repo = new UserRepositoryImpl();
@@ -23,44 +22,44 @@ public class UserRepositoryTest {
 	public void testHasUsernameReturnsFalseWhenUsernameNotFound() {
 		assertFalse(this.repo.hasUsername("No One"));
 	}
-	
+
 	@Test
 	public void testHasUsernameReturnsTrueWhenUsernameFound() {
 		User user = new User.Builder("pippo").build();
-		
+
 		try {
 			this.repo.add(user);
 		} catch (DuplicateEntityException e) {
 			fail();
 		}
-		
+
 		assertTrue(this.repo.hasUsername("pippo"));
 	}
-	
+
 	@Test
 	public void testEmptyOptionalOnUsernameNotFound() {
 		Optional<User> user = this.repo.getByUsername("No One");
 		assertThat(user.isPresent(), is(false));
 	}
-	
+
 	@Test
 	public void testCanGetUserByUsername() {
 		User user = new User.Builder("pippo").build();
-		
+
 		try {
 			this.repo.add(user);
 		} catch (DuplicateEntityException e) {
 			fail();
 		}
-		
+
 		assertThat(this.repo.getByUsername("pippo").get().getUsername(), is("pippo"));
 	}
-	
+
 	@Test
 	public void testPreventAddingUserWithSameUsernameButDifferentId() {
 		User user1 = new User.Builder("pippo").build();
 		User user2 = new User.Builder("pippo").build();
-		
+
 		try {
 			this.repo.add(user1);
 			this.repo.add(user2);
@@ -69,6 +68,6 @@ public class UserRepositoryTest {
 			String message = String.format("Tried to add '%s' but '%s' already exists", user2.toString(), user1.toString());
 			assertThat(e.getMessage(), is(message));
 		}
-		
+
 	}
 }

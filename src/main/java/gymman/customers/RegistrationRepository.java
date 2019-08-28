@@ -1,5 +1,6 @@
 package gymman.customers;
 
+import java.util.Collection;
 import java.util.Optional;
 
 // TODO: Auto-generated Javadoc
@@ -23,4 +24,6 @@ public interface RegistrationRepository {
      * @return true, if successful
      */
     boolean hasUsername(String username);
+
+    Collection<RegistrationImpl> getList();
 }

@@ -1,7 +1,9 @@
 package gymman.customers;
 
-import java.util.List;
+import java.util.Collection;
+
 import java.util.Optional;
+
 
 import gymman.common.Repository;
 
@@ -27,5 +29,5 @@ public interface SubscriptionTypeRepository extends Repository<SubscriptionTypeI
      */
     boolean hasName(String name);
 
-    List<SubscriptionTypeImpl> getItems();
+    Collection<SubscriptionTypeImpl> getItems();
 }
