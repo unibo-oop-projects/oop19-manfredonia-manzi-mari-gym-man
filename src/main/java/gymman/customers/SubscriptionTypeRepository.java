@@ -11,7 +11,7 @@ import gymman.common.Repository;
 /**
  * The Interface SubscriptionTypeRepository.
  */
-public interface SubscriptionTypeRepository extends Repository<SubscriptionTypeImpl> {
+public interface SubscriptionTypeRepository extends Repository<SubscriptionType> {
 
     /**
      * Gets the by username.
@@ -19,7 +19,7 @@ public interface SubscriptionTypeRepository extends Repository<SubscriptionTypeI
      * @param username the username
      * @return the by username
      */
-    Optional<SubscriptionTypeImpl> getByName(String name);
+    Optional<SubscriptionType> getByName(String name);
 
     /**
      * Checks for username.
@@ -29,5 +29,5 @@ public interface SubscriptionTypeRepository extends Repository<SubscriptionTypeI
      */
     boolean hasName(String name);
 
-    Collection<SubscriptionTypeImpl> getItems();
+    Collection<SubscriptionType> getItems();
 }

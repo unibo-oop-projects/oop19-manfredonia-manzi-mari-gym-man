@@ -1,9 +1,10 @@
 package gymman.ui.customers;
 
-import gymman.customers.CustomerRepositoryImpl;
-import gymman.customers.RegistrationRepositoryImpl;
-import gymman.customers.SubscriptionTypeImpl;
-import gymman.customers.SubscriptionTypeRepositoryImpl;
+import gymman.customers.CustomerRepository;
+import gymman.customers.RegistrationRepository;
+import gymman.customers.SubscriptionType;
+import gymman.customers.SubscriptionTypeRepository;
+import gymman.ui.Controller;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -12,20 +13,20 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 
-public class SubscriptionController {
+public class SubscriptionController implements Controller {
 
-    private CustomerRepositoryImpl customerRepo;
-    private SubscriptionTypeRepositoryImpl subscriptionRepo;
-    private RegistrationRepositoryImpl registrationRepo;
+    private CustomerRepository customerRepo;
+    private SubscriptionTypeRepository subscriptionRepo;
+    private RegistrationRepository registrationRepo;
 
-    private ObservableList<SubscriptionTypeImpl> values = FXCollections.observableArrayList();
+    private ObservableList<SubscriptionType> values = FXCollections.observableArrayList();
 
 
 
     public SubscriptionController(
-            CustomerRepositoryImpl customerRepo,
-            SubscriptionTypeRepositoryImpl subscriptionRepo,
-            RegistrationRepositoryImpl registrationRepo
+            CustomerRepository customerRepo,
+            SubscriptionTypeRepository subscriptionRepo,
+            RegistrationRepository registrationRepo
         ) {
             this.customerRepo = customerRepo;
             this.subscriptionRepo = subscriptionRepo;
@@ -33,20 +34,20 @@ public class SubscriptionController {
         }
 
     @FXML
-    private TableView<SubscriptionTypeImpl> subscriptionTable;
+    private TableView<SubscriptionType> subscriptionTable;
 
     @FXML
     private Button btnDelete;
 
     @FXML
     private void initialize() {
-    	TableColumn<SubscriptionTypeImpl,String> usernameCol = new TableColumn<SubscriptionTypeImpl, String>("username");
+    	TableColumn<SubscriptionType,String> usernameCol = new TableColumn<SubscriptionType, String>("username");
     	usernameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
 
-    	TableColumn<SubscriptionTypeImpl,String> descriptionCol = new TableColumn<SubscriptionTypeImpl, String>("description");
+    	TableColumn<SubscriptionType,String> descriptionCol = new TableColumn<SubscriptionType, String>("description");
     	descriptionCol.setCellValueFactory(new PropertyValueFactory<>("description"));
 
-    	TableColumn<SubscriptionTypeImpl,Double> priceCol = new TableColumn<SubscriptionTypeImpl, Double>("unitPrice");
+    	TableColumn<SubscriptionType,Double> priceCol = new TableColumn<SubscriptionType, Double>("unitPrice");
     	priceCol.setCellValueFactory(new PropertyValueFactory<>("unitPrice"));
 
     	subscriptionTable.getColumns().addAll(usernameCol,descriptionCol,priceCol);
@@ -57,8 +58,20 @@ public class SubscriptionController {
     @FXML
     private void handleDeleteSubscription() {
         int selectedIndex = subscriptionTable.getSelectionModel().getSelectedIndex();
-        SubscriptionTypeImpl s = subscriptionTable.getSelectionModel().getSelectedItem();
+        SubscriptionType s = subscriptionTable.getSelectionModel().getSelectedItem();
         subscriptionRepo.remove(s);
         subscriptionTable.getItems().remove(s);
+    }
+
+    @Override
+    public void onInit() {
+        // TODO Auto-generated method stub
+
+    }
+
+    @Override
+    public void onDisplay() {
+        // TODO Auto-generated method stub
+
     }
 }

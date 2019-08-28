@@ -3,28 +3,30 @@ package gymman.ui.customers;
 import java.util.stream.Collectors;
 
 import gymman.common.DuplicateEntityException;
-import gymman.customers.CustomerImpl;
-import gymman.customers.CustomerRepositoryImpl;
+import gymman.customers.Customer;
+import gymman.customers.CustomerRepository;
+import gymman.customers.Registration;
 import gymman.customers.RegistrationImpl;
-import gymman.customers.RegistrationRepositoryImpl;
-import gymman.customers.SubscriptionTypeImpl;
-import gymman.customers.SubscriptionTypeRepositoryImpl;
+import gymman.customers.RegistrationRepository;
+import gymman.customers.SubscriptionType;
+import gymman.customers.SubscriptionTypeRepository;
+import gymman.ui.Controller;
 import javafx.collections.*;
 import javafx.fxml.*;
 import javafx.scene.control.*;
 import javafx.scene.control.Alert.AlertType;
 
-public class CreateRegistrationController  {
+public class CreateRegistrationController implements Controller {
 
-    private CustomerRepositoryImpl customerRepo;
-    private SubscriptionTypeRepositoryImpl subscriptionRepo;
-    private RegistrationRepositoryImpl registrationRepo;
-    private java.util.Optional<CustomerImpl> cs;
+    private CustomerRepository customerRepo;
+    private SubscriptionTypeRepository subscriptionRepo;
+    private RegistrationRepository registrationRepo;
+    private java.util.Optional<Customer> cs;
 
     public CreateRegistrationController(
-        CustomerRepositoryImpl customerRepo,
-        SubscriptionTypeRepositoryImpl subscriptionRepo,
-        RegistrationRepositoryImpl registrationRepo
+        CustomerRepository customerRepo,
+        SubscriptionTypeRepository subscriptionRepo,
+        RegistrationRepository registrationRepo
     ) {
         this.customerRepo = customerRepo;
         this.subscriptionRepo = subscriptionRepo;
@@ -65,7 +67,7 @@ public class CreateRegistrationController  {
     public void initialize() {
         this.comboBoxSubscription.
             setItems(FXCollections.observableArrayList(this.subscriptionRepo.getItems().
-                        stream().map(SubscriptionTypeImpl::getName).
+                        stream().map(SubscriptionType::getName).
                         collect(Collectors.toList())));
     }
 
@@ -97,7 +99,7 @@ public class CreateRegistrationController  {
             Alert alert = new Alert(AlertType.CONFIRMATION, "confermare iscrizione", ButtonType.YES,ButtonType.NO);
             alert.showAndWait();
             if(alert.getResult()==ButtonType.YES) {
-                RegistrationImpl re=new RegistrationImpl(cs.get().getUsername(),
+                Registration re=new RegistrationImpl(cs.get().getUsername(),
                         cs.get().getId(), subscriptionRepo.getByName(this.comboBoxSubscription.getValue()).get(),
                         this.datePicker.getValue(),Integer.valueOf(this.labelForDuration.getText()),Double.valueOf(this.labelForDiscount.getText()));
                 this.registrationRepo.add(re);
@@ -132,5 +134,17 @@ public class CreateRegistrationController  {
 
     public boolean checkValue(String text) {
          return text.matches("[0-9]{1,3}");
+    }
+
+    @Override
+    public void onInit() {
+        // TODO Auto-generated method stub
+
+    }
+
+    @Override
+    public void onDisplay() {
+        // TODO Auto-generated method stub
+
     }
 }

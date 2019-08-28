@@ -1,10 +1,12 @@
 package gymman.ui.customers;
 
 import gymman.common.DuplicateEntityException;
-import gymman.customers.CustomerRepositoryImpl;
-import gymman.customers.RegistrationRepositoryImpl;
+import gymman.customers.CustomerRepository;
+import gymman.customers.RegistrationRepository;
+import gymman.customers.SubscriptionType;
 import gymman.customers.SubscriptionTypeImpl;
-import gymman.customers.SubscriptionTypeRepositoryImpl;
+import gymman.customers.SubscriptionTypeRepository;
+import gymman.ui.Controller;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -12,18 +14,18 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Alert.AlertType;
 
-public class CreateSubscriptionController {
+public class CreateSubscriptionController implements Controller {
 
-	private CustomerRepositoryImpl customerRepo;
-    private SubscriptionTypeRepositoryImpl subscriptionRepo;
-    private RegistrationRepositoryImpl registrationRepo;
+	private CustomerRepository customerRepo;
+    private SubscriptionTypeRepository subscriptionRepo;
+    private RegistrationRepository registrationRepo;
 
 
 
     public CreateSubscriptionController(
-            CustomerRepositoryImpl customerRepo,
-            SubscriptionTypeRepositoryImpl subscriptionRepo,
-            RegistrationRepositoryImpl registrationRepo
+            CustomerRepository customerRepo,
+            SubscriptionTypeRepository subscriptionRepo,
+            RegistrationRepository registrationRepo
         ) {
             this.customerRepo = customerRepo;
             this.subscriptionRepo = subscriptionRepo;
@@ -64,10 +66,10 @@ public class CreateSubscriptionController {
     	}else if(!this.isFilledOut()) {
 
     	}else {
-    		Alert alert = new Alert(AlertType.CONFIRMATION, "confermare iscrizione", ButtonType.YES,ButtonType.NO);
+    		Alert alert = new Alert(AlertType.CONFIRMATION, "Creare l'abbonamento?", ButtonType.YES,ButtonType.NO);
     		alert.showAndWait();
     		if(alert.getResult()==ButtonType.YES) {
-    			SubscriptionTypeImpl subscription = new SubscriptionTypeImpl(this.txfUsername.getText(), getDescription(), Double.valueOf(getUnitPrice()));
+    			SubscriptionType subscription = new SubscriptionTypeImpl(this.txfUsername.getText(), getDescription(), Double.valueOf(getUnitPrice()));
     			this.subscriptionRepo.add(subscription);
         	}
         }
@@ -96,4 +98,16 @@ public class CreateSubscriptionController {
     public boolean checkValue(String text) {
         return text.matches("[0-9]{1,2}");
    }
+
+    @Override
+    public void onInit() {
+        // TODO Auto-generated method stub
+
+    }
+
+    @Override
+    public void onDisplay() {
+        // TODO Auto-generated method stub
+
+    }
 }
