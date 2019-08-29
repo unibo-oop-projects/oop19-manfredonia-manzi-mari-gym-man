@@ -53,6 +53,7 @@ public class AppController implements Controller {
             page.getController().onDisplay();
             this.content.getChildren().add(page.getContent());
         } catch (IOException e) {
+            e.printStackTrace();
             Pane errorPane = new StackPane();
             Label errorLabel = new Label("Couldn't load page");
             errorPane.getChildren().add(errorLabel);

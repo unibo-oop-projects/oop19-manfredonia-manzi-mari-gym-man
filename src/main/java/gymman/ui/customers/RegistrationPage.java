@@ -1,6 +1,7 @@
 package gymman.ui.customers;
 
 import java.io.IOException;
+import java.util.Optional;
 
 import gymman.ui.Controller;
 import gymman.ui.Page;
@@ -8,8 +9,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.layout.Pane;
 
 public class RegistrationPage implements Page {
-
     private FXMLLoader loader;
+    private Optional<Pane> root = Optional.empty();
 
     public RegistrationPage() {
         this.loader = new FXMLLoader(getClass().getResource("creazioneIscrizione.fxml"));
@@ -38,7 +39,10 @@ public class RegistrationPage implements Page {
 
     @Override
     public Pane getContent() throws IOException {
-        return this.loader.load();
+        if (!this.root.isPresent()) {
+            this.root = Optional.of(this.loader.load());
+        }
+        return this.root.get();
     }
 
 }
