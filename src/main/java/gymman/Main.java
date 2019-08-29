@@ -15,7 +15,9 @@ import gymman.customers.SubscriptionTypeRepositoryImpl;
 import gymman.ui.Controller;
 import gymman.ui.Page;
 import gymman.ui.app.AppController;
+import gymman.ui.customers.AddSubscriptionPage;
 import gymman.ui.customers.CreateRegistrationController;
+import gymman.ui.customers.CreateSubscriptionController;
 import gymman.ui.customers.RegistrationPage;
 import gymman.ui.navigation.NavigationService;
 import gymman.ui.navigation.NavigationServiceImpl;
@@ -62,6 +64,12 @@ public class Main extends Application {
 		    Controller registrationCtrl = new CreateRegistrationController(customerRepo, subscriptionTypeRepo, registrationRepo);
 		    registration.setController(registrationCtrl);
 		    navService.registerPage(registration);
+
+		    // New Subscription
+		    Page addSubscription = new AddSubscriptionPage();
+		    Controller createSubscriptionCtrl = new CreateSubscriptionController(customerRepo, subscriptionTypeRepo, registrationRepo);
+		    addSubscription.setController(createSubscriptionCtrl);
+		    navService.registerPage(addSubscription);
 
 			FXMLLoader loader = new FXMLLoader(getClass().getResource("ui/app/App.fxml"));
 			AppController appController = new AppController(navService);
