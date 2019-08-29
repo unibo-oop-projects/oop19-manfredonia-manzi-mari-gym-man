@@ -27,6 +27,11 @@ public class RolesPage implements Page {
     }
 
     @Override
+    public boolean hasMenuEntry() {
+        return true;
+    }
+
+    @Override
     public void setController(Controller controller) {
         this.loader.setController(controller);
     }

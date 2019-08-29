@@ -28,6 +28,11 @@ public class AddSubscriptionPage implements Page {
     }
 
     @Override
+    public boolean hasMenuEntry() {
+        return false;
+    }
+
+    @Override
     public void setController(Controller controller) {
         this.loader.setController(controller);
     }
@@ -44,5 +49,4 @@ public class AddSubscriptionPage implements Page {
         }
         return this.root.get();
     }
-
 }

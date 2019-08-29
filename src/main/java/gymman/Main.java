@@ -19,6 +19,8 @@ import gymman.ui.customers.AddSubscriptionPage;
 import gymman.ui.customers.CreateRegistrationController;
 import gymman.ui.customers.CreateSubscriptionController;
 import gymman.ui.customers.RegistrationPage;
+import gymman.ui.customers.SubscriptionController;
+import gymman.ui.customers.SubscriptionPage;
 import gymman.ui.navigation.NavigationService;
 import gymman.ui.navigation.NavigationServiceImpl;
 import gymman.ui.roles.RolesController;
@@ -64,6 +66,12 @@ public class Main extends Application {
 		    Controller registrationCtrl = new CreateRegistrationController(customerRepo, subscriptionTypeRepo, registrationRepo);
 		    registration.setController(registrationCtrl);
 		    navService.registerPage(registration);
+
+		    // Subscription
+		    Page subscription = new SubscriptionPage();
+		    Controller subscriptionCtrl = new SubscriptionController(customerRepo, subscriptionTypeRepo, registrationRepo);
+		    subscription.setController(subscriptionCtrl);
+		    navService.registerPage(subscription);
 
 		    // New Subscription
 		    Page addSubscription = new AddSubscriptionPage();

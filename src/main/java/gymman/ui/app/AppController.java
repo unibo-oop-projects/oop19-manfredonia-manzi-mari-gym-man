@@ -49,6 +49,7 @@ public class AppController implements Controller {
 
     private void display(Page page) {
         this.content.getChildren().clear();
+
         try {
             page.getController().onDisplay();
             this.content.getChildren().add(page.getContent());
@@ -63,6 +64,10 @@ public class AppController implements Controller {
 
     private void populateMenu() {
         for (Page page : this.navService.getPages()) {
+            if (!page.hasMenuEntry()) {
+                continue;
+            }
+
             Button btn = new Button(page.getTitle());
             btn.getStyleClass().add("menu-button");
             btn.setOnAction(new EventHandler<ActionEvent>() {
