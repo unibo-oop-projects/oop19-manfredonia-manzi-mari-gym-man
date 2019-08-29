@@ -1,4 +1,4 @@
-package gymman.controller;
+package gymman.ui.instructor;
 
 
 /**
