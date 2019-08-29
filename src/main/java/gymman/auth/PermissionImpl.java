@@ -1,10 +1,10 @@
 package gymman.auth;
 
 public class PermissionImpl implements Permission {
-	private String name;
+	private final String name;
 	private String description;
 
-	public PermissionImpl(String name, String description) {
+	public PermissionImpl(final String name, final String description) {
 		this.name = name;
 		this.description = description;
 	}
@@ -20,7 +20,7 @@ public class PermissionImpl implements Permission {
 	}
 
 	@Override
-	public boolean equals(Object other) {
+	public boolean equals(final Object other) {
 		if (other == this) {
 			return true;
 		}

@@ -6,19 +6,19 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 public class AuthServiceImpl implements AuthService {
-	private UserRepository userRepo;
-	private RoleRepository roleRepo;
+	private final UserRepository userRepo;
+	private final RoleRepository roleRepo;
 
 	private Optional<User> user;
 	private boolean loggedIn = false;
 
-	public AuthServiceImpl(UserRepository userRepo, RoleRepository roleRepo) {
+	public AuthServiceImpl(final UserRepository userRepo, final RoleRepository roleRepo) {
 		this.userRepo = userRepo;
 		this.roleRepo = roleRepo;
 	}
 
 	@Override
-    public void login(String username, String password) throws LoginException {
+    public void login(final String username, final String password) throws LoginException {
 		Optional<User> user = this.userRepo.getByUsername(username);
 		if (!user.isPresent()) {
 			throw new LoginException(String.format("User '%s' not found", username));
@@ -66,7 +66,7 @@ public class AuthServiceImpl implements AuthService {
 	}
 
 	@Override
-    public boolean userHasPermission(Permission permission) {
+    public boolean userHasPermission(final Permission permission) {
 		if (!this.isLoggedIn()) {
 			return false;
 		}

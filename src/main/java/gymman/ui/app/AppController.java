@@ -13,20 +13,20 @@ import javafx.scene.control.*;
 import javafx.scene.layout.*;
 
 public class AppController implements Controller {
-    private NavigationService navService;
+    private final NavigationService navService;
 
-	@FXML Label pageTitle;
-	@FXML VBox sideMenu;
-	@FXML Pane content;
+	@FXML private Label pageTitle;
+	@FXML private VBox sideMenu;
+	@FXML private Pane content;
 
-	public AppController(NavigationService navService) {
+	public AppController(final NavigationService navService) {
 	    this.navService = navService;
 
 	    this.navService.addOnPageChangeHandler(new PageChangeHandler() {
 
             @Override
-            public void handle(Page page) {
-                AppController.this.display(page);
+            public void handle(final Page page) {
+                AppController.this.display(page); // NOPMD by mattia on 29/08/19 9.21
             }
 
 	    });
@@ -47,21 +47,22 @@ public class AppController implements Controller {
 
     }
 
-    private void display(Page page) {
+    private void display(final Page page) {
         this.content.getChildren().clear();
 
         try {
-            page.getController().onDisplay();
+            page.getController().onDisplay(); // NOPMD by mattia on 29/08/19 9.22
             this.content.getChildren().add(page.getContent());
         } catch (IOException e) {
             e.printStackTrace();
-            Pane errorPane = new StackPane();
-            Label errorLabel = new Label("Couldn't load page");
-            errorPane.getChildren().add(errorLabel);
+            final Pane errorPane = new StackPane();
+            final Label errorLabel = new Label("Couldn't load page");
+            errorPane.getChildren().add(errorLabel); // NOPMD by mattia on 29/08/19 9.24
             this.content.getChildren().add(errorPane);
         }
     }
 
+    @SuppressWarnings("PMD")
     private void populateMenu() {
         for (Page page : this.navService.getPages()) {
             if (!page.hasMenuEntry()) {
@@ -70,6 +71,7 @@ public class AppController implements Controller {
 
             Button btn = new Button(page.getTitle());
             btn.getStyleClass().add("menu-button");
+
             btn.setOnAction(new EventHandler<ActionEvent>() {
 
                 @Override
