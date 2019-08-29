@@ -1,6 +1,6 @@
-package gymman.model;
+package gymman.fitness;
 
-import static gymman.model.Category.Type.*;
+import static gymman.fitness.Category.Type.*;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,12 +1,12 @@
-package gymman.trainingProgram;
+package gymman.fitness;
 
 import static org.junit.Assert.*;
 
 import org.junit.Test;
 
-import gymman.model.ExerciseExecution;
-import gymman.model.MetricWithSetsAndRepetitions;
-import gymman.model.MetricWithTimer;
+import gymman.fitness.ExerciseExecution;
+import gymman.fitness.MetricWithSetsAndRepetitions;
+import gymman.fitness.MetricWithTimer;
 
 public class WorkoutPlanTest {
 

@@ -1,4 +1,4 @@
-package gymman.model;
+package gymman.fitness;
 
 public interface Builder {
 
