@@ -1,8 +1,22 @@
 package gymman;
 
+import gymman.auth.AuthService;
+import gymman.auth.AuthServiceImpl;
+import gymman.auth.RoleRepository;
+import gymman.auth.RoleRepositoryImpl;
+import gymman.auth.UserRepository;
+import gymman.auth.UserRepositoryImpl;
+import gymman.customers.CustomerRepository;
+import gymman.customers.CustomerRepositoryImpl;
+import gymman.customers.RegistrationRepository;
+import gymman.customers.RegistrationRepositoryImpl;
+import gymman.customers.SubscriptionTypeRepository;
+import gymman.customers.SubscriptionTypeRepositoryImpl;
 import gymman.ui.Controller;
 import gymman.ui.Page;
 import gymman.ui.app.AppController;
+import gymman.ui.customers.CreateRegistrationController;
+import gymman.ui.customers.RegistrationPage;
 import gymman.ui.navigation.NavigationService;
 import gymman.ui.navigation.NavigationServiceImpl;
 import gymman.ui.roles.RolesController;
@@ -26,13 +40,28 @@ public class Main extends Application {
 	@Override
 	public void start(Stage primaryStage) {
 		try {
-		    NavigationService navService = new NavigationServiceImpl();
+		    // Repositories
+		    UserRepository userRepo = new UserRepositoryImpl();
+		    RoleRepository roleRepo = new RoleRepositoryImpl();
+		    CustomerRepository customerRepo = new CustomerRepositoryImpl();
+		    RegistrationRepository registrationRepo = new RegistrationRepositoryImpl();
+		    SubscriptionTypeRepository subscriptionTypeRepo = new SubscriptionTypeRepositoryImpl();
 
+		    // Services
+		    NavigationService navService = new NavigationServiceImpl();
+		    AuthService authService = new AuthServiceImpl(userRepo, roleRepo);
+
+		    // Roles
 		    Page roles = new RolesPage();
 		    Controller rolesCtrl = new RolesController();
 		    roles.setController(rolesCtrl);
-
 		    navService.registerPage(roles);
+
+		    // Registration
+		    Page registration = new RegistrationPage();
+		    Controller registrationCtrl = new CreateRegistrationController(customerRepo, subscriptionTypeRepo, registrationRepo);
+		    registration.setController(registrationCtrl);
+		    navService.registerPage(registration);
 
 			FXMLLoader loader = new FXMLLoader(getClass().getResource("ui/app/App.fxml"));
 			AppController appController = new AppController(navService);
