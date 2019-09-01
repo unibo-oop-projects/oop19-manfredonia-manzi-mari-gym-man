@@ -6,8 +6,6 @@ import gymman.ui.Controller;
 import gymman.ui.Page;
 import gymman.ui.navigation.NavigationService;
 import gymman.ui.navigation.PageChangeHandler;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.fxml.*;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
@@ -33,7 +31,7 @@ public class AppController implements Controller {
 	}
 
 	public void initialize() {
-	    this.pageTitle.setText("Dashboard");
+        this.pageTitle.setText("Dashboard");
         this.populateMenu();
 	}
 
@@ -63,28 +61,18 @@ public class AppController implements Controller {
         }
     }
 
-    @SuppressWarnings("PMD")
     private void populateMenu() {
-        for (Page page : this.navService.getPages()) {
-            if (!page.hasMenuEntry()) {
-                continue;
-            }
-
-            Button btn = new Button(page.getTitle());
-            btn.getStyleClass().add("menu-button");
-
-            btn.setOnAction(new EventHandler<ActionEvent>() {
-
-                @Override
-                public void handle(ActionEvent event) {
-                    AppController.this.navService.navigate(page);
-                }
-
-            });
-
-            this.sideMenu.getChildren().add(btn);
-        }
+        this.navService.getPages().stream()
+            .filter(p -> p.hasMenuEntry())
+            .sorted((a, b) -> a.getTitle().compareTo(b.getTitle()))
+            .map(p -> this.createMenuButton(p))
+            .forEach(btn -> this.sideMenu.getChildren().add(btn));
     }
 
-
+    private Button createMenuButton(Page page) {
+        Button btn = new Button(page.getTitle());
+        btn.getStyleClass().add("menu-button");
+        btn.setOnAction(event -> this.navService.navigate(page));
+        return btn;
+    }
 }
