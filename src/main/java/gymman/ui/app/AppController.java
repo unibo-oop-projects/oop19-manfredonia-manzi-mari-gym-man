@@ -49,6 +49,7 @@ public class AppController implements Controller {
 
     private void display(final Page page) {
         this.content.getChildren().clear();
+        this.pageTitle.setText(page.getTitle());
 
         try {
             page.getController().onDisplay(); // NOPMD by mattia on 29/08/19 9.22
