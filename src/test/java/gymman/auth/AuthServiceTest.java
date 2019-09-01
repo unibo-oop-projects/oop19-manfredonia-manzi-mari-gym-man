@@ -123,4 +123,19 @@ public class AuthServiceTest {
 		assertThat(this.auth.userHasPermission(perm2), is(true));
 		assertThat(this.auth.userHasPermission(perm3), is(false));
 	}
+
+	@Test
+	public void testCanRegisterPermission() throws DuplicatePermissionException {
+		Permission perm = new PermissionImpl("perm1", "perm1");
+		this.auth.registerPermission(perm);
+
+		assertThat(this.auth.getRegisteredPermissions().contains(perm), is(true));
+	}
+
+	@Test(expected = DuplicatePermissionException.class)
+	public void testErrorWhenRegisteringSamePermission() throws DuplicatePermissionException {
+		Permission perm = new PermissionImpl("perm1", "perm1");
+		this.auth.registerPermission(perm);
+		this.auth.registerPermission(perm);
+	}
 }

@@ -1,6 +1,8 @@
 package gymman.auth;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -11,6 +13,7 @@ public class AuthServiceImpl implements AuthService {
 
 	private Optional<User> user;
 	private boolean loggedIn = false;
+	private final Set<Permission> permissions = new HashSet<>();
 
 	public AuthServiceImpl(final UserRepository userRepo, final RoleRepository roleRepo) {
 		this.userRepo = userRepo;
@@ -73,4 +76,16 @@ public class AuthServiceImpl implements AuthService {
 
 		return this.getUserPermissions().contains(permission);
 	}
+
+	@Override
+	public void registerPermission(Permission permission) throws DuplicatePermissionException {
+		if (!this.permissions.add(permission)) {
+			throw new DuplicatePermissionException(permission.getName());
+		}
+	}
+
+	@Override
+	public List<Permission> getRegisteredPermissions() {
+		return new ArrayList<>(this.permissions);
+    }
 }

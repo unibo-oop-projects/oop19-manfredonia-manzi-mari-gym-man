@@ -1,5 +1,6 @@
 package gymman.auth;
 
+import java.util.List;
 import java.util.Set;
 
 public interface AuthService {
@@ -16,4 +17,7 @@ public interface AuthService {
 
     boolean userHasPermission(Permission permission);
 
+    void registerPermission(Permission permission) throws DuplicatePermissionException;
+
+    List<Permission> getRegisteredPermissions();
 }
