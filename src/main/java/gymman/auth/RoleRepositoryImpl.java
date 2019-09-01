@@ -25,7 +25,7 @@ public class RoleRepositoryImpl extends MemoryRepository<Role> implements RoleRe
 	public Optional<Role> getByName(String name) {
 		return this.items.stream()
 			.filter(e -> e.getName().equals(name))
-				.findFirst();
+			.findFirst();
 	}
 
 	@Override

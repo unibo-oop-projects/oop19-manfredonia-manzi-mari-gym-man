@@ -5,7 +5,6 @@ import java.io.IOException;
 import gymman.ui.Controller;
 import gymman.ui.Page;
 import gymman.ui.navigation.NavigationService;
-import gymman.ui.navigation.PageChangeHandler;
 import javafx.fxml.*;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
@@ -19,15 +18,7 @@ public class AppController implements Controller {
 
 	public AppController(final NavigationService navService) {
 	    this.navService = navService;
-
-	    this.navService.addOnPageChangeHandler(new PageChangeHandler() {
-
-            @Override
-            public void handle(final Page page) {
-                AppController.this.display(page); // NOPMD by mattia on 29/08/19 9.21
-            }
-
-	    });
+        this.navService.addOnPageChangeHandler(page -> this.display(page));
 	}
 
 	public void initialize() {
