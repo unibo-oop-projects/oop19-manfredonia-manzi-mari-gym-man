@@ -77,4 +77,12 @@ public class MemoryRepositoryTest {
 		assertEquals("bar", this.repo.get("123").get().getName());
 		assertThat(this.repo.getCount(), is(1));
 	}
+
+	@Test
+	public void testCanGetAllItems() throws DuplicateEntityException {
+		this.repo.add(dummy1);
+		this.repo.add(dummy2);
+
+		assertThat(this.repo.getAll().size(), is(2));
+	}
 }
