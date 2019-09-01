@@ -66,4 +66,9 @@ public class AppController implements Controller {
         btn.setOnAction(event -> this.navService.navigate(page));
         return btn;
     }
+
+    @FXML
+    public void onBackClicked() {
+        this.navService.back();
+    }
 }

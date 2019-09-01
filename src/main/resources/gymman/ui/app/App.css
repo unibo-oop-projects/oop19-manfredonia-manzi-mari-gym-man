@@ -11,3 +11,11 @@
 .top-bar {
 	-fx-background-color: rgb(255, 152, 152);
 }
+
+.menu-button {
+	-fx-padding: 4 8;
+}
+
+.back-button:hover {
+	-fx-fill: rgb(252, 235, 5);
+}
