@@ -91,4 +91,44 @@ public class NavigationServiceTest {
 
         verify(handler, times(1)).handle(this.page1);
     }
+
+    @Test
+    public void testBackOrGoesBackWhenCorrectPreviousPage() {
+        this.nav.registerPage(this.page1);
+        this.nav.registerPage(this.page2);
+
+        this.nav.navigate("page1");
+        this.nav.navigate("page2");
+
+        this.nav.backOr("page1");
+        assertThat(this.nav.getCurrentPage().getId(), is("page1"));
+        assertThat(this.nav.getHistorySize(), is(1));
+    }
+
+    @Test
+    public void testBackOrNavigatesWhenIncorrectPreviousPage() {
+        Page page3 = mock(Page.class);
+        when(page3.getId()).thenReturn("page3");
+
+        this.nav.registerPage(this.page1);
+        this.nav.registerPage(this.page2);
+        this.nav.registerPage(page3);
+
+        this.nav.navigate("page3");
+        this.nav.navigate("page2");
+
+        this.nav.backOr("page1");
+        assertThat(this.nav.getCurrentPage().getId(), is("page1"));
+    }
+
+    @Test
+    public void testBackOrNavigatesWhenSinglePageInStack() {
+        this.nav.registerPage(this.page1);
+        this.nav.registerPage(this.page2);
+
+        this.nav.navigate("page1");
+        
+        this.nav.backOr("page2");
+        assertThat(this.nav.getCurrentPage().getId(), is("page2"));
+    }
 }
