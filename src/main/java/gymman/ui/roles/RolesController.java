@@ -3,6 +3,7 @@ package gymman.ui.roles;
 import gymman.auth.Role;
 import gymman.auth.RoleRepository;
 import gymman.ui.Controller;
+import gymman.ui.navigation.NavigationService;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -20,13 +21,16 @@ public class RolesController implements Controller {
     @FXML private TableColumn<Role, String> colDescription;
 
     private final RoleRepository roleRepo;
+    private final NavigationService nav;
 
     private ObservableList<Role> listData;
 
     public RolesController(
-        RoleRepository roleRepo
+        RoleRepository roleRepo,
+        NavigationService nav
     ) {
         this.roleRepo = roleRepo;
+        this.nav = nav;
     }
     
     @FXML
@@ -60,5 +64,10 @@ public class RolesController implements Controller {
             return;
         }
         this.listData.setAll(this.roleRepo.searchByName(text));
+    }
+
+    @FXML
+    public void onNewRoleClicked() {
+        this.nav.navigate("new_role");
     }
 }

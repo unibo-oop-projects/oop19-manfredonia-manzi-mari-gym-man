@@ -32,7 +32,7 @@
                   <Font size="18.0" />
                </font>
             </TextField>
-            <Button fx:id="btnNewRole" mnemonicParsing="false" text="New role" GridPane.columnIndex="1" />
+            <Button fx:id="btnNewRole" mnemonicParsing="false" onMouseClicked="#onNewRoleClicked" text="New role" GridPane.columnIndex="1" />
          </children>
       </GridPane>
    </top>

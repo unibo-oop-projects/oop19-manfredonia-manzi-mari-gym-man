@@ -25,6 +25,8 @@ import gymman.ui.instructor.InstructorController;
 import gymman.ui.instructor.InstructorPage;
 import gymman.ui.navigation.NavigationService;
 import gymman.ui.navigation.NavigationServiceImpl;
+import gymman.ui.roles.NewRoleController;
+import gymman.ui.roles.NewRolePage;
 import gymman.ui.roles.RolesController;
 import gymman.ui.roles.RolesPage;
 import javafx.application.Application;
@@ -55,13 +57,19 @@ public class Main extends Application {
 
 		    // Services
 		    final NavigationService navService = new NavigationServiceImpl();
-		    final AuthService authService = new AuthServiceImpl(userRepo, roleRepo);
+			final AuthService authService = new AuthServiceImpl(userRepo, roleRepo);
 
 			// Roles
 		    final Page roles = new RolesPage();
-		    final Controller rolesCtrl = new RolesController(roleRepo);
+		    final Controller rolesCtrl = new RolesController(roleRepo, navService);
 		    roles.setController(rolesCtrl);
-		    navService.registerPage(roles);
+			navService.registerPage(roles);
+			
+			// New Role
+			final Page newRole = new NewRolePage();
+			final Controller newRoleCtrl = new NewRoleController(authService, roleRepo);
+			newRole.setController(newRoleCtrl);
+			navService.registerPage(newRole);
 
 		    // Registration
 		    final Page registration = new RegistrationPage();
