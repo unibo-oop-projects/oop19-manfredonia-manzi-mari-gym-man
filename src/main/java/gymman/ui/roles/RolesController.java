@@ -23,7 +23,7 @@ public class RolesController implements Controller {
     private final RoleRepository roleRepo;
     private final NavigationService nav;
 
-    private ObservableList<Role> listData;
+    private ObservableList<Role> listData = FXCollections.observableArrayList();
 
     public RolesController(
         RoleRepository roleRepo,
@@ -41,8 +41,6 @@ public class RolesController implements Controller {
         this.colDescription.setCellValueFactory(
             cellData -> new ReadOnlyStringWrapper(cellData.getValue().getDescription())
         );
-
-        this.listData = FXCollections.observableArrayList(this.roleRepo.getAll());
         this.lstRoles.setItems(this.listData);
     }
 
@@ -53,7 +51,7 @@ public class RolesController implements Controller {
 
     @Override
     public void onDisplay() {
-        
+        this.listData.setAll(this.roleRepo.getAll());
     }
 
     @FXML

@@ -34,6 +34,17 @@ public class SelectableList<T> extends AnchorPane {
         this.lstAvailable.getChildren().addAll(this.buildItems(items, ListItem.State.SELECTED));
     }
 
+    public List<T> getSelectedItems() {
+        return this.lstSelected.getChildren().stream()
+            .map(e -> ((ListItem<T>)e).getItem()) // the cast is pretty safe, as we only fill the list with ListItem-s
+            .collect(Collectors.toList());
+    }
+
+    public void clear() {
+        this.lstAvailable.getChildren().clear();
+        this.lstSelected.getChildren().clear();
+    }
+
     private List<ListItem<T>> buildItems(List<T> items, ListItem.State state) {
         return items.stream()
             .map(e -> {
