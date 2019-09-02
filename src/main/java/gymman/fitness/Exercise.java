@@ -1,48 +1,26 @@
 package gymman.fitness;
 
-public class Exercise implements SimpleExercise{
+import java.util.*;
 
-	private String name;
-	private Category category;
-	private ExerciseExecution executionMode;
+import javafx.util.Pair;
 
-
-	public Exercise(String nameE, Category categoryE, ExerciseExecution executionE) {
-		this.name = nameE;
-		this.category = categoryE;
-		this.executionMode = executionE;
-	}
+/**
+ * Exercise interface
+ * @author sokol
+ *
+ */
+public interface Exercise {
 
 
+	String getName();
 
-	public String getName() {
-		return name;
-	}
+	Category getCategory();
 
+	Metric getExecutionMetric();
 
-	@Override
-	public void setName(String name) {
-		this.name = name;
-	}
+	Set<Pair<Muscle, Integer>> getInvolvedMuscles();
 
+	void addInvolvedMuscle(Muscle m, int percentage);
 
-	public Category getCategory() {
-		return category;
-	}
-
-	@Override
-	public void setCategory(Category categoryE) {
-		this.category = categoryE;
-	}
-
-
-	public ExerciseExecution getExecutionMode() {
-		return executionMode;
-	}
-
-	@Override
-	public void setExecutionMode(ExerciseExecution execution) {
-		this.executionMode = execution;
-	}
-
+	void removeInvolvedMuscle(Muscle m);
 }
