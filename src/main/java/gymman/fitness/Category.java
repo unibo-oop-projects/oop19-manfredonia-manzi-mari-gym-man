@@ -34,14 +34,14 @@ public enum Category {
 	}
 
 
-	enum Type {
+	public enum Type {
 		ENDURANCE, STRENGTH, BALANCE, FLEXIBILITY;
 
-		public List<Category> getActivities(){
+		public List<Category> getCategories(){
 			final ArrayList<Category> list=new ArrayList<>();
-			for (final Category a: Category.values()){
-				if (a.getType()==this){
-					list.add(a);
+			for (final Category c: Category.values()){
+				if (c.getType()==this){
+					list.add(c);
 				}
 			}
 			return list;

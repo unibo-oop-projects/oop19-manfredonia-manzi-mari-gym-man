@@ -5,9 +5,6 @@ import java.io.IOException;
 import gymman.ui.Controller;
 import gymman.ui.Page;
 import gymman.ui.navigation.NavigationService;
-import gymman.ui.navigation.PageChangeHandler;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.fxml.*;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
@@ -21,19 +18,11 @@ public class AppController implements Controller {
 
 	public AppController(final NavigationService navService) {
 	    this.navService = navService;
-
-	    this.navService.addOnPageChangeHandler(new PageChangeHandler() {
-
-            @Override
-            public void handle(final Page page) {
-                AppController.this.display(page); // NOPMD by mattia on 29/08/19 9.21
-            }
-
-	    });
+        this.navService.addOnPageChangeHandler(page -> this.display(page));
 	}
 
 	public void initialize() {
-	    this.pageTitle.setText("Dashboard");
+        this.pageTitle.setText("Dashboard");
         this.populateMenu();
 	}
 
@@ -49,6 +38,7 @@ public class AppController implements Controller {
 
     private void display(final Page page) {
         this.content.getChildren().clear();
+        this.pageTitle.setText(page.getTitle());
 
         try {
             page.getController().onDisplay(); // NOPMD by mattia on 29/08/19 9.22
@@ -62,28 +52,23 @@ public class AppController implements Controller {
         }
     }
 
-    @SuppressWarnings("PMD")
     private void populateMenu() {
-        for (Page page : this.navService.getPages()) {
-            if (!page.hasMenuEntry()) {
-                continue;
-            }
-
-            Button btn = new Button(page.getTitle());
-            btn.getStyleClass().add("menu-button");
-
-            btn.setOnAction(new EventHandler<ActionEvent>() {
-
-                @Override
-                public void handle(ActionEvent event) {
-                    AppController.this.navService.navigate(page);
-                }
-
-            });
-
-            this.sideMenu.getChildren().add(btn);
-        }
+        this.navService.getPages().stream()
+            .filter(p -> p.hasMenuEntry())
+            .sorted((a, b) -> a.getTitle().compareTo(b.getTitle()))
+            .map(p -> this.createMenuButton(p))
+            .forEach(btn -> this.sideMenu.getChildren().add(btn));
     }
 
+    private Button createMenuButton(Page page) {
+        Button btn = new Button(page.getTitle());
+        btn.getStyleClass().add("menu-button");
+        btn.setOnAction(event -> this.navService.navigate(page));
+        return btn;
+    }
 
+    @FXML
+    public void onBackClicked() {
+        this.navService.back();
+    }
 }

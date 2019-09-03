@@ -1,25 +1,33 @@
 plugins {
-    // Apply the java plugin to add support for Java
     id 'java'
-
-    // Apply the application plugin to add support for building a CLI application
+    id 'eclipse'
     id 'application'
+    id 'com.github.johnrengelman.shadow' version '5.1.0'
 }
 
 repositories {
-    // Use jcenter for resolving dependencies.
-    // You can declare any Maven/Ivy/file repository here.
     jcenter()
 }
 
 dependencies {
-    // This dependency is used by the application.
     implementation 'com.google.guava:guava:27.1-jre'
     implementation 'de.jensd:fontawesomefx:8.9'
 
-    // Use JUnit test framework
     testImplementation 'junit:junit:4.12'
     testImplementation 'org.mockito:mockito-core:3.+'
+}
+
+import org.gradle.plugins.ide.eclipse.model.AccessRule
+
+eclipse {
+    classpath {
+        file {
+            whenMerged {
+                def jre = entries.find { it.path.contains 'org.eclipse.jdt.launching.JRE_CONTAINER' }
+                jre.accessRules.add(new AccessRule('0', 'javafx/**'))
+            }
+        }
+    }
 }
 
 application {

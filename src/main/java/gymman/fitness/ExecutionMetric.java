@@ -1,12 +1,12 @@
 package gymman.fitness;
 
-public final class ExerciseExecution {
+public final class ExecutionMetric {
 
 //	private final static String METRIC_WITH_TIMER = "metric_with_timer";
 //	private final static String METRIC_WITH_SETS_AND_REPETITIONS = "metric_with_sets_and_repetitions";
 
-	private final static double MAX_MINUTES_ALLOWED = 240.0;
-	private final static double MIN_MINUTES_ALLOWED = 0.0;
+	private final static double MAX_MINUTES_ALLOWED = 240;
+	private final static double MIN_MINUTES_ALLOWED = 0;
 	private final static int MIN_SETS = 0;
 	private final static int MAX_SETS = 50;
 	private final static int MAX_REPETITIONS = 50;

@@ -27,8 +27,6 @@ public class UserRepositoryImpl extends MemoryRepository<User> implements UserRe
 
 	@Override
 	public boolean hasUsername(String username) {
-		return this.items.stream()
-			.filter(e -> e.getUsername().equals(username))
-			.findFirst().isPresent();
+		return this.getByUsername(username).isPresent();
 	}
 }

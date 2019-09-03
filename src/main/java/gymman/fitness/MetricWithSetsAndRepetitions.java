@@ -1,6 +1,6 @@
 package gymman.fitness;
 
-public class MetricWithSetsAndRepetitions implements Metric{
+public class MetricWithSetsAndRepetitions implements Metric {
 
 	private int sets;
 	private int repetitions;

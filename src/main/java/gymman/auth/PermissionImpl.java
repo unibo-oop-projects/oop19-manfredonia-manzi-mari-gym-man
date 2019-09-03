@@ -34,4 +34,9 @@ public class PermissionImpl implements Permission {
 	public int hashCode() {
 		return this.name.hashCode();
 	}
+
+	@Override
+	public String toString() {
+		return String.format("%s: %s", this.name, this.description);
+	}
 }

@@ -30,12 +30,17 @@ public class MemoryRepository<T extends Entity> implements Repository<T> {
 
 	@Override
 	public boolean containsId(final String id) {
-		return this.items.stream().filter(e -> e.getId().equals(id)).findFirst().isPresent();
+		return this.get(id).isPresent();
 	}
 
 	@Override
 	public Optional<T> get(final String id) {
 		return this.items.stream().filter(e -> e.getId().equals(id)).findFirst();
+	}
+
+	@Override
+	public List<T> getAll() {
+		return new ArrayList<>(this.items);
 	}
 
 	@Override
