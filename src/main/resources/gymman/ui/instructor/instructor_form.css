@@ -2,7 +2,6 @@
 	-fx-border-color: black;
 }
 
-
 #first-row-pane {
 	-fx-border-color: black;
 }
@@ -15,17 +14,6 @@
 	-fx-border-color: black;
 }
 
-#back-img-button {
-	
-}
-
-#menu-voice {
-	-fx-font-size: 20pt;
-	-fx-font-family: "Segoe UI Semibold",  Helvetica, Arial, sans-serif;
-	-fx-text-fill: black;
-	-fx-opacity: 0.6;
-	-fx-background-color: white;
-}
 
 #selected_voice_menu{
 	-fx-background-color: black;
@@ -39,13 +27,6 @@
 	-fx-faint-focus-color: #f25f2933;
 	-fx-background-color: purple;
 	-fx-border-color: red;
-}
-
-#avatar {
-	-fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.8), 10, 0, 0, 0);
-	-fx-padding: 10;
-	-fx-background-color: firebrick;
-	-fx-background-radius: 55;
 }
 
 

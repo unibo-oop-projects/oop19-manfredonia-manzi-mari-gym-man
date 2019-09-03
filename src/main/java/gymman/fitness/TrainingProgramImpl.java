@@ -4,7 +4,9 @@ import java.util.Date;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
-public class TrainingProgramImpl implements TrainingProgram {
+import gymman.common.BaseEntity;
+
+public class TrainingProgramImpl extends BaseEntity implements TrainingProgram {
 
     private final static int MIN_VALIDATION_DAYS = 15;
 
