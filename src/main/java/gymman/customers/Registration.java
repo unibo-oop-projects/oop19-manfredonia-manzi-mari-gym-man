@@ -2,11 +2,13 @@ package gymman.customers;
 
 import java.time.LocalDate;
 
+import gymman.common.Entity;
+
 // TODO: Auto-generated Javadoc
 /**
  * The Interface Registration.
  */
-public interface Registration {
+public interface Registration extends Entity {
 
     /**
      * Gets the username.

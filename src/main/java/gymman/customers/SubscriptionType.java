@@ -1,10 +1,12 @@
 package gymman.customers;
 
+import gymman.common.Entity;
+
 // TODO: Auto-generated Javadoc
 /**
  * The Interface SubscriptionType.
  */
-public interface SubscriptionType {
+public interface SubscriptionType extends Entity {
 
     /**
      * Gets the username.

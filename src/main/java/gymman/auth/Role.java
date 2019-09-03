@@ -21,19 +21,19 @@ public class Role extends BaseEntity {
 		return this.description;
 	}
 
-	public void setDescription(String description) {
+	public void setDescription(final String description) {
 		this.description = description;
 	}
 
-	public boolean hasPermission(Permission permission) {
+	public boolean hasPermission(final Permission permission) {
 		return this.permissions.contains(permission);
 	}
 
-	public void addPermission(Permission permission) {
+	public void addPermission(final Permission permission) {
 		this.permissions.add(permission);
 	}
 
-	public void removePermission(Permission permission) {
+	public void removePermission(final Permission permission) {
 		this.permissions.remove(permission);
 	}
 
@@ -51,22 +51,22 @@ public class Role extends BaseEntity {
 		private String description = "";
 		private Set<Permission> permissions = new HashSet<Permission>();
 
-		public Builder(String name) {
+		public Builder(final String name) {
 			this.name = name;
 		}
 
-		public Builder withId(String id) {
+		public Builder withId(final String id) {
 			this.id = Optional.of(id);
 			return this;
 		}
 
-		public Builder description(String description) {
+		public Builder description(final String description) {
 			this.description = description;
 			return this;
 		}
 
-		public Builder permissions(Set<Permission> permissions) {
-			this.permissions = permissions;
+		public Builder permissions(final Set<Permission> permissions) {
+			this.permissions = new HashSet<>(permissions);
 			return this;
 		}
 

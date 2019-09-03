@@ -21,11 +21,11 @@ public class User extends BaseEntity {
 		return this.username;
 	}
 
-	public boolean verifyPassword(String password) {
-		return Hashing.sha256().hashString(password, Charsets.UTF_8).equals(this.password);
+	public boolean verifyPassword(final String password) {
+		return Hashing.sha256().hashString(password, Charsets.UTF_8).equals(this.password); // NOPMD by mattia on 29/08/19 9.38
 	}
 
-	public void setPassword(String password) {
+	public void setPassword(final String password) {
 		this.password = Hashing.sha256().hashString(password, Charsets.UTF_8);
 	}
 
@@ -33,7 +33,7 @@ public class User extends BaseEntity {
 		return new HashSet<String>(this.roles);
 	}
 
-	public void addRole(String role) {
+	public void addRole(final String role) {
 		this.roles.add(role);
 	}
 
@@ -45,14 +45,14 @@ public class User extends BaseEntity {
 	public static class Builder {
 		private Optional<String> id = Optional.empty();
 		private String username;
-		private Optional<String> password = Optional.empty();
-		private Set<String> roles = new HashSet<String>();
+		private Optional<String> password = Optional.empty(); // NOPMD by mattia on 29/08/19 9.42
+		private Set<String> roles = new HashSet<>();
 
-		public Builder(String username) {
+		public Builder(final String username) {
 			this.username = username;
 		}
 
-		public Builder withId(String id) {
+		public Builder withId(final String id) {
 			this.id = Optional.of(id);
 			return this;
 		}
@@ -62,13 +62,13 @@ public class User extends BaseEntity {
 			return this;
 		}
 
-		public Builder roles(Set<String> roles) {
+		public Builder roles(final Set<String> roles) {
 			this.roles = new HashSet<>(roles);
 			return this;
 		}
 
 		public User build() {
-			User user = new User();
+			final User user = new User();
 
 			if (this.id.isPresent()) {
 				user.id = this.id.get();

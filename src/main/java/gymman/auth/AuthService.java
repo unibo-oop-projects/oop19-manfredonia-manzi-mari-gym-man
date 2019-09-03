@@ -1,70 +1,23 @@
 package gymman.auth;
 
-import java.util.HashSet;
-import java.util.Optional;
+import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
 
-public class AuthService {
-	private UserRepository userRepo;
-	private RoleRepository roleRepo;
+public interface AuthService {
 
-	private Optional<User> user;
-	private boolean loggedIn = false;
+    void login(String username, String password) throws LoginException;
 
-	public AuthService(UserRepository userRepo, RoleRepository roleRepo) {
-		this.userRepo = userRepo;
-		this.roleRepo = roleRepo;
-	}
+    void logout();
 
-	public void login(String username, String password) throws LoginException {
-		Optional<User> user = this.userRepo.getByUsername(username);
-		if (!user.isPresent()) {
-			throw new LoginException(String.format("User '%s' not found", username));
-		}
+    boolean isLoggedIn();
 
-		if (!user.get().verifyPassword(password)) {
-			throw new LoginException(String.format("Invalid password for user '%s'", username));
-		}
+    User getLoggedInUser() throws NotLoggedInException;
 
-		this.user = user;
-		this.loggedIn = true;
-	}
+    Set<Permission> getUserPermissions();
 
-	public void logout() {
-		this.user = Optional.empty();
-		this.loggedIn = false;
-	}
+    boolean userHasPermission(Permission permission);
 
-	public boolean isLoggedIn() {
-		return this.loggedIn;
-	}
+    void registerPermission(Permission permission);
 
-	public User getLoggedInUser() throws NotLoggedInException {
-		if (!this.loggedIn) {
-			throw new NotLoggedInException();
-		}
-		return this.user.get();
-	}
-
-	public Set<Permission> getUserPermissions() {
-		if (!this.loggedIn) {
-			return new HashSet<>();
-		}
-
-		return this.user.get().getRoles().stream()
-			.map(e -> this.roleRepo.getByName(e))
-			.filter(e -> e.isPresent())
-			.map(e -> e.get())
-			.flatMap(e -> e.getPermissions().stream())
-			.collect(Collectors.toSet());
-	}
-
-	public boolean userHasPermission(Permission permission) {
-		if (!this.isLoggedIn()) {
-			return false;
-		}
-
-		return this.getUserPermissions().contains(permission);
-	}
+    List<Permission> getRegisteredPermissions();
 }

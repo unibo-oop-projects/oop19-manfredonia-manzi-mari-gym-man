@@ -60,7 +60,7 @@ public class AuthServiceTest {
 		when(roleRepo.getByName("ROLE_1")).thenReturn(Optional.of(role1));
 		when(roleRepo.getByName("ROLE_2")).thenReturn(Optional.of(role2));
 
-		this.auth = new AuthService(userRepo, roleRepo);
+		this.auth = new AuthServiceImpl(userRepo, roleRepo);
 	}
 
 	@Test
@@ -122,5 +122,13 @@ public class AuthServiceTest {
 		assertThat(this.auth.userHasPermission(perm1), is(true));
 		assertThat(this.auth.userHasPermission(perm2), is(true));
 		assertThat(this.auth.userHasPermission(perm3), is(false));
+	}
+
+	@Test
+	public void testCanRegisterPermission() throws DuplicatePermissionException {
+		Permission perm = new PermissionImpl("perm1", "perm1");
+		this.auth.registerPermission(perm);
+
+		assertThat(this.auth.getRegisteredPermissions().contains(perm), is(true));
 	}
 }

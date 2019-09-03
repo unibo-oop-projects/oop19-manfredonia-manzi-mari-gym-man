@@ -1,17 +1,10 @@
 package gymman.ui.roles;
 
-import java.io.IOException;
+import gymman.ui.AbstractPage;
 
-import gymman.ui.Controller;
-import gymman.ui.Page;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.layout.Pane;
-
-public class RolesPage implements Page {
-    private FXMLLoader loader;
-
+public class RolesPage extends AbstractPage {
     public RolesPage() {
-        this.loader = new FXMLLoader(getClass().getResource("Roles.fxml"));
+        super(RolesPage.class.getResource("Roles.fxml"));
     }
 
     @Override
@@ -25,18 +18,7 @@ public class RolesPage implements Page {
     }
 
     @Override
-    public void setController(Controller controller) {
-        this.loader.setController(controller);
+    public boolean hasMenuEntry() {
+        return true;
     }
-
-    @Override
-    public Controller getController() {
-        return this.loader.getController();
-    }
-
-    @Override
-    public Pane getContent() throws IOException {
-        return loader.load();
-    }
-
 }

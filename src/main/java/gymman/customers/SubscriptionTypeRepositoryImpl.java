@@ -1,8 +1,7 @@
 package gymman.customers;
 
-import java.util.List;
+import java.util.Collection;
 import java.util.Optional;
-
 import gymman.common.DuplicateEntityException;
 import gymman.common.MemoryRepository;
 
@@ -10,14 +9,14 @@ import gymman.common.MemoryRepository;
 /**
  * The Class SubscriptionTypeRepositoryImpl.
  */
-public class SubscriptionTypeRepositoryImpl extends MemoryRepository<SubscriptionTypeImpl> implements SubscriptionTypeRepository {
+public class SubscriptionTypeRepositoryImpl extends MemoryRepository<SubscriptionType> implements SubscriptionTypeRepository {
 
     /* (non-Javadoc)
      * @see model.MemoryRepository#add(model.Entity)
      */
     @Override
-    public void add(SubscriptionTypeImpl subscription) throws DuplicateEntityException {
-		Optional<SubscriptionTypeImpl> existing = this.getByName(subscription.getName());
+    public void add(SubscriptionType subscription) throws DuplicateEntityException {
+		Optional<SubscriptionType> existing = this.getByName(subscription.getName());
 		if (existing.isPresent()) {
 			throw new DuplicateEntityException(subscription.toString(), existing.get().toString());
 		}
@@ -28,7 +27,7 @@ public class SubscriptionTypeRepositoryImpl extends MemoryRepository<Subscriptio
      * @see model.SubscriptionTypeRepository#getByUsername(java.lang.String)
      */
     @Override
-    public Optional<SubscriptionTypeImpl> getByName(String name) {
+    public Optional<SubscriptionType> getByName(String name) {
     	 return this.items.stream()
                  .filter(e -> e.getName().equals(name))
                  .findFirst();
@@ -45,7 +44,7 @@ public class SubscriptionTypeRepositoryImpl extends MemoryRepository<Subscriptio
     }
 
     @Override
-    public List<SubscriptionTypeImpl> getItems() {
+    public Collection<SubscriptionType> getItems() {
         return this.items;
     }
 
