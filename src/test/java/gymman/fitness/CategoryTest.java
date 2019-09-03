@@ -6,15 +6,10 @@ import java.util.*;
 
 import org.junit.*;
 
-import gymman.fitness.*;
 import gymman.fitness.Category.Type;
 
 public class CategoryTest {
 
-	@Test
-	public void categoryNamesTest() {
-	    assertFalse(Category.CARDIO.equals("CARDIO"));
-	}
 
 	@Test
 	public void categoryFitsTypeTest() {

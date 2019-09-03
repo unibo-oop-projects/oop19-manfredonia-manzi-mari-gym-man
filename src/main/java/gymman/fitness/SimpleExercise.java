@@ -5,7 +5,6 @@ import javafx.util.*; // Import Pair class
 
 public class SimpleExercise implements Exercise {
 
-
 	private String name;
 	private Category category;
 	private Metric executionMode;
