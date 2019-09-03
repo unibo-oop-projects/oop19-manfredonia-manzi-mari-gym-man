@@ -29,6 +29,8 @@ import gymman.ui.roles.NewRoleController;
 import gymman.ui.roles.NewRolePage;
 import gymman.ui.roles.RolesController;
 import gymman.ui.roles.RolesPage;
+import gymman.ui.tools.ToolsController;
+import gymman.ui.tools.ToolsPage;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -93,7 +95,13 @@ public class Main extends Application {
 		    final Page instructor = new InstructorPage();
 		    final Controller instructorCtrl = new InstructorController();
 		    instructor.setController(instructorCtrl);
-		    navService.registerPage(instructor);
+			navService.registerPage(instructor);
+			
+			// Tools
+			final Page tools = new ToolsPage();
+			final Controller toolsCtrl = new ToolsController(navService, authService);
+			tools.setController(toolsCtrl);
+			navService.registerPage(tools);
 
 			final FXMLLoader loader = new FXMLLoader(getClass().getResource("ui/app/App.fxml"));
 			final AppController appController = new AppController(navService);

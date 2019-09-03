@@ -4,7 +4,9 @@ import java.awt.Checkbox;
 import java.awt.TextArea;
 import java.awt.TextField;
 
+import gymman.auth.AuthService;
 import gymman.ui.Controller;
+import gymman.ui.navigation.Navigator;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 
@@ -32,6 +34,13 @@ public class ToolsController implements Controller{
 
     @FXML private Checkbox gambebox;
 
+    public ToolsController(
+        Navigator nav,
+        AuthService auth
+    ) {
+
+    }
+
     @Override
     public void onInit() {
         // TODO Auto-generated method stub
@@ -45,7 +54,8 @@ public class ToolsController implements Controller{
     }
 
     public boolean isChecked() {
-        if(spallebox.val)
+        // if(spallebox.val)
+        return false;
     }
 
     public boolean isFilledOut() {

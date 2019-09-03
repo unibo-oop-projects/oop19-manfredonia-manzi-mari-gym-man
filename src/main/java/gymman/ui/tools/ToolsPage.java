@@ -1,16 +1,11 @@
 package gymman.ui.tools;
 
-import java.io.IOException;
+import gymman.ui.AbstractPage;
 
-import gymman.ui.Controller;
-import gymman.ui.Page;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.layout.Pane;
-
-public class ToolsPage implements Page  {
-    private FXMLLoader loader;
+public class ToolsPage extends AbstractPage  {
+    
     public ToolsPage() {
-        this.loader = new FXMLLoader(getClass().getResource("Roles.fxml"));
+        super(ToolsPage.class.getResource("attrezzi.fxml"));
     }
 
     @Override
@@ -24,20 +19,7 @@ public class ToolsPage implements Page  {
     }
 
     @Override
-    public void setController(Controller controller) {
-        this.loader.setController(controller);
-
+    public boolean hasMenuEntry() {
+        return true;
     }
-
-    @Override
-    public Controller getController() {
-        return this.loader.getController();
-    }
-
-    @Override
-    public Pane getContent() throws IOException {
-        return loader.load();
-
-    }
-
 }
