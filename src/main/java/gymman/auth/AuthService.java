@@ -17,7 +17,7 @@ public interface AuthService {
 
     boolean userHasPermission(Permission permission);
 
-    void registerPermission(Permission permission) throws DuplicatePermissionException;
+    void registerPermission(Permission permission);
 
     List<Permission> getRegisteredPermissions();
 }
