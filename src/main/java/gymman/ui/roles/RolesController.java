@@ -1,5 +1,8 @@
 package gymman.ui.roles;
 
+import gymman.auth.AuthService;
+import gymman.auth.Permission;
+import gymman.auth.PermissionImpl;
 import gymman.auth.Role;
 import gymman.auth.RoleRepository;
 import gymman.ui.Controller;
@@ -25,12 +28,19 @@ public class RolesController implements Controller {
 
     private ObservableList<Role> listData = FXCollections.observableArrayList();
 
+    private final Permission PERM_VIEW_ROLES = new PermissionImpl("view_roles", "Can open roles page");
+    private final Permission PERM_ADD_ROLE = new PermissionImpl("add_role", "Can add new roles");
+
     public RolesController(
         RoleRepository roleRepo,
-        NavigationService nav
+        NavigationService nav,
+        AuthService auth
     ) {
         this.roleRepo = roleRepo;
         this.nav = nav;
+
+        auth.registerPermission(PERM_VIEW_ROLES);
+        auth.registerPermission(PERM_ADD_ROLE);
     }
     
     @FXML
