@@ -3,7 +3,7 @@ package gymman.fitness;
 import java.util.*;
 import javafx.util.*; // Import Pair class
 
-public class SimpleExercise implements Exercise {
+public class ExerciseImpl implements Exercise {
 
 	private String name;
 	private Category category;
@@ -11,13 +11,13 @@ public class SimpleExercise implements Exercise {
 	private Set<Pair<Muscle, Integer>> involvedMuscles = new HashSet<>();
 
 
-	public SimpleExercise(String nameE, Category categoryE, Metric executionMetric) {
+	public ExerciseImpl(String nameE, Category categoryE, Metric executionMetric) {
 		this.name = nameE;
 		this.category = categoryE;
 		this.executionMode = executionMetric;
 	}
 
-	public SimpleExercise() {
+	public ExerciseImpl() {
 
 	}
 

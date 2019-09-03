@@ -8,6 +8,5 @@ public interface TrainingProgram {
     Date getValidFrom();
     Date getValidTo();
     Goal getGoal();
-    int getWorkoutDays();
     Set<Exercise> getExercises();
 }

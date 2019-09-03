@@ -2,7 +2,7 @@ package gymman.fitness;
 
 public class ExerciseBuilderImpl implements ExerciseBuilder {
 
-    private SimpleExercise exercise = new SimpleExercise();
+    private ExerciseImpl exercise = new ExerciseImpl();
 
     @Override
     public ExerciseBuilderImpl name(String name) {

@@ -12,11 +12,9 @@ public class TrainingProgramImpl implements TrainingProgram {
     private Date validFrom;
     private Date validTo;
     private Goal goal;
-    private int workoutDays;
     private Set<Exercise> exercises = new HashSet<>();
 
     public TrainingProgramImpl() {
-        this.workoutDays = 0;
     }
 
     @Override
@@ -58,20 +56,6 @@ public class TrainingProgramImpl implements TrainingProgram {
 
     public void setGoal(Goal goal) {
         this.goal = goal;
-    }
-
-    @Override
-    public int getWorkoutDays() {
-        return workoutDays;
-    }
-
-    public void setWorkoutDays(int workoutDays) {
-        if(workoutDays < MIN_VALIDATION_DAYS
-          || workoutDays > getDateDiff(this.getValidFrom(), this.getValidTo(), TimeUnit.DAYS)) {
-            throw new IllegalStateException("Workout days higher than the validation interval");
-        }else {
-            this.workoutDays = workoutDays;
-        }
     }
 
     @Override
