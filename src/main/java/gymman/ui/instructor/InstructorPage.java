@@ -1,19 +1,11 @@
 package gymman.ui.instructor;
 
-import java.io.IOException;
-import java.util.Optional;
+import gymman.ui.AbstractPage;
 
-import gymman.ui.Controller;
-import gymman.ui.Page;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.layout.Pane;
-
-public class InstructorPage implements Page {
-    private FXMLLoader loader;
-    private Optional<Pane> root = Optional.empty();
+public class InstructorPage extends AbstractPage {
 
     public InstructorPage() {
-        this.loader = new FXMLLoader(getClass().getResource("instructor_form.fxml"));
+        super(InstructorPage.class.getResource("instructor_form.fxml"));
     }
 
     @Override
@@ -30,23 +22,4 @@ public class InstructorPage implements Page {
     public boolean hasMenuEntry() {
         return true;
     }
-
-    @Override
-    public void setController(Controller controller) {
-        this.loader.setController(controller);
-    }
-
-    @Override
-    public Controller getController() {
-        return this.loader.getController();
-    }
-
-    @Override
-    public Pane getContent() throws IOException {
-        if (!this.root.isPresent()) {
-            this.root = Optional.of(this.loader.load());
-        }
-        return this.root.get();
-    }
-
 }

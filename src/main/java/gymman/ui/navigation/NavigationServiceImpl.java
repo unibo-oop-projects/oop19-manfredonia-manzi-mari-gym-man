@@ -51,6 +51,21 @@ public class NavigationServiceImpl implements NavigationService {
     }
 
     @Override
+    public void backOr(String pageId) {
+        if (this.stack.size() < 2) {
+            this.navigate(pageId);
+            return;
+        }
+
+        if (this.stack.get(this.stack.size() - 2).getId().equals(pageId)) {
+            this.back();
+            return;
+        }
+
+        this.navigate(pageId);
+    }
+
+    @Override
     public void registerPage(Page page) {
         this.pages.add(page);
     }
@@ -74,4 +89,8 @@ public class NavigationServiceImpl implements NavigationService {
         this.pageChangeHandlers.add(handler);
     }
 
+    @Override
+    public int getHistorySize() {
+        return this.stack.size();
+    }
 }
