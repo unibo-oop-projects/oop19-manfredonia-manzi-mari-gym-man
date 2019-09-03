@@ -5,6 +5,7 @@ import gymman.customers.RegistrationRepository;
 import gymman.customers.SubscriptionType;
 import gymman.customers.SubscriptionTypeRepository;
 import gymman.ui.Controller;
+import gymman.ui.navigation.NavigationService;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -18,6 +19,7 @@ public class SubscriptionController implements Controller {
     private CustomerRepository customerRepo;
     private SubscriptionTypeRepository subscriptionRepo;
     private RegistrationRepository registrationRepo;
+    private NavigationService navService;
 
     private ObservableList<SubscriptionType> values = FXCollections.observableArrayList();
 
@@ -26,15 +28,20 @@ public class SubscriptionController implements Controller {
     public SubscriptionController(
             CustomerRepository customerRepo,
             SubscriptionTypeRepository subscriptionRepo,
-            RegistrationRepository registrationRepo
+            RegistrationRepository registrationRepo,
+            NavigationService navService
         ) {
             this.customerRepo = customerRepo;
             this.subscriptionRepo = subscriptionRepo;
             this.registrationRepo = registrationRepo;
+            this.navService = navService;
         }
 
     @FXML
     private TableView<SubscriptionType> subscriptionTable;
+
+    @FXML
+    private Button btnCreate;
 
     @FXML
     private Button btnDelete;
@@ -51,16 +58,20 @@ public class SubscriptionController implements Controller {
     	priceCol.setCellValueFactory(new PropertyValueFactory<>("unitPrice"));
 
     	subscriptionTable.getColumns().addAll(usernameCol,descriptionCol,priceCol);
-        values.addAll(subscriptionRepo.getItems());
         subscriptionTable.setItems(values);
     }
 
     @FXML
     private void handleDeleteSubscription() {
-        int selectedIndex = subscriptionTable.getSelectionModel().getSelectedIndex();
+        //int selectedIndex = subscriptionTable.getSelectionModel().getSelectedIndex();
         SubscriptionType s = subscriptionTable.getSelectionModel().getSelectedItem();
         subscriptionRepo.remove(s);
         subscriptionTable.getItems().remove(s);
+    }
+
+    @FXML
+    private void handleNewSubscription() {
+        this.navService.navigate("subscription_creation");
     }
 
     @Override
@@ -71,7 +82,7 @@ public class SubscriptionController implements Controller {
 
     @Override
     public void onDisplay() {
-        // TODO Auto-generated method stub
-
+        this.values.setAll(this.subscriptionRepo.getItems());
     }
+
 }

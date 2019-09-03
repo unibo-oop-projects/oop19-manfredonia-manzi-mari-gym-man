@@ -1,5 +1,6 @@
 package gymman.customers;
 
+import java.util.Collection;
 import java.util.Optional;
 
 import gymman.common.Repository;
@@ -25,4 +26,6 @@ public interface CustomerRepository extends Repository<Customer> {
      * @return true, if successful
      */
     boolean hasUsername(String username);
+
+    Collection<Customer> getItems();
 }

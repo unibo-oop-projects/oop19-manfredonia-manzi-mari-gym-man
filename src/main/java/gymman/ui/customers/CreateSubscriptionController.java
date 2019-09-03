@@ -20,8 +20,6 @@ public class CreateSubscriptionController implements Controller {
     private SubscriptionTypeRepository subscriptionRepo;
     private RegistrationRepository registrationRepo;
 
-
-
     public CreateSubscriptionController(
             CustomerRepository customerRepo,
             SubscriptionTypeRepository subscriptionRepo,
@@ -44,8 +42,6 @@ public class CreateSubscriptionController implements Controller {
     @FXML
     private Button btnCreate;
 
-    @FXML
-    private Button btnClose;
 
     public String getUsername() {
     	return this.txfUsername.getText();
@@ -71,8 +67,15 @@ public class CreateSubscriptionController implements Controller {
     		if(alert.getResult()==ButtonType.YES) {
     			SubscriptionType subscription = new SubscriptionTypeImpl(this.txfUsername.getText(), getDescription(), Double.valueOf(getUnitPrice()));
     			this.subscriptionRepo.add(subscription);
+    			clearAll();
         	}
         }
+    }
+
+    public void clearAll() {
+        this.txfUsername.clear();
+        this.txfDescription.clear();
+        this.txfUnitPrice.clear();
     }
 
     public boolean isFilledOut() {

@@ -1,5 +1,6 @@
 package gymman.customers;
 
+import java.util.Collection;
 import java.util.Optional;
 
 import gymman.common.DuplicateEntityException;
@@ -43,6 +44,11 @@ public class CustomerRepositoryImpl extends MemoryRepository<Customer> implement
         return this.items.stream()
                 .filter(e -> e.getUsername().equals(username))
                 .findFirst().isPresent();
+    }
+
+    @Override
+    public Collection<Customer> getItems() {
+        return this.items;
     }
 
 }

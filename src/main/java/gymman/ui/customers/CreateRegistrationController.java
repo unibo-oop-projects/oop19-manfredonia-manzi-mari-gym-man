@@ -98,14 +98,28 @@ public class CreateRegistrationController implements Controller {
         } else {
             Alert alert = new Alert(AlertType.CONFIRMATION, "confermare iscrizione", ButtonType.YES,ButtonType.NO);
             alert.showAndWait();
-            if(alert.getResult()==ButtonType.YES) {
+            if(alert.getResult().equals(ButtonType.YES)) {
                 Registration re=new RegistrationImpl(cs.get().getUsername(),
                         cs.get().getId(), subscriptionRepo.getByName(this.comboBoxSubscription.getValue()).get(),
                         this.datePicker.getValue(),Integer.valueOf(this.labelForDuration.getText()),Double.valueOf(this.labelForDiscount.getText()));
-                this.registrationRepo.add(re);
-                this.labelForPrice.setText(String.valueOf(re.getPrice()));
+                Alert confirmPrice = new Alert(AlertType.INFORMATION, "Costo abbonamento"+" "+String.valueOf(re.getPrice())+"€"+"\nConfermare?", ButtonType.YES,ButtonType.NO);
+                confirmPrice.showAndWait();
+                if(confirmPrice.getResult().equals(ButtonType.YES)) {
+                    this.registrationRepo.add(re);
+                }
+                clearAll();
             }
         }
+    }
+
+    private void clearAll() {
+        this.labelForID.clear();
+        this.labelForUsername.clear();
+        this.labelForDiscount.clear();
+        this.labelForDuration.clear();
+        this.datePicker.setValue(null);
+        this.labelForSearch.clear();
+
     }
 
     public boolean isFilledOut() {

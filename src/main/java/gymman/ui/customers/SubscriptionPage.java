@@ -19,7 +19,7 @@ public class SubscriptionPage implements Page {
 
     @Override
     public String getId() {
-        return "registration_list";
+        return "subscription_list";
     }
 
     @Override
