@@ -1,32 +1,20 @@
-#view-container{
-	-fx-border-color: black;
-}
+#customer-container{
+	-fx-background-color: #D7DBDD;
+	-fx-hgap: 10px;
+    -fx-padding: 3px;
 
-#first-row-pane {
-	-fx-border-color: black;
-}
+	-fx-background-color: #D7DBDD;
+    -fx-background-radius: 30px;
 
-#dashbord-container {
-	-fx-border-color: black;
+    -fx-border-radius: 30px;
+    -fx-border-width: 1px;
+    -fx-border-color: #85929E;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.8), 10, 0, 0, 0);
 }
-
-#details-client-pane {
-	-fx-border-color: black;
-}
-
-
-#selected_voice_menu{
-	-fx-background-color: black;
-}
+	
 
 #table-details{
-	-fx-padding: 1; 
-	-fx-border-color:red; 
-	-fx-background-color:yellow;
-	-fx-focus-color: #f25f29;
-	-fx-faint-focus-color: #f25f2933;
-	-fx-background-color: purple;
-	-fx-border-color: red;
+
 }
 
 
