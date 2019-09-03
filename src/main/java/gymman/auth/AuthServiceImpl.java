@@ -78,10 +78,8 @@ public class AuthServiceImpl implements AuthService {
 	}
 
 	@Override
-	public void registerPermission(Permission permission) throws DuplicatePermissionException {
-		if (!this.permissions.add(permission)) {
-			throw new DuplicatePermissionException(permission.getName());
-		}
+	public void registerPermission(Permission permission) {
+		this.permissions.add(permission);
 	}
 
 	@Override
