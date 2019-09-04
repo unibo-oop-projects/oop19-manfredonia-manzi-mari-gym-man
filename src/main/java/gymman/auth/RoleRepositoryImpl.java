@@ -1,6 +1,8 @@
 package gymman.auth;
 
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import gymman.common.DuplicateEntityException;
 import gymman.common.MemoryRepository;
@@ -25,4 +27,11 @@ public class RoleRepositoryImpl extends MemoryRepository<Role> implements RoleRe
 			.filter(e -> e.getName().equals(name))
 			.findFirst();
 	}
+
+	@Override
+	public List<Role> searchByName(String name) {
+		return this.items.stream()
+			.filter(e -> e.getName().contains(name))
+			.collect(Collectors.toList());
+    }
 }

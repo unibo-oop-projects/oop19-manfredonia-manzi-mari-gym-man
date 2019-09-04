@@ -4,6 +4,8 @@ import java.text.*;
 import java.util.*;
 import org.junit.*;
 
+import gymman.customers.CustomerImpl;
+
 public class TrainingProgramTest {
 
     TrainingProgramBuilder programBuilder = new TrainingProgramBuilderImpl();
@@ -17,7 +19,7 @@ public class TrainingProgramTest {
                                      .category(Category.FULL_BODY)
                                      .getExercise();
 
-        trainingProgram = programBuilder.assignClient(new Client())
+        trainingProgram = programBuilder.customer(new CustomerImpl("first"))
                                         .goal(Goal.BUILD_MUSCLE)
                                         .periodValidationFrom(parseDate("2019-04-04"))
                                         .periodValidationTo(parseDate("2019-05-05"))
@@ -32,7 +34,7 @@ public class TrainingProgramTest {
         TrainingProgramBuilder tpB = new TrainingProgramBuilderImpl();
         TrainingProgram tp = new TrainingProgramImpl();
 
-        tp = tpB.assignClient(new Client())
+        tp = tpB.customer(new CustomerImpl("first"))
                 .goal(Goal.BUILD_MUSCLE)
                 .periodValidationFrom(parseDate("2019-04-04"))
                 .periodValidationTo(parseDate("2019-05-05"))
