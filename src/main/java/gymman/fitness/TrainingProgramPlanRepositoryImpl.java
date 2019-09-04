@@ -6,7 +6,7 @@ import java.util.stream.*;
 import gymman.common.DuplicateEntityException;
 import gymman.common.MemoryRepository;
 
-public class TrainingProgramPlanTepositoryImpl extends MemoryRepository<TrainingProgram> implements TrainingProgramPlanRepository {
+public class TrainingProgramPlanRepositoryImpl extends MemoryRepository<TrainingProgram> implements TrainingProgramPlanRepository {
 
     @Override
     public Optional<TrainingProgram> getByKey(int key) {
