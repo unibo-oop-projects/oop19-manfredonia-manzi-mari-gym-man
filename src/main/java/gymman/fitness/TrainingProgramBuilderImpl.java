@@ -2,13 +2,22 @@ package gymman.fitness;
 
 import java.util.*;
 
+import gymman.customers.Customer;
+
 public class TrainingProgramBuilderImpl implements TrainingProgramBuilder {
 
     private TrainingProgramImpl trainingProgram = new TrainingProgramImpl();
 
+
     @Override
-    public TrainingProgramBuilderImpl assignClient(Client c) {
-        this.trainingProgram.setClient(c);
+    public TrainingProgramBuilderImpl key(int i) {
+        this.trainingProgram.setKey(i);
+        return this;    }
+
+
+    @Override
+    public TrainingProgramBuilderImpl customer(Customer c) {
+        this.trainingProgram.setCustomer(c);
         return this;
     }
 
@@ -43,19 +52,23 @@ public class TrainingProgramBuilderImpl implements TrainingProgramBuilder {
 
     @Override
     public TrainingProgram trainingProgramPlan() {
-        if(this.trainingProgram.getClient() == null) {
-            throw new IllegalStateException("Training Program not assing to any client");
+        if(this.trainingProgram.getKey() == 0) {
+            throw new IllegalStateException("Training Program missing ID Key");
         }else {
-            if(this.trainingProgram.getValidFrom() == null) {
-                throw new IllegalStateException("Validation Date From not specified");
+            if(this.trainingProgram.getCustomer() == null) {
+                throw new IllegalStateException("Training Program not assing to any customer");
             }else {
-                if(this.trainingProgram.getValidTo() == null) {
-                    throw new IllegalStateException("Validation Date To not specified");
+                if(this.trainingProgram.getValidFrom() == null) {
+                    throw new IllegalStateException("Validation Date From not specified");
                 }else {
-                    if(this.trainingProgram.getExercises().isEmpty()) {
-                        throw new IllegalStateException("No exercises to this Training Program");
+                    if(this.trainingProgram.getValidTo() == null) {
+                        throw new IllegalStateException("Validation Date To not specified");
                     }else {
-                        return this.trainingProgram;
+                        if(this.trainingProgram.getExercises().isEmpty()) {
+                            throw new IllegalStateException("No exercises to this Training Program");
+                        }else {
+                            return this.trainingProgram;
+                        }
                     }
                 }
             }

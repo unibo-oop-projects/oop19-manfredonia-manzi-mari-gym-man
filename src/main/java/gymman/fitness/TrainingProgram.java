@@ -2,9 +2,13 @@ package gymman.fitness;
 
 import java.util.*;
 
-public interface TrainingProgram {
+import gymman.common.Entity;
+import gymman.customers.Customer;
 
-    Client getClient();
+public interface TrainingProgram extends Entity{
+
+    int getKey();
+    Customer getCustomer();
     Date getValidFrom();
     Date getValidTo();
     Goal getGoal();

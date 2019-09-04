@@ -2,9 +2,12 @@ package gymman.fitness;
 
 import java.util.Date;
 
+import gymman.customers.Customer;
+
 public interface TrainingProgramBuilder {
 
-    TrainingProgramBuilderImpl assignClient(Client c);
+    TrainingProgramBuilderImpl key(int i);
+    TrainingProgramBuilderImpl customer(Customer c);
     TrainingProgramBuilderImpl periodValidationFrom(Date dF);
     TrainingProgramBuilderImpl periodValidationTo(Date dT);
     TrainingProgramBuilderImpl goal(Goal g);

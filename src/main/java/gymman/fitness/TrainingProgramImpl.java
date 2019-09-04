@@ -5,27 +5,40 @@ import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 import gymman.common.BaseEntity;
+import gymman.customers.Customer;
 
 public class TrainingProgramImpl extends BaseEntity implements TrainingProgram {
 
     private final static int MIN_VALIDATION_DAYS = 15;
 
-    private Client client;
+    private int key;
+    private Customer customer;
     private Date validFrom;
     private Date validTo;
     private Goal goal;
     private Set<Exercise> exercises = new HashSet<>();
 
     public TrainingProgramImpl() {
+        this.key = 0;
     }
 
     @Override
-    public Client getClient() {
-        return client;
+    public int getKey() {
+        return this.key;
     }
 
-    public void setClient(Client client) {
-        this.client = client;
+    public void setKey(int key) {
+        this.key = key;
+    }
+
+
+    @Override
+    public Customer getCustomer() {
+        return customer;
+    }
+
+    public void setCustomer(Customer client) {
+        this.customer = client;
     }
 
 
