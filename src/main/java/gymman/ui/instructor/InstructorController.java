@@ -52,4 +52,35 @@ public class InstructorController implements Controller {
 
     }
 
+    public void callEditView() {
+        System.out.println("I called another view: EDIT");
+    }
+
+    public void callProgramView() {
+        System.out.println("I called another view: PROGRAM");
+    }
+
+    public void callMeasureView() {
+        System.out.println("I called another view: MEASURE");
+    }
+
+    public void callStatisticView() {
+        System.out.println("I called another view: STATISTIC");
+    }
+
+    public void callDeleteView() {
+        System.out.println("I called another view: DELETE");
+    }
+
+    public void copyInfo() {
+        System.out.println("I called: COPY");
+    }
+
+    public void downloadPDF() {
+        System.out.println("I called: PDF");
+    }
+
+    public void print() {
+        System.out.println("I called: PRINT");
+    }
 }
