@@ -41,8 +41,8 @@ public class AppController implements Controller {
         this.pageTitle.setText(page.getTitle());
 
         try {
-            page.getController().onDisplay(); // NOPMD by mattia on 29/08/19 9.22
             this.content.getChildren().add(page.getContent());
+            page.getController().onDisplay(); // NOPMD by mattia on 29/08/19 9.22
         } catch (IOException e) {
             e.printStackTrace();
             final Pane errorPane = new StackPane();
