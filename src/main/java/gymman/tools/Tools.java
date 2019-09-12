@@ -31,8 +31,6 @@ public interface Tools extends Entity {
      */
     int getMaintenance();
 
-
-
     /**
      * Checks if is active.
      *

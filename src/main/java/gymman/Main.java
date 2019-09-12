@@ -17,7 +17,6 @@ import gymman.customers.RegistrationRepositoryImpl;
 import gymman.customers.SubscriptionTypeImpl;
 import gymman.customers.SubscriptionTypeRepository;
 import gymman.customers.SubscriptionTypeRepositoryImpl;
-import gymman.tools.ToolsImpl;
 import gymman.tools.ToolsRepositoryImpl;
 import gymman.ui.Controller;
 import gymman.ui.Page;
@@ -69,8 +68,6 @@ public class Main extends Application {
 		    final SubscriptionTypeRepository subscriptionTypeRepo = new SubscriptionTypeRepositoryImpl();
 		    final ToolsRepositoryImpl toolsrepository =  new ToolsRepositoryImpl();
 
-
-		    toolsrepository.add(new ToolsImpl("tapirulan","serve per correre", "asd4234adadsa", 5));
 
 
 
