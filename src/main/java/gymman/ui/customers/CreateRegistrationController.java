@@ -2,7 +2,9 @@ package gymman.ui.customers;
 
 import java.util.stream.Collectors;
 
+import gymman.auth.Permission;
 import gymman.common.DuplicateEntityException;
+import gymman.customers.AdditionalService;
 import gymman.customers.Customer;
 import gymman.customers.CustomerRepository;
 import gymman.customers.Registration;
@@ -11,6 +13,7 @@ import gymman.customers.RegistrationRepository;
 import gymman.customers.SubscriptionType;
 import gymman.customers.SubscriptionTypeRepository;
 import gymman.ui.Controller;
+import gymman.ui.selectable_list.SelectableList;
 import javafx.collections.*;
 import javafx.fxml.*;
 import javafx.scene.control.*;
@@ -63,6 +66,8 @@ public class CreateRegistrationController implements Controller {
 
     @FXML
     private ComboBox<String> comboBoxSubscription;
+    @FXML
+    private SelectableList<AdditionalService> lstAdditionalService;
 
     public void initialize() {
         this.comboBoxSubscription.
@@ -79,7 +84,7 @@ public class CreateRegistrationController implements Controller {
         else {
             cs=customerRepo.getByUsername(this.labelForSearch.getText());
             if (cs.isPresent()) {
-               this.labelForUsername.setText(cs.get().getUsername());
+               this.labelForUsername.setText(cs.get().getUserName());
                this.labelForID.setText(cs.get().getId());
             }else {
                 Alert alert=new Alert(AlertType.WARNING,"Nessuna corrispondenza",ButtonType.OK);
@@ -89,40 +94,78 @@ public class CreateRegistrationController implements Controller {
 
     }
 
-    public void create() throws DuplicateEntityException{
-        if (!this.checkValue(this.labelForDuration.getText()) || !this.checkValue(this.labelForDiscount.getText())) {
-            Alert alert = new Alert(AlertType.WARNING, "Inserito valore non valido", ButtonType.OK);
-            alert.showAndWait();
-        }else if(!this.isFilledOut()) {
+    public void highlight(Control cont) {
+        cont.setStyle("-fx-border-color: red");
+    }
 
+    public void create() throws DuplicateEntityException{
+        this.comboBoxSubscription.setStyle("");
+        this.labelForDuration.setStyle("");
+        this.datePicker.setStyle("");
+        this.labelForID.setStyle("");
+        this.labelForSearch.setStyle("");
+        if (!this.isFilledOut()) {
+
+        }else if(!this.checkValue(this.labelForDuration.getText())) {
+            this.highlight(this.labelForDuration);
+            Alert alert = new Alert(AlertType.WARNING, "Inserito valore non valido nel campo durata", ButtonType.OK);
+            alert.showAndWait();
+        }else if(!this.checkValue(this.labelForDiscount.getText())) {
+            this.highlight(this.labelForDiscount);
+            Alert alert = new Alert(AlertType.WARNING, "Inserito valore non valido nel campo sconto", ButtonType.OK);
+            alert.showAndWait();
         } else {
             Alert alert = new Alert(AlertType.CONFIRMATION, "confermare iscrizione", ButtonType.YES,ButtonType.NO);
             alert.showAndWait();
-            if(alert.getResult()==ButtonType.YES) {
-                Registration re=new RegistrationImpl(cs.get().getUsername(),
+            if(alert.getResult().equals(ButtonType.YES)) {
+                Registration re=new RegistrationImpl(cs.get().getUserName(),
                         cs.get().getId(), subscriptionRepo.getByName(this.comboBoxSubscription.getValue()).get(),
                         this.datePicker.getValue(),Integer.valueOf(this.labelForDuration.getText()),Double.valueOf(this.labelForDiscount.getText()));
-                this.registrationRepo.add(re);
-                this.labelForPrice.setText(String.valueOf(re.getPrice()));
+                Alert confirmPrice = new Alert(AlertType.INFORMATION, "Costo abbonamento"+" "+String.valueOf(re.getPrice())+"€"+"\nConfermare?", ButtonType.YES,ButtonType.NO);
+                confirmPrice.showAndWait();
+                if(confirmPrice.getResult().equals(ButtonType.YES)) {
+                    this.registrationRepo.add(re);
+                }
+                clearAll();
             }
         }
     }
 
+    private void clearAll() {
+        this.labelForID.clear();
+        this.labelForUsername.clear();
+        this.labelForDiscount.clear();
+        this.labelForDuration.clear();
+        this.datePicker.setValue(null);
+        this.labelForSearch.clear();
+
+    }
+
     public boolean isFilledOut() {
+        boolean tmp=false;
         String error="Alcuni campi non sono stati compilati\n";
         if (cs==null) {
+            this.highlight(this.labelForID);
+            this.highlight(this.labelForSearch);
             error+=" cliente \n";
+            tmp=true;
         }
         if (this.comboBoxSubscription.getValue()==null) {
+            this.highlight(this.comboBoxSubscription);
             error+=" abbonamento \n";
+            tmp=true;
         }
         if (this.labelForDuration.getText().isEmpty()) {
+           this.highlight(this.labelForDuration);
             error+=" durata \n";
+            tmp=true;
         }
         if (this.datePicker.getValue()==null) {
+            this.highlight(this.datePicker);
             error+=" data\n";
+            tmp=true;
         }
-        if(error!="Alcuni campi non sono stati compilati\n") {
+        if(tmp) {
             Alert alert=new Alert(AlertType.WARNING,error,ButtonType.OK);
             alert.showAndWait();
             return false;
@@ -138,13 +181,11 @@ public class CreateRegistrationController implements Controller {
 
     @Override
     public void onInit() {
-        // TODO Auto-generated method stub
-
+        System.out.println("mandadazi gay");
     }
 
     @Override
     public void onDisplay() {
-        // TODO Auto-generated method stub
-
+        System.out.println("manzi gay");
     }
 }
