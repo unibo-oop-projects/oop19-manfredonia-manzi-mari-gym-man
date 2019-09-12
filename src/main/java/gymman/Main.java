@@ -12,6 +12,8 @@ import gymman.customers.RegistrationRepository;
 import gymman.customers.RegistrationRepositoryImpl;
 import gymman.customers.SubscriptionTypeRepository;
 import gymman.customers.SubscriptionTypeRepositoryImpl;
+import gymman.tools.ToolsImpl;
+import gymman.tools.ToolsRepositoryImpl;
 import gymman.ui.Controller;
 import gymman.ui.Page;
 import gymman.ui.app.AppController;
@@ -50,12 +52,21 @@ public class Main extends Application {
 	@Override
 	public void start(Stage primaryStage) {
 		try {
+
+
+
 		    // Repositories
 		    final UserRepository userRepo = new UserRepositoryImpl();
 		    final RoleRepository roleRepo = new RoleRepositoryImpl();
 		    final CustomerRepository customerRepo = new CustomerRepositoryImpl();
 		    final RegistrationRepository registrationRepo = new RegistrationRepositoryImpl();
 		    final SubscriptionTypeRepository subscriptionTypeRepo = new SubscriptionTypeRepositoryImpl();
+		    final ToolsRepositoryImpl toolsrepository =  new ToolsRepositoryImpl();
+
+
+		    toolsrepository.add(new ToolsImpl("tapirulan","serve per correre", "asd4234adadsa", 5));
+
+
 
 		    // Services
 		    final NavigationService navService = new NavigationServiceImpl();
@@ -66,7 +77,7 @@ public class Main extends Application {
 		    final Controller rolesCtrl = new RolesController(roleRepo, navService);
 		    roles.setController(rolesCtrl);
 			navService.registerPage(roles);
-			
+
 			// New Role
 			final Page newRole = new NewRolePage();
 			final Controller newRoleCtrl = new NewRoleController(authService, roleRepo, navService);
@@ -96,10 +107,10 @@ public class Main extends Application {
 		    final Controller instructorCtrl = new InstructorController();
 		    instructor.setController(instructorCtrl);
 			navService.registerPage(instructor);
-			
+
 			// Tools
 			final Page tools = new ToolsPage();
-			final Controller toolsCtrl = new ToolsController(navService, authService);
+			final Controller toolsCtrl = new ToolsController(toolsrepository, navService, authService);
 			tools.setController(toolsCtrl);
 			navService.registerPage(tools);
 

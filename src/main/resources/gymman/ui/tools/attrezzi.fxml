@@ -1,38 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import gymman.ui.selectable_list.SelectableList?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.SplitPane?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="404.0" prefWidth="792.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <SplitPane prefHeight="400.0" prefWidth="600.0">
-         <items>
-            <AnchorPane prefHeight="200.0" prefWidth="200.0">
-               <children>
-                  <Label fx:id="namelbl" layoutX="91.0" layoutY="68.0" text="Nome Attrezzo" />
-                  <TextField fx:id="nametxt" layoutX="70.0" layoutY="85.0" />
-                  <Label fx:id="desclbl" layoutX="91.0" layoutY="119.0" text="Descrizione" />
-                  <TextArea fx:id="desctxt" layoutX="72.0" layoutY="143.0" prefHeight="120.0" prefWidth="149.0" />
-                  <Label fx:id="taglbl" layoutX="389.0" layoutY="68.0" text="Tag funzione" />
-                  <CheckBox fx:id="tricipitibox" layoutX="386.0" layoutY="175.0" mnemonicParsing="false" text="Tricipiti" />
-                  <CheckBox fx:id="bicipitibox" layoutX="386.0" layoutY="151.0" mnemonicParsing="false" text="Bicipite" />
-                  <CheckBox fx:id="addominalibox" layoutX="386.0" layoutY="125.0" mnemonicParsing="false" text="Addominali" />
-                  <CheckBox fx:id="spallebox" layoutX="386.0" layoutY="101.0" mnemonicParsing="false" text="Spalle" />
-                  <CheckBox fx:id="gambebox" layoutX="387.0" layoutY="225.0" mnemonicParsing="false" text="Gambe" />
-                  <CheckBox fx:id="dorsalibox" layoutX="387.0" layoutY="200.0" mnemonicParsing="false" text="Dorsali" />
-                  <TextField fx:id="manutenzionetxt" layoutX="72.0" layoutY="295.0" />
-                  <Label fx:id="manutenzionelbl" layoutX="82.0" layoutY="270.0" text="Periodo Manutenzione" />
-                  <Button fx:id="creabtn" layoutX="387.0" layoutY="295.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="83.0" text="Crea" />
-                  <TextField fx:id="numserietxt" layoutX="72.0" layoutY="348.0" />
-                  <Label fx:id="manutenzionelbl1" layoutX="96.0" layoutY="327.0" text="Numero di Serie" />
-               </children>
-            </AnchorPane>
-         </items>
-      </SplitPane>
+      <AnchorPane prefHeight="404.0" prefWidth="792.0">
+         <children>
+            <Label fx:id="namelbl" layoutX="91.0" layoutY="68.0" text="Nome Attrezzo" />
+            <TextField fx:id="nametxt" layoutX="70.0" layoutY="85.0" />
+            <Label fx:id="desclbl" layoutX="91.0" layoutY="119.0" text="Descrizione" />
+            <TextArea fx:id="desctxt" layoutX="72.0" layoutY="143.0" prefHeight="120.0" prefWidth="149.0" />
+            <Label fx:id="taglbl" layoutX="389.0" layoutY="68.0" text="Tag funzione" />
+            <TextField fx:id="manutenzionetxt" layoutX="72.0" layoutY="295.0" />
+            <Label fx:id="manutenzionelbl" layoutX="82.0" layoutY="270.0" text="Periodo Manutenzione" />
+            <Button fx:id="creabtn" layoutX="417.0" layoutY="295.0" mnemonicParsing="false" onAction="#create" prefHeight="25.0" prefWidth="83.0" text="Crea" />
+            <TextField fx:id="numserietxt" editable="false" layoutX="72.0" layoutY="348.0" />
+            <Label fx:id="manutenzionelbl1" layoutX="96.0" layoutY="327.0" text="Numero di Serie" />
+            <SelectableList layoutX="229.0" layoutY="119.0" prefHeight="120.0" prefWidth="346.0" />
+         </children>
+      </AnchorPane>
    </children>
 </AnchorPane>

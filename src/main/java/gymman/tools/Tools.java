@@ -1,33 +1,42 @@
 package gymman.tools;
 
-public interface Tools {
+import gymman.common.Entity;
+
+public interface Tools extends Entity {
+
 
     /**
-    * @return tools name
-    */
-   
-   String getname();
+     * Gets the toolname.
+     *
+     * @return the toolname
+     */
+    String getName();
 
-   /**
-    * @return tool description
-    */
-   
-   String getdesc();
+    /**
+     * Gets the Description Tools.
+     *
+     * @return the Description Tools
+     */
+    String getDesc();
+    /**
+     * Gets the Num seriale.
+     *
+     * @return the Num seriale
+     */
+    String getNumSerial();
+    /**
+     * Gets the maintenance.
+     *
+     * @return the maintenance
+     */
+    int getMaintenance();
 
-   /**
-    * @return tool maintenance period
-    */
-   
-   public int getmaintenance();
-   
-   /**
-    * @return type of tool use
-    */
-   public int getshoulders();
-   public int gettriceps();
-   public int getbiceps();
-   public int getdorsal();
-   public int getabdominals();
-   public int getlegs();
 
+
+    /**
+     * Checks if is active.
+     *
+     * @return true, if is active
+     */
+    boolean isActive();
 }
