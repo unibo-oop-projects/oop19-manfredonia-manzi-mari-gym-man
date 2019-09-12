@@ -1,10 +1,10 @@
 package gymman.tools;
 
-public class TipologiaImpl implements Tipologia {
+public class TypeImpl implements Type {
 
    private final String name;
 
-   public TipologiaImpl (final String name) {
+   public TypeImpl (final String name) {
        this.name = name;
    }
 
@@ -18,10 +18,10 @@ public class TipologiaImpl implements Tipologia {
         if (other == this) {
             return true;
         }
-        if (!(other instanceof TipologiaImpl)) {
+        if (!(other instanceof TypeImpl)) {
             return false;
         }
-        return this.name.equals(((TipologiaImpl) other).getName());
+        return this.name.equals(((TypeImpl) other).getName());
     }
 
     @Override

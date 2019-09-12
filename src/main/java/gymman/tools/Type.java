@@ -1,5 +1,5 @@
 package gymman.tools;
 
-public interface Tipologia {
+public interface Type {
     String getName();
 }

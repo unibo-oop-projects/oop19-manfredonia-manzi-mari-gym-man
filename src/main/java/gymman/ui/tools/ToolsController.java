@@ -2,6 +2,8 @@ package gymman.ui.tools;
 
 
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 import gymman.auth.AuthService;
@@ -9,8 +11,11 @@ import gymman.common.DuplicateEntityException;
 import gymman.tools.Tools;
 import gymman.tools.ToolsImpl;
 import gymman.tools.ToolsRepositoryImpl;
+import gymman.tools.Type;
+import gymman.tools.TypeImpl;
 import gymman.ui.Controller;
 import gymman.ui.navigation.Navigator;
+import gymman.ui.selectable_list.SelectableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
@@ -33,6 +38,10 @@ public class ToolsController implements Controller{
 
     @FXML private TextField numserietxt;
 
+    @FXML private SelectableList<Type> lstTypes;
+    List<Type> type = new ArrayList<Type>();
+     //(Spalle","Addominali","Bicipiti","Tripiciti","Dorsali","Gambe";
+
 
     public ToolsController(
             ToolsRepositoryImpl tools,
@@ -40,12 +49,18 @@ public class ToolsController implements Controller{
              AuthService auth
             ) {
         this.toolsRepositoryImpl = tools;
-
     }
 
     @FXML
     private void initialize() {
         getNumserie();
+        type.add(new TypeImpl("Spalle"));
+        type.add(new TypeImpl("Addominali"));
+        type.add(new TypeImpl("Bicipiti"));
+        type.add(new TypeImpl("Tripiciti"));
+        type.add(new TypeImpl("Dorsali"));
+        type.add(new TypeImpl("Gambe"));
+        this.lstTypes.setItems(this.type);
     }
 
 
@@ -79,39 +94,44 @@ public class ToolsController implements Controller{
 
 
     @FXML public void create() throws DuplicateEntityException {
+        System.out.println(lstTypes.getSelectedItems());
 
-        System.out.println(toolsRepositoryImpl.contains(new ToolsImpl("tapirulan","serve per correre", "asd4234adadsa", 5)));
-        if (!this.checkValue(this.getManutenzione())) {
-            Alert alert = new Alert(AlertType.WARNING, "Inserito valore non valido", ButtonType.OK);
-            alert.showAndWait();
-
-        }else if(!this.isFilledOut()) {
+        if (!this.isFilledOut()) {
         }else {
             Alert alert = new Alert(AlertType.CONFIRMATION, "Creare l'attrezzo?", ButtonType.YES,ButtonType.NO);
             alert.showAndWait();
             if(alert.getResult()==ButtonType.YES) {
-                Tools tools = new ToolsImpl(getName(), getDescription(), getNumserie(), Integer.valueOf(getManutenzione()));
+                Tools tools = new ToolsImpl(getName(), getDescription(), getNumserie(), Integer.valueOf(getManutenzione()), lstTypes.getSelectedItems());
                 this.toolsRepositoryImpl.add(tools);
-                System.out.println(tools.getNumSerial());
-                System.out.println(tools.getName());
-
             }
         }
     }
 
     public boolean isFilledOut() {
-        String error = "Non sono stati compilati tutti i campi";
-        if (this.nametxt.getText().isEmpty()) {
-            error += "nome";
+        String er= "Errore nei i campi\n";
+        String error = er;
+        if (this.nametxt.getText().trim().length() == 0) {
+            error += "- Nome\n";
         }
-        if (this.desctxt.getText().isEmpty()) {
-            error += "descrizione";
+        if (this.desctxt.getText().trim().length() == 0) {
+            error += "- Descrizione\n";
         }
         if (this.manutenzionetxt.getText().isEmpty()) {
-            error += "periodo manutenzione";
+            error += "- Periodo manutenzione\n";
         }
-        return true;
-
+        if (!this.manutenzionetxt.getText().isEmpty() && !this.checkValue(this.getManutenzione())) {
+            error += "- Valore non valido nella casella: Manutenzione\n";
+        }
+        if (this.lstTypes.getSelectedItems().isEmpty()) {
+            error += "- Tipologia Allenamento\n";
+        }
+        if (error != er ) {
+            Alert alert=new Alert(AlertType.WARNING,error,ButtonType.OK);
+            alert.showAndWait();
+            return false;
+        }else {
+            return true;
+        }
     }
 
 

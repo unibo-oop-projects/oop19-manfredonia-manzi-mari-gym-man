@@ -15,13 +15,13 @@
             <TextField fx:id="nametxt" layoutX="70.0" layoutY="85.0" />
             <Label fx:id="desclbl" layoutX="91.0" layoutY="119.0" text="Descrizione" />
             <TextArea fx:id="desctxt" layoutX="72.0" layoutY="143.0" prefHeight="120.0" prefWidth="149.0" />
-            <Label fx:id="taglbl" layoutX="389.0" layoutY="68.0" text="Tag funzione" />
+            <Label fx:id="taglbl" layoutX="424.0" layoutY="77.0" text="Tipologia Allenamento" />
             <TextField fx:id="manutenzionetxt" layoutX="72.0" layoutY="295.0" />
             <Label fx:id="manutenzionelbl" layoutX="82.0" layoutY="270.0" text="Periodo Manutenzione" />
             <Button fx:id="creabtn" layoutX="417.0" layoutY="295.0" mnemonicParsing="false" onAction="#create" prefHeight="25.0" prefWidth="83.0" text="Crea" />
             <TextField fx:id="numserietxt" editable="false" layoutX="72.0" layoutY="348.0" />
             <Label fx:id="manutenzionelbl1" layoutX="96.0" layoutY="327.0" text="Numero di Serie" />
-            <SelectableList layoutX="229.0" layoutY="119.0" prefHeight="120.0" prefWidth="346.0" />
+            <SelectableList fx:id="lstTypes" layoutX="262.0" layoutY="110.0" prefHeight="164.0" prefWidth="437.0" />
          </children>
       </AnchorPane>
    </children>
