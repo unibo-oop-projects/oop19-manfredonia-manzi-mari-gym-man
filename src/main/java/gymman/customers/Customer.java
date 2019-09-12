@@ -15,7 +15,7 @@ public interface Customer extends Entity {
      *
      * @return the username
      */
-    String getUsername();
+    String getUserName();
 
     String getFirstName();
 

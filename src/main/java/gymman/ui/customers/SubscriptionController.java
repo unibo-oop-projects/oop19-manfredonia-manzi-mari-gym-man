@@ -12,9 +12,22 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 public class SubscriptionController implements Controller {
+
+    @FXML
+    private TableView<SubscriptionType> subscriptionTable;
+
+    @FXML
+    private TextField txtSearch;
+
+    @FXML
+    private Button btnCreate;
+
+    @FXML
+    private Button btnDelete;
 
     private CustomerRepository customerRepo;
     private SubscriptionTypeRepository subscriptionRepo;
@@ -37,14 +50,6 @@ public class SubscriptionController implements Controller {
             this.navService = navService;
         }
 
-    @FXML
-    private TableView<SubscriptionType> subscriptionTable;
-
-    @FXML
-    private Button btnCreate;
-
-    @FXML
-    private Button btnDelete;
 
     @FXML
     private void initialize() {
@@ -59,6 +64,16 @@ public class SubscriptionController implements Controller {
 
     	subscriptionTable.getColumns().addAll(usernameCol,descriptionCol,priceCol);
         subscriptionTable.setItems(values);
+    }
+
+    @FXML
+    public void onSearchTextChanged() {
+        final String text = this.txtSearch.getText();
+        if (text.trim().isEmpty()) {
+            this.values.setAll(this.subscriptionRepo.getAll());
+            return;
+        }
+        this.values.setAll(this.subscriptionRepo.searchByName(text));
     }
 
     @FXML

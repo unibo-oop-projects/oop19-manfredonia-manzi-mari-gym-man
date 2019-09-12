@@ -9,7 +9,7 @@
    <children>
       <Button fx:id="btnCreate" layoutX="77.0" layoutY="408.0" mnemonicParsing="false" onAction="#handleNewSubscription" text="New subscription" />
       <Button fx:id="btnDelete" layoutX="244.0" layoutY="408.0" mnemonicParsing="false" onAction="#handleDeleteSubscription" text="Delete subscription" />
-      <TextField layoutX="77.0" layoutY="56.0" text="Find subscription..." />
+      <TextField fx:id="txtSearch" layoutX="77.0" layoutY="56.0" onKeyReleased="#onSearchTextChanged" promptText="find subscription..." />
       <TableView fx:id="subscriptionTable" AnchorPane.bottomAnchor="129.0" AnchorPane.leftAnchor="77.0" AnchorPane.rightAnchor="223.0" AnchorPane.topAnchor="100.0" />
    </children>
 </AnchorPane>

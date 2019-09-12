@@ -11,6 +11,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.Control;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Alert.AlertType;
 
@@ -56,11 +57,15 @@ public class CreateSubscriptionController implements Controller {
     }
 
     public void create() throws DuplicateEntityException {
-    	if (!this.checkValue(this.getUnitPrice())) {
-    		Alert alert = new Alert(AlertType.WARNING, "Inserito valore non valido", ButtonType.OK);
-            alert.showAndWait();
-    	}else if(!this.isFilledOut()) {
+    	this.txfUsername.setStyle("");
+    	this.txfDescription.setStyle("");
+    	this.txfUnitPrice.setStyle("");
+        if (!this.isFilledOut()) {
 
+    	}else if (!this.checkValue(this.getUnitPrice())) {
+            this.highlight(this.txfUnitPrice);
+    	    Alert alert = new Alert(AlertType.WARNING, "Inserito valore non valido nel campo prezzo", ButtonType.OK);
+            alert.showAndWait();
     	}else {
     		Alert alert = new Alert(AlertType.CONFIRMATION, "Creare l'abbonamento?", ButtonType.YES,ButtonType.NO);
     		alert.showAndWait();
@@ -79,23 +84,34 @@ public class CreateSubscriptionController implements Controller {
     }
 
     public boolean isFilledOut() {
-    	String error="Alcuni campi non sono stati compilati\n";
+    	boolean check=false;
+        String error="I seguenti campi non sono stati compilati\n";
         if (this.txfUsername.getText().isEmpty()) {
+            this.highlight(this.txfUsername);
             error+=" username \n";
+            check=true;
         }
         if (this.txfDescription.getText().isEmpty()) {
+            this.highlight(this.txfDescription);
             error+=" descrizione \n";
+            check=true;
         }
         if (this.txfUnitPrice.getText().isEmpty()) {
+            this.highlight(this.txfUnitPrice);
             error+=" prezzo\n";
+            check=true;
         }
-        if(error!="Alcuni campi non sono stati compilati\n") {
+        if(check) {
             Alert alert=new Alert(AlertType.WARNING,error,ButtonType.OK);
             alert.showAndWait();
             return false;
         }else {
             return true;
         }
+    }
+
+    public void highlight(Control cont) {
+        cont.setStyle("-fx-border-color: red");
     }
 
     public boolean checkValue(String text) {

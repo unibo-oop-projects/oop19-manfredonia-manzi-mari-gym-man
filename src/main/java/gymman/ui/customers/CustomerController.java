@@ -1,6 +1,8 @@
 package gymman.ui.customers;
 
 import java.time.LocalDate;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import gymman.customers.Customer;
 import gymman.customers.CustomerRepository;
@@ -14,9 +16,22 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 public class CustomerController implements Controller {
+
+    @FXML
+    private TextField txtSearch;
+
+    @FXML
+    private TableView<Customer> customerTable;
+
+    @FXML
+    private Button btnCreate;
+
+    @FXML
+    private Button btnDelete;
 
     private CustomerRepository customerRepo;
     private SubscriptionTypeRepository subscriptionRepo;
@@ -38,16 +53,10 @@ public class CustomerController implements Controller {
         }
 
     @FXML
-    private TableView<Customer> customerTable;
-
-    @FXML
-    private Button btnCreate;
-
-    @FXML
-    private Button btnDelete;
-
-    @FXML
     private void initialize() {
+        TableColumn<Customer,String> userNameCol = new TableColumn<Customer, String>("userName");
+        userNameCol.setCellValueFactory(new PropertyValueFactory<>("userName"));
+
         TableColumn<Customer,String> firstNameCol = new TableColumn<Customer, String>("firstName");
         firstNameCol.setCellValueFactory(new PropertyValueFactory<>("firstName"));
 
@@ -66,8 +75,21 @@ public class CustomerController implements Controller {
         TableColumn<Customer,String> telephoneNumberCol = new TableColumn<Customer, String>("telephoneNumber");
         telephoneNumberCol.setCellValueFactory(new PropertyValueFactory<>("telephoneNumber"));
 
-        customerTable.getColumns().addAll(firstNameCol,lastNameCol,fiscalCodeCol,birthdayCol,emailCol,telephoneNumberCol);
+        customerTable.getColumns().addAll(userNameCol,firstNameCol,lastNameCol,fiscalCodeCol,birthdayCol,emailCol,telephoneNumberCol);
         customerTable.setItems(values);
+    }
+
+    @FXML
+    public void onSearchTextChanged() {
+        final String text = this.txtSearch.getText();
+        if (text.trim().isEmpty()) {
+            this.values.setAll(this.customerRepo.getAll());
+            return;
+        }
+        this.values.setAll(Stream.of(this.customerRepo.searchByUserName(text).stream(),
+                this.customerRepo.searchByFirstName(text).stream(),
+                this.customerRepo.searchByLastName(text).stream()).flatMap(e->e).distinct().collect(Collectors.toList()));
+
     }
 
     @FXML

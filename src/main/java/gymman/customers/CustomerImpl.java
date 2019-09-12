@@ -11,7 +11,7 @@ import gymman.common.BaseEntity;
 public class CustomerImpl extends BaseEntity implements Customer {
 
     /** The username. */
-    private String username;
+    private String userName;
     private String firstName;
     private String lastName;
     private String fiscalCode;
@@ -26,10 +26,10 @@ public class CustomerImpl extends BaseEntity implements Customer {
      * @param username the username
      * @param myRegistration the my registration
      */
-    public CustomerImpl(String username,String firstName,String lastName,
+    public CustomerImpl(String userName,String firstName,String lastName,
                         String fiscalCode,LocalDate birthday,
                         String email,String telephoneNumber) {
-        this.username=username;
+        this.userName=userName;
         this.firstName = firstName;
         this.lastName = lastName;
         this.fiscalCode = fiscalCode;
@@ -43,8 +43,8 @@ public class CustomerImpl extends BaseEntity implements Customer {
      * @see model.Costumer#getUsername()
      */
     @Override
-    public String getUsername() {
-        return this.username;
+    public String getUserName() {
+        return this.userName;
     }
 
     @Override

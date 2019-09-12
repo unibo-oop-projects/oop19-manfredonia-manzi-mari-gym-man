@@ -1,7 +1,10 @@
 package gymman.customers;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
+
 import gymman.common.DuplicateEntityException;
 import gymman.common.MemoryRepository;
 
@@ -46,6 +49,13 @@ public class SubscriptionTypeRepositoryImpl extends MemoryRepository<Subscriptio
     @Override
     public Collection<SubscriptionType> getItems() {
         return this.items;
+    }
+
+    @Override
+    public List<SubscriptionType> searchByName(String name) {
+        return this.items.stream()
+                .filter(e -> e.getName().contains(name))
+                .collect(Collectors.toList());
     }
 
 
