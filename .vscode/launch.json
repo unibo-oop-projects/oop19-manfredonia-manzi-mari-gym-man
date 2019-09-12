@@ -16,13 +16,6 @@
             "request": "launch",
             "mainClass": "gymman.Main",
             "projectName": "oop18-gym-man"
-        },
-        {
-            "type": "java",
-            "name": "Debug (Launch)-App<oop18-gym-man>",
-            "request": "launch",
-            "mainClass": "gymman.ui.customers.App",
-            "projectName": "oop18-gym-man"
         }
     ]
 }

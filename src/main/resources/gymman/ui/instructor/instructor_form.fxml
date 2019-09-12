@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import com.gluonhq.charm.glisten.control.Avatar?>
-<?import com.gluonhq.charm.glisten.control.Icon?>
+
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
@@ -22,7 +21,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane id="AnchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="755.0" prefWidth="1456.0" stylesheets="@instructor_form.css" xmlns="http://javafx.com/javafx/8.0.202" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane id="AnchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="755.0" prefWidth="1456.0" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1">
   <children>
     <Pane id="dashbord-container" layoutY="70.0" prefHeight="707.0" prefWidth="218.0" style="-fx-background-color: #282828; -fx-border-color: #282828;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
@@ -34,7 +33,7 @@
                   <Cursor fx:constant="HAND" />
                </cursor>
             </Text>
-            <Icon content="ACCOUNT_BOX" layoutX="21.0" layoutY="214.0" style="-fx-background-color: #d7ec35;" />
+            <!-- <Icon content="ACCOUNT_BOX" layoutX="21.0" layoutY="214.0" style="-fx-background-color: #d7ec35;" /> -->
             <Text fill="#d7ec35" focusTraversable="true" layoutX="53.0" layoutY="278.0" stroke="#e80c0c" strokeLineCap="BUTT" strokeLineJoin="ROUND" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Your clients">
                <font>
                   <Font name="Courier New" size="15.0" />
@@ -43,7 +42,7 @@
                   <Cursor fx:constant="HAND" />
                </cursor>
             </Text>
-            <Icon content="LIST" layoutX="21.0" layoutY="257.0" style="-fx-background-color: #d7ec35;" />
+            <!-- <Icon content="LIST" layoutX="21.0" layoutY="257.0" style="-fx-background-color: #d7ec35;" /> -->
             <Text fill="#d7ec35" focusTraversable="true" layoutX="53.0" layoutY="317.0" stroke="#e80c0c" strokeLineCap="BUTT" strokeLineJoin="ROUND" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Appointments">
                <font>
                   <Font name="Courier New" size="15.0" />
@@ -52,7 +51,7 @@
                   <Cursor fx:constant="HAND" />
                </cursor>
             </Text>
-            <Icon content="ACCESS_TIME" layoutX="21.0" layoutY="299.0" style="-fx-background-color: #d7ec35;" />
+            <!-- <Icon content="ACCESS_TIME" layoutX="21.0" layoutY="299.0" style="-fx-background-color: #d7ec35;" /> -->
             <Text fill="#d7ec35" focusTraversable="true" layoutX="52.0" layoutY="722.0" stroke="#e80c0c" strokeLineCap="BUTT" strokeLineJoin="ROUND" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Log out">
                <font>
                   <Font name="Courier New" size="15.0" />
@@ -61,7 +60,7 @@
                   <Cursor fx:constant="W_RESIZE" />
                </cursor>
             </Text>
-            <Icon content="EXIT_TO_APP" layoutX="21.0" layoutY="705.0" style="-fx-background-color: #d7ec35;" />
+            <!-- <Icon content="EXIT_TO_APP" layoutX="21.0" layoutY="705.0" style="-fx-background-color: #d7ec35;" /> -->
             <Text fill="#d7ec35" focusTraversable="true" layoutX="48.0" layoutY="683.0" stroke="#e80c0c" strokeLineCap="BUTT" strokeLineJoin="ROUND" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Settings">
                <font>
                   <Font name="Courier New" size="15.0" />
@@ -70,10 +69,10 @@
                   <Cursor fx:constant="W_RESIZE" />
                </cursor>
             </Text>
-            <Icon content="SETTINGS" layoutX="21.0" layoutY="665.0" style="-fx-background-color: #d7ec35;" />
+            <!-- <Icon content="SETTINGS" layoutX="21.0" layoutY="665.0" style="-fx-background-color: #d7ec35;" /> -->
             <ImageView fitHeight="93.0" fitWidth="130.0" layoutX="32.0" layoutY="-13.0" pickOnBounds="true">
                <image>
-                  <Image url="@images/gym-logo.png" />
+                  <Image url="@../../res/images/gym-logo.png" />
                </image>
             </ImageView>
             <Text fill="#d7ec35" focusTraversable="true" layoutX="56.0" layoutY="356.0" stroke="#e80c0c" strokeLineCap="BUTT" strokeLineJoin="ROUND" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Exercises">
@@ -84,7 +83,7 @@
                   <Cursor fx:constant="HAND" />
                </cursor>
             </Text>
-            <Icon content="VIEW_WEEK" layoutX="21.0" layoutY="338.0" style="-fx-background-color: #d7ec35;" />
+            <!-- <Icon content="VIEW_WEEK" layoutX="21.0" layoutY="338.0" style="-fx-background-color: #d7ec35;" /> -->
             <Text fill="#d7ec35" focusTraversable="true" layoutX="56.0" layoutY="393.0" stroke="#e80c0c" strokeLineCap="BUTT" strokeLineJoin="ROUND" strokeWidth="0.0" style="-fx-font-weight: bold;" text="Workout Plan">
                <font>
                   <Font name="Courier New" size="15.0" />
@@ -93,7 +92,7 @@
                   <Cursor fx:constant="HAND" />
                </cursor>
             </Text>
-            <Icon content="RECEIPT" layoutX="20.0" layoutY="377.0" style="-fx-background-color: #d7ec35;" />
+            <!-- <Icon content="RECEIPT" layoutX="20.0" layoutY="377.0" style="-fx-background-color: #d7ec35;" /> -->
          </children>
     </Pane>
     <Pane id="first-row-pane" layoutX="221.0" layoutY="84.0" prefHeight="693.0" prefWidth="1139.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="222.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="55.0">
@@ -191,7 +190,7 @@
                                           <Font size="17.0" />
                                        </font>
                                     </Label>
-                                    <Icon accessibleRole="TEXT" content="SORT" focusTraversable="true" layoutX="190.0" layoutY="337.0" style="-fx-background-color: #c7c3c3; -fx-border-color: #676a6c;" styleClass="avatar-icons">
+                                    <!-- <Icon accessibleRole="TEXT" content="SORT" focusTraversable="true" layoutX="190.0" layoutY="337.0" style="-fx-background-color: #c7c3c3; -fx-border-color: #676a6c;" styleClass="avatar-icons">
                                        <cursor>
                                           <Cursor fx:constant="HAND" />
                                        </cursor>
@@ -222,12 +221,11 @@
                                        <effect>
                                           <BoxBlur height="0.5" width="0.5" />
                                        </effect>
-                                    </Icon>
-                                    <Avatar layoutX="184.0" layoutY="92.0">
+                                    </Icon> -->
+                                <!--  <Avatar layoutX="184.0" layoutY="92.0">
                                        <image>
-                                          <Image url="@images/avatar-img01.png" />
-                                       </image>
-                                     </Avatar>
+                                          <Image url="@../../res/images/avatar-img01.png" />
+                                       </image></Avatar> -->
                                  </children>
                               </Pane>
                            </children>
@@ -258,11 +256,11 @@
       <Pane layoutX="221.0" layoutY="1.0" prefHeight="50.0" style="-fx-background-color: #363636;" AnchorPane.leftAnchor="219.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
             <HBox alignment="CENTER" layoutX="227.0" layoutY="-3.0" prefHeight="50.0" style="-fx-background-color: red;" />
-            <Icon content="MENU" layoutX="15.0" layoutY="14.0" prefHeight="26.0" prefWidth="25.0" style="-fx-background-color: #d7ec35;">
+            <!-- <Icon content="MENU" layoutX="15.0" layoutY="14.0" prefHeight="26.0" prefWidth="25.0" style="-fx-background-color: #d7ec35;">
                <cursor>
                   <Cursor fx:constant="HAND" />
-               </cursor></Icon>
-            <Label layoutX="106.0" prefHeight="50.0" prefWidth="151.0" style="-fx-font-weight: 2;" text="Your clients" textFill="#d7ec35">
+               </cursor></Icon> -->
+            <Label layoutX="106.0" prefHeight="50.0" prefWidth="151.0" text="Your clients" textFill="#d7ec35">
                <font>
                   <Font name="Courier New Bold" size="14.0" />
                </font>

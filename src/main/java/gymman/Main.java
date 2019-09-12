@@ -74,7 +74,7 @@ public class Main extends Application {
 
 			// Roles
 		    final Page roles = new RolesPage();
-		    final Controller rolesCtrl = new RolesController(roleRepo, navService);
+		    final Controller rolesCtrl = new RolesController(roleRepo, navService, authService);
 		    roles.setController(rolesCtrl);
 			navService.registerPage(roles);
 

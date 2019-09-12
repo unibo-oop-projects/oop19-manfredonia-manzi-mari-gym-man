@@ -2,6 +2,9 @@ package gymman.ui.app;
 
 import java.io.IOException;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import gymman.ui.Controller;
 import gymman.ui.Page;
 import gymman.ui.navigation.NavigationService;
@@ -10,6 +13,8 @@ import javafx.scene.control.*;
 import javafx.scene.layout.*;
 
 public class AppController implements Controller {
+    private static final Logger logger = LogManager.getLogger("gymman");
+
     private final NavigationService navService;
 
 	@FXML private Label pageTitle;
@@ -37,14 +42,17 @@ public class AppController implements Controller {
     }
 
     private void display(final Page page) {
+        logger.info("Displaying page {}", page.getId());
+
         this.content.getChildren().clear();
         this.pageTitle.setText(page.getTitle());
 
         try {
-            page.getController().onDisplay(); // NOPMD by mattia on 29/08/19 9.22
             this.content.getChildren().add(page.getContent());
+            page.getController().onDisplay(); // NOPMD by mattia on 29/08/19 9.22
         } catch (IOException e) {
-            e.printStackTrace();
+            logger.catching(e);
+
             final Pane errorPane = new StackPane();
             final Label errorLabel = new Label("Couldn't load page");
             errorPane.getChildren().add(errorLabel); // NOPMD by mattia on 29/08/19 9.24
