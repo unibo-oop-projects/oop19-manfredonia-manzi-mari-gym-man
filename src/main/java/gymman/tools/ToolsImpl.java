@@ -1,13 +1,12 @@
 package gymman.tools;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import gymman.common.BaseEntity;
 
 public class ToolsImpl extends BaseEntity implements Tools {
-
-    private Set<Tipologia> tipologia;
 
     /** Name */
     private String name;
@@ -18,6 +17,7 @@ public class ToolsImpl extends BaseEntity implements Tools {
     /** maintenance period */
     private int maintenance;
 
+    private List<Type> type;
 
     @Override
     public String getName() {
@@ -39,36 +39,37 @@ public class ToolsImpl extends BaseEntity implements Tools {
         return this.maintenance;
     }
 
+
+
     @Override
     public boolean isActive() {
         return false;
     }
 
-    public ToolsImpl(String name, String desc, String numseriale, int maintenance) {
+    public ToolsImpl(String name, String desc, String numseriale, int maintenance, List<Type> type) {
         this.name = name;
         this.desc = desc;
         this.numseriale = numseriale;
         this.maintenance = maintenance;
-        this.maintenance = 0;
+        this.type = type;
+
     }
 
 
 
-    public boolean hasTipologia(final Tipologia tipologia) {
-        return this.tipologia.contains(tipologia);
+    public boolean hasTipologia(final Type tipologia) {
+        return this.type.contains(tipologia);
     }
 
-    public void addTipologia(final Tipologia tipologia) {
-        this.tipologia.add(tipologia);
+    public void addTipologia(final Type tipologia) {
+        this.type.add(tipologia);
     }
 
-    public void removeTipologia(final Tipologia tipologia) {
-        this.tipologia.remove(tipologia);
+    public void removeTipologia(final Type tipologia) {
+        this.type.remove(tipologia);
     }
 
-    public Set<Tipologia> getTipologia() {
-        return new HashSet<Tipologia>(this.tipologia);
+    public Set<Type> getTipologia() {
+        return new HashSet<Type>(this.type);
     }
-
-
 }
