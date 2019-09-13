@@ -32,11 +32,6 @@ public class AppController implements Controller {
 	}
 
     @Override
-    public void onInit() {
-
-    }
-
-    @Override
     public void onDisplay() {
 
     }

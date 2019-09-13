@@ -40,15 +40,10 @@ public class NewRoleController implements Controller {
     }
 
     @Override
-    public void onInit() {
-
-    }
-
-    @Override
     public void onDisplay() {
 
     }
-    
+
     @FXML
     public void initialize() {
         this.lstPermissions.setItems(this.authService.getRegisteredPermissions());
@@ -77,7 +72,7 @@ public class NewRoleController implements Controller {
             .description(description)
             .permissions(new HashSet<>(permissions))
             .build();
-        
+
         this.roleRepo.add(role);
     }
 

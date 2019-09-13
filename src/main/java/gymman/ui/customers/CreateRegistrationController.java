@@ -175,12 +175,6 @@ public class CreateRegistrationController implements Controller {
     }
 
     @Override
-    public void onInit() {
-        System.out.println("mandadazi gay");
-    }
-
-    @Override
     public void onDisplay() {
-        System.out.println("manzi gay");
     }
 }

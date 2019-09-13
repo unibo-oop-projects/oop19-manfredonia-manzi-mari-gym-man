@@ -42,7 +42,7 @@ public class RolesController implements Controller {
         auth.registerPermission(PERM_VIEW_ROLES);
         auth.registerPermission(PERM_ADD_ROLE);
     }
-    
+
     @FXML
     public void initialize() {
         this.colName.setCellValueFactory(
@@ -52,11 +52,6 @@ public class RolesController implements Controller {
             cellData -> new ReadOnlyStringWrapper(cellData.getValue().getDescription())
         );
         this.lstRoles.setItems(this.listData);
-    }
-
-    @Override
-    public void onInit() {
-        
     }
 
     @Override

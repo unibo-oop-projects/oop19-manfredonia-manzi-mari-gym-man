@@ -169,11 +169,6 @@ public class CreateCustomerController implements Controller {
 
     }
 
-    @Override
-    public void onInit() {
-
-    }
-
     public void clearAll() {
         this.txfFirstName.clear();
         this.txfLastName.clear();
