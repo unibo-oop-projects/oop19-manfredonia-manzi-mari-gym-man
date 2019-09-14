@@ -37,7 +37,7 @@ public class AppController implements Controller {
     }
 
     private void display(final Page page) {
-        logger.info("Displaying page {}", page.getId());
+        logger.debug("Displaying page {}", page.getId());
 
         this.content.getChildren().clear();
         this.pageTitle.setText(page.getTitle());
