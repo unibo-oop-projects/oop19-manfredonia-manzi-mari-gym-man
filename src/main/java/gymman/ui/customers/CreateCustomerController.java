@@ -54,7 +54,7 @@ public class CreateCustomerController implements Controller {
     private Button btnCreate;
 
     @FXML
-    public void create() throws DuplicateEntityException {
+    public void create() {
         this.txfFirstName.setStyle("");
         this.txfLastName.setStyle("");
         this.txfFiscalCode.setStyle("");
@@ -79,7 +79,12 @@ public class CreateCustomerController implements Controller {
                                                     this.dtpBirthday.getValue(),
                                                     this.txfEmail.getText(),
                                                     this.txfTelephoneNumber.getText());
-                this.customerRepo.add(customer);
+                try {
+                    this.customerRepo.add(customer);
+                } catch (DuplicateEntityException e) {
+                    Alert al = new Alert(AlertType.WARNING, "Cliente con codice fiscale "+this.txfFiscalCode.getText()+" risulta già iscritto", ButtonType.OK);
+                    al.showAndWait();
+                }
                 clearAll();
             }
         }

@@ -1,6 +1,7 @@
 package gymman.customers;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 
 import gymman.common.Repository;
@@ -18,6 +19,8 @@ public interface RegistrationRepository extends Repository<Registration> {
      * @return the by username
      */
     Optional<Registration> getByUsername(String username);
+
+    List<Registration> getByIDClient(String IDclient);
 
     /**
      * Checks for username.

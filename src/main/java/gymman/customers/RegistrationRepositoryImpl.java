@@ -1,7 +1,9 @@
 package gymman.customers;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import gymman.common.DuplicateEntityException;
 import gymman.common.MemoryRepository;
@@ -17,11 +19,11 @@ public class RegistrationRepositoryImpl extends MemoryRepository<Registration> i
      */
 	@Override
 	public void add(Registration registration) throws DuplicateEntityException {
-        Optional<Registration> existing = this.getByUsername(registration.getUsername());
-        if (existing.isPresent() && existing.get().isActive()) {
+        List<Registration> existing = this.getByIDClient((registration.getIDClient()));
+        List<Boolean> activeRegistration=existing.stream().filter(e->e.getType().equals(registration.getType())).map(e->e.isActive(registration.getSigningDate())).collect(Collectors.toList());
+        if (!existing.isEmpty() && activeRegistration.contains(true)) {
         	throw new DuplicateEntityException(registration.toString(), existing.toString());
         }
-
         super.add(registration);
     }
 
@@ -51,5 +53,12 @@ public class RegistrationRepositoryImpl extends MemoryRepository<Registration> i
 	public Collection<Registration> getList() {
 		return this.items;
 	}
+
+
+    @Override
+    public List<Registration> getByIDClient(String IDclient) {
+        return this.items.stream()
+                .filter(e -> e.getIDClient().equals(IDclient)).collect(Collectors.toList());
+    }
 
 }

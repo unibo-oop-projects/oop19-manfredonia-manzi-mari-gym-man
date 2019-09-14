@@ -1,6 +1,7 @@
 package gymman.customers;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import gymman.common.Entity;
 
@@ -67,12 +68,14 @@ public interface Registration extends Entity {
 
     double getDiscount();
 
+    List<AdditionalService> getAdditionalService();
+
     /**
      * Checks if is active.
      *
      * @return true, if is active
      */
-    boolean isActive();
+    boolean isActive(LocalDate date);
 
 
 }

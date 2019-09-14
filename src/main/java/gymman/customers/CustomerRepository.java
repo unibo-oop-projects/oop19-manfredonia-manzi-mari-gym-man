@@ -18,7 +18,9 @@ public interface CustomerRepository extends Repository<Customer> {
      * @param username the username
      * @return the by username
      */
-    Optional<Customer> getByUsername(String username);
+    Optional<Customer> getByUserName(String username);
+
+    Optional<Customer> getByFiscalCode(String fiscalCode);
 
     /**
      * Checks for username.

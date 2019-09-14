@@ -8,6 +8,8 @@ import gymman.auth.RoleRepository;
 import gymman.auth.RoleRepositoryImpl;
 import gymman.auth.UserRepository;
 import gymman.auth.UserRepositoryImpl;
+import gymman.customers.AdditionalServiceRepository;
+import gymman.customers.AdditionalServiceRepositoryImpl;
 import gymman.customers.CustomerImpl;
 import gymman.customers.CustomerRepository;
 import gymman.customers.CustomerRepositoryImpl;
@@ -22,13 +24,17 @@ import gymman.ui.Controller;
 import gymman.ui.Page;
 import gymman.ui.app.AppController;
 import gymman.ui.customers.AddCustomerPage;
+import gymman.ui.customers.AddServicePage;
 import gymman.ui.customers.AddSubscriptionPage;
+import gymman.ui.customers.AdditionalServicePage;
 import gymman.ui.customers.CreateCustomerController;
 import gymman.ui.customers.CreateRegistrationController;
+import gymman.ui.customers.CreateServiceController;
 import gymman.ui.customers.CreateSubscriptionController;
 import gymman.ui.customers.CustomerController;
 import gymman.ui.customers.CustomerPage;
 import gymman.ui.customers.RegistrationPage;
+import gymman.ui.customers.ServiceController;
 import gymman.ui.customers.SubscriptionController;
 import gymman.ui.customers.SubscriptionPage;
 import gymman.ui.instructor.InstructorController;
@@ -67,6 +73,7 @@ public class Main extends Application {
 		    final RegistrationRepository registrationRepo = new RegistrationRepositoryImpl();
 		    final SubscriptionTypeRepository subscriptionTypeRepo = new SubscriptionTypeRepositoryImpl();
 		    final ToolsRepositoryImpl toolsrepository =  new ToolsRepositoryImpl();
+		    final AdditionalServiceRepository serviceRepo=new AdditionalServiceRepositoryImpl();
 
 
 
@@ -78,10 +85,10 @@ public class Main extends Application {
 	        subscriptionTypeRepo.add(new SubscriptionTypeImpl("crossfit", "fai un percorso",10.0));
 	        subscriptionTypeRepo.add(new SubscriptionTypeImpl("zumba", "salta",08.0));
 	        subscriptionTypeRepo.add(new SubscriptionTypeImpl("pesi", "tira su",15.0));
-	        registrationRepo.add(new RegistrationImpl("dado", "adv", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 6, 10));
-	        registrationRepo.add(new RegistrationImpl("anto", "fjafjs", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 3, 30));
-	        registrationRepo.add(new RegistrationImpl("matteo", "sgs", subscriptionTypeRepo.getByName("zumba").get(), LocalDate.now(), 2, 0));
-	        registrationRepo.add(new RegistrationImpl("mattia", "gsfw", subscriptionTypeRepo.getByName("zumba").get(), LocalDate.now(), 12, 20));
+	        registrationRepo.add(new RegistrationImpl("dado", "adv", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 6, 10,null));
+	        registrationRepo.add(new RegistrationImpl("anto", "fjafjs", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 3, 30l,null));
+	        registrationRepo.add(new RegistrationImpl("matteo", "sgs", subscriptionTypeRepo.getByName("zumba").get(), LocalDate.now(), 2, 0,null));
+	        registrationRepo.add(new RegistrationImpl("mattia", "gsfw", subscriptionTypeRepo.getByName("zumba").get(), LocalDate.now(), 12, 20,null));
 
 		    // Services
 		    final NavigationService navService = new NavigationServiceImpl();
@@ -113,7 +120,7 @@ public class Main extends Application {
 
 		    // Registration
 		    final Page registration = new RegistrationPage();
-		    final Controller registrationCtrl = new CreateRegistrationController(customerRepo, subscriptionTypeRepo, registrationRepo);
+		    final Controller registrationCtrl = new CreateRegistrationController(customerRepo, subscriptionTypeRepo, registrationRepo,serviceRepo);
 		    registration.setController(registrationCtrl);
 		    navService.registerPage(registration);
 
@@ -128,6 +135,18 @@ public class Main extends Application {
 		    final Controller createSubscriptionCtrl = new CreateSubscriptionController(customerRepo, subscriptionTypeRepo, registrationRepo);
 		    addSubscription.setController(createSubscriptionCtrl);
 		    navService.registerPage(addSubscription);
+
+		    // AdditionalService
+		    final Page additionalService = new AdditionalServicePage();
+            final Controller addServiceCtrl = new ServiceController(serviceRepo,navService);
+            additionalService.setController(addServiceCtrl);
+            navService.registerPage(additionalService);
+
+		    // New AdditionalService
+            final Page addService = new AddServicePage();
+            final Controller createServiceCtrl = new CreateServiceController(serviceRepo);
+            addService.setController(createServiceCtrl);
+            navService.registerPage(addService);
 
 		    // Instructor form
 		    final Page instructor = new InstructorPage();

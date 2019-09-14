@@ -56,7 +56,8 @@ public class CreateSubscriptionController implements Controller {
     	return this.txfUnitPrice.getText();
     }
 
-    public void create() throws DuplicateEntityException {
+    @FXML
+    public void create() {
     	this.txfUsername.setStyle("");
     	this.txfDescription.setStyle("");
     	this.txfUnitPrice.setStyle("");
@@ -70,8 +71,13 @@ public class CreateSubscriptionController implements Controller {
     		Alert alert = new Alert(AlertType.CONFIRMATION, "Creare l'abbonamento?", ButtonType.YES,ButtonType.NO);
     		alert.showAndWait();
     		if(alert.getResult()==ButtonType.YES) {
-    			SubscriptionType subscription = new SubscriptionTypeImpl(this.txfUsername.getText(), getDescription(), Double.valueOf(getUnitPrice()));
-    			this.subscriptionRepo.add(subscription);
+    			SubscriptionType subscription = new SubscriptionTypeImpl(getUsername(), getDescription(), Double.valueOf(getUnitPrice()));
+    			try {
+                    this.subscriptionRepo.add(subscription);
+                } catch (DuplicateEntityException e) {
+                    Alert al = new Alert(AlertType.WARNING, "Abbonamento già presente", ButtonType.OK);
+                    al.showAndWait();
+                }
     			clearAll();
         	}
         }

@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.List;
 import java.util.Locale;
 import java.util.TimeZone;
 
@@ -37,6 +38,8 @@ public class RegistrationImpl extends BaseEntity implements Registration {
 
     private double discount;
 
+    private List<AdditionalService> additionalService;
+
     /**
      * Instantiates a new registration impl.
      *
@@ -46,13 +49,14 @@ public class RegistrationImpl extends BaseEntity implements Registration {
      * @param signingDate the start day
      * @param duration the duration
      */
-    public RegistrationImpl(String username, String IDClient, SubscriptionType type, LocalDate signingDate, int duration, double discount) {
+    public RegistrationImpl(String username, String IDClient, SubscriptionType type, LocalDate signingDate, int duration, double discount,List<AdditionalService> additionalService) {
     	this.username = username;
         this.IDClient = IDClient;
         this.type = type;
         this.signingDate = signingDate;
         this.duration = duration;
         this.discount=discount;
+        this.additionalService=additionalService;
     }
 
     /* (non-Javadoc)
@@ -108,18 +112,22 @@ public class RegistrationImpl extends BaseEntity implements Registration {
      */
     @Override
     public double getPrice() {
-        return this.duration * (this.type.getUnitPrice()*(1-this.getDiscount()/100));
+        return this.duration * (this.additionalService.stream().mapToDouble(e->e.getPrice()).sum()+this.type.getUnitPrice()*(1-this.getDiscount()/100));
     }
 
     /* (non-Javadoc)
      * @see model.Registration#isActive()
      */
     @Override
-    public boolean isActive() {
-        Calendar c = Calendar.getInstance(TimeZone.getTimeZone("Europe/Rome"), Locale.ITALY);
-        c.setTime(Date.from(this.signingDate.atStartOfDay(ZoneId.systemDefault()).toInstant()));
-        c.add(Calendar.MONTH, duration - 1);
-        return c.before(Calendar.getInstance());
+    public boolean isActive(LocalDate date) {
+        Calendar data = Calendar.getInstance(TimeZone.getTimeZone("Europe/Rome"), Locale.ITALY);
+        Calendar d = Calendar.getInstance(TimeZone.getTimeZone("Europe/Rome"), Locale.ITALY);
+        data.setTime(Date.from(this.getSigningDate().atStartOfDay(ZoneId.systemDefault()).toInstant()));
+        System.out.println(data);
+        d.setTime(Date.from(date.atStartOfDay(ZoneId.systemDefault()).toInstant()));
+        data.add(Calendar.MONTH, duration );
+        System.out.println(data);
+        return data.after(d);
     }
 
     /* (non-Javadoc)
@@ -133,6 +141,11 @@ public class RegistrationImpl extends BaseEntity implements Registration {
     @Override
     public double getDiscount() {
         return this.discount;
+    }
+
+    @Override
+    public List<AdditionalService> getAdditionalService() {
+        return this.additionalService;
     }
 
 

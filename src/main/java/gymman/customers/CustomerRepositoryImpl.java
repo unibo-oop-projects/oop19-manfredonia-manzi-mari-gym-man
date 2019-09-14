@@ -20,7 +20,7 @@ public class CustomerRepositoryImpl extends MemoryRepository<Customer> implement
     @Override
     public void add(Customer customer) throws DuplicateEntityException {
         Optional<Customer> existing = this.items.stream()
-    		.filter(e -> e.getUserName().equals(customer.getUserName()) && !e.getId().equals(customer.getId()))
+    		.filter(e -> e.getFiscalCode().equals(customer.getFiscalCode()) && !e.getId().equals(customer.getId()))
     		.findFirst();
         if (existing.isPresent()) {
         	throw new DuplicateEntityException(customer.toString(), existing.toString());
@@ -32,9 +32,9 @@ public class CustomerRepositoryImpl extends MemoryRepository<Customer> implement
      * @see model.CostumerRepository#getByUsername(java.lang.String)
      */
     @Override
-    public Optional<Customer> getByUsername(String username) {
+    public Optional<Customer> getByFiscalCode(String fiscalCode) {
         return this.items.stream()
-                .filter(e -> e.getUserName().equals(username))
+                .filter(e -> e.getFiscalCode().equals(fiscalCode))
                 .findFirst();
     }
 
@@ -72,6 +72,13 @@ public class CustomerRepositoryImpl extends MemoryRepository<Customer> implement
         return this.items.stream()
                 .filter(e -> e.getLastName().contains(lastName))
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public Optional<Customer> getByUserName(String username) {
+        return this.items.stream()
+                .filter(e -> e.getUserName().equals(username))
+                .findFirst();
     }
 
 }

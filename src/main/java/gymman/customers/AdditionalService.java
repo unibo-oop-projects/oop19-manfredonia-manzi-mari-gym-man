@@ -1,6 +1,9 @@
 package gymman.customers;
 
-public interface AdditionalService {
+import gymman.common.Entity;
+
+public interface AdditionalService extends Entity {
     String getName();
-    String getPrice();
+    String getDescription();
+    Double getPrice();
 }

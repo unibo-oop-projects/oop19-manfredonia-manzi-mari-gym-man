@@ -1,10 +1,11 @@
 package gymman.ui.customers;
 
+import java.time.LocalDate;
 import java.util.stream.Collectors;
 
-import gymman.auth.Permission;
 import gymman.common.DuplicateEntityException;
 import gymman.customers.AdditionalService;
+import gymman.customers.AdditionalServiceRepository;
 import gymman.customers.Customer;
 import gymman.customers.CustomerRepository;
 import gymman.customers.Registration;
@@ -24,16 +25,19 @@ public class CreateRegistrationController implements Controller {
     private CustomerRepository customerRepo;
     private SubscriptionTypeRepository subscriptionRepo;
     private RegistrationRepository registrationRepo;
+    private AdditionalServiceRepository serviceRepo;
     private java.util.Optional<Customer> cs;
 
     public CreateRegistrationController(
         CustomerRepository customerRepo,
         SubscriptionTypeRepository subscriptionRepo,
-        RegistrationRepository registrationRepo
+        RegistrationRepository registrationRepo,
+        AdditionalServiceRepository serviceRepo
     ) {
         this.customerRepo = customerRepo;
         this.subscriptionRepo = subscriptionRepo;
         this.registrationRepo = registrationRepo;
+        this.serviceRepo = serviceRepo;
     }
 
 
@@ -70,6 +74,7 @@ public class CreateRegistrationController implements Controller {
     private SelectableList<AdditionalService> lstAdditionalService;
 
     public void initialize() {
+      this.lstAdditionalService.setItems(this.serviceRepo.getList());
         this.comboBoxSubscription.
             setItems(FXCollections.observableArrayList(this.subscriptionRepo.getItems().
                         stream().map(SubscriptionType::getName).
@@ -82,7 +87,7 @@ public class CreateRegistrationController implements Controller {
             alert.showAndWait();
         }
         else {
-            cs=customerRepo.getByUsername(this.labelForSearch.getText());
+            cs=customerRepo.getByUserName(this.labelForSearch.getText());
             if (cs.isPresent()) {
                this.labelForUsername.setText(cs.get().getUserName());
                this.labelForID.setText(cs.get().getId());
@@ -98,7 +103,7 @@ public class CreateRegistrationController implements Controller {
         cont.setStyle("-fx-border-color: red");
     }
 
-    public void create() throws DuplicateEntityException{
+    public void create(){
         this.comboBoxSubscription.setStyle("");
         this.labelForDuration.setStyle("");
         this.datePicker.setStyle("");
@@ -114,17 +119,27 @@ public class CreateRegistrationController implements Controller {
             this.highlight(this.labelForDiscount);
             Alert alert = new Alert(AlertType.WARNING, "Inserito valore non valido nel campo sconto", ButtonType.OK);
             alert.showAndWait();
-        } else {
+        }else if(this.datePicker.getValue().isBefore(LocalDate.now())) {
+            this.highlight(this.labelForDiscount);
+            Alert alert = new Alert(AlertType.WARNING, "Inserito valore non valido nel campo giorno di inizio", ButtonType.OK);
+            alert.showAndWait();
+        }else {
             Alert alert = new Alert(AlertType.CONFIRMATION, "confermare iscrizione", ButtonType.YES,ButtonType.NO);
             alert.showAndWait();
             if(alert.getResult().equals(ButtonType.YES)) {
                 Registration re=new RegistrationImpl(cs.get().getUserName(),
                         cs.get().getId(), subscriptionRepo.getByName(this.comboBoxSubscription.getValue()).get(),
-                        this.datePicker.getValue(),Integer.valueOf(this.labelForDuration.getText()),Double.valueOf(this.labelForDiscount.getText()));
+                        this.datePicker.getValue(),Integer.valueOf(this.labelForDuration.getText()),Double.valueOf(this.labelForDiscount.getText()),this.lstAdditionalService.getSelectedItems());
                 Alert confirmPrice = new Alert(AlertType.INFORMATION, "Costo abbonamento"+" "+String.valueOf(re.getPrice())+"€"+"\nConfermare?", ButtonType.YES,ButtonType.NO);
                 confirmPrice.showAndWait();
                 if(confirmPrice.getResult().equals(ButtonType.YES)) {
-                    this.registrationRepo.add(re);
+                    try {
+                        this.registrationRepo.add(re);
+                    } catch (DuplicateEntityException e) {
+                        Alert al = new Alert(AlertType.WARNING, "Registrazione già eseguita", ButtonType.OK);
+                        al.showAndWait();
+
+                    }
                 }
                 clearAll();
             }
@@ -138,6 +153,7 @@ public class CreateRegistrationController implements Controller {
         this.labelForDuration.clear();
         this.datePicker.setValue(null);
         this.labelForSearch.clear();
+        this.comboBoxSubscription.setValue(null);
 
     }
 
@@ -181,11 +197,11 @@ public class CreateRegistrationController implements Controller {
 
     @Override
     public void onInit() {
-        System.out.println("mandadazi gay");
+
     }
 
     @Override
     public void onDisplay() {
-        System.out.println("manzi gay");
+
     }
 }

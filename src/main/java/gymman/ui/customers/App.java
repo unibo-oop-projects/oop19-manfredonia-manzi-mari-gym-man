@@ -31,10 +31,10 @@ public class App extends Application {
 		subscriptionRepo.add(new SubscriptionTypeImpl("crossfit", "fai un percorso",10.0));
 		subscriptionRepo.add(new SubscriptionTypeImpl("zumba", "salta",08.0));
 		subscriptionRepo.add(new SubscriptionTypeImpl("pesi", "tira su",15.0));
-		registrationRepo.add(new RegistrationImpl("dado", "adv", subscriptionRepo.getByName("crossfit").get(), LocalDate.now(), 6, 10));
-		registrationRepo.add(new RegistrationImpl("anto", "fjafjs", subscriptionRepo.getByName("crossfit").get(), LocalDate.now(), 3, 30));
-		registrationRepo.add(new RegistrationImpl("matteo", "sgs", subscriptionRepo.getByName("zumba").get(), LocalDate.now(), 2, 0));
-		registrationRepo.add(new RegistrationImpl("mattia", "gsfw", subscriptionRepo.getByName("zumba").get(), LocalDate.now(), 12, 20));
+		registrationRepo.add(new RegistrationImpl("dado", "adv", subscriptionRepo.getByName("crossfit").get(), LocalDate.now(), 6, 10,null));
+		registrationRepo.add(new RegistrationImpl("anto", "fjafjs", subscriptionRepo.getByName("crossfit").get(), LocalDate.now(), 3, 30,null));
+		registrationRepo.add(new RegistrationImpl("matteo", "sgs", subscriptionRepo.getByName("zumba").get(), LocalDate.now(), 2, 0,null));
+		registrationRepo.add(new RegistrationImpl("mattia", "gsfw", subscriptionRepo.getByName("zumba").get(), LocalDate.now(), 12, 20,null));
 		//CreateController cc = new CreateController(customerRepo, subscriptionRepo, registrationRepo);
 
 		//SubscriptionController cs = new SubscriptionController(customerRepo, subscriptionRepo, registrationRepo);
