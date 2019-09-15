@@ -12,7 +12,6 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
-
 <BorderPane minHeight="400.0" minWidth="400.0" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/8.0.202-ea" xmlns:fx="http://javafx.com/fxml/1">
    <top>
       <GridPane hgap="16.0" BorderPane.alignment="CENTER">
@@ -43,7 +42,7 @@
               <columns>
                 <TableColumn fx:id="colName" prefWidth="136.0" text="Name" />
                 <TableColumn fx:id="colDescription" prefWidth="426.0" text="Description" />
-                  <TableColumn fx:id="colEdit" prefWidth="93.0" text="Edit" />
+                  <TableColumn fx:id="colButtons" editable="false" prefWidth="93.0" sortable="false" />
               </columns>
             </TableView>
          </children>

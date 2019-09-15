@@ -45,6 +45,11 @@ public class Role extends BaseEntity {
 		return this.permissions.size();
 	}
 
+	@Override
+	public String toString() {
+		return String.format("<Role name=%s>", this.name);
+	}
+
 	public static class Builder {
 		private Optional<String> id = Optional.empty();
 		private String name;
