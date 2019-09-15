@@ -23,6 +23,8 @@ import gymman.ui.customers.SubscriptionController;
 import gymman.ui.customers.SubscriptionPage;
 import gymman.ui.instructor.InstructorController;
 import gymman.ui.instructor.InstructorPage;
+import gymman.ui.instructor.TrainingProgramController;
+import gymman.ui.instructor.TrainingProgramPage;
 import gymman.ui.navigation.NavigationService;
 import gymman.ui.navigation.NavigationServiceImpl;
 import gymman.ui.roles.NewRoleController;
@@ -39,7 +41,7 @@ import javafx.stage.Stage;
 
 
 public class Main extends Application {
-	public static final int WINDOW_WIDTH_MIN = 900;
+	public static final int WINDOW_WIDTH_MIN = 1100;
 	public static final int WINDOW_HEIGHT_MIN = 600;
 
 	@Override
@@ -66,7 +68,7 @@ public class Main extends Application {
 		    final Controller rolesCtrl = new RolesController(roleRepo, navService, authService);
 		    roles.setController(rolesCtrl);
 			navService.registerPage(roles);
-			
+
 			// New Role
 			final Page newRole = new NewRolePage();
 			final Controller newRoleCtrl = new NewRoleController(authService, roleRepo, navService);
@@ -93,10 +95,16 @@ public class Main extends Application {
 
 		    // Instructor form
 		    final Page instructor = new InstructorPage();
-		    final Controller instructorCtrl = new InstructorController();
+		    final Controller instructorCtrl = new InstructorController(navService);
 		    instructor.setController(instructorCtrl);
 			navService.registerPage(instructor);
-			
+
+	         // TrainingProgram form
+            final Page trainingProgram = new TrainingProgramPage();
+            final Controller trainingProgramCtrl = new TrainingProgramController();
+            trainingProgram.setController(trainingProgramCtrl);
+            navService.registerPage(trainingProgram);
+
 			// Tools
 			final Page tools = new ToolsPage();
 			final Controller toolsCtrl = new ToolsController(navService, authService);

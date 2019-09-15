@@ -1,33 +1,56 @@
 package gymman.ui.instructor;
 
-import gymman.customers.*;
-import gymman.fitness.*;
 import gymman.ui.Controller;
+import gymman.ui.navigation.NavigationService;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.*;
+import javafx.scene.layout.AnchorPane;
 
 public class InstructorController implements Controller {
 
+    private final NavigationService nav;
 
-    private TrainingProgramPlanRepository programRepo;
-    private java.util.Optional<Customer> customer;
+    private ObservableList<CustomerDemo> myList = FXCollections.observableArrayList();
 
-   /* public InstructorController(TrainingProgramPlanRepository programRepo) {
-        this.programRepo = programRepo;
-    } */
+
+    public InstructorController(NavigationService nav) {
+        this.nav = nav;
+    }
+
+
+    @FXML
+    private TableColumn<CustomerDemo, String> surnameCol;
+
+    @FXML
+    private TableColumn<CustomerDemo, String> nameCol;
+
+    @FXML
+    private TableColumn<CustomerDemo, String> codiceFiscaleCol;
+
+    @FXML
+    private TableColumn<CustomerDemo, String> genderCol;
+
+    @FXML
+    private TableColumn<CustomerDemo, String> birthdayCol;
+
+    @FXML
+    private AnchorPane customerDetails;
 
     @FXML
     private ImageView programIcon, measureIcon, statisticIcon, deleteIcon;
 
     @FXML
-    private Label nameLab, birthdayLab, genderLab, membershipLab, statusLab;
+    private Label genderLabel, birthdayLabel, membershipLabel, statusLabel;
 
     @FXML
     private ImageView copyIcon, pdfIcon, printIcon;
 
     @FXML
-    private TableView<Customer> customersTable;
+    private TableView<CustomerDemo> customersTable;
 
     @FXML
     private Button searchBtn;
@@ -36,20 +59,41 @@ public class InstructorController implements Controller {
     private TextField searchInputTxt;
 
 
+    private ObservableList<CustomerDemo>  getCustomers(){
+
+        this.myList.add(new CustomerDemo("Mattia", "Guri", "CF1234", "Male", "20/02/2015"));
+        this.myList.add(new CustomerDemo("Sokol", "Fette", "CF1234", "Male", "27/02/2015"));
+        this.myList.add(new CustomerDemo("Maria", "Deaw", "CF1234", "Female", "20/02/2015"));
+
+        return this.myList;
+    }
+
     public void search() {
 
     }
 
+    @FXML
+    public void initialize() {
+        this.nameCol.setCellValueFactory(new PropertyValueFactory<CustomerDemo, String>("name"));
+        this.surnameCol.setCellValueFactory(new PropertyValueFactory<CustomerDemo, String>("surname"));
+        this.codiceFiscaleCol.setCellValueFactory(new PropertyValueFactory<CustomerDemo, String>("codiceFiscale"));
+        this.genderCol.setCellValueFactory(new PropertyValueFactory<CustomerDemo, String>("gender"));
+        this.birthdayCol.setCellValueFactory(new PropertyValueFactory<CustomerDemo, String>("birthday"));
+
+        this.customersTable.getItems().setAll(getCustomers());
+
+
+    }
+
+
+
     @Override
     public void onInit() {
-        // TODO Auto-generated method stub
-
+        this.genderLabel.setText("This");
     }
 
     @Override
     public void onDisplay() {
-        // TODO Auto-generated method stub
-
     }
 
     public void callEditView() {
@@ -57,6 +101,7 @@ public class InstructorController implements Controller {
     }
 
     public void callProgramView() {
+        this.nav.navigate("trainingProgram");
         System.out.println("I called another view: PROGRAM");
     }
 

@@ -8,29 +8,29 @@
 <?import javafx.scene.paint.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="181.00009999999747" prefWidth="412.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/2.2">
+<AnchorPane prefHeight="137.00009999999747" prefWidth="366.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/2.2">
   <!-- TODO Add Nodes -->
   <children>
-    <ImageView fitHeight="91.0" fitWidth="91.0" layoutX="14.0" layoutY="30.0" pickOnBounds="true" preserveRatio="true">
+    <ImageView fitHeight="91.0" fitWidth="91.0" layoutX="14.0" layoutY="31.0" pickOnBounds="true" preserveRatio="true">
       <image>
         <Image url="@images/exercise1.png" />
       </image>
     </ImageView>
-    <Text layoutX="172.0" layoutY="36.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Category: " wrappingWidth="67.9833984375">
+    <Text layoutX="126.0" layoutY="36.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Category: " wrappingWidth="67.9833984375">
       <fill>
         <Color blue="0.149" green="0.141" red="0.129" fx:id="x1" />
       </fill>
     </Text>
-    <Label layoutX="245.0" layoutY="20.0" prefHeight="21.0" prefWidth="117.0" text="Strength" textFill="$x1" />
-    <Label layoutX="292.0" layoutY="63.0" prefHeight="21.0" prefWidth="120.0" text="with timer(1 min)" textFill="$x1" />
-    <Text fill="$x1" layoutX="172.0" layoutY="127.0" strokeType="OUTSIDE" strokeWidth="0.0" text="See involved muscles" wrappingWidth="170.0" />
-    <Text layoutX="172.0" layoutY="80.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Execution Metric: " wrappingWidth="120.0">
+    <Label layoutX="199.0" layoutY="20.0" prefHeight="21.0" prefWidth="117.0" text="Strength" textFill="$x1" />
+    <Label layoutX="246.0" layoutY="62.0" prefHeight="21.0" prefWidth="120.0" text="with timer(1 min)" textFill="$x1" />
+    <Text fill="$x1" layoutX="126.0" layoutY="126.0" strokeType="OUTSIDE" strokeWidth="0.0" text="See involved muscles" wrappingWidth="170.0" />
+    <Text layoutX="126.0" layoutY="79.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Execution Metric: " wrappingWidth="120.0">
       <fill>
         <Color blue="0.149" green="0.141" red="0.129" fx:id="x2" />
       </fill>
     </Text>
-    <Text fill="$x2" layoutX="168.0" layoutY="57.0" scaleX="0.91" scaleY="1.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Type:" wrappingWidth="50.0" />
-    <Text fill="$x2" layoutX="206.0" layoutY="59.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Full body" wrappingWidth="100.0" />
-    <Label layoutX="25.0" layoutY="10.0" prefWidth="117.0" text="JACK BURPEES" />
+    <Text fill="$x2" layoutX="122.0" layoutY="57.0" scaleX="0.91" scaleY="1.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Type:" wrappingWidth="50.0" />
+    <Text fill="$x2" layoutX="160.0" layoutY="58.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Full body" wrappingWidth="100.0" />
+    <Label layoutX="14.0" layoutY="10.0" prefWidth="117.0" text="JACK BURPEES" />
   </children>
 </AnchorPane>
