@@ -123,10 +123,8 @@ public class RegistrationImpl extends BaseEntity implements Registration {
         Calendar data = Calendar.getInstance(TimeZone.getTimeZone("Europe/Rome"), Locale.ITALY);
         Calendar d = Calendar.getInstance(TimeZone.getTimeZone("Europe/Rome"), Locale.ITALY);
         data.setTime(Date.from(this.getSigningDate().atStartOfDay(ZoneId.systemDefault()).toInstant()));
-        System.out.println(data);
         d.setTime(Date.from(date.atStartOfDay(ZoneId.systemDefault()).toInstant()));
         data.add(Calendar.MONTH, duration );
-        System.out.println(data);
         return data.after(d);
     }
 

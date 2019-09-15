@@ -47,7 +47,7 @@ public class CreateServiceController implements Controller {
     }
 
     @FXML
-    public void createService() throws DuplicateEntityException {
+    public void createService() {
         this.txfName.setStyle("");
         this.txfDescription.setStyle("");
         this.txfPrice.setStyle("");
@@ -62,7 +62,12 @@ public class CreateServiceController implements Controller {
             alert.showAndWait();
             if(alert.getResult()==ButtonType.YES) {
                 AdditionalService addService = new AdditionalServiceImpl(getName(), getDescription(), Double.valueOf(getPrice()));
-                this.addServiceRepo.add(addService);
+                try {
+                    this.addServiceRepo.add(addService);
+                } catch (DuplicateEntityException e) {
+                    Alert al = new Alert(AlertType.WARNING, "Questo servizio risulta già presente", ButtonType.OK);
+                    al.showAndWait();
+                }
                 clearAll();
             }
         }

@@ -149,7 +149,7 @@ public class CreateRegistrationController implements Controller {
     private void clearAll() {
         this.labelForID.clear();
         this.labelForUsername.clear();
-        this.labelForDiscount.clear();
+        this.labelForDiscount.setText("0");
         this.labelForDuration.clear();
         this.datePicker.setValue(null);
         this.labelForSearch.clear();

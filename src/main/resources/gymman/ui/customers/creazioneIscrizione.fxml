@@ -21,35 +21,35 @@
                   <Insets />
                </opaqueInsets>
                <children>
-                  <TextField fx:id="labelForID" editable="false" layoutX="40.0" layoutY="186.0" />
-                  <Label layoutX="41.0" layoutY="169.0" text="Codice cliente" />
-                  <Label layoutX="41.0" layoutY="244.0" text="Durata abbonamento" />
-                  <Label layoutX="367.0" layoutY="308.0" text="Servizi aggiuntivi" />
-                  <TextField fx:id="labelForDiscount" layoutX="39.0" layoutY="415.0" text="0" />
-                  <Label layoutX="39.0" layoutY="397.0" text="Sconto" />
+                  <TextField fx:id="labelForID" editable="false" layoutX="40.0" layoutY="186.0" AnchorPane.bottomAnchor="437.19999999999993" AnchorPane.leftAnchor="40.0" AnchorPane.rightAnchor="700.8" AnchorPane.topAnchor="186.0" />
+                  <Label layoutX="41.0" layoutY="169.0" text="Codice cliente" AnchorPane.bottomAnchor="462.19999999999993" AnchorPane.leftAnchor="41.0" AnchorPane.rightAnchor="750.0" AnchorPane.topAnchor="169.0" />
+                  <Label layoutX="41.0" layoutY="244.0" text="Durata abbonamento" AnchorPane.bottomAnchor="387.19999999999993" AnchorPane.leftAnchor="41.0" AnchorPane.rightAnchor="720.0" AnchorPane.topAnchor="244.0" />
+                  <Label layoutX="367.0" layoutY="308.0" text="Servizi aggiuntivi" AnchorPane.bottomAnchor="323.19999999999993" AnchorPane.leftAnchor="367.0" AnchorPane.rightAnchor="420.0" AnchorPane.topAnchor="308.0" />
+                  <TextField fx:id="labelForDiscount" layoutX="39.0" layoutY="415.0" text="0" AnchorPane.bottomAnchor="208.19999999999996" AnchorPane.leftAnchor="39.0" AnchorPane.rightAnchor="701.8" AnchorPane.topAnchor="415.0" />
+                  <Label layoutX="39.0" layoutY="397.0" text="Sconto" AnchorPane.bottomAnchor="234.19999999999996" AnchorPane.leftAnchor="39.0" AnchorPane.rightAnchor="800.0" AnchorPane.topAnchor="397.0" />
                   <Label layoutX="185.0" layoutY="375.0" />
-                  <Button fx:id="btnConferma" layoutX="37.0" layoutY="473.0" mnemonicParsing="false" onAction="#create" text="Conferma" />
-                  <TextField fx:id="labelForSearch" layoutX="40.0" layoutY="104.0" />
-                  <Label layoutX="42.0" layoutY="87.0" text="Ricerca abbonamento" />
+                  <Button fx:id="btnConferma" layoutX="37.0" layoutY="473.0" mnemonicParsing="false" onAction="#create" text="Conferma" AnchorPane.bottomAnchor="145.0" AnchorPane.leftAnchor="37.0" AnchorPane.rightAnchor="750.0" AnchorPane.topAnchor="473.0" />
+                  <TextField fx:id="labelForSearch" layoutX="40.0" layoutY="104.0" AnchorPane.bottomAnchor="519.1999999999999" AnchorPane.leftAnchor="40.0" AnchorPane.rightAnchor="700.8" AnchorPane.topAnchor="104.0" />
+                  <Label layoutX="42.0" layoutY="87.0" text="Ricerca abbonamento" AnchorPane.bottomAnchor="544.1999999999999" AnchorPane.leftAnchor="42.0" AnchorPane.rightAnchor="700.0" AnchorPane.topAnchor="87.0" />
                   <TextFlow layoutX="382.0" layoutY="60.0" />
                   <Line endX="100.0" layoutX="451.0" layoutY="96.0" startX="-100.0" />
-                  <Label layoutX="364.0" layoutY="110.0" text="Birthday" />
-                  <Label layoutX="364.0" layoutY="137.0" text="Badge Code" />
+                  <Label layoutX="364.0" layoutY="110.0" text="Birthday" AnchorPane.bottomAnchor="521.1999999999999" AnchorPane.leftAnchor="364.0" AnchorPane.rightAnchor="481.6" AnchorPane.topAnchor="110.0" />
+                  <Label layoutX="364.0" layoutY="137.0" text="Badge Code" AnchorPane.bottomAnchor="521.1999999999999" AnchorPane.leftAnchor="364.0" AnchorPane.rightAnchor="481.6" AnchorPane.topAnchor="160.0" />
                   <Label layoutX="365.0" layoutY="165.0" text="Membership" />
                   <Label layoutX="365.0" layoutY="193.0" text="Date" />
-                  <Button fx:id="btnSearch" layoutX="189.0" layoutY="104.0" mnemonicParsing="false" onAction="#search" text="Search" />
-                  <TextField fx:id="labelForUsername" editable="false" layoutX="377.0" layoutY="60.0" onAction="#search" />
+                  <Button fx:id="btnSearch" layoutX="189.0" layoutY="104.0" mnemonicParsing="false" onAction="#search" prefHeight="26.0" prefWidth="71.0" text="Search" AnchorPane.bottomAnchor="519.0" AnchorPane.leftAnchor="189.0" AnchorPane.rightAnchor="630.0" AnchorPane.topAnchor="104.0" />
+                  <TextField fx:id="labelForUsername" editable="false" layoutX="377.0" layoutY="60.0" onAction="#search" AnchorPane.bottomAnchor="563.1999999999999" AnchorPane.leftAnchor="377.0" AnchorPane.rightAnchor="363.8" AnchorPane.topAnchor="60.0" />
                   <TextField editable="false" layoutX="456.0" layoutY="104.0" prefHeight="1.0" prefWidth="68.0" />
                   <TextField editable="false" layoutX="456.0" layoutY="133.0" prefHeight="1.0" prefWidth="68.0" />
                   <TextField editable="false" layoutX="456.0" layoutY="162.0" prefHeight="1.0" prefWidth="68.0" />
                   <TextField editable="false" layoutX="456.0" layoutY="191.0" prefHeight="1.0" prefWidth="68.0" />
-                  <DatePicker fx:id="datePicker" layoutX="37.0" layoutY="344.0" prefHeight="26.0" prefWidth="174.0" />
-                  <TextField fx:id="labelForDuration" layoutX="40.0" layoutY="262.0" />
-                  <Label layoutX="38.0" layoutY="326.0" text="Selezionare giorno di inizio" />
-                  <ComboBox fx:id="comboBoxSubscription" layoutX="367.0" layoutY="264.0" prefWidth="150.0" />
-                  <Label layoutX="367.0" layoutY="243.0" text="Selezionare abbonamento" />
-                  <Label layoutX="190.0" layoutY="419.0" text="\%" />
-                  <SelectableList fx:id="lstAdditionalService" layoutX="367.0" layoutY="328.0" prefHeight="138.0" prefWidth="389.0" />
+                  <DatePicker fx:id="datePicker" layoutX="37.0" layoutY="344.0" prefHeight="26.0" prefWidth="174.0" AnchorPane.bottomAnchor="278.4" AnchorPane.leftAnchor="37.0" AnchorPane.rightAnchor="650.0" AnchorPane.topAnchor="344.0" />
+                  <TextField fx:id="labelForDuration" layoutX="40.0" layoutY="262.0" AnchorPane.bottomAnchor="361.19999999999993" AnchorPane.leftAnchor="40.0" AnchorPane.rightAnchor="700.8" AnchorPane.topAnchor="262.0" />
+                  <Label layoutX="38.0" layoutY="326.0" text="Selezionare giorno di inizio" AnchorPane.bottomAnchor="305.19999999999993" AnchorPane.leftAnchor="38.0" AnchorPane.rightAnchor="650.0" AnchorPane.topAnchor="326.0" />
+                  <ComboBox fx:id="comboBoxSubscription" layoutX="367.0" layoutY="264.0" prefWidth="150.0" AnchorPane.bottomAnchor="359.19999999999993" AnchorPane.leftAnchor="367.0" AnchorPane.rightAnchor="360.0" AnchorPane.topAnchor="264.0" />
+                  <Label layoutX="367.0" layoutY="243.0" text="Selezionare abbonamento" AnchorPane.bottomAnchor="388.19999999999993" AnchorPane.leftAnchor="367.0" AnchorPane.rightAnchor="360.0" AnchorPane.topAnchor="243.0" />
+                  <Label layoutX="190.0" layoutY="419.0" text="\%" AnchorPane.bottomAnchor="212.19999999999996" AnchorPane.leftAnchor="190.0" AnchorPane.rightAnchor="650.0" AnchorPane.topAnchor="419.0" />
+                  <SelectableList fx:id="lstAdditionalService" layoutX="367.0" layoutY="328.0" prefHeight="138.0" prefWidth="389.0" AnchorPane.bottomAnchor="182.39999999999995" AnchorPane.leftAnchor="367.0" AnchorPane.rightAnchor="85.0" AnchorPane.topAnchor="328.0" />
                </children>
             </AnchorPane>
         </items>
