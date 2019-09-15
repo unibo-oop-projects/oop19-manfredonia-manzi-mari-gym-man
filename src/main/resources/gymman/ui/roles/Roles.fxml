@@ -5,7 +5,6 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
@@ -16,8 +15,8 @@
    <top>
       <GridPane hgap="16.0" BorderPane.alignment="CENTER">
         <columnConstraints>
-          <ColumnConstraints hgrow="SOMETIMES" maxWidth="792.0" minWidth="10.0" percentWidth="80.0" prefWidth="754.0" />
-          <ColumnConstraints hgrow="SOMETIMES" maxWidth="536.0" minWidth="10.0" prefWidth="330.0" />
+          <ColumnConstraints hgrow="NEVER" percentWidth="80.0" />
+          <ColumnConstraints hgrow="NEVER" percentWidth="20.0" />
         </columnConstraints>
         <rowConstraints>
           <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
@@ -36,16 +35,15 @@
       </GridPane>
    </top>
    <center>
-      <AnchorPane BorderPane.alignment="CENTER">
-         <children>
-            <TableView fx:id="lstRoles" layoutX="300.0" layoutY="143.0" prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="16.0" AnchorPane.leftAnchor="24.0" AnchorPane.rightAnchor="24.0" AnchorPane.topAnchor="16.0">
-              <columns>
-                <TableColumn fx:id="colName" prefWidth="136.0" text="Name" />
-                <TableColumn fx:id="colDescription" prefWidth="426.0" text="Description" />
-                  <TableColumn fx:id="colButtons" editable="false" prefWidth="93.0" sortable="false" />
-              </columns>
-            </TableView>
-         </children>
-      </AnchorPane>
+      <TableView fx:id="lstRoles" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+        <columns>
+          <TableColumn fx:id="colName" prefWidth="200.0" text="Name" />
+          <TableColumn fx:id="colDescription" prefWidth="350.0" text="Description" />
+            <TableColumn fx:id="colButtons" editable="false" minWidth="50.0" prefWidth="200.0" sortable="false" />
+        </columns>
+         <BorderPane.margin>
+            <Insets bottom="16.0" left="24.0" right="24.0" />
+         </BorderPane.margin>
+      </TableView>
    </center>
 </BorderPane>
