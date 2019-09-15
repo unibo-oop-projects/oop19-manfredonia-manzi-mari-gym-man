@@ -32,17 +32,12 @@ public class AppController implements Controller {
 	}
 
     @Override
-    public void onInit() {
-
-    }
-
-    @Override
     public void onDisplay() {
 
     }
 
     private void display(final Page page) {
-        logger.info("Displaying page {}", page.getId());
+        logger.debug("Displaying page {}", page.getId());
 
         this.content.getChildren().clear();
         this.pageTitle.setText(page.getTitle());

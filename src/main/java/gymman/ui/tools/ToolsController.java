@@ -63,12 +63,6 @@ public class ToolsController implements Controller{
         this.lstTypes.setItems(this.type);
     }
 
-
-    @Override
-    public void onInit() {
-
-    }
-
     @Override
     public void onDisplay() {
         // TODO Auto-generated method stub

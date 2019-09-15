@@ -1,10 +1,14 @@
 package gymman.ui.roles;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import gymman.auth.AuthService;
 import gymman.auth.Permission;
 import gymman.auth.PermissionImpl;
 import gymman.auth.Role;
 import gymman.auth.RoleRepository;
+import gymman.ui.ButtonsCellFactory;
 import gymman.ui.Controller;
 import gymman.ui.navigation.NavigationService;
 import javafx.beans.property.ReadOnlyStringWrapper;
@@ -17,11 +21,14 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
 public class RolesController implements Controller {
+    private static final Logger logger = LogManager.getLogger("gymman");
+
     @FXML private TextField txtSearch;
     @FXML private Button btnNewRole;
     @FXML private TableView<Role> lstRoles;
     @FXML private TableColumn<Role, String> colName;
     @FXML private TableColumn<Role, String> colDescription;
+    @FXML private TableColumn<Role, Void> colButtons;
 
     private final RoleRepository roleRepo;
     private final NavigationService nav;
@@ -42,21 +49,30 @@ public class RolesController implements Controller {
         auth.registerPermission(PERM_VIEW_ROLES);
         auth.registerPermission(PERM_ADD_ROLE);
     }
-    
+
     @FXML
     public void initialize() {
         this.colName.setCellValueFactory(
             cellData -> new ReadOnlyStringWrapper(cellData.getValue().getName())
         );
+
         this.colDescription.setCellValueFactory(
             cellData -> new ReadOnlyStringWrapper(cellData.getValue().getDescription())
         );
-        this.lstRoles.setItems(this.listData);
-    }
 
-    @Override
-    public void onInit() {
-        
+        final ButtonsCellFactory<Role> buttonsFactory = new ButtonsCellFactory<>(4, 4);
+
+        buttonsFactory.addButton("Edit", role -> {
+            logger.debug("Edit role '{}'", role.toString());
+        });
+
+        buttonsFactory.addButton("Delete", role -> {
+            logger.debug("Delete role '{}'", role.toString());
+        });
+
+        this.colButtons.setCellFactory(buttonsFactory.getFactory());
+
+        this.lstRoles.setItems(this.listData);
     }
 
     @Override

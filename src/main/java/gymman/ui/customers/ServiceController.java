@@ -78,11 +78,6 @@ public class ServiceController implements Controller {
         this.navService.navigate("AdditionalService_creation");
     }
 
-    @Override
-    public void onInit() {
-        // TODO Auto-generated method stub
-
-    }
 
     @Override
     public void onDisplay() {

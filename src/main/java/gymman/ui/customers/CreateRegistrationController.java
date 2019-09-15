@@ -196,12 +196,6 @@ public class CreateRegistrationController implements Controller {
     }
 
     @Override
-    public void onInit() {
-
-    }
-
-    @Override
     public void onDisplay() {
-
     }
 }

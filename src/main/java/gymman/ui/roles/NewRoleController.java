@@ -40,36 +40,32 @@ public class NewRoleController implements Controller {
     }
 
     @Override
-    public void onInit() {
-
-    }
-
-    @Override
     public void onDisplay() {
-
+        this.lstPermissions.setItems(this.authService.getRegisteredPermissions());
     }
-    
+
     @FXML
     public void initialize() {
-        this.lstPermissions.setItems(this.authService.getRegisteredPermissions());
     }
 
     @FXML
     public void onSaveClicked() {
         if (this.txtName.getText().trim().isEmpty()) {
             this.alertMissingName.showAndWait();
+            return;
         }
 
         try {
-            this.createRole(this.txtName.getText().trim(),
-                            this.txtDescription.getText().trim(),
-                            this.lstPermissions.getSelectedItems());
+            this.createRole(
+                this.txtName.getText().trim(),
+                this.txtDescription.getText().trim(),
+                this.lstPermissions.getSelectedItems()
+            );
+            this.clearForm();
+            this.nav.backOr("roles_list");
         } catch (DuplicateEntityException e) {
             this.alertDuplicateRole.showAndWait();
         }
-
-        this.clearForm();
-        this.nav.backOr("roles_list");
     }
 
     public void createRole(String name, String description, List<Permission> permissions) throws DuplicateEntityException {
@@ -77,7 +73,7 @@ public class NewRoleController implements Controller {
             .description(description)
             .permissions(new HashSet<>(permissions))
             .build();
-        
+
         this.roleRepo.add(role);
     }
 
