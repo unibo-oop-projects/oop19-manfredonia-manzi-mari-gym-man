@@ -37,9 +37,9 @@ public class SelectableList<T> extends AnchorPane {
     }
 
     public void setSelected(final List<T> items) {
-        this.selected.clear();
-        this.selected.addAll(items);
-        this.update();
+        for (T item : items) {
+            this.selectItem(item);
+        }
     }
 
     public List<T> getSelectedItems() {
@@ -62,15 +62,15 @@ public class SelectableList<T> extends AnchorPane {
         );
     }
 
-    private void selectItem(final ListItem<T> item) {
-        this.items.remove(item.getItem());
-        this.selected.add(item.getItem());
+    private void selectItem(final T item) {
+        this.items.remove(item);
+        this.selected.add(item);
         this.update();
     }
 
-    private void removeItem(final ListItem<T> item) {
-        this.selected.remove(item.getItem());
-        this.items.add(item.getItem());
+    private void removeItem(final T item) {
+        this.selected.remove(item);
+        this.items.add(item);
         this.update();
     }
 
@@ -78,8 +78,8 @@ public class SelectableList<T> extends AnchorPane {
         return items.stream()
             .map(e -> new ListItem<>(e, state))
             .map(i -> {
-                i.onSelect(this::selectItem);
-                i.onRemove(this::removeItem);
+                i.onSelect((item) -> this.selectItem(item.getItem()));
+                i.onRemove((item) -> this.removeItem(item.getItem()));
                 return i;
             })
             .collect(Collectors.toList());
