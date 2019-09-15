@@ -1,15 +1,20 @@
 package gymman;
 
+import java.time.LocalDate;
+
 import gymman.auth.AuthService;
 import gymman.auth.AuthServiceImpl;
 import gymman.auth.RoleRepository;
 import gymman.auth.RoleRepositoryImpl;
 import gymman.auth.UserRepository;
 import gymman.auth.UserRepositoryImpl;
+import gymman.customers.CustomerImpl;
 import gymman.customers.CustomerRepository;
 import gymman.customers.CustomerRepositoryImpl;
+import gymman.customers.RegistrationImpl;
 import gymman.customers.RegistrationRepository;
 import gymman.customers.RegistrationRepositoryImpl;
+import gymman.customers.SubscriptionTypeImpl;
 import gymman.customers.SubscriptionTypeRepository;
 import gymman.customers.SubscriptionTypeRepositoryImpl;
 import gymman.ui.Controller;
@@ -58,6 +63,22 @@ public class Main extends Application {
 		    final CustomerRepository customerRepo = new CustomerRepositoryImpl();
 		    final RegistrationRepository registrationRepo = new RegistrationRepositoryImpl();
 		    final SubscriptionTypeRepository subscriptionTypeRepo = new SubscriptionTypeRepositoryImpl();
+		    final ToolsRepositoryImpl toolsrepository =  new ToolsRepositoryImpl();
+
+
+
+
+	        customerRepo.add(new CustomerImpl("dado","daniele", "manfredonia", "fakd5k3lf", LocalDate.of(1998, 07, 10), "dado@gmail.com", "333333333333"));
+	        customerRepo.add(new CustomerImpl("anto","antonio", "manfredonia", "fksoppoerwp", LocalDate.of(1997, 02, 25), "anto@gmail.com", "3452195521"));
+	        customerRepo.add(new CustomerImpl("manz","matteo", "manzi", "mnbhdjka34sk",LocalDate.of(1996, 04, 18), "manz@gmail.com", "3469029484"));
+	        customerRepo.add(new CustomerImpl("matti","mattia", "mari", "mngkdj3j5", LocalDate.of(1996, 05, 20), "mat@gmail.com", "345667809"));
+	        subscriptionTypeRepo.add(new SubscriptionTypeImpl("crossfit", "fai un percorso",10.0));
+	        subscriptionTypeRepo.add(new SubscriptionTypeImpl("zumba", "salta",08.0));
+	        subscriptionTypeRepo.add(new SubscriptionTypeImpl("pesi", "tira su",15.0));
+	        registrationRepo.add(new RegistrationImpl("dado", "adv", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 6, 10));
+	        registrationRepo.add(new RegistrationImpl("anto", "fjafjs", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 3, 30));
+	        registrationRepo.add(new RegistrationImpl("matteo", "sgs", subscriptionTypeRepo.getByName("zumba").get(), LocalDate.now(), 2, 0));
+	        registrationRepo.add(new RegistrationImpl("mattia", "gsfw", subscriptionTypeRepo.getByName("zumba").get(), LocalDate.now(), 12, 20));
 
 		    // Services
 		    final NavigationService navService = new NavigationServiceImpl();
@@ -75,6 +96,18 @@ public class Main extends Application {
 			newRole.setController(newRoleCtrl);
 			navService.registerPage(newRole);
 
+		    //Customer
+		    final Page customer = new CustomerPage();
+            final Controller customerCtrl = new CustomerController(customerRepo, subscriptionTypeRepo, registrationRepo,navService);
+            customer.setController(customerCtrl);
+            navService.registerPage(customer);
+
+            // New Customer
+            final Page addCustomer = new AddCustomerPage();
+            final Controller createCustomerCtrl = new CreateCustomerController(customerRepo, subscriptionTypeRepo, registrationRepo);
+            addCustomer.setController(createCustomerCtrl);
+            navService.registerPage(addCustomer);
+
 		    // Registration
 		    final Page registration = new RegistrationPage();
 		    final Controller registrationCtrl = new CreateRegistrationController(customerRepo, subscriptionTypeRepo, registrationRepo);
@@ -83,7 +116,7 @@ public class Main extends Application {
 
 		    // Subscription
 		    final Page subscription = new SubscriptionPage();
-		    final Controller subscriptionCtrl = new SubscriptionController(customerRepo, subscriptionTypeRepo, registrationRepo);
+		    final Controller subscriptionCtrl = new SubscriptionController(customerRepo, subscriptionTypeRepo, registrationRepo,navService);
 		    subscription.setController(subscriptionCtrl);
 		    navService.registerPage(subscription);
 
@@ -107,7 +140,7 @@ public class Main extends Application {
 
 			// Tools
 			final Page tools = new ToolsPage();
-			final Controller toolsCtrl = new ToolsController(navService, authService);
+			final Controller toolsCtrl = new ToolsController(toolsrepository, navService, authService);
 			tools.setController(toolsCtrl);
 			navService.registerPage(tools);
 

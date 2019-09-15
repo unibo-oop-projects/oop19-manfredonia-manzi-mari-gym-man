@@ -5,19 +5,34 @@ import gymman.customers.RegistrationRepository;
 import gymman.customers.SubscriptionType;
 import gymman.customers.SubscriptionTypeRepository;
 import gymman.ui.Controller;
+import gymman.ui.navigation.NavigationService;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 public class SubscriptionController implements Controller {
 
+    @FXML
+    private TableView<SubscriptionType> subscriptionTable;
+
+    @FXML
+    private TextField txtSearch;
+
+    @FXML
+    private Button btnCreate;
+
+    @FXML
+    private Button btnDelete;
+
     private CustomerRepository customerRepo;
     private SubscriptionTypeRepository subscriptionRepo;
     private RegistrationRepository registrationRepo;
+    private NavigationService navService;
 
     private ObservableList<SubscriptionType> values = FXCollections.observableArrayList();
 
@@ -26,18 +41,15 @@ public class SubscriptionController implements Controller {
     public SubscriptionController(
             CustomerRepository customerRepo,
             SubscriptionTypeRepository subscriptionRepo,
-            RegistrationRepository registrationRepo
+            RegistrationRepository registrationRepo,
+            NavigationService navService
         ) {
             this.customerRepo = customerRepo;
             this.subscriptionRepo = subscriptionRepo;
             this.registrationRepo = registrationRepo;
+            this.navService = navService;
         }
 
-    @FXML
-    private TableView<SubscriptionType> subscriptionTable;
-
-    @FXML
-    private Button btnDelete;
 
     @FXML
     private void initialize() {
@@ -51,27 +63,35 @@ public class SubscriptionController implements Controller {
     	priceCol.setCellValueFactory(new PropertyValueFactory<>("unitPrice"));
 
     	subscriptionTable.getColumns().addAll(usernameCol,descriptionCol,priceCol);
-        values.addAll(subscriptionRepo.getItems());
         subscriptionTable.setItems(values);
     }
 
     @FXML
+    public void onSearchTextChanged() {
+        final String text = this.txtSearch.getText();
+        if (text.trim().isEmpty()) {
+            this.values.setAll(this.subscriptionRepo.getAll());
+            return;
+        }
+        this.values.setAll(this.subscriptionRepo.searchByName(text));
+    }
+
+    @FXML
     private void handleDeleteSubscription() {
-        int selectedIndex = subscriptionTable.getSelectionModel().getSelectedIndex();
+        //int selectedIndex = subscriptionTable.getSelectionModel().getSelectedIndex();
         SubscriptionType s = subscriptionTable.getSelectionModel().getSelectedItem();
         subscriptionRepo.remove(s);
         subscriptionTable.getItems().remove(s);
     }
 
-    @Override
-    public void onInit() {
-        // TODO Auto-generated method stub
-
+    @FXML
+    private void handleNewSubscription() {
+        this.navService.navigate("subscription_creation");
     }
 
     @Override
     public void onDisplay() {
-        // TODO Auto-generated method stub
-
+        this.values.setAll(this.subscriptionRepo.getItems());
     }
+
 }

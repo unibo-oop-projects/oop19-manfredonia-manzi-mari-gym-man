@@ -1,12 +1,10 @@
 package gymman.common;
 
-import java.util.UUID;
-
 public abstract class BaseEntity implements Entity {
 	protected String id;
 
 	public BaseEntity() {
-		this.id = UUID.randomUUID().toString();
+		this.id = IdGenerator.generate();
 	}
 
 	public BaseEntity(final Entity entity) {

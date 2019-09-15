@@ -5,7 +5,6 @@ import java.io.IOException;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
 
@@ -16,20 +15,16 @@ public class ListItem<T> extends AnchorPane {
         SELECTED
     }
 
-    public interface SelectHandler<T> {
-        void handle(ListItem<T> item);
-    }
-
-    @FXML Label label;
-    @FXML Pane btnSelect;
-    @FXML Pane btnRemove;
+    @FXML private Label label;
+    @FXML private Pane btnSelect;
+    @FXML private Pane btnRemove;
 
     private State state;
     private T item;
-    private SelectHandler<T> onSelectHandler;
-    private SelectHandler<T> onRemoveHandler;
+    private SelectionChangeHandler<T> onSelectHandler;
+    private SelectionChangeHandler<T> onRemoveHandler;
 
-    public ListItem(T item, State state) {
+    public ListItem(final T item, final State state) {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("ListItem.fxml"));
         loader.setRoot(this);
         loader.setController(this);
@@ -74,14 +69,14 @@ public class ListItem<T> extends AnchorPane {
         this.getStyleClass().remove("item--selected");
     }
 
-    public void onSelect(SelectHandler<T> handler) {
+    public void onSelect(final SelectionChangeHandler<T> handler) {
         this.onSelectHandler = handler;
-        
+
     }
 
-    public void onRemove(SelectHandler<T> handler) {
+    public void onRemove(final SelectionChangeHandler<T> handler) {
         this.onRemoveHandler = handler;
-        
+
     }
 
     @FXML

@@ -1,5 +1,7 @@
 package gymman.customers;
 
+import java.time.LocalDate;
+
 import gymman.common.Entity;
 
 // TODO: Auto-generated Javadoc
@@ -13,6 +15,20 @@ public interface Customer extends Entity {
      *
      * @return the username
      */
-    String getUsername();
+    String getUserName();
+
+    String getFirstName();
+
+    String getLastName();
+
+    String getFiscalCode();
+
+    LocalDate getBirthday();
+
+    String getEmail();
+
+    String getTelephoneNumber();
+
+
 
 }

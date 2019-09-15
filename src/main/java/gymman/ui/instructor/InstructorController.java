@@ -86,12 +86,6 @@ public class InstructorController implements Controller {
     }
 
 
-
-    @Override
-    public void onInit() {
-        this.genderLabel.setText("This");
-    }
-
     @Override
     public void onDisplay() {
     }

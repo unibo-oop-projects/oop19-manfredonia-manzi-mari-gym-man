@@ -1,6 +1,7 @@
 package gymman.ui.selectable_list;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -14,6 +15,9 @@ public class SelectableList<T> extends AnchorPane {
     @FXML private VBox lstSelected;
     @FXML private VBox lstAvailable;
 
+    private List<T> items = new ArrayList<T>();
+    private List<T> selected = new ArrayList<T>();
+
     public SelectableList() {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("SelectableList.fxml"));
         loader.setRoot(this);
@@ -26,38 +30,57 @@ public class SelectableList<T> extends AnchorPane {
         }
     }
 
-    public void setItems(List<T> items) {
-        this.lstAvailable.getChildren().addAll(this.buildItems(items, ListItem.State.DESELECTED));
+    public void setItems(final List<T> items) {
+        this.items.clear();
+        this.items.addAll(items);
+        this.update();
     }
 
-    public void setSelected(List<T> items) {
-        this.lstAvailable.getChildren().addAll(this.buildItems(items, ListItem.State.SELECTED));
+    public void setSelected(final List<T> items) {
+        this.selected.clear();
+        this.selected.addAll(items);
+        this.update();
     }
 
     public List<T> getSelectedItems() {
-        return this.lstSelected.getChildren().stream()
-            .map(e -> ((ListItem<T>)e).getItem()) // the cast is pretty safe, as we only fill the list with ListItem-s
-            .collect(Collectors.toList());
+        return new ArrayList<>(this.selected);
     }
 
     public void clear() {
-        this.lstAvailable.getChildren().clear();
-        this.lstSelected.getChildren().clear();
+        this.items.clear();
+        this.selected.clear();
+        this.update();
     }
 
-    private List<ListItem<T>> buildItems(List<T> items, ListItem.State state) {
+    private void update() {
+        this.lstAvailable.getChildren().setAll(
+            this.buildItems(this.items, ListItem.State.DESELECTED)
+        );
+
+        this.lstSelected.getChildren().setAll(
+            this.buildItems(this.selected, ListItem.State.SELECTED)
+        );
+    }
+
+    private void selectItem(final ListItem<T> item) {
+        this.items.remove(item.getItem());
+        this.selected.add(item.getItem());
+        this.update();
+    }
+
+    private void removeItem(final ListItem<T> item) {
+        this.selected.remove(item.getItem());
+        this.items.add(item.getItem());
+        this.update();
+    }
+
+    private List<ListItem<T>> buildItems(final List<T> items, final ListItem.State state) {
         return items.stream()
-            .map(e -> {
-                ListItem<T> item = new ListItem<>(e, state);
-                item.onSelect(i -> {
-                    this.lstAvailable.getChildren().remove(i);
-                    this.lstSelected.getChildren().add(i);
-                });
-                item.onRemove(i -> {
-                    this.lstSelected.getChildren().remove(i);
-                    this.lstAvailable.getChildren().add(i);
-                });
-                return item;
+            .map(e -> new ListItem<>(e, state))
+            .map(i -> {
+                i.onSelect(this::selectItem);
+                i.onRemove(this::removeItem);
+                return i;
             })
             .collect(Collectors.toList());
     }

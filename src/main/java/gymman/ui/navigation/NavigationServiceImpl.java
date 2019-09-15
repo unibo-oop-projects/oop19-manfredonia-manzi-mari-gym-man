@@ -15,6 +15,11 @@ public class NavigationServiceImpl implements NavigationService {
     private Stack<Page> stack = new Stack<>();
     private Set<Page> pages = new HashSet<>();
     private List<PageChangeHandler> pageChangeHandlers = new ArrayList<>();
+    private NavigationParams navParams = new NavigationParams();
+
+    public NavigationServiceImpl() {
+
+    }
 
     @Override
     public void navigate(String pageId) {
@@ -92,5 +97,10 @@ public class NavigationServiceImpl implements NavigationService {
     @Override
     public int getHistorySize() {
         return this.stack.size();
+    }
+
+    @Override
+    public NavigationParams getNavParams() {
+        return this.navParams;
     }
 }

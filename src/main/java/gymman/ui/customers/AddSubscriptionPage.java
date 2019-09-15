@@ -10,7 +10,7 @@ public class AddSubscriptionPage extends AbstractPage {
 
     @Override
     public String getId() {
-        return "registration_creation";
+        return "subscription_creation";
     }
 
     @Override

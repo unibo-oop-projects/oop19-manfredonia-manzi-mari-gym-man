@@ -3,7 +3,7 @@ package gymman.ui.tools;
 import gymman.ui.AbstractPage;
 
 public class ToolsPage extends AbstractPage  {
-    
+
     public ToolsPage() {
         super(ToolsPage.class.getResource("attrezzi.fxml"));
     }
@@ -15,7 +15,7 @@ public class ToolsPage extends AbstractPage  {
 
     @Override
     public String getTitle() {
-        return "Creazione Attrezzi";
+        return "Create Tools";
     }
 
     @Override

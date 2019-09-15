@@ -10,16 +10,17 @@ public class SubscriptionPage extends AbstractPage {
 
     @Override
     public String getId() {
-        return "registration_list";
+        return "subscription_list";
     }
 
     @Override
     public String getTitle() {
-        return "Subscription list";
+        return "subscription list";
     }
 
     @Override
     public boolean hasMenuEntry() {
         return true;
     }
+
 }

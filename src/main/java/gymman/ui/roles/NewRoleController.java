@@ -1,7 +1,9 @@
 package gymman.ui.roles;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
 
 import gymman.auth.AuthService;
 import gymman.auth.Permission;
@@ -9,7 +11,7 @@ import gymman.auth.Role;
 import gymman.auth.RoleRepository;
 import gymman.common.DuplicateEntityException;
 import gymman.ui.Controller;
-import gymman.ui.navigation.Navigator;
+import gymman.ui.navigation.NavigationService;
 import gymman.ui.selectable_list.SelectableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -20,8 +22,10 @@ import javafx.scene.control.Alert.AlertType;
 public class NewRoleController implements Controller {
     private final AuthService authService;
     private final RoleRepository roleRepo;
-    private final Navigator nav;
+    private final NavigationService nav;
+    private Optional<Role> role = Optional.empty();
 
+    @FXML private TextField txtId;
     @FXML private TextField txtName;
     @FXML private TextArea txtDescription;
     @FXML private SelectableList<Permission> lstPermissions;
@@ -32,7 +36,7 @@ public class NewRoleController implements Controller {
     public NewRoleController(
         AuthService auth,
         RoleRepository roleRepo,
-        Navigator nav
+        NavigationService nav
     ) {
         this.authService = auth;
         this.roleRepo = roleRepo;
@@ -40,48 +44,51 @@ public class NewRoleController implements Controller {
     }
 
     @Override
-    public void onInit() {
-
-    }
-
-    @Override
     public void onDisplay() {
+        this.clearForm();
+        this.lstPermissions.setItems(this.authService.getRegisteredPermissions());
 
+        final Object roleObj = this.nav.getNavParams().get("role");
+        if (roleObj != null && Role.class.isInstance(roleObj)) {
+            final Role role = Role.class.cast(roleObj);
+            this.role = Optional.of(role);
+            this.txtId.setText(role.getId());
+            this.txtName.setText(role.getName());
+            this.txtDescription.setText(role.getDescription());
+            this.lstPermissions.setSelected(new ArrayList<>(role.getPermissions()));
+        }
     }
-    
+
     @FXML
     public void initialize() {
-        this.lstPermissions.setItems(this.authService.getRegisteredPermissions());
     }
 
     @FXML
     public void onSaveClicked() {
         if (this.txtName.getText().trim().isEmpty()) {
             this.alertMissingName.showAndWait();
+            return;
+        }
+
+        Role.Builder roleBuilder = new Role.Builder(this.txtName.getText().trim())
+        .description(this.txtDescription.getText().trim())
+        .permissions(new HashSet<>(this.lstPermissions.getSelectedItems()));
+
+        if (this.role.isPresent()) {
+            roleBuilder.withId(this.role.get().getId());
         }
 
         try {
-            this.createRole(this.txtName.getText().trim(),
-                            this.txtDescription.getText().trim(),
-                            this.lstPermissions.getSelectedItems());
+            this.roleRepo.add(roleBuilder.build());
+            this.clearForm();
+            this.nav.backOr("roles_list");
         } catch (DuplicateEntityException e) {
             this.alertDuplicateRole.showAndWait();
         }
-
-        this.clearForm();
-        this.nav.backOr("roles_list");
-    }
-
-    public void createRole(String name, String description, List<Permission> permissions) throws DuplicateEntityException {
-        Role role = new Role.Builder(name)
-            .description(description)
-            .permissions(new HashSet<>(permissions))
-            .build();
-        
-        this.roleRepo.add(role);
     }
 
     private void clearForm() {
+        this.txtId.clear();
         this.txtName.clear();
         this.txtDescription.clear();
         this.lstPermissions.clear();
