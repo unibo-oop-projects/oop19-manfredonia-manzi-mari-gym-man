@@ -2,6 +2,7 @@ package gymman.ui.customers;
 
 import gymman.customers.AdditionalService;
 import gymman.customers.AdditionalServiceRepository;
+import gymman.ui.ButtonsCellFactory;
 import gymman.ui.Controller;
 import gymman.ui.navigation.NavigationService;
 import javafx.collections.FXCollections;
@@ -51,7 +52,20 @@ public class ServiceController implements Controller {
         TableColumn<AdditionalService,Double> priceCol = new TableColumn<AdditionalService, Double>("price");
         priceCol.setCellValueFactory(new PropertyValueFactory<>("price"));
 
-        serviceTable.getColumns().addAll(nameCol,descriptionCol,priceCol);
+        TableColumn<AdditionalService, Void> buttonsCol = new TableColumn<AdditionalService, Void>();
+        final ButtonsCellFactory<AdditionalService> buttonsFactory = new ButtonsCellFactory<>(0, 0);
+
+        buttonsFactory.addButton("Edit", customer -> {
+            System.out.println("modifca");
+        });
+
+        buttonsFactory.addButton("Delete", customer -> {
+            handleDeleteService();
+        });
+
+        buttonsCol.setCellFactory(buttonsFactory.getFactory());
+
+        serviceTable.getColumns().addAll(nameCol,descriptionCol,priceCol,buttonsCol);
         serviceTable.setItems(values);
     }
 
@@ -65,7 +79,6 @@ public class ServiceController implements Controller {
         this.values.setAll(this.serviceRepo.searchByName(text));
     }
 
-    @FXML
     private void handleDeleteService() {
         //int selectedIndex = subscriptionTable.getSelectionModel().getSelectedIndex();
         AdditionalService s = serviceTable.getSelectionModel().getSelectedItem();

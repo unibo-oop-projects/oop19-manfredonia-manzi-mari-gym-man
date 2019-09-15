@@ -4,6 +4,7 @@ import gymman.customers.CustomerRepository;
 import gymman.customers.RegistrationRepository;
 import gymman.customers.SubscriptionType;
 import gymman.customers.SubscriptionTypeRepository;
+import gymman.ui.ButtonsCellFactory;
 import gymman.ui.Controller;
 import gymman.ui.navigation.NavigationService;
 import javafx.collections.FXCollections;
@@ -62,7 +63,20 @@ public class SubscriptionController implements Controller {
     	TableColumn<SubscriptionType,Double> priceCol = new TableColumn<SubscriptionType, Double>("unitPrice");
     	priceCol.setCellValueFactory(new PropertyValueFactory<>("unitPrice"));
 
-    	subscriptionTable.getColumns().addAll(usernameCol,descriptionCol,priceCol);
+    	TableColumn<SubscriptionType, Void> buttonsCol = new TableColumn<SubscriptionType, Void>();
+        final ButtonsCellFactory<SubscriptionType> buttonsFactory = new ButtonsCellFactory<>(0, 0);
+
+        buttonsFactory.addButton("Edit", customer -> {
+            System.out.println("modifca");
+        });
+
+        buttonsFactory.addButton("Delete", customer -> {
+            handleDeleteSubscription();
+        });
+
+        buttonsCol.setCellFactory(buttonsFactory.getFactory());
+
+    	subscriptionTable.getColumns().addAll(usernameCol,descriptionCol,priceCol,buttonsCol);
         subscriptionTable.setItems(values);
     }
 
@@ -76,7 +90,6 @@ public class SubscriptionController implements Controller {
         this.values.setAll(this.subscriptionRepo.searchByName(text));
     }
 
-    @FXML
     private void handleDeleteSubscription() {
         //int selectedIndex = subscriptionTable.getSelectionModel().getSelectedIndex();
         SubscriptionType s = subscriptionTable.getSelectionModel().getSelectedItem();

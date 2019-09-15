@@ -8,6 +8,7 @@ import gymman.customers.Customer;
 import gymman.customers.CustomerRepository;
 import gymman.customers.RegistrationRepository;
 import gymman.customers.SubscriptionTypeRepository;
+import gymman.ui.ButtonsCellFactory;
 import gymman.ui.Controller;
 import gymman.ui.navigation.NavigationService;
 import javafx.collections.FXCollections;
@@ -30,8 +31,6 @@ public class CustomerController implements Controller {
     @FXML
     private Button btnCreate;
 
-    @FXML
-    private Button btnDelete;
 
     private CustomerRepository customerRepo;
     private SubscriptionTypeRepository subscriptionRepo;
@@ -75,7 +74,20 @@ public class CustomerController implements Controller {
         TableColumn<Customer,String> telephoneNumberCol = new TableColumn<Customer, String>("telephoneNumber");
         telephoneNumberCol.setCellValueFactory(new PropertyValueFactory<>("telephoneNumber"));
 
-        customerTable.getColumns().addAll(userNameCol,firstNameCol,lastNameCol,fiscalCodeCol,birthdayCol,emailCol,telephoneNumberCol);
+        TableColumn<Customer, Void> buttonsCol = new TableColumn<Customer, Void>();
+        final ButtonsCellFactory<Customer> buttonsFactory = new ButtonsCellFactory<>(0, 0);
+
+        buttonsFactory.addButton("Edit", customer -> {
+            System.out.println("modifca");
+        });
+
+        buttonsFactory.addButton("Delete", customer -> {
+            handleDeleteCustomer();
+        });
+
+        buttonsCol.setCellFactory(buttonsFactory.getFactory());
+
+        customerTable.getColumns().addAll(userNameCol,firstNameCol,lastNameCol,fiscalCodeCol,birthdayCol,emailCol,telephoneNumberCol,buttonsCol);
         customerTable.setItems(values);
     }
 
@@ -97,7 +109,7 @@ public class CustomerController implements Controller {
         this.navService.navigate("customer_creation");
     }
 
-    @FXML
+
     private void handleDeleteCustomer() {
         //int selectedIndex = subscriptionTable.getSelectionModel().getSelectedIndex();
         Customer cs = customerTable.getSelectionModel().getSelectedItem();
