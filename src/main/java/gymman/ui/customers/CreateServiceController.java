@@ -1,10 +1,15 @@
 package gymman.ui.customers;
 
+import java.util.ArrayList;
+import java.util.Optional;
+
+import gymman.auth.Role;
 import gymman.common.DuplicateEntityException;
 import gymman.customers.AdditionalService;
 import gymman.customers.AdditionalServiceImpl;
 import gymman.customers.AdditionalServiceRepository;
 import gymman.ui.Controller;
+import gymman.ui.navigation.NavigationService;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -17,6 +22,8 @@ import javafx.scene.control.Alert.AlertType;
 public class CreateServiceController implements Controller {
 
     private AdditionalServiceRepository addServiceRepo;
+    private final NavigationService navService;
+    private Optional<AdditionalService> service = Optional.empty();
 
     @FXML
     private TextField txfName;
@@ -30,8 +37,9 @@ public class CreateServiceController implements Controller {
     @FXML
     private Button btnCreate;
 
-    public CreateServiceController(AdditionalServiceRepository addServiceRepo) {
+    public CreateServiceController(AdditionalServiceRepository addServiceRepo,private final NavigationService navService) {
         this.addServiceRepo=addServiceRepo;
+        this.navService = navService;
     }
 
     public String getName() {
@@ -116,7 +124,14 @@ public class CreateServiceController implements Controller {
 
     @Override
     public void onDisplay() {
-        // TODO Auto-generated method stub
+        final Object addServiceObj = this.navService.getNavParams().get("addService");
+        if (addServiceObj != null && AdditionalService.class.isInstance(addServiceObj)) {
+            final AdditionalService service = AdditionalService.class.cast(addServiceObj);
+            this.service = Optional.of(service);
+            this.txfName.setText(service.getName());
+            this.txfDescription.setText(service.getDescription());
+            this.txfPrice.setText(String.valueOf(service.getPrice()));
+        }
 
     }
 

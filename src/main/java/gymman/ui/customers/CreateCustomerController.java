@@ -185,7 +185,7 @@ public class CreateCustomerController implements Controller {
         }
     }
 
-    private void highlight(Control cont) {
+    public void highlight(Control cont) {
         cont.setStyle("-fx-border-color: red");
 
     }

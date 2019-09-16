@@ -14,6 +14,8 @@ import gymman.customers.RegistrationRepository;
 import gymman.customers.RegistrationRepositoryImpl;
 import gymman.customers.SubscriptionTypeRepository;
 import gymman.customers.SubscriptionTypeRepositoryImpl;
+import gymman.employees.EmployeeRepository;
+import gymman.employees.EmployeeRepositoryImpl;
 import gymman.tools.ToolsRepositoryImpl;
 import gymman.ui.Controller;
 import gymman.ui.Page;
@@ -32,6 +34,10 @@ import gymman.ui.customers.RegistrationPage;
 import gymman.ui.customers.ServiceController;
 import gymman.ui.customers.SubscriptionController;
 import gymman.ui.customers.SubscriptionPage;
+import gymman.ui.employees.EditEmployeeController;
+import gymman.ui.employees.EditEmployeePage;
+import gymman.ui.employees.EmployeesController;
+import gymman.ui.employees.EmployeesPage;
 import gymman.ui.instructor.InstructorController;
 import gymman.ui.instructor.InstructorPage;
 import gymman.ui.navigation.NavigationService;
@@ -63,12 +69,15 @@ public class Main extends Application {
 		try {
 		    // Repositories
 		    final UserRepository userRepo = new UserRepositoryImpl();
-		    final RoleRepository roleRepo = new RoleRepositoryImpl();
+			final RoleRepository roleRepo = new RoleRepositoryImpl();
+			final EmployeeRepository employeeRepo = new EmployeeRepositoryImpl();
 		    final CustomerRepository customerRepo = new CustomerRepositoryImpl();
 		    final RegistrationRepository registrationRepo = new RegistrationRepositoryImpl();
 		    final SubscriptionTypeRepository subscriptionTypeRepo = new SubscriptionTypeRepositoryImpl();
 		    final ToolsRepositoryImpl toolsrepository =  new ToolsRepositoryImpl();
+
 		    final AdditionalServiceRepository serviceRepo=new AdditionalServiceRepositoryImpl();
+
 
 		    // Services
 		    final NavigationService navService = new NavigationServiceImpl();
@@ -85,6 +94,18 @@ public class Main extends Application {
 			final Controller newRoleCtrl = new NewRoleController(authService, roleRepo, navService);
 			newRole.setController(newRoleCtrl);
 			navService.registerPage(newRole);
+
+			// Employees
+			final Page employees = new EmployeesPage();
+			final Controller employeesCtrl = new EmployeesController(employeeRepo, navService, authService);
+			employees.setController(employeesCtrl);
+			navService.registerPage(employees);
+
+			// Edit employee
+			final Page editEmployee = new EditEmployeePage();
+			final Controller editEmployeeCtrl = new EditEmployeeController(authService, employeeRepo, navService);
+			editEmployee.setController(editEmployeeCtrl);
+			navService.registerPage(editEmployee);
 
 		    //Customer
 		    final Page customer = new CustomerPage();

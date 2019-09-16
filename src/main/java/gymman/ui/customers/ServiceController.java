@@ -55,8 +55,9 @@ public class ServiceController implements Controller {
         TableColumn<AdditionalService, Void> buttonsCol = new TableColumn<AdditionalService, Void>();
         final ButtonsCellFactory<AdditionalService> buttonsFactory = new ButtonsCellFactory<>(0, 0);
 
-        buttonsFactory.addButton("Edit", customer -> {
-            System.out.println("modifca");
+        buttonsFactory.addButton("Edit", addService -> {
+            this.navService.getNavParams().set("AdditionalService_creation", addService);
+            this.navService.navigate("AdditionalService_creation");
         });
 
         buttonsFactory.addButton("Delete", customer -> {
