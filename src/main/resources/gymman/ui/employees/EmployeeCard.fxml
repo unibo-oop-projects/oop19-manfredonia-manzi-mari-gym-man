@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+
+<fx:root maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="270.0" prefWidth="292.0" spacing="16.0" type="VBox" xmlns="http://javafx.com/javafx/8.0.202-ea" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <Label fx:id="txtName" text="name name">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Label>
+      <Label fx:id="txtBirthdate" text="01/09/1990" />
+      <Label fx:id="txtFiscalCode" text="ABCDEF00A00B123C" />
+      <Label fx:id="txtPhone" text="123 456 7890" />
+      <Label fx:id="txtAddress" text="via roma 20, Roma" />
+      <HBox alignment="BOTTOM_CENTER" spacing="16.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Button fx:id="btnEdit" mnemonicParsing="false" onMouseClicked="#btnEditClicked" text="Edit" />
+            <Button fx:id="btnDelete" mnemonicParsing="false" onMouseClicked="#btnDeleteClicked" text="Delete" />
+         </children>
+      </HBox>
+   </children>
+   <padding>
+      <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+   </padding>
+</fx:root>

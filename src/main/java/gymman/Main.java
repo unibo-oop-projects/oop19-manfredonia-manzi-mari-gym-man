@@ -17,6 +17,8 @@ import gymman.customers.RegistrationRepositoryImpl;
 import gymman.customers.SubscriptionTypeImpl;
 import gymman.customers.SubscriptionTypeRepository;
 import gymman.customers.SubscriptionTypeRepositoryImpl;
+import gymman.employees.EmployeeRepository;
+import gymman.employees.EmployeeRepositoryImpl;
 import gymman.tools.ToolsRepositoryImpl;
 import gymman.ui.Controller;
 import gymman.ui.Page;
@@ -31,6 +33,10 @@ import gymman.ui.customers.CustomerPage;
 import gymman.ui.customers.RegistrationPage;
 import gymman.ui.customers.SubscriptionController;
 import gymman.ui.customers.SubscriptionPage;
+import gymman.ui.employees.EditEmployeeController;
+import gymman.ui.employees.EditEmployeePage;
+import gymman.ui.employees.EmployeesController;
+import gymman.ui.employees.EmployeesPage;
 import gymman.ui.instructor.InstructorController;
 import gymman.ui.instructor.InstructorPage;
 import gymman.ui.navigation.NavigationService;
@@ -62,15 +68,15 @@ public class Main extends Application {
 		try {
 		    // Repositories
 		    final UserRepository userRepo = new UserRepositoryImpl();
-		    final RoleRepository roleRepo = new RoleRepositoryImpl();
+			final RoleRepository roleRepo = new RoleRepositoryImpl();
+			final EmployeeRepository employeeRepo = new EmployeeRepositoryImpl();
 		    final CustomerRepository customerRepo = new CustomerRepositoryImpl();
 		    final RegistrationRepository registrationRepo = new RegistrationRepositoryImpl();
 		    final SubscriptionTypeRepository subscriptionTypeRepo = new SubscriptionTypeRepositoryImpl();
 		    final ToolsRepositoryImpl toolsrepository =  new ToolsRepositoryImpl();
 
-
-
-
+			// Test data
+			// TODO move to external file
 	        customerRepo.add(new CustomerImpl("dado","daniele", "manfredonia", "fakd5k3lf", LocalDate.of(1998, 07, 10), "dado@gmail.com", "333333333333"));
 	        customerRepo.add(new CustomerImpl("anto","antonio", "manfredonia", "fksoppoerwp", LocalDate.of(1997, 02, 25), "anto@gmail.com", "3452195521"));
 	        customerRepo.add(new CustomerImpl("manz","matteo", "manzi", "mnbhdjka34sk",LocalDate.of(1996, 04, 18), "manz@gmail.com", "3469029484"));
@@ -98,6 +104,18 @@ public class Main extends Application {
 			final Controller newRoleCtrl = new NewRoleController(authService, roleRepo, navService);
 			newRole.setController(newRoleCtrl);
 			navService.registerPage(newRole);
+
+			// Employees
+			final Page employees = new EmployeesPage();
+			final Controller employeesCtrl = new EmployeesController(employeeRepo, navService, authService);
+			employees.setController(employeesCtrl);
+			navService.registerPage(employees);
+
+			// Edit employee
+			final Page editEmployee = new EditEmployeePage();
+			final Controller editEmployeeCtrl = new EditEmployeeController(authService, employeeRepo, navService);
+			editEmployee.setController(editEmployeeCtrl);
+			navService.registerPage(editEmployee);
 
 		    //Customer
 		    final Page customer = new CustomerPage();
