@@ -66,8 +66,9 @@ public class SubscriptionController implements Controller {
     	TableColumn<SubscriptionType, Void> buttonsCol = new TableColumn<SubscriptionType, Void>();
         final ButtonsCellFactory<SubscriptionType> buttonsFactory = new ButtonsCellFactory<>(0, 0);
 
-        buttonsFactory.addButton("Edit", customer -> {
-            System.out.println("modifca");
+        buttonsFactory.addButton("Edit", subscription -> {
+            this.navService.getNavParams().set("subscription", subscription);
+            this.navService.navigate("subscription_creation");
         });
 
         buttonsFactory.addButton("Delete", customer -> {

@@ -1,5 +1,7 @@
 package gymman.ui.customers;
 
+import java.util.Optional;
+
 import gymman.common.DuplicateEntityException;
 import gymman.customers.CustomerRepository;
 import gymman.customers.RegistrationRepository;
@@ -7,6 +9,7 @@ import gymman.customers.SubscriptionType;
 import gymman.customers.SubscriptionTypeImpl;
 import gymman.customers.SubscriptionTypeRepository;
 import gymman.ui.Controller;
+import gymman.ui.navigation.NavigationService;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -20,15 +23,19 @@ public class CreateSubscriptionController implements Controller {
 	private CustomerRepository customerRepo;
     private SubscriptionTypeRepository subscriptionRepo;
     private RegistrationRepository registrationRepo;
+    private final NavigationService navService;
+    private Optional<SubscriptionType> subscription = Optional.empty();
 
     public CreateSubscriptionController(
             CustomerRepository customerRepo,
             SubscriptionTypeRepository subscriptionRepo,
-            RegistrationRepository registrationRepo
+            RegistrationRepository registrationRepo,
+            NavigationService navService
         ) {
             this.customerRepo = customerRepo;
             this.subscriptionRepo = subscriptionRepo;
             this.registrationRepo = registrationRepo;
+            this.navService = navService;
         }
 
     @FXML
@@ -126,7 +133,13 @@ public class CreateSubscriptionController implements Controller {
 
     @Override
     public void onDisplay() {
-        // TODO Auto-generated method stub
-
+        final Object subscriptionObj = this.navService.getNavParams().get("subscription");
+        if (subscriptionObj != null && SubscriptionType.class.isInstance(subscriptionObj)) {
+            final SubscriptionType subscription = SubscriptionType.class.cast(subscriptionObj);
+            this.subscription = Optional.of(subscription);
+            this.txfUsername.setText(subscription.getName());
+            this.txfDescription.setText(subscription.getDescription());
+            this.txfUnitPrice.setText(String.valueOf(subscription.getUnitPrice()));
+        }
     }
 }

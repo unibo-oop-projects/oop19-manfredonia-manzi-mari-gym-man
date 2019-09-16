@@ -78,7 +78,8 @@ public class CustomerController implements Controller {
         final ButtonsCellFactory<Customer> buttonsFactory = new ButtonsCellFactory<>(0, 0);
 
         buttonsFactory.addButton("Edit", customer -> {
-            System.out.println("modifca");
+            this.navService.getNavParams().set("customer", customer);
+            this.navService.navigate("customer_creation");
         });
 
         buttonsFactory.addButton("Delete", customer -> {

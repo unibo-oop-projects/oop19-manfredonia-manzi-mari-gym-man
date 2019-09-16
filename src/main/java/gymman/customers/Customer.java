@@ -17,17 +17,31 @@ public interface Customer extends Entity {
      */
     String getUserName();
 
+    void setUserName(String UserName);
+
     String getFirstName();
+
+    void setFirstName(String firstName);
 
     String getLastName();
 
+    void setLastName(String lastName);
+
     String getFiscalCode();
+
+    void setFiscalCode(String fiscalCode);
 
     LocalDate getBirthday();
 
+    void setBirthday(LocalDate birthday);
+
     String getEmail();
 
+    void setEmail(String email);
+
     String getTelephoneNumber();
+
+    void setTelephoneNumber(String telephoneNumber);
 
 
 

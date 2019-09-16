@@ -1,5 +1,7 @@
 package gymman.ui.customers;
 
+import java.util.Optional;
+
 import gymman.common.DuplicateEntityException;
 import gymman.customers.Customer;
 import gymman.customers.CustomerImpl;
@@ -7,6 +9,7 @@ import gymman.customers.CustomerRepository;
 import gymman.customers.RegistrationRepository;
 import gymman.customers.SubscriptionTypeRepository;
 import gymman.ui.Controller;
+import gymman.ui.navigation.NavigationService;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -21,15 +24,22 @@ public class CreateCustomerController implements Controller {
     private CustomerRepository customerRepo;
     private SubscriptionTypeRepository subscriptionRepo;
     private RegistrationRepository registrationRepo;
+    private final NavigationService navService;
+    private Optional<Customer> customer = Optional.empty();
+    private Optional<String> id = Optional.empty();
+
+    private Alert alertDuplicateCustomer = new Alert(AlertType.WARNING, "A role with the same name already exists.");
 
     public CreateCustomerController(
             CustomerRepository customerRepo,
             SubscriptionTypeRepository subscriptionRepo,
-            RegistrationRepository registrationRepo
+            RegistrationRepository registrationRepo,
+            NavigationService navService
         ) {
             this.customerRepo = customerRepo;
             this.subscriptionRepo = subscriptionRepo;
             this.registrationRepo = registrationRepo;
+            this.navService = navService;
         }
 
     @FXML
@@ -46,6 +56,9 @@ public class CreateCustomerController implements Controller {
 
     @FXML
     private TextField txfTelephoneNumber;
+
+    @FXML
+    private TextField txfUsername;
 
     @FXML
     private DatePicker dtpBirthday;
@@ -73,17 +86,20 @@ public class CreateCustomerController implements Controller {
             Alert alert = new Alert(AlertType.CONFIRMATION, "Creare il cliente?", ButtonType.YES,ButtonType.NO);
             alert.showAndWait();
             if(alert.getResult()==ButtonType.YES) {
-                Customer customer = new CustomerImpl(this.txfFirstName.getText()+this.txfLastName.getText(),this.txfFirstName.getText(),
-                                                    this.txfLastName.getText(),
-                                                    this.txfFiscalCode.getText(),
-                                                    this.dtpBirthday.getValue(),
-                                                    this.txfEmail.getText(),
-                                                    this.txfTelephoneNumber.getText());
+                CustomerImpl.Builder customerBuilder = new CustomerImpl.Builder(this.txfFirstName.getText(),this.txfLastName.getText())
+                            .fiscalCode(this.txfFiscalCode.getText())
+                            .birthday(this.dtpBirthday.getValue())
+                            .email(this.txfEmail.getText())
+                            .telephoneNumber(this.txfTelephoneNumber.getText())
+                            .username(this.txfUsername.getText());
+
+                if (this.customer.isPresent()) {
+                    customerBuilder.withId(this.customer.get().getId());
+                }
                 try {
-                    this.customerRepo.add(customer);
+                    this.customerRepo.add(customerBuilder.build());
                 } catch (DuplicateEntityException e) {
-                    Alert al = new Alert(AlertType.WARNING, "Cliente con codice fiscale "+this.txfFiscalCode.getText()+" risulta già iscritto", ButtonType.OK);
-                    al.showAndWait();
+                    this.alertDuplicateCustomer.showAndWait();
                 }
                 clearAll();
             }
@@ -185,6 +201,19 @@ public class CreateCustomerController implements Controller {
 
     @Override
     public void onDisplay() {
+        this.clearAll();
+        final Object customerObj = this.navService.getNavParams().get("customer");
+        if (customerObj != null && Customer.class.isInstance(customerObj)) {
+            final Customer customer = Customer.class.cast(customerObj);
+            this.customer = Optional.of(customer);
+            System.out.println(customer.getId());
+            this.txfFirstName.setText(customer.getFirstName());
+            this.txfLastName.setText(customer.getLastName());
+            this.txfFiscalCode.setText(customer.getFiscalCode());
+            this.txfEmail.setText(customer.getEmail());
+            this.txfTelephoneNumber.setText(customer.getTelephoneNumber());
+            this.dtpBirthday.setValue(customer.getBirthday());
+        }
     }
 
 }

@@ -19,7 +19,9 @@ public class SubscriptionTypeRepositoryImpl extends MemoryRepository<Subscriptio
      */
     @Override
     public void add(SubscriptionType subscription) throws DuplicateEntityException {
-		Optional<SubscriptionType> existing = this.getByName(subscription.getName());
+		Optional<SubscriptionType> existing = this.items.stream()
+                .filter(e -> e.getName().equals(subscription.getName()) && e.getId().equals(subscription.getId()))
+                .findFirst();
 		if (existing.isPresent()) {
 			throw new DuplicateEntityException(subscription.toString(), existing.get().toString());
 		}

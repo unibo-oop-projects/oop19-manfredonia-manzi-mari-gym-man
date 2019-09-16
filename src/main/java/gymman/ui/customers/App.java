@@ -39,7 +39,7 @@ public class App extends Application {
 
 		//SubscriptionController cs = new SubscriptionController(customerRepo, subscriptionRepo, registrationRepo);
 
-		CreateSubscriptionController csc = new CreateSubscriptionController(customerRepo, subscriptionRepo, registrationRepo);
+		CreateSubscriptionController csc = new CreateSubscriptionController(customerRepo, subscriptionRepo, registrationRepo,navService);
 
 		FXMLLoader loader = new FXMLLoader(getClass().getResource("creazioneAbbonamento.fxml"));
 		loader.setController(csc);
