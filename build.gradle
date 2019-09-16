@@ -3,6 +3,7 @@ plugins {
     id 'eclipse'
     id 'application'
     id 'com.github.johnrengelman.shadow' version '5.1.0'
+    id "io.freefair.lombok" version "4.1.0"
 }
 
 repositories {
