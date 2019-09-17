@@ -40,10 +40,10 @@ import gymman.ui.roles.NewRoleController;
 import gymman.ui.roles.NewRolePage;
 import gymman.ui.roles.RolesController;
 import gymman.ui.roles.RolesPage;
-import gymman.ui.tools.SearchToolController;
-import gymman.ui.tools.SearchToolPage;
-import gymman.ui.tools.ToolsController;
-import gymman.ui.tools.ToolsPage;
+import gymman.ui.tools.ToolController;
+import gymman.ui.tools.ToolPage;
+import gymman.ui.tools.NewToolsController;
+import gymman.ui.tools.NewToolsPage;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -141,14 +141,14 @@ public class Main extends Application {
 			navService.registerPage(instructor);
 
 			// Tools
-			final Page tools = new ToolsPage();
-			final Controller toolsCtrl = new ToolsController(toolsrepository, navService, authService);
+			final Page tools = new NewToolsPage();
+			final Controller toolsCtrl = new NewToolsController(toolsrepository, navService, authService);
 			tools.setController(toolsCtrl);
 			navService.registerPage(tools);
 
 			// SearchTools
-	        final Page searchtools = new SearchToolPage();
-            final Controller searchtoolCtrl = new SearchToolController(toolsrepository, navService, authService);
+	        final Page searchtools = new ToolPage();
+            final Controller searchtoolCtrl = new ToolController(toolsrepository, navService, authService);
             searchtools.setController(searchtoolCtrl);
             navService.registerPage(searchtools);
 

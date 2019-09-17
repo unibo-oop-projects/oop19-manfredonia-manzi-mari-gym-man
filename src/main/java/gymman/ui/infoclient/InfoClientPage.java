@@ -1,12 +1,12 @@
 package gymman.ui.infoclient;
 
 import gymman.ui.AbstractPage;
-import gymman.ui.tools.ToolsPage;
+import gymman.ui.tools.NewToolsPage;
 
 public class InfoClientPage extends AbstractPage {
 
     public InfoClientPage() {
-        super(ToolsPage.class.getResource("InfoClienti.fxml"));
+        super(NewToolsPage.class.getResource("InfoClienti.fxml"));
     }
 
     @Override

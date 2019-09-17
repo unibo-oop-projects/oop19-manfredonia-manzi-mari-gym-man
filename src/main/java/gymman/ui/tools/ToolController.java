@@ -14,7 +14,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
-public class SearchToolController implements Controller {
+public class ToolController implements Controller {
 
     @FXML private Button btnNewTool;
     @FXML private TextField txtSearch;
@@ -28,7 +28,7 @@ public class SearchToolController implements Controller {
 
     private ObservableList<Tools> listTool = FXCollections.observableArrayList();
 
-    public SearchToolController(
+    public ToolController(
             ToolRepository toolRepo,
             NavigationService nav,
             AuthService authService
@@ -41,6 +41,13 @@ public class SearchToolController implements Controller {
 
     @Override
     public void onInit() {
+
+    }
+
+    public void initialize() {
+        System.out.println(listTool.listIterator());
+
+
        this.colName.setCellValueFactory(
                cellTool -> new ReadOnlyStringWrapper(cellTool.getValue().getName())
                );
@@ -50,12 +57,13 @@ public class SearchToolController implements Controller {
        this.colSerial.setCellValueFactory(
                cellTool -> new ReadOnlyStringWrapper(cellTool.getValue().getNumSerial())
                );
+       this.lstTools.setItems(this.listTool);
     }
 
     @Override
     public void onDisplay() {
         this.listTool.setAll(this.toolRepo.getAll());
-
+        System.out.println(listTool.listIterator());
     }
 
 

@@ -23,7 +23,7 @@ import javafx.scene.control.Control;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
-public class ToolsController implements Controller{
+public class NewToolsController implements Controller{
 
     private final ToolRepository  toolsRepositoryImpl;
     private final Navigator nav;
@@ -41,7 +41,7 @@ public class ToolsController implements Controller{
     @FXML private SelectableList<Type> lstTypes;
     List<Type> type = new ArrayList<Type>();
 
-    public ToolsController(
+    public NewToolsController(
              ToolRepository tools,
              Navigator nav,
              AuthService auth
@@ -98,11 +98,8 @@ public class ToolsController implements Controller{
                                             lstTypes.getSelectedItems());
                 this.toolsRepositoryImpl.add(tools);
                 this.nav.backOr("SearchTool_Page");
-
-                System.out.println(tools.getName() + "\n" +
-                                    tools.getDesc() + "\n" +
-                                    tools.getNumSerial() + "\n" +
-                                    tools.getMaintenance()+ "\n");
+              //  System.out.println(toolsRepositoryImpl.contains(tools) +" \n");
+               // System.out.println(tools.getName() + "\n" + tools.getDesc() + "\n" + tools.getNumSerial() + "\n" + tools.getMaintenance()+ "\n");
                 clearAll();
             }
         }
