@@ -17,6 +17,7 @@ import gymman.customers.RegistrationRepositoryImpl;
 import gymman.customers.SubscriptionTypeImpl;
 import gymman.customers.SubscriptionTypeRepository;
 import gymman.customers.SubscriptionTypeRepositoryImpl;
+import gymman.tools.ToolRepository;
 import gymman.tools.ToolsRepositoryImpl;
 import gymman.ui.Controller;
 import gymman.ui.Page;
@@ -39,6 +40,8 @@ import gymman.ui.roles.NewRoleController;
 import gymman.ui.roles.NewRolePage;
 import gymman.ui.roles.RolesController;
 import gymman.ui.roles.RolesPage;
+import gymman.ui.tools.SearchToolController;
+import gymman.ui.tools.SearchToolPage;
 import gymman.ui.tools.ToolsController;
 import gymman.ui.tools.ToolsPage;
 import javafx.application.Application;
@@ -66,7 +69,7 @@ public class Main extends Application {
 		    final CustomerRepository customerRepo = new CustomerRepositoryImpl();
 		    final RegistrationRepository registrationRepo = new RegistrationRepositoryImpl();
 		    final SubscriptionTypeRepository subscriptionTypeRepo = new SubscriptionTypeRepositoryImpl();
-		    final ToolsRepositoryImpl toolsrepository =  new ToolsRepositoryImpl();
+		    final ToolRepository toolsrepository =  new ToolsRepositoryImpl();
 
 
 
@@ -82,8 +85,10 @@ public class Main extends Application {
 	        registrationRepo.add(new RegistrationImpl("anto", "fjafjs", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 3, 30));
 	        registrationRepo.add(new RegistrationImpl("matteo", "sgs", subscriptionTypeRepo.getByName("zumba").get(), LocalDate.now(), 2, 0));
 	        registrationRepo.add(new RegistrationImpl("mattia", "gsfw", subscriptionTypeRepo.getByName("zumba").get(), LocalDate.now(), 12, 20));
+	        //toolsrepository.add(new ToolsRepositoryImpl("matteo","descrizione","sdasda-312312",10));
 
-		    // Services
+
+	        // Services
 		    final NavigationService navService = new NavigationServiceImpl();
 			final AuthService authService = new AuthServiceImpl(userRepo, roleRepo);
 
@@ -140,6 +145,12 @@ public class Main extends Application {
 			final Controller toolsCtrl = new ToolsController(toolsrepository, navService, authService);
 			tools.setController(toolsCtrl);
 			navService.registerPage(tools);
+
+			// SearchTools
+	        final Page searchtools = new SearchToolPage();
+            final Controller searchtoolCtrl = new SearchToolController(toolsrepository, navService, authService);
+            searchtools.setController(searchtoolCtrl);
+            navService.registerPage(searchtools);
 
 			final FXMLLoader loader = new FXMLLoader(getClass().getResource("ui/app/App.fxml"));
 			final AppController appController = new AppController(navService);

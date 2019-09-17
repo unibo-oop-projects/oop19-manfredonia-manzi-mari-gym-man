@@ -8,9 +8,9 @@ import java.util.UUID;
 
 import gymman.auth.AuthService;
 import gymman.common.DuplicateEntityException;
+import gymman.tools.ToolRepository;
 import gymman.tools.Tools;
 import gymman.tools.ToolsImpl;
-import gymman.tools.ToolsRepositoryImpl;
 import gymman.tools.Type;
 import gymman.tools.TypeImpl;
 import gymman.ui.Controller;
@@ -26,7 +26,7 @@ import javafx.scene.control.TextField;
 
 public class ToolsController implements Controller{
 
-    private ToolsRepositoryImpl  toolsRepositoryImpl;
+    private ToolRepository  toolsRepositoryImpl;
 
     @FXML private Button creabtn;
 
@@ -44,7 +44,7 @@ public class ToolsController implements Controller{
 
 
     public ToolsController(
-            ToolsRepositoryImpl tools,
+             ToolRepository tools,
              Navigator nav,
              AuthService auth
             ) {

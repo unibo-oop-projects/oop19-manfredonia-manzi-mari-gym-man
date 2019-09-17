@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="729.0" prefWidth="967.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1">
+   <bottom>
+      <AnchorPane prefHeight="275.0" prefWidth="967.0" BorderPane.alignment="CENTER">
+         <children>
+            <Text layoutX="442.0" layoutY="16.0" strokeType="OUTSIDE" strokeWidth="0.0" text="CALENDARIO ATTIVITA" />
+         </children>
+      </AnchorPane>
+   </bottom>
+   <center>
+      <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <children>
+            <TextField fx:id="txtName" layoutX="115.0" layoutY="70.0" />
+            <TextField fx:id="txthbd" layoutX="115.0" layoutY="139.0" />
+            <TextField fx:id="txtSesso" layoutX="115.0" layoutY="105.0" />
+            <TextField fx:id="txtCodice" layoutX="115.0" layoutY="175.0" />
+            <Text layoutX="145.0" layoutY="57.0" strokeType="OUTSIDE" strokeWidth="0.0" text="DATI PERSONALI" />
+            <Text layoutX="14.0" layoutY="154.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Data di Nascita" />
+            <Text layoutX="14.0" layoutY="120.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sesso" />
+            <Text layoutX="14.0" layoutY="85.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Nome" />
+            <Text layoutX="14.0" layoutY="190.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Codice Tessera" />
+            <TextField fx:id="txtAbbonamento" layoutX="115.0" layoutY="211.0" />
+            <Text layoutX="14.0" layoutY="226.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Scadenza" />
+            <Text layoutX="14.0" layoutY="241.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Abbonamento" />
+            <Text layoutX="432.0" layoutY="57.0" strokeType="OUTSIDE" strokeWidth="0.0" text="SCHEDA TECNICA" />
+            <Text layoutX="331.0" layoutY="84.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Tutor" />
+            <Text layoutX="776.0" layoutY="61.0" strokeType="OUTSIDE" strokeWidth="0.0" text="SCHEDA MEDICA" />
+            <Text layoutX="675.0" layoutY="88.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Massa Muscolare" />
+            <Text layoutX="145.0" layoutY="281.0" strokeType="OUTSIDE" strokeWidth="0.0" text="ABBONAMENTO" />
+            <Text layoutX="14.0" layoutY="309.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Tipologia Abbonamento" />
+            <Text layoutX="15.0" layoutY="345.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Extra Attivi" />
+            <TextField fx:id="txtTipoAbbonamento" layoutX="159.0" layoutY="292.0" prefHeight="25.0" prefWidth="101.0" />
+            <ListView fx:id="lstExtraAbbo" layoutX="94.0" layoutY="332.0" prefHeight="99.0" prefWidth="208.0" />
+            <Text layoutX="776.0" layoutY="281.0" strokeType="OUTSIDE" strokeWidth="0.0" text="GRAFICO PESO" />
+            <Text layoutX="331.0" layoutY="120.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Attività" />
+            <Text layoutX="675.0" layoutY="120.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Peso" />
+            <Text layoutX="675.0" layoutY="154.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Altezza" />
+            <Text layoutX="675.0" layoutY="190.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Circonferenza" />
+            <TextField fx:id="txtMassaMuscolare" layoutX="776.0" layoutY="74.0" />
+            <TextField fx:id="txtAltezza" layoutX="776.0" layoutY="143.0" />
+            <TextField fx:id="txtPeso" layoutX="776.0" layoutY="109.0" />
+            <TextField fx:id="txtCirconferenz" layoutX="776.0" layoutY="179.0" />
+            <Canvas height="155.0" layoutX="736.0" layoutY="285.0" width="189.0" />
+            <TextField fx:id="txtNameTutor" layoutX="409.0" layoutY="69.0" />
+            <TextField fx:id="txtAttivita" layoutX="409.0" layoutY="104.0" />
+         </children>
+      </AnchorPane>
+   </center>
+</BorderPane>

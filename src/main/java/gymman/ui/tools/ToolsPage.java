@@ -20,6 +20,6 @@ public class ToolsPage extends AbstractPage  {
 
     @Override
     public boolean hasMenuEntry() {
-        return true;
+        return false;
     }
 }

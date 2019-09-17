@@ -1,0 +1,77 @@
+package gymman.ui.tools;
+
+import gymman.auth.AuthService;
+import gymman.tools.ToolRepository;
+import gymman.tools.Tools;
+import gymman.ui.Controller;
+import gymman.ui.navigation.NavigationService;
+import javafx.beans.property.ReadOnlyStringWrapper;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+
+public class SearchToolController implements Controller {
+
+    @FXML private Button btnNewTool;
+    @FXML private TextField txtSearch;
+    @FXML private TableView<Tools> lstTools;
+    @FXML private TableColumn<Tools, String> colName;
+    @FXML private TableColumn<Tools, String> colDescription;
+    @FXML private TableColumn<Tools, String> colSerial;
+
+    private final ToolRepository toolRepo;
+    private final NavigationService nav;
+
+    private ObservableList<Tools> listTool = FXCollections.observableArrayList();
+
+    public SearchToolController(
+            ToolRepository toolRepo,
+            NavigationService navService,
+            AuthService authService
+        ) {
+            this.toolRepo = toolRepo;
+            this.nav = navService;
+
+
+        }
+
+    @Override
+    public void onInit() {
+       this.colName.setCellValueFactory(
+               cellTool -> new ReadOnlyStringWrapper(cellTool.getValue().getName())
+               );
+       this.colDescription.setCellValueFactory(
+               cellTool -> new ReadOnlyStringWrapper(cellTool.getValue().getDesc())
+               );
+       this.colSerial.setCellValueFactory(
+               cellTool -> new ReadOnlyStringWrapper(cellTool.getValue().getNumSerial())
+               );
+    }
+
+    @Override
+    public void onDisplay() {
+        this.listTool.setAll(this.toolRepo.getAll());
+
+    }
+
+
+    @FXML
+    public void onSearchTextChanged() {
+        final String text = this.txtSearch.getText();
+        if (text.trim().isEmpty()) {
+            this.listTool.setAll(this.toolRepo.getAll());
+            return;
+        }
+        this.listTool.setAll(this.toolRepo.searchByName(text));
+    }
+
+
+    @FXML
+    public void onNewToolsClicked() {
+        this.nav.navigate("Tool_Page");
+    }
+}

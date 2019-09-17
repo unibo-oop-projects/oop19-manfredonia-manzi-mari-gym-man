@@ -1,11 +1,14 @@
 package gymman.tools;
 
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import gymman.common.DuplicateEntityException;
 import gymman.common.MemoryRepository;
 
-public class ToolsRepositoryImpl extends MemoryRepository<Tools> {
+public class ToolsRepositoryImpl extends MemoryRepository<Tools> implements ToolRepository {
+
 
     @Override
     public void add(Tools tools) throws DuplicateEntityException {
@@ -18,7 +21,16 @@ public class ToolsRepositoryImpl extends MemoryRepository<Tools> {
         super.add(tools);
     }
 
-    public Optional<Tools> getbyName(String name) {
+
+    @Override
+    public List<Tools> searchByName(String name) {
+        return this.items.stream()
+            .filter(e -> e.getName().contains(name))
+            .collect(Collectors.toList());
+    }
+
+    @Override
+    public Optional<Tools> getByName(String name) {
         return this.items.stream()
                 .filter(e -> e.getName().equals(name))
                 .findFirst();
