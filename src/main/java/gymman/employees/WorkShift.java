@@ -3,7 +3,9 @@ package gymman.employees;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.HashSet;
 import java.util.Optional;
+import java.util.Set;
 
 import gymman.common.BaseEntity;
 import lombok.Builder;
@@ -12,7 +14,7 @@ import lombok.NonNull;
 
 public class WorkShift extends BaseEntity {
     @Getter private String employeeId;
-    @Getter private Optional<DayOfWeek> weekDay = Optional.empty();
+    @Getter private Set<DayOfWeek> weekDays = new HashSet<>();
     @Getter private Optional<LocalDate> date = Optional.empty();
     @Getter private LocalTime timeStart;
     @Getter private LocalTime timeEnd;
@@ -21,14 +23,14 @@ public class WorkShift extends BaseEntity {
     private WorkShift() {}
 
     public boolean isRecurring() {
-        return this.weekDay.isPresent();
+        return this.weekDays.size() > 0;
     }
 
     @Builder
     public static WorkShift of(
         String id,
         @NonNull String employeeId,
-        DayOfWeek weekDay,
+        Set<DayOfWeek> weekDays,
         LocalDate date,
         @NonNull LocalTime timeStart,
         @NonNull LocalTime timeEnd,
@@ -42,16 +44,20 @@ public class WorkShift extends BaseEntity {
 
         shift.employeeId = employeeId;
 
-        if (weekDay != null && date != null) {
+        if (weekDays != null && date != null) {
             throw new InvalidTimeException("Cannot set both weekDay and date");
         }
 
-        if (weekDay == null && date == null) {
+        if (weekDays == null && date == null) {
             throw new InvalidTimeException("One of weekDay or date must be set");
         }
 
-        if (weekDay != null) {
-            shift.weekDay = Optional.of(weekDay);
+        if (date == null && weekDays.size() == 0) {
+            throw new InvalidTimeException("There must be at least one weekDay");
+        }
+
+        if (weekDays != null && weekDays.size() > 0) {
+            shift.weekDays = weekDays;
         }
 
         if (date != null) {

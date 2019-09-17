@@ -1,7 +1,6 @@
 package gymman.employees;
 
 import static org.junit.Assert.*;
-import static org.mockito.Mockito.*;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
