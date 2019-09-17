@@ -30,11 +30,11 @@ public class SearchToolController implements Controller {
 
     public SearchToolController(
             ToolRepository toolRepo,
-            NavigationService navService,
+            NavigationService nav,
             AuthService authService
         ) {
             this.toolRepo = toolRepo;
-            this.nav = navService;
+            this.nav = nav;
 
 
         }
