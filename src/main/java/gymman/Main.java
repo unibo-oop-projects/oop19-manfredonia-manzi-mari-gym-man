@@ -55,8 +55,8 @@ import javafx.stage.Stage;
 
 
 public class Main extends Application {
-	public static final int WINDOW_WIDTH_MIN = 900;
-	public static final int WINDOW_HEIGHT_MIN = 600;
+	public static final int WINDOW_WIDTH_MIN = 1200;
+	public static final int WINDOW_HEIGHT_MIN = 800;
 
 	@Override
 	public void init() {
@@ -172,8 +172,8 @@ public class Main extends Application {
 			primaryStage.setMinHeight(WINDOW_HEIGHT_MIN);
 			primaryStage.setScene(scene);
 
-			appController.onDisplay();
 			primaryStage.show();
+			appController.onDisplay();
 		} catch(Exception e) {
 			e.printStackTrace();
 		}
