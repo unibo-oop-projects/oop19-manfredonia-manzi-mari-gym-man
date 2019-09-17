@@ -22,6 +22,7 @@ public class ToolController implements Controller {
     @FXML private TableColumn<Tools, String> colName;
     @FXML private TableColumn<Tools, String> colDescription;
     @FXML private TableColumn<Tools, String> colSerial;
+    @FXML private TableColumn<Tools, String> colMaintenance;
 
     private final ToolRepository toolRepo;
     private final NavigationService nav;
@@ -57,6 +58,10 @@ public class ToolController implements Controller {
        this.colSerial.setCellValueFactory(
                cellTool -> new ReadOnlyStringWrapper(cellTool.getValue().getNumSerial())
                );
+       // this.colMaintenance.setCellValueFactory(
+       //        cellTool -> new ReadOnlyStringWrapper(cellTool.getValue().getMaintenance())
+       //        );
+
        this.lstTools.setItems(this.listTool);
     }
 
@@ -81,5 +86,12 @@ public class ToolController implements Controller {
     @FXML
     public void onNewToolsClicked() {
         this.nav.navigate("Tool_Page");
+    }
+
+
+    public void onDeleteToolsClicked(){
+        Tools s = lstTools.getSelectionModel().getSelectedItem();
+        toolRepo.remove(s);
+        lstTools.getItems().remove(s);
     }
 }
