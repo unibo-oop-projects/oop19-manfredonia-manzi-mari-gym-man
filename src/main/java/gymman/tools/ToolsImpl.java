@@ -35,7 +35,7 @@ public class ToolsImpl extends BaseEntity implements Tools {
     }
 
     @Override
-    public int getMaintenance() {
+    public Integer getMaintenance() {
         return this.maintenance;
     }
 

@@ -90,12 +90,6 @@ public class SubscriptionController implements Controller {
     }
 
     @Override
-    public void onInit() {
-        // TODO Auto-generated method stub
-
-    }
-
-    @Override
     public void onDisplay() {
         this.values.setAll(this.subscriptionRepo.getItems());
     }

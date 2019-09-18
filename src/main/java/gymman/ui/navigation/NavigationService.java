@@ -10,4 +10,5 @@ public interface NavigationService extends Navigator {
     Page getCurrentPage();
     void addOnPageChangeHandler(PageChangeHandler handler);
     int getHistorySize();
+    NavigationParams getNavParams();
 }

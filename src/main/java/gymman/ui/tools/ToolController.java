@@ -58,9 +58,9 @@ public class ToolController implements Controller {
        this.colSerial.setCellValueFactory(
                cellTool -> new ReadOnlyStringWrapper(cellTool.getValue().getNumSerial())
                );
-       // this.colMaintenance.setCellValueFactory(
-       //        cellTool -> new ReadOnlyStringWrapper(cellTool.getValue().getMaintenance())
-       //        );
+        this.colMaintenance.setCellValueFactory(
+               cellTool -> new ReadOnlyStringWrapper(cellTool.getValue().getMaintenance().toString())
+               );
 
        this.lstTools.setItems(this.listTool);
     }

@@ -56,11 +56,6 @@ public class NewToolsController implements Controller{
     }
 
     @Override
-    public void onInit() {
-
-    }
-
-    @Override
     public void onDisplay() {
         // TODO Auto-generated method stub
     }
