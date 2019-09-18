@@ -11,7 +11,6 @@ import org.junit.Test;
 
 import gymman.common.DuplicateEntityException;
 import gymman.customers.Customer;
-import gymman.customers.CustomerImpl;
 import gymman.customers.CustomerRepository;
 import gymman.customers.CustomerRepositoryImpl;
 
@@ -26,7 +25,15 @@ public class CustomerRepositoryTest {
 
     @Test
     public void testCanAddCustomer() {
-        Customer customer=new CustomerImpl("mred", "Mario", "Rossi", "RSSMRA80A01H199L", LocalDate.of(1980, 1, 1), "mariorossi@gmail.com", "3312468247");
+        Customer customer = Customer.builder()
+                .firstname("Mario")
+                .lastname("Rossi")
+                .username("mRed")
+                .fiscalCode("RSSMRA80A01H199L")
+                .birthdate(LocalDate.of(1980, 1, 1))
+                .email("mariorossi@gmail.com")
+                .telephoneNumber("3312468247")
+                .build();
         try {
             this.repo.add(customer);
         } catch (DuplicateEntityException e) {
@@ -38,9 +45,24 @@ public class CustomerRepositoryTest {
 
     @Test(expected = DuplicateEntityException.class)
     public void testPreventAddingDuplicateFiscalCode() throws DuplicateEntityException {
-        Customer a = new CustomerImpl("mred", "Mario", "Rossi", "RSSMRA80A01H199L", LocalDate.of(1980, 1, 1), "mariorossi@gmail.com", "3312468247");
-        Customer b = new CustomerImpl("lwhite", "Luca", "Bianchi", "RSSMRA80A01H199L", LocalDate.of(1985, 5, 22), "lucabianchi@gmail.com", "3474853784");
-
+        Customer a = Customer.builder()
+                .firstname("Mario")
+                .lastname("Rossi")
+                .username("mRed")
+                .fiscalCode("RSSMRA80A01H199L")
+                .birthdate(LocalDate.of(1980, 1, 1))
+                .email("mariorossi@gmail.com")
+                .telephoneNumber("3312468247")
+                .build();
+        Customer b = Customer.builder()
+                .firstname("Luca")
+                .lastname("Bianchi")
+                .username("lwhite")
+                .fiscalCode("RSSMRA80A01H199L")
+                .birthdate(LocalDate.of(1985, 5, 22))
+                .email("lucabianchi@gmail.com")
+                .telephoneNumber("3474853784")
+                .build();
         try {
             this.repo.add(a);
         } catch (DuplicateEntityException e) {
@@ -52,8 +74,24 @@ public class CustomerRepositoryTest {
 
     @Test(expected = DuplicateEntityException.class)
     public void testPreventAddingDuplicateUserName() throws DuplicateEntityException {
-        Customer a = new CustomerImpl("mred", "Mario", "Rossi", "RSSMRA80A01H199H", LocalDate.of(1980, 1, 1), "mariorossi@gmail.com", "3312468247");
-        Customer b = new CustomerImpl("mred", "Luca", "Bianchi", "BNCLCU85E22C573T", LocalDate.of(1985, 5, 22), "lucabianchi@gmail.com", "3474853784");
+        Customer a = Customer.builder()
+                .firstname("Mario")
+                .lastname("Rossi")
+                .username("mRed")
+                .fiscalCode("RSSMRA80A01H199L")
+                .birthdate(LocalDate.of(1980, 1, 1))
+                .email("mariorossi@gmail.com")
+                .telephoneNumber("3312468247")
+                .build();
+        Customer b = Customer.builder()
+                .firstname("Luca")
+                .lastname("Bianchi")
+                .username("mRed")
+                .fiscalCode("RSSMRA80A01H199L")
+                .birthdate(LocalDate.of(1985, 5, 22))
+                .email("lucabianchi@gmail.com")
+                .telephoneNumber("3474853784")
+                .build();
 
         try {
             this.repo.add(a);
@@ -66,9 +104,16 @@ public class CustomerRepositoryTest {
 
     @Test
     public void testCanGetExistingCustomerByUserName() throws DuplicateEntityException {
-        Customer customer=new CustomerImpl("mred", "Mario", "Rossi", "RSSMRA80A01H199L", LocalDate.of(1980, 1, 1), "mariorossi@gmail.com", "3312468247");
+        Customer customer=Customer.builder()
+                .firstname("Mario")
+                .lastname("Rossi")
+                .fiscalCode("RSSMRA80A01H199L")
+                .birthdate(LocalDate.of(1980, 1, 1))
+                .email("mariorossi@gmail.com")
+                .telephoneNumber("3312468247")
+                .username("mRed").build();
         this.repo.add(customer);
-        assertThat(this.repo.getByUserName(customer.getUserName()).isPresent(), is(true));
+        assertThat(this.repo.getByUserName(customer.getUsername()).isPresent(), is(true));
     }
 
 }

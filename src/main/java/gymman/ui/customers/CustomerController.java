@@ -53,20 +53,20 @@ public class CustomerController implements Controller {
 
     @FXML
     private void initialize() {
-        TableColumn<Customer,String> userNameCol = new TableColumn<Customer, String>("userName");
-        userNameCol.setCellValueFactory(new PropertyValueFactory<>("userName"));
+        TableColumn<Customer,String> usernameCol = new TableColumn<Customer, String>("username");
+        usernameCol.setCellValueFactory(new PropertyValueFactory<>("username"));
 
-        TableColumn<Customer,String> firstNameCol = new TableColumn<Customer, String>("firstName");
-        firstNameCol.setCellValueFactory(new PropertyValueFactory<>("firstName"));
+        TableColumn<Customer,String> firstnameCol = new TableColumn<Customer, String>("firstname");
+        firstnameCol.setCellValueFactory(new PropertyValueFactory<>("firstname"));
 
-        TableColumn<Customer,String> lastNameCol = new TableColumn<Customer, String>("lastName");
-        lastNameCol.setCellValueFactory(new PropertyValueFactory<>("lastName"));
+        TableColumn<Customer,String> lastnameCol = new TableColumn<Customer, String>("lastname");
+        lastnameCol.setCellValueFactory(new PropertyValueFactory<>("lastname"));
 
         TableColumn<Customer,String> fiscalCodeCol = new TableColumn<Customer, String>("fiscalCode");
         fiscalCodeCol.setCellValueFactory(new PropertyValueFactory<>("fiscalCode"));
 
-        TableColumn<Customer,LocalDate> birthdayCol = new TableColumn<Customer, LocalDate>("birthday");
-        birthdayCol.setCellValueFactory(new PropertyValueFactory<>("birthday"));
+        TableColumn<Customer,LocalDate> birthdateCol = new TableColumn<Customer, LocalDate>("birthdate");
+        birthdateCol.setCellValueFactory(new PropertyValueFactory<>("birthdate"));
 
         TableColumn<Customer,String> emailCol = new TableColumn<Customer, String>("email");
         emailCol.setCellValueFactory(new PropertyValueFactory<>("email"));
@@ -82,13 +82,18 @@ public class CustomerController implements Controller {
             this.navService.navigate("customer_creation");
         });
 
+        buttonsFactory.addButton("New registration", customer -> {
+            this.navService.getNavParams().set("customer", customer);
+            this.navService.navigate("registration_creation");
+        });
+
         buttonsFactory.addButton("Delete", customer -> {
             handleDeleteCustomer();
         });
 
         buttonsCol.setCellFactory(buttonsFactory.getFactory());
 
-        customerTable.getColumns().addAll(userNameCol,firstNameCol,lastNameCol,fiscalCodeCol,birthdayCol,emailCol,telephoneNumberCol,buttonsCol);
+        customerTable.getColumns().addAll(usernameCol,firstnameCol,lastnameCol,fiscalCodeCol,birthdateCol,emailCol,telephoneNumberCol,buttonsCol);
         customerTable.setItems(values);
     }
 

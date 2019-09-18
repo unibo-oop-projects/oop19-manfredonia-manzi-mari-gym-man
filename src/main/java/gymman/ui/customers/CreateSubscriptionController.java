@@ -6,7 +6,6 @@ import gymman.common.DuplicateEntityException;
 import gymman.customers.CustomerRepository;
 import gymman.customers.RegistrationRepository;
 import gymman.customers.SubscriptionType;
-import gymman.customers.SubscriptionTypeImpl;
 import gymman.customers.SubscriptionTypeRepository;
 import gymman.ui.Controller;
 import gymman.ui.navigation.NavigationService;
@@ -50,19 +49,6 @@ public class CreateSubscriptionController implements Controller {
     @FXML
     private Button btnCreate;
 
-
-    public String getUsername() {
-    	return this.txfUsername.getText();
-    }
-
-    public String getDescription() {
-    	return this.txfDescription.getText();
-    }
-
-    public String getUnitPrice() {
-    	return this.txfUnitPrice.getText();
-    }
-
     @FXML
     public void create() {
     	this.txfUsername.setStyle("");
@@ -70,7 +56,7 @@ public class CreateSubscriptionController implements Controller {
     	this.txfUnitPrice.setStyle("");
         if (!this.isFilledOut()) {
 
-    	}else if (!this.checkValue(this.getUnitPrice())) {
+    	}else if (!this.checkValue(this.txfUnitPrice.getText())) {
             this.highlight(this.txfUnitPrice);
     	    Alert alert = new Alert(AlertType.WARNING, "Inserito valore non valido nel campo prezzo", ButtonType.OK);
             alert.showAndWait();
@@ -78,9 +64,15 @@ public class CreateSubscriptionController implements Controller {
     		Alert alert = new Alert(AlertType.CONFIRMATION, "Creare l'abbonamento?", ButtonType.YES,ButtonType.NO);
     		alert.showAndWait();
     		if(alert.getResult()==ButtonType.YES) {
-    			SubscriptionType subscription = new SubscriptionTypeImpl(getUsername(), getDescription(), Double.valueOf(getUnitPrice()));
+    		    SubscriptionType.SubscriptionTypeBuilder subscriptionBuilder = SubscriptionType.builder()
+    			        .name(this.txfUsername.getText())
+    			        .description(this.txfDescription.getText())
+    			        .unitPrice(Double.valueOf(this.txfUnitPrice.getText()));
+    		    if (this.subscription.isPresent()) {
+    		        subscriptionBuilder.id(this.subscription.get().getId());
+                }
     			try {
-                    this.subscriptionRepo.add(subscription);
+                    this.subscriptionRepo.add(subscriptionBuilder.build());
                 } catch (DuplicateEntityException e) {
                     Alert al = new Alert(AlertType.WARNING, "Abbonamento già presente", ButtonType.OK);
                     al.showAndWait();

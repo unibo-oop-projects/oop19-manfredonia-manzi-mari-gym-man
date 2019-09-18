@@ -4,7 +4,6 @@ import java.util.Optional;
 
 import gymman.common.DuplicateEntityException;
 import gymman.customers.Customer;
-import gymman.customers.CustomerImpl;
 import gymman.customers.CustomerRepository;
 import gymman.customers.RegistrationRepository;
 import gymman.customers.SubscriptionTypeRepository;
@@ -61,7 +60,7 @@ public class CreateCustomerController implements Controller {
     private TextField txfUsername;
 
     @FXML
-    private DatePicker dtpBirthday;
+    private DatePicker dtpBirthdate;
 
     @FXML
     private Button btnCreate;
@@ -71,7 +70,7 @@ public class CreateCustomerController implements Controller {
         this.txfFirstName.setStyle("");
         this.txfLastName.setStyle("");
         this.txfFiscalCode.setStyle("");
-        this.dtpBirthday.setStyle("");
+        this.dtpBirthdate.setStyle("");
         this.txfEmail.setStyle("");
         this.txfTelephoneNumber.setStyle("");
         if(!this.isFilledOut()) {
@@ -79,22 +78,24 @@ public class CreateCustomerController implements Controller {
         }
         else if(this.checkName(this.txfFirstName.getText())
                 && this.checkName(this.txfLastName.getText())
-                && this.dtpBirthday!=null
+                && this.dtpBirthdate!=null
                 && this.checkFiscalCode()
                 && this.checkEmail()
                 && this.checkTelephoneNumber()) {
             Alert alert = new Alert(AlertType.CONFIRMATION, "Creare il cliente?", ButtonType.YES,ButtonType.NO);
             alert.showAndWait();
             if(alert.getResult()==ButtonType.YES) {
-                CustomerImpl.Builder customerBuilder = new CustomerImpl.Builder(this.txfFirstName.getText(),this.txfLastName.getText())
+                Customer.CustomerBuilder customerBuilder = Customer.builder()
+                            .firstname(this.txfFirstName.getText())
+                            .lastname(this.txfLastName.getText())
                             .fiscalCode(this.txfFiscalCode.getText())
-                            .birthday(this.dtpBirthday.getValue())
+                            .birthdate(this.dtpBirthdate.getValue())
                             .email(this.txfEmail.getText())
                             .telephoneNumber(this.txfTelephoneNumber.getText())
                             .username(this.txfUsername.getText());
 
                 if (this.customer.isPresent()) {
-                    customerBuilder.withId(this.customer.get().getId());
+                    customerBuilder.id(this.customer.get().getId());
                 }
                 try {
                     this.customerRepo.add(customerBuilder.build());
@@ -156,8 +157,8 @@ public class CreateCustomerController implements Controller {
             error+=" lastname \n";
             check=true;
         }
-        if (this.dtpBirthday.getValue()==null) {
-            this.highlight(this.dtpBirthday);
+        if (this.dtpBirthdate.getValue()==null) {
+            this.highlight(this.dtpBirthdate);
             error+=" birthday\n";
             check=true;
         }
@@ -193,10 +194,11 @@ public class CreateCustomerController implements Controller {
     public void clearAll() {
         this.txfFirstName.clear();
         this.txfLastName.clear();
-        this.dtpBirthday.setValue(null);
+        this.dtpBirthdate.setValue(null);
         this.txfEmail.clear();
         this.txfFiscalCode.clear();
         this.txfTelephoneNumber.clear();
+        this.txfUsername.clear();
     }
 
     @Override
@@ -206,13 +208,12 @@ public class CreateCustomerController implements Controller {
         if (customerObj != null && Customer.class.isInstance(customerObj)) {
             final Customer customer = Customer.class.cast(customerObj);
             this.customer = Optional.of(customer);
-            System.out.println(customer.getId());
-            this.txfFirstName.setText(customer.getFirstName());
-            this.txfLastName.setText(customer.getLastName());
+            this.txfFirstName.setText(customer.getFirstname());
+            this.txfLastName.setText(customer.getLastname());
             this.txfFiscalCode.setText(customer.getFiscalCode());
             this.txfEmail.setText(customer.getEmail());
             this.txfTelephoneNumber.setText(customer.getTelephoneNumber());
-            this.dtpBirthday.setValue(customer.getBirthday());
+            this.dtpBirthdate.setValue(customer.getBirthdate());
         }
     }
 

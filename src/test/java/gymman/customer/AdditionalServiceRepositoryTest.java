@@ -9,7 +9,6 @@ import org.junit.Test;
 
 import gymman.common.DuplicateEntityException;
 import gymman.customers.AdditionalService;
-import gymman.customers.AdditionalServiceImpl;
 import gymman.customers.AdditionalServiceRepository;
 import gymman.customers.AdditionalServiceRepositoryImpl;
 
@@ -24,7 +23,7 @@ public class AdditionalServiceRepositoryTest {
 
     @Test
     public void testCanAddAdditionalService() {
-        AdditionalService addService=new AdditionalServiceImpl("sauna", "doccia calda", 15);
+        AdditionalService addService=AdditionalService.builder().name("sauna").description("rilassarsi col vapore caldo").price(10).build();
         try {
             this.repo.add(addService);
         } catch (DuplicateEntityException e) {
@@ -36,21 +35,21 @@ public class AdditionalServiceRepositoryTest {
 
     @Test(expected = DuplicateEntityException.class)
     public void testPreventAddingDuplicate() throws DuplicateEntityException {
-        AdditionalService a=new AdditionalServiceImpl("sauna", "doccia calda", 15);
-        AdditionalService b=new AdditionalServiceImpl("sauna", "rilassarsi", 15);
+        AdditionalService addService1 = AdditionalService.builder().name("sauna").description("rilassarci col vapore caldo").price(10).build();
+        AdditionalService addService2 = AdditionalService.builder().name("sauna").description("rilassarsi").price(10).build();
 
         try {
-            this.repo.add(a);
+            this.repo.add(addService1);
         } catch (DuplicateEntityException e) {
             fail();
         }
 
-        this.repo.add(b);
+        this.repo.add(addService2);
     }
 
     @Test
     public void testCanGetExistingSubscriptionByName() throws DuplicateEntityException {
-        AdditionalService addService=new AdditionalServiceImpl("sauna", "doccia calda", 15);
+        AdditionalService addService=AdditionalService.builder().name("sauna").description("rilassarsi col vapore caldo").price(10).build();
         this.repo.add(addService);
         assertThat(this.repo.getByName(addService.getName()).isPresent(), is(true));
     }

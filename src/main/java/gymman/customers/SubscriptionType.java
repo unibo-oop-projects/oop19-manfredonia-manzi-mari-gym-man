@@ -1,32 +1,47 @@
 package gymman.customers;
 
-import gymman.common.Entity;
+import gymman.common.BaseEntity;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.Setter;
 
 // TODO: Auto-generated Javadoc
 /**
- * The Interface SubscriptionType.
+ * The Class SubscriptionTypeImpl.
  */
-public interface SubscriptionType extends Entity {
+public class SubscriptionType extends BaseEntity {
 
-    /**
-     * Gets the username.
-     *
-     * @return the username
-     */
-    String getName();
+    /** The name. */
+    @Getter @Setter private String name;
 
-    /**
-     * Gets the description.
-     *
-     * @return the description
-     */
-    String getDescription();
+    /** The description. */
+    @Getter @Setter private String description;
 
-    /**
-     * Gets the unit price.
-     *
-     * @return the unit price
-     */
-    double getUnitPrice();
+    /** The unit price. */
+    @Getter @Setter private double unitPrice;
+
+
+
+    private SubscriptionType() { }
+
+    @Builder
+    public static SubscriptionType of(
+        String id,
+        String name,
+        String description,
+        double unitPrice
+    ) {
+        SubscriptionType subscription = new SubscriptionType();
+
+        if (id != null) {
+            subscription.id = id;
+        }
+
+        subscription.name = name;
+        subscription.description = description;
+        subscription.unitPrice = unitPrice;
+
+        return subscription;
+    }
 
 }

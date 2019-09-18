@@ -1,6 +1,7 @@
 package gymman.ui.customers;
 
 import java.time.LocalDate;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 import gymman.common.DuplicateEntityException;
@@ -9,11 +10,11 @@ import gymman.customers.AdditionalServiceRepository;
 import gymman.customers.Customer;
 import gymman.customers.CustomerRepository;
 import gymman.customers.Registration;
-import gymman.customers.RegistrationImpl;
 import gymman.customers.RegistrationRepository;
 import gymman.customers.SubscriptionType;
 import gymman.customers.SubscriptionTypeRepository;
 import gymman.ui.Controller;
+import gymman.ui.navigation.NavigationService;
 import gymman.ui.selectable_list.SelectableList;
 import javafx.collections.*;
 import javafx.fxml.*;
@@ -26,18 +27,22 @@ public class CreateRegistrationController implements Controller {
     private SubscriptionTypeRepository subscriptionRepo;
     private RegistrationRepository registrationRepo;
     private AdditionalServiceRepository serviceRepo;
-    private java.util.Optional<Customer> cs;
+    private NavigationService navService;
+    private Optional<Customer> customer;
+    //private Optional<Customer> cu;
 
     public CreateRegistrationController(
         CustomerRepository customerRepo,
         SubscriptionTypeRepository subscriptionRepo,
         RegistrationRepository registrationRepo,
-        AdditionalServiceRepository serviceRepo
+        AdditionalServiceRepository serviceRepo,
+        NavigationService navService
     ) {
         this.customerRepo = customerRepo;
         this.subscriptionRepo = subscriptionRepo;
         this.registrationRepo = registrationRepo;
         this.serviceRepo = serviceRepo;
+        this.navService = navService;
     }
 
 
@@ -87,10 +92,10 @@ public class CreateRegistrationController implements Controller {
             alert.showAndWait();
         }
         else {
-            cs=customerRepo.getByUserName(this.labelForSearch.getText());
-            if (cs.isPresent()) {
-               this.labelForUsername.setText(cs.get().getUserName());
-               this.labelForID.setText(cs.get().getId());
+            customer=customerRepo.getByUserName(this.labelForSearch.getText());
+            if (customer.isPresent()) {
+               this.labelForUsername.setText(customer.get().getUsername());
+               this.labelForID.setText(customer.get().getId());
             }else {
                 Alert alert=new Alert(AlertType.WARNING,"Nessuna corrispondenza",ButtonType.OK);
                 alert.showAndWait();
@@ -127,14 +132,20 @@ public class CreateRegistrationController implements Controller {
             Alert alert = new Alert(AlertType.CONFIRMATION, "confermare iscrizione", ButtonType.YES,ButtonType.NO);
             alert.showAndWait();
             if(alert.getResult().equals(ButtonType.YES)) {
-                Registration re=new RegistrationImpl(cs.get().getUserName(),
-                        cs.get().getId(), subscriptionRepo.getByName(this.comboBoxSubscription.getValue()).get(),
-                        this.datePicker.getValue(),Integer.valueOf(this.labelForDuration.getText()),Double.valueOf(this.labelForDiscount.getText()),this.lstAdditionalService.getSelectedItems());
-                Alert confirmPrice = new Alert(AlertType.INFORMATION, "Costo abbonamento"+" "+String.valueOf(re.getPrice())+"€"+"\nConfermare?", ButtonType.YES,ButtonType.NO);
+                Registration.RegistrationBuilder registrationBuilder=Registration.builder()
+                        .username(customer.get().getUsername())
+                        .type(subscriptionRepo.getByName(this.comboBoxSubscription.getValue()).get())
+                        .IDClient(customer.get().getId())
+                        .signingDate(this.datePicker.getValue())
+                        .discount(Double.valueOf(this.labelForDiscount.getText()))
+                        .duration(Integer.valueOf(this.labelForDuration.getText()))
+                        .additionalService(this.lstAdditionalService.getSelectedItems());
+
+                Alert confirmPrice = new Alert(AlertType.INFORMATION, "Costo abbonamento"+" "+String.valueOf(registrationBuilder.build().getPrice())+"€"+"\nConfermare?", ButtonType.YES,ButtonType.NO);
                 confirmPrice.showAndWait();
                 if(confirmPrice.getResult().equals(ButtonType.YES)) {
                     try {
-                        this.registrationRepo.add(re);
+                        this.registrationRepo.add(registrationBuilder.build());
                     } catch (DuplicateEntityException e) {
                         Alert al = new Alert(AlertType.WARNING, "Registrazione già eseguita", ButtonType.OK);
                         al.showAndWait();
@@ -160,7 +171,7 @@ public class CreateRegistrationController implements Controller {
     public boolean isFilledOut() {
         boolean tmp=false;
         String error="Alcuni campi non sono stati compilati\n";
-        if (cs==null) {
+        if (customer==null) {
             this.highlight(this.labelForID);
             this.highlight(this.labelForSearch);
             error+=" cliente \n";
@@ -197,5 +208,17 @@ public class CreateRegistrationController implements Controller {
 
     @Override
     public void onDisplay() {
+        final Object customerObj = this.navService.getNavParams().get("customer");
+        if (customerObj != null && Customer.class.isInstance(customerObj)) {
+            final Customer customer = Customer.class.cast(customerObj);
+            this.customer = Optional.of(customer);
+            this.labelForSearch.setText(customer.getUsername());
+            this.labelForID.setText(customer.getId());
+            /*this.txfLastName.setText(customer.getLastname());
+            this.txfFiscalCode.setText(customer.getFiscalCode());
+            this.txfEmail.setText(customer.getEmail());
+            this.txfTelephoneNumber.setText(customer.getTelephoneNumber());
+            this.dtpBirthdate.setValue(customer.getBirthdate());*/
+        }
     }
 }

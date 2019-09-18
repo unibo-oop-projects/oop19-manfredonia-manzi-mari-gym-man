@@ -44,7 +44,7 @@ public class CustomerRepositoryImpl extends MemoryRepository<Customer> implement
     @Override
     public boolean hasUsername(String username) {
         return this.items.stream()
-                .filter(e -> e.getUserName().equals(username))
+                .filter(e -> e.getUsername().equals(username))
                 .findFirst().isPresent();
     }
 
@@ -56,28 +56,28 @@ public class CustomerRepositoryImpl extends MemoryRepository<Customer> implement
     @Override
     public List<Customer> searchByUserName(String userName) {
         return this.items.stream()
-                .filter(e -> e.getUserName().contains(userName))
+                .filter(e -> e.getUsername().contains(userName))
                 .collect(Collectors.toList());
     }
 
     @Override
     public List<Customer> searchByFirstName(String firstName) {
         return this.items.stream()
-                .filter(e -> e.getFirstName().contains(firstName))
+                .filter(e -> e.getFirstname().contains(firstName))
                 .collect(Collectors.toList());
     }
 
     @Override
     public List<Customer> searchByLastName(String lastName) {
         return this.items.stream()
-                .filter(e -> e.getLastName().contains(lastName))
+                .filter(e -> e.getLastname().contains(lastName))
                 .collect(Collectors.toList());
     }
 
     @Override
     public Optional<Customer> getByUserName(String username) {
         return this.items.stream()
-                .filter(e -> e.getUserName().equals(username))
+                .filter(e -> e.getUsername().equals(username))
                 .findFirst();
     }
 

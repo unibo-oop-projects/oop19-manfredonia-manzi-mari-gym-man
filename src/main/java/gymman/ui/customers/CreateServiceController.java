@@ -1,12 +1,9 @@
 package gymman.ui.customers;
 
-import java.util.ArrayList;
 import java.util.Optional;
 
-import gymman.auth.Role;
 import gymman.common.DuplicateEntityException;
 import gymman.customers.AdditionalService;
-import gymman.customers.AdditionalServiceImpl;
 import gymman.customers.AdditionalServiceRepository;
 import gymman.ui.Controller;
 import gymman.ui.navigation.NavigationService;
@@ -37,7 +34,7 @@ public class CreateServiceController implements Controller {
     @FXML
     private Button btnCreate;
 
-    public CreateServiceController(AdditionalServiceRepository addServiceRepo,private final NavigationService navService) {
+    public CreateServiceController(AdditionalServiceRepository addServiceRepo,final NavigationService navService) {
         this.addServiceRepo=addServiceRepo;
         this.navService = navService;
     }
@@ -69,9 +66,15 @@ public class CreateServiceController implements Controller {
             Alert alert = new Alert(AlertType.CONFIRMATION, "Creare il servizio aggiuntivo?", ButtonType.YES,ButtonType.NO);
             alert.showAndWait();
             if(alert.getResult()==ButtonType.YES) {
-                AdditionalService addService = new AdditionalServiceImpl(getName(), getDescription(), Double.valueOf(getPrice()));
+                AdditionalService.AdditionalServiceBuilder addServiceBuilder = AdditionalService.builder()
+                        .name(this.txfName.getText())
+                        .description(this.txfDescription.getText())
+                        .price(Double.valueOf(this.txfPrice.getText()));
+                if (this.service.isPresent()) {
+                    addServiceBuilder.id(this.service.get().getId());
+                }
                 try {
-                    this.addServiceRepo.add(addService);
+                    this.addServiceRepo.add(addServiceBuilder.build());
                 } catch (DuplicateEntityException e) {
                     Alert al = new Alert(AlertType.WARNING, "Questo servizio risulta già presente", ButtonType.OK);
                     al.showAndWait();

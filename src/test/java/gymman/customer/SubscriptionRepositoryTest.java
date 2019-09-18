@@ -9,7 +9,6 @@ import org.junit.Test;
 
 import gymman.common.DuplicateEntityException;
 import gymman.customers.SubscriptionType;
-import gymman.customers.SubscriptionTypeImpl;
 import gymman.customers.SubscriptionTypeRepository;
 import gymman.customers.SubscriptionTypeRepositoryImpl;
 
@@ -24,7 +23,7 @@ public class SubscriptionRepositoryTest {
 
     @Test
     public void testCanAddSubscription() {
-        SubscriptionType subscription=new SubscriptionTypeImpl("sala pesi", "tirare su dei chili", 10);
+        SubscriptionType subscription = SubscriptionType.builder().name("sala pesi").description("tirare su pesi").build();
         try {
             this.repo.add(subscription);
         } catch (DuplicateEntityException e) {
@@ -36,8 +35,8 @@ public class SubscriptionRepositoryTest {
 
     @Test(expected = DuplicateEntityException.class)
     public void testPreventAddingDuplicate() throws DuplicateEntityException {
-        SubscriptionType a=new SubscriptionTypeImpl("sala pesi", "tirare su dei chili", 10);
-        SubscriptionType b=new SubscriptionTypeImpl("sala pesi", "tirare su molti chili", 5);
+        SubscriptionType a = SubscriptionType.builder().name("sala pesi").description("tirare su pesi").build();
+        SubscriptionType b = SubscriptionType.builder().name("sala pesi").description("tirare su molti pesi").build();
 
         try {
             this.repo.add(a);
@@ -50,7 +49,7 @@ public class SubscriptionRepositoryTest {
 
     @Test
     public void testCanGetExistingSubscriptionByName() throws DuplicateEntityException {
-        SubscriptionType subscription=new SubscriptionTypeImpl("sala pesi", "tirare su dei chili", 10);
+        SubscriptionType subscription = SubscriptionType.builder().name("sala pesi").description("tirare su pesi").build();
         this.repo.add(subscription);
         assertThat(this.repo.getByName(subscription.getName()).isPresent(), is(true));
     }

@@ -121,7 +121,7 @@ public class Main extends Application {
 
 		    // Registration
 		    final Page registration = new RegistrationPage();
-		    final Controller registrationCtrl = new CreateRegistrationController(customerRepo, subscriptionTypeRepo, registrationRepo,serviceRepo);
+		    final Controller registrationCtrl = new CreateRegistrationController(customerRepo, subscriptionTypeRepo, registrationRepo,serviceRepo,navService);
 		    registration.setController(registrationCtrl);
 		    navService.registerPage(registration);
 
@@ -145,7 +145,7 @@ public class Main extends Application {
 
 		    // New AdditionalService
             final Page addService = new AddServicePage();
-            final Controller createServiceCtrl = new CreateServiceController(serviceRepo);
+            final Controller createServiceCtrl = new CreateServiceController(serviceRepo,navService);
             addService.setController(createServiceCtrl);
             navService.registerPage(addService);
 
