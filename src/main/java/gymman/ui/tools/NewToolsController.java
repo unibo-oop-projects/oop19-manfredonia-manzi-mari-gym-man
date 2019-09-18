@@ -89,9 +89,8 @@ public class NewToolsController implements Controller{
     }
 
 
-    @FXML public void create() throws DuplicateEntityException {
-
-        if (!this.isFilledOut()) {
+    @FXML public void create()  {
+    if (!this.isFilledOut()) {
         }else {
             Alert alert = new Alert(AlertType.CONFIRMATION, "Creare l'attrezzo?", ButtonType.YES,ButtonType.NO);
             alert.showAndWait();
@@ -105,8 +104,15 @@ public class NewToolsController implements Controller{
                                             getDescription(),
                                             getNumSerie(),
                                             Integer.valueOf(getManutenzione()));
-                this.toolsRepositoryImpl.add(tools);
-                this.nav.backOr("SearchTool_Page");
+                
+                try {
+                    this.toolsRepositoryImpl.add(tools);
+                    this.nav.backOr("SearchTool_Page");
+                } catch (DuplicateEntityException e) {
+                    alert=new Alert(AlertType.WARNING,"Esiste già un Attrezzo con questo Nome - Seriale",ButtonType.OK);
+                    alert.showAndWait();
+                }
+               
               //  System.out.println(toolsRepositoryImpl.contains(tools) +" \n");
                // System.out.println(tools.getName() + "\n" + tools.getDesc() + "\n" + tools.getNumSerial() + "\n" + tools.getMaintenance()+ "\n");
                 clearAll();
@@ -129,6 +135,7 @@ public class NewToolsController implements Controller{
         }else {
             this.desctxt.setStyle("");
         }
+        //if(this.manutenzionetxt)
         if (this.manutenzionetxt.getText().isEmpty() || !this.checkValue(this.getManutenzione())) {
             this.highlight(this.manutenzionetxt);
             error += "- Periodo manutenzione";
@@ -167,6 +174,18 @@ public class NewToolsController implements Controller{
     }
 
     public boolean checkValue(String text) {
-        return text.matches("[0-9]{1,2}");
+        try {
+            if(!(Integer.parseInt(text) > 12 || Integer.parseInt(text) < 0 )){
+                return true;
+            }
+        } catch (NumberFormatException e) {
+            return false;
+        }
+        return false;
+        
    }
+
+   
+
+
 }

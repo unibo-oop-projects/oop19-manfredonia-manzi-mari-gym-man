@@ -16,7 +16,7 @@ public class ToolsRepositoryImpl extends MemoryRepository<Tools> implements Tool
             .filter(e -> e.getName().equals(tools.getName()) && e.getNumSerial().equals(tools.getNumSerial()) && !e.getId().equals(tools.getId()))
             .findFirst();
         if (existing.isPresent()) {
-            throw new DuplicateEntityException(tools.toString(), existing.toString());
+            throw new DuplicateEntityException(tools.toString(), existing.get().toString());
         }
         super.add(tools);
     }

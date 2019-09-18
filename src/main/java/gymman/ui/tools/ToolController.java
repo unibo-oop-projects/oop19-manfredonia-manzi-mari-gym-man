@@ -1,5 +1,8 @@
 package gymman.ui.tools;
 
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
 import gymman.auth.AuthService;
 import gymman.tools.ToolRepository;
 import gymman.tools.Tools;
@@ -39,8 +42,6 @@ public class ToolController implements Controller {
     }
 
     public void initialize() {
-        System.out.println(listTool.listIterator());
-
         this.colName.setCellValueFactory(
                 cellTool -> new ReadOnlyStringWrapper(cellTool.getValue().getName()));
         this.colDescription.setCellValueFactory(
@@ -77,6 +78,8 @@ public class ToolController implements Controller {
             this.listTool.setAll(this.toolRepo.getAll());
             return;
         }
+        //this.listTool.setAll(Stream.of(this.toolRepo.searchByName(text).stream()).flatMap(e->e).distinct().collect(Collectors.toList()));
+
         this.listTool.setAll(this.toolRepo.searchByName(text));
     }
 
