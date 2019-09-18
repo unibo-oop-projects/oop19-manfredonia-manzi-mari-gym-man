@@ -13,7 +13,7 @@ public class ToolsRepositoryImpl extends MemoryRepository<Tools> implements Tool
     @Override
     public void add(Tools tools) throws DuplicateEntityException {
         Optional<Tools> existing = this.items.stream()
-            .filter(e -> e.getName().equals(tools.getName()) && !e.getNumSerial().equals(tools.getNumSerial()))
+            .filter(e -> e.getName().equals(tools.getName()) && e.getNumSerial().equals(tools.getNumSerial()) && !e.getId().equals(tools.getId()))
             .findFirst();
         if (existing.isPresent()) {
             throw new DuplicateEntityException(tools.toString(), existing.toString());

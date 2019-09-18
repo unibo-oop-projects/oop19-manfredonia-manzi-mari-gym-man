@@ -41,12 +41,12 @@
               <columns>
                 <TableColumn fx:id="colName" prefWidth="136.0" text="Name" />
                 <TableColumn fx:id="colDescription" prefWidth="206.0" text="Description" />
-                  <TableColumn fx:id="colSerial" prefWidth="232.0" text="Serial" />
-                  <TableColumn fx:id="colMaintenance" prefWidth="122.0" text="Maintenance" />
+               <TableColumn fx:id="colSerial" prefWidth="232.0" text="Serial" />
+               <TableColumn fx:id="colMaintenance" prefWidth="122.0" text="Maintenance" />
+               <TableColumn fx:id="colButtons" prefWidth="122.0" text="" />
               </columns>
             </TableView>
             <Button id="btnnewtool" fx:id="btnNewTool" layoutX="147.0" layoutY="297.0" mnemonicParsing="false" onAction="#onNewToolsClicked" text="New tool" />
-            <Button id="btnnewtool" fx:id="btndeleteTool" layoutX="495.0" layoutY="297.0" mnemonicParsing="false" onAction="#onDeleteToolsClicked" text="Delete Tool" />
          </children>
       </AnchorPane>
    </center>

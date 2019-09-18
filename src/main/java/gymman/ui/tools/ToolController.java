@@ -3,6 +3,7 @@ package gymman.ui.tools;
 import gymman.auth.AuthService;
 import gymman.tools.ToolRepository;
 import gymman.tools.Tools;
+import gymman.ui.ButtonsCellFactory;
 import gymman.ui.Controller;
 import gymman.ui.navigation.NavigationService;
 import javafx.beans.property.ReadOnlyStringWrapper;
@@ -23,46 +24,44 @@ public class ToolController implements Controller {
     @FXML private TableColumn<Tools, String> colDescription;
     @FXML private TableColumn<Tools, String> colSerial;
     @FXML private TableColumn<Tools, String> colMaintenance;
+    @FXML private TableColumn<Tools, Void> colButtons;
 
     private final ToolRepository toolRepo;
     private final NavigationService nav;
 
     private ObservableList<Tools> listTool = FXCollections.observableArrayList();
 
-    public ToolController(
-            ToolRepository toolRepo,
-            NavigationService nav,
-            AuthService authService
-        ) {
-            this.toolRepo = toolRepo;
-            this.nav = nav;
-
-
-        }
-
-    @Override
-    public void onInit() {
+    public ToolController(ToolRepository toolRepo, NavigationService nav,
+            AuthService authService) {
+        this.toolRepo = toolRepo;
+        this.nav = nav;
 
     }
 
     public void initialize() {
         System.out.println(listTool.listIterator());
 
+        this.colName.setCellValueFactory(
+                cellTool -> new ReadOnlyStringWrapper(cellTool.getValue().getName()));
+        this.colDescription.setCellValueFactory(
+                cellTool -> new ReadOnlyStringWrapper(cellTool.getValue().getDesc()));
+        this.colSerial.setCellValueFactory(cellTool -> new ReadOnlyStringWrapper(
+                cellTool.getValue().getNumSerial()));
+        this.colMaintenance.setCellValueFactory(cellTool -> new ReadOnlyStringWrapper(
+                cellTool.getValue().getMaintenance().toString()));
 
-       this.colName.setCellValueFactory(
-               cellTool -> new ReadOnlyStringWrapper(cellTool.getValue().getName())
-               );
-       this.colDescription.setCellValueFactory(
-               cellTool -> new ReadOnlyStringWrapper(cellTool.getValue().getDesc())
-               );
-       this.colSerial.setCellValueFactory(
-               cellTool -> new ReadOnlyStringWrapper(cellTool.getValue().getNumSerial())
-               );
-        this.colMaintenance.setCellValueFactory(
-               cellTool -> new ReadOnlyStringWrapper(cellTool.getValue().getMaintenance().toString())
-               );
+        final ButtonsCellFactory<Tools> factory = new ButtonsCellFactory<>(4, 4);
+        factory.addButton("Edit", (tool) -> {
+            this.nav.getNavParams().set("tool", tool);
+            this.nav.navigate("Tool_Page");
+        });
+        factory.addButton("Delete", (tool) -> {
+            toolRepo.remove(tool);
+            lstTools.getItems().remove(tool);
+        });
+        this.colButtons.setCellFactory(factory.getFactory());
 
-       this.lstTools.setItems(this.listTool);
+        this.lstTools.setItems(this.listTool);
     }
 
     @Override
@@ -70,7 +69,6 @@ public class ToolController implements Controller {
         this.listTool.setAll(this.toolRepo.getAll());
         System.out.println(listTool.listIterator());
     }
-
 
     @FXML
     public void onSearchTextChanged() {
@@ -82,16 +80,9 @@ public class ToolController implements Controller {
         this.listTool.setAll(this.toolRepo.searchByName(text));
     }
 
-
     @FXML
     public void onNewToolsClicked() {
         this.nav.navigate("Tool_Page");
     }
 
-
-    public void onDeleteToolsClicked(){
-        Tools s = lstTools.getSelectionModel().getSelectedItem();
-        toolRepo.remove(s);
-        lstTools.getItems().remove(s);
-    }
 }

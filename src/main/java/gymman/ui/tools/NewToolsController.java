@@ -1,9 +1,9 @@
 package gymman.ui.tools;
 
-
-
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
+
 import gymman.auth.AuthService;
 import gymman.common.DuplicateEntityException;
 import gymman.tools.ToolRepository;
@@ -12,6 +12,7 @@ import gymman.tools.ToolsImpl;
 import gymman.tools.Type;
 import gymman.tools.TypeImpl;
 import gymman.ui.Controller;
+import gymman.ui.navigation.NavigationService;
 import gymman.ui.navigation.Navigator;
 import gymman.ui.selectable_list.SelectableList;
 import javafx.fxml.FXML;
@@ -26,7 +27,7 @@ import javafx.scene.control.TextField;
 public class NewToolsController implements Controller{
 
     private final ToolRepository  toolsRepositoryImpl;
-    private final Navigator nav;
+    private final NavigationService nav;
 
     @FXML private Button creabtn;
 
@@ -38,12 +39,13 @@ public class NewToolsController implements Controller{
 
     @FXML private TextField numserietxt;
 
-    @FXML private SelectableList<Type> lstTypes;
     List<Type> type = new ArrayList<Type>();
+
+    private Optional<Tools> tool = Optional.empty();
 
     public NewToolsController(
              ToolRepository tools,
-             Navigator nav,
+             NavigationService nav,
              AuthService auth
             ) {
         this.toolsRepositoryImpl = tools;
@@ -52,12 +54,21 @@ public class NewToolsController implements Controller{
 
     @FXML
     private void initialize() {
-       lstItems();
     }
 
     @Override
     public void onDisplay() {
-        // TODO Auto-generated method stub
+        this.tool = Optional.empty();
+        
+        final Object toolObj = this.nav.getNavParams().get("tool");
+        if (toolObj != null && Tools.class.isInstance(toolObj)) {
+            final Tools tool = Tools.class.cast(toolObj);
+            this.tool = Optional.of(tool);
+            this.nametxt.setText(tool.getName());
+            this.desctxt.setText(tool.getDesc());
+            this.manutenzionetxt.setText(tool.getMaintenance().toString());
+            this.numserietxt.setText(tool.getNumSerial());
+        }
     }
 
     public String getName() {
@@ -79,18 +90,21 @@ public class NewToolsController implements Controller{
 
 
     @FXML public void create() throws DuplicateEntityException {
-        System.out.println(lstTypes.getSelectedItems());
+
         if (!this.isFilledOut()) {
         }else {
             Alert alert = new Alert(AlertType.CONFIRMATION, "Creare l'attrezzo?", ButtonType.YES,ButtonType.NO);
             alert.showAndWait();
             if(alert.getResult()==ButtonType.YES) {
-                Tools tools = new ToolsImpl(
+                String id = null;
+                if (this.tool.isPresent()) {
+                    id = this.tool.get().getId();
+                }
+                Tools tools = new ToolsImpl(id,
                                             getName(),
                                             getDescription(),
                                             getNumSerie(),
-                                            Integer.valueOf(getManutenzione()),
-                                            lstTypes.getSelectedItems());
+                                            Integer.valueOf(getManutenzione()));
                 this.toolsRepositoryImpl.add(tools);
                 this.nav.backOr("SearchTool_Page");
               //  System.out.println(toolsRepositoryImpl.contains(tools) +" \n");
@@ -127,18 +141,9 @@ public class NewToolsController implements Controller{
         }
         if(this.numserietxt.getText().trim().length()== 0) {
             this.highlight(this.numserietxt);
-            error += "- Seriale (è composto da 10 caratteri alfanumerici) \n";
+            error += "- Seriale \n";
         }else {
             this.numserietxt.setStyle("");
-        }
-        if(this.numserietxt.getText().trim().length() != 10 && this.numserietxt.getText().trim().length() > 0) {
-            this.highlight(this.numserietxt);
-            error += "- Seriale (deve essere di 10 caratteri alfanumerici!) \n";
-        }else {
-            this.numserietxt.setStyle("");
-        }
-        if (this.lstTypes.getSelectedItems().isEmpty()) {
-            error += "- Tipologia Allenamento\n";
         }
         if (error != er ) {
             Alert alert=new Alert(AlertType.WARNING,error,ButtonType.OK);
@@ -153,7 +158,6 @@ public class NewToolsController implements Controller{
         this.nametxt.clear();
         this.desctxt.clear();
         this.manutenzionetxt.clear();
-        this.lstTypes.clear();
         this.numserietxt.clear();
         initialize();
     }
@@ -161,17 +165,6 @@ public class NewToolsController implements Controller{
     private void highlight(Control cont) {
         cont.setStyle("-fx-border-color: red");
     }
-
-    public void lstItems() {
-        type.add(new TypeImpl("Spalle"));
-        type.add(new TypeImpl("Addominali"));
-        type.add(new TypeImpl("Bicipiti"));
-        type.add(new TypeImpl("Tripiciti"));
-        type.add(new TypeImpl("Dorsali"));
-        type.add(new TypeImpl("Gambe"));
-        this.lstTypes.setItems(this.type);
-    }
-
 
     public boolean checkValue(String text) {
         return text.matches("[0-9]{1,2}");
