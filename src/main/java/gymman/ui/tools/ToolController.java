@@ -68,7 +68,7 @@ public class ToolController implements Controller {
     @Override
     public void onDisplay() {
         this.listTool.setAll(this.toolRepo.getAll());
-        System.out.println(listTool.listIterator());
+       // System.out.println(listTool.listIterator());
     }
 
     @FXML
@@ -78,8 +78,6 @@ public class ToolController implements Controller {
             this.listTool.setAll(this.toolRepo.getAll());
             return;
         }
-        //this.listTool.setAll(Stream.of(this.toolRepo.searchByName(text).stream()).flatMap(e->e).distinct().collect(Collectors.toList()));
-
         this.listTool.setAll(this.toolRepo.searchByName(text));
     }
 

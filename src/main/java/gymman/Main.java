@@ -38,6 +38,8 @@ import gymman.ui.employees.EditEmployeeController;
 import gymman.ui.employees.EditEmployeePage;
 import gymman.ui.employees.EmployeesController;
 import gymman.ui.employees.EmployeesPage;
+import gymman.ui.infoclient.InfoClientController;
+import gymman.ui.infoclient.InfoClientPage;
 import gymman.ui.instructor.InstructorController;
 import gymman.ui.instructor.InstructorPage;
 import gymman.ui.navigation.NavigationService;
@@ -168,7 +170,14 @@ public class Main extends Application {
 	        final Page searchtools = new ToolPage();
             final Controller searchtoolCtrl = new ToolController(toolsrepository, navService, authService);
             searchtools.setController(searchtoolCtrl);
-            navService.registerPage(searchtools);
+			navService.registerPage(searchtools);
+			
+			// InfoClient
+			final Page infoclient = new InfoClientPage();
+			final Controller infoclientCtrl = new InfoClientController(navService, authService);
+			infoclient.setController(infoclientCtrl);
+			navService.registerPage(infoclient);
+
 
 			final FXMLLoader loader = new FXMLLoader(getClass().getResource("ui/app/App.fxml"));
 			final AppController appController = new AppController(navService);
