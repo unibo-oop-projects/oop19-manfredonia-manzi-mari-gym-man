@@ -2,7 +2,6 @@ package gymman.ui.roles;
 
 import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Optional;
 
 import gymman.auth.AuthService;
@@ -15,9 +14,9 @@ import gymman.ui.navigation.NavigationService;
 import gymman.ui.selectable_list.SelectableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import javafx.scene.control.Alert.AlertType;
 
 public class NewRoleController implements Controller {
     private final AuthService authService;
@@ -71,8 +70,8 @@ public class NewRoleController implements Controller {
         }
 
         Role.Builder roleBuilder = new Role.Builder(this.txtName.getText().trim())
-        .description(this.txtDescription.getText().trim())
-        .permissions(new HashSet<>(this.lstPermissions.getSelectedItems()));
+            .description(this.txtDescription.getText().trim())
+            .permissions(new HashSet<>(this.lstPermissions.getSelectedItems()));
 
         if (this.role.isPresent()) {
             roleBuilder.withId(this.role.get().getId());
