@@ -83,6 +83,11 @@ public class Main extends Application {
 	        customerRepo.add(new CustomerImpl("anto","antonio", "manfredonia", "fksoppoerwp", LocalDate.of(1997, 02, 25), "anto@gmail.com", "3452195521"));
 	        customerRepo.add(new CustomerImpl("manz","matteo", "manzi", "mnbhdjka34sk",LocalDate.of(1996, 04, 18), "manz@gmail.com", "3469029484"));
 	        customerRepo.add(new CustomerImpl("matti","mattia", "mari", "mngkdj3j5", LocalDate.of(1996, 05, 20), "mat@gmail.com", "345667809"));
+	        customerRepo.add(new CustomerImpl("jakova","gjulio", "paulo", "fakdwad5k3lf", LocalDate.of(1998, 07, 22), "gjulio@gmail.com", "3807975519"));
+            customerRepo.add(new CustomerImpl("presti","danilo", "vigo", "dani123dkw", LocalDate.of(1995, 06, 8), "danilo@gmail.com", "338705795"));
+            customerRepo.add(new CustomerImpl("lelli","marko", "terni", "marfko21da", LocalDate.of(1976, 11, 22), "marko@gmail.com", "87953205"));
+
+
 	        subscriptionTypeRepo.add(new SubscriptionTypeImpl("crossfit", "fai un percorso",10.0));
 	        subscriptionTypeRepo.add(new SubscriptionTypeImpl("zumba", "salta",08.0));
 	        subscriptionTypeRepo.add(new SubscriptionTypeImpl("pesi", "tira su",15.0));
@@ -90,6 +95,11 @@ public class Main extends Application {
 	        registrationRepo.add(new RegistrationImpl("anto", "fjafjs", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 3, 30));
 	        registrationRepo.add(new RegistrationImpl("matteo", "sgs", subscriptionTypeRepo.getByName("zumba").get(), LocalDate.now(), 2, 0));
 	        registrationRepo.add(new RegistrationImpl("mattia", "gsfw", subscriptionTypeRepo.getByName("zumba").get(), LocalDate.now(), 12, 20));
+            registrationRepo.add(new RegistrationImpl("gjulio", "dwa", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 12, 20));
+            registrationRepo.add(new RegistrationImpl("danilo", "ddfw", subscriptionTypeRepo.getByName("zumba").get(), LocalDate.now(), 12, 20));
+            registrationRepo.add(new RegistrationImpl("marko", "dwa", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 12, 20));
+
+
 
 		    // Services
 		    final NavigationService navService = new NavigationServiceImpl();
@@ -151,7 +161,7 @@ public class Main extends Application {
 
 		    // Instructor form
 		    final Page instructor = new InstructorPage();
-		    final Controller instructorCtrl = new InstructorController(navService);
+		    final Controller instructorCtrl = new InstructorController(navService, customerRepo, registrationRepo);
 		    instructor.setController(instructorCtrl);
 			navService.registerPage(instructor);
 

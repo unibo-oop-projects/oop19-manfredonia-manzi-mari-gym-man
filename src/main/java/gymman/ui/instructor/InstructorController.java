@@ -1,7 +1,10 @@
 package gymman.ui.instructor;
 
 import java.io.IOException;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
+import gymman.customers.*;
 import gymman.ui.*;
 import gymman.ui.navigation.*;
 import javafx.collections.*;
@@ -14,93 +17,72 @@ import javafx.scene.layout.*;
 
 public class InstructorController implements Controller {
 
+    private final CustomerRepository customerRepo;
+    private final RegistrationRepository registrationRepo;
+
     private final NavigationService nav;
 
-    private ObservableList<CustomerDemo> myList = FXCollections.observableArrayList();
+    private ObservableList<Customer> myList = FXCollections.observableArrayList();
 
 
-    public InstructorController(NavigationService nav) {
+    public InstructorController(
+            NavigationService nav,
+            CustomerRepository customerRepo,
+            RegistrationRepository registrationRepo
+            ) {
         this.nav = nav;
+        this.customerRepo = customerRepo;
+        this.registrationRepo = registrationRepo;
     }
 
-    @FXML
-    private Pane leftPane;
+    @FXML private Pane leftPane;
 
-    @FXML
-    private TableColumn<CustomerDemo, String> surnameCol;
 
-    @FXML
-    private TableColumn<CustomerDemo, String> nameCol;
 
-    @FXML
-    private TableColumn<CustomerDemo, String> codiceFiscaleCol;
+    @FXML private AnchorPane customerDetails;
 
-    @FXML
-    private TableColumn<CustomerDemo, String> genderCol;
+    @FXML private ImageView programIcon, measureIcon, statisticIcon, deleteIcon;
+    @FXML private ImageView copyIcon, pdfIcon, printIcon;
 
-    @FXML
-    private TableColumn<CustomerDemo, String> birthdayCol;
+    @FXML private Label emailLabel, birthdayLabel, membershipLabel, statusLabel;
+    @FXML private Label cardNameLabel;
 
-    @FXML
-    private AnchorPane customerDetails;
+    @FXML private TableView<Customer> customersTable;
 
-    @FXML
-    private ImageView programIcon, measureIcon, statisticIcon, deleteIcon;
+    @FXML private Button searchBtn;
 
-    @FXML
-    private Label genderLabel, birthdayLabel, membershipLabel, statusLabel;
+    @FXML private TextField searchInputTxt;
 
-    @FXML
-    private Label cardNameLabel;
 
-    @FXML
-    private ImageView copyIcon, pdfIcon, printIcon;
-
-    @FXML
-    private TableView<CustomerDemo> customersTable;
-
-    @FXML
-    private Button searchBtn;
-
-    @FXML
-    private TextField searchInputTxt;
-
-    private ObservableList<CustomerDemo>  getCustomers(){
-
-        this.myList.add(new CustomerDemo("Mattia", "Guri", "CF1234", "Male", "20/02/2015"));
-        this.myList.add(new CustomerDemo("Sokol", "Fette", "CF1234", "Male", "27/02/2015"));
-        this.myList.add(new CustomerDemo("Maria", "Deaw", "CF1234", "Female", "20/02/2015"));
-
-        return this.myList;
-    }
-
-    public void search() {
-
-    }
 
     @FXML
     public void initialize() {
-        this.nameCol.setCellValueFactory(new PropertyValueFactory<CustomerDemo, String>("name"));
-        this.surnameCol.setCellValueFactory(new PropertyValueFactory<CustomerDemo, String>("surname"));
-        this.codiceFiscaleCol.setCellValueFactory(new PropertyValueFactory<CustomerDemo, String>("codiceFiscale"));
-        this.genderCol.setCellValueFactory(new PropertyValueFactory<CustomerDemo, String>("gender"));
-        this.birthdayCol.setCellValueFactory(new PropertyValueFactory<CustomerDemo, String>("birthday"));
+        TableColumn<Customer, String> surnameCol = new TableColumn<Customer, String>("Surname");
+        TableColumn<Customer, String> nameCol = new TableColumn<Customer, String>("Name");
+        TableColumn<Customer, String> codiceFiscaleCol = new TableColumn<Customer, String>("CF");
+        TableColumn<Customer, String> telephoneCol = new TableColumn<Customer, String>("Contact");
+        TableColumn<Customer, String> birthdayCol = new TableColumn<Customer, String>("Birthday");
 
-        //this.cardNameLabel.setText("Prova");
+        surnameCol.setCellValueFactory(new PropertyValueFactory<Customer, String>("lastName"));
+        nameCol.setCellValueFactory(new PropertyValueFactory<Customer, String>("firstName"));
+        codiceFiscaleCol.setCellValueFactory(new PropertyValueFactory<Customer, String>("fiscalCode"));
+        telephoneCol.setCellValueFactory(new PropertyValueFactory<Customer, String>("telephoneNumber"));
+        birthdayCol.setCellValueFactory(new PropertyValueFactory<Customer, String>("birthday"));
+
         attachListenerToRows();
         this.leftPane.setVisible(false);
-        this.customersTable.getItems().setAll(getCustomers());
+        this.customersTable.getColumns().addAll(surnameCol,nameCol,codiceFiscaleCol,telephoneCol,birthdayCol);
+        this.customersTable.setItems(getCustomers());
     }
 
     private void attachListenerToRows() {
         this.customersTable.setRowFactory(t-> {
-            TableRow<CustomerDemo> row = new TableRow<>();
+            TableRow<Customer> row = new TableRow<>();
             row.setOnMouseClicked( event ->{
                 if(!row.isEmpty() && event.getButton()== MouseButton.PRIMARY) {
-                    CustomerDemo clickedCustomer = row.getItem();
+                    Customer clickedCustomer = row.getItem();
                     this.nav.getNavParams().set("selectedCustomer", row.getItem());
                     showCustomerCard(clickedCustomer);
-
                 }
             });
             return row;
@@ -108,18 +90,40 @@ public class InstructorController implements Controller {
 
     }
 
-    private void showCustomerCard(CustomerDemo cd) {
-        this.cardNameLabel.setText(cd.getName()+ " " +cd.getSurname());
-        this.birthdayLabel.setText(cd.getBirthday());
-        this.genderLabel.setText(cd.getGender());
+    private void showCustomerCard(Customer cd) {
+        this.cardNameLabel.setText(cd.getFirstName()+ " " +cd.getLastName());
+        this.birthdayLabel.setText(cd.getBirthday().toString());
+        this.emailLabel.setText(cd.getEmail());
         this.leftPane.setVisible(true);
     }
 
+/*
+ * Duhet me rregullu card Details me vu naj te dhane prej Subsciptions
+ *
+*/
+    @FXML
+    public void onSearchTextChanged() {
+        final String text = this.searchInputTxt.getText();
+        if (text.trim().isEmpty()) {
+            this.myList.setAll(this.customerRepo.getAll());
+            return;
+        }
 
+        this.myList.setAll(Stream.of(this.customerRepo.searchByUserName(text).stream(),
+                this.customerRepo.searchByFirstName(text).stream(),
+                this.customerRepo.searchByLastName(text).stream()).flatMap(e->e).distinct().collect(Collectors.toList()));
+        System.out.println(myList);
+    }
+
+    private ObservableList<Customer> getCustomers(){
+        this.myList.setAll(this.customerRepo.getAll());
+        return this.myList;
+    }
 
 
     @Override
     public void onDisplay() {
+        this.myList.setAll(this.customerRepo.getItems());
     }
 
     public void callEditView() {
