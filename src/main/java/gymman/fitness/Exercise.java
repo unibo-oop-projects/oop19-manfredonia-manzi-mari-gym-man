@@ -12,6 +12,8 @@ public class Exercise {
         private Category category;
         private Metric executionMode;
 
+        Exercise exercise = new Exercise();
+
         public ExerciseBuilder() {
 
         }
@@ -32,10 +34,9 @@ public class Exercise {
         }
 
         public Exercise buildExercise() {
-            Exercise exercise = new Exercise();
-            exercise.name = this.name;
-            exercise.category = this.category;
-            exercise.executionMode = this.executionMode;
+            this.exercise.name = this.name;
+            this.exercise.category = this.category;
+            this.exercise.executionMode = this.executionMode;
 
             if(exercise.getName() == null) {
                 throw new IllegalStateException("Missing exercise denomination");
