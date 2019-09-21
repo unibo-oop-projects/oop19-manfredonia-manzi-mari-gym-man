@@ -18,7 +18,7 @@ public class TrainingProgramImpl extends BaseEntity implements TrainingProgram {
     private Goal goal;
     private Set<Exercise> exercises = new HashSet<>();
 
-    public TrainingProgramImpl() {
+    private TrainingProgramImpl() {
         this.key = 0;
     }
 

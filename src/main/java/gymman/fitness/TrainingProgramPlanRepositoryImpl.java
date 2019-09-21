@@ -18,7 +18,7 @@ public class TrainingProgramPlanRepositoryImpl extends MemoryRepository<Training
     @Override
     public Set<TrainingProgram> getByUsername(String username) {
         return  this.items.stream()
-                    .filter(e -> e.getCustomer().getUsername().equals(username))
+                    .filter(e -> e.getCustomer().getUserName().equals(username))
                     .collect(Collectors.toSet());
     }
 

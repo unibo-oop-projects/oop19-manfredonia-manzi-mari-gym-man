@@ -6,7 +6,7 @@ import gymman.customers.Customer;
 
 public class TrainingProgramBuilderImpl implements TrainingProgramBuilder {
 
-    private TrainingProgramImpl trainingProgram = new TrainingProgramImpl();
+    private TrainingProgramImpl trainingProgram;
 
 
     @Override
