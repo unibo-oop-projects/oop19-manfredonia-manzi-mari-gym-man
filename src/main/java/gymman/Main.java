@@ -157,7 +157,7 @@ public class Main extends Application {
 
 	         // TrainingProgram form
             final Page trainingProgram = new TrainingProgramPage();
-            final Controller trainingProgramCtrl = new TrainingProgramController();
+            final Controller trainingProgramCtrl = new TrainingProgramController(navService);
             trainingProgram.setController(trainingProgramCtrl);
             navService.registerPage(trainingProgram);
 

@@ -1,14 +1,16 @@
 package gymman.ui.instructor;
 
-import gymman.ui.Controller;
-import gymman.ui.navigation.NavigationService;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-import javafx.fxml.FXML;
+import java.io.IOException;
+
+import gymman.ui.*;
+import gymman.ui.navigation.*;
+import javafx.collections.*;
+import javafx.fxml.*;
 import javafx.scene.control.*;
-import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.control.cell.*;
 import javafx.scene.image.*;
-import javafx.scene.layout.AnchorPane;
+import javafx.scene.input.MouseButton;
+import javafx.scene.layout.*;
 
 public class InstructorController implements Controller {
 
@@ -21,6 +23,8 @@ public class InstructorController implements Controller {
         this.nav = nav;
     }
 
+    @FXML
+    private Pane leftPane;
 
     @FXML
     private TableColumn<CustomerDemo, String> surnameCol;
@@ -47,6 +51,9 @@ public class InstructorController implements Controller {
     private Label genderLabel, birthdayLabel, membershipLabel, statusLabel;
 
     @FXML
+    private Label cardNameLabel;
+
+    @FXML
     private ImageView copyIcon, pdfIcon, printIcon;
 
     @FXML
@@ -57,7 +64,6 @@ public class InstructorController implements Controller {
 
     @FXML
     private TextField searchInputTxt;
-
 
     private ObservableList<CustomerDemo>  getCustomers(){
 
@@ -80,10 +86,36 @@ public class InstructorController implements Controller {
         this.genderCol.setCellValueFactory(new PropertyValueFactory<CustomerDemo, String>("gender"));
         this.birthdayCol.setCellValueFactory(new PropertyValueFactory<CustomerDemo, String>("birthday"));
 
+        //this.cardNameLabel.setText("Prova");
+        attachListenerToRows();
+        this.leftPane.setVisible(false);
         this.customersTable.getItems().setAll(getCustomers());
+    }
 
+    private void attachListenerToRows() {
+        this.customersTable.setRowFactory(t-> {
+            TableRow<CustomerDemo> row = new TableRow<>();
+            row.setOnMouseClicked( event ->{
+                if(!row.isEmpty() && event.getButton()== MouseButton.PRIMARY) {
+                    CustomerDemo clickedCustomer = row.getItem();
+                    this.nav.getNavParams().set("selectedCustomer", row.getItem());
+                    showCustomerCard(clickedCustomer);
+
+                }
+            });
+            return row;
+        });
 
     }
+
+    private void showCustomerCard(CustomerDemo cd) {
+        this.cardNameLabel.setText(cd.getName()+ " " +cd.getSurname());
+        this.birthdayLabel.setText(cd.getBirthday());
+        this.genderLabel.setText(cd.getGender());
+        this.leftPane.setVisible(true);
+    }
+
+
 
 
     @Override
@@ -94,9 +126,10 @@ public class InstructorController implements Controller {
         System.out.println("I called another view: EDIT");
     }
 
-    public void callProgramView() {
-        this.nav.navigate("trainingProgram");
+    public void callProgramView() throws IOException {
         System.out.println("I called another view: PROGRAM");
+
+        this.nav.navigate("trainingProgram");
     }
 
     public void callMeasureView() {
@@ -122,4 +155,5 @@ public class InstructorController implements Controller {
     public void print() {
         System.out.println("I called: PRINT");
     }
+
 }

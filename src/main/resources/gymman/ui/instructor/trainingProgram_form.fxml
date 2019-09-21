@@ -18,7 +18,7 @@
       <children>
         <AnchorPane id="AnchorPane" layoutX="11.0" layoutY="33.0" prefHeight="179.0" prefWidth="887.0">
           <children>
-            <Label layoutX="213.0" layoutY="31.0" text="Mario Rossi">
+            <Label fx:id="customerName" layoutX="213.0" layoutY="31.0" text="Mario Rossi">
               <font>
                 <Font name="Corbel Bold" size="17.0" />
               </font>
@@ -32,20 +32,20 @@
               </image>
             </ImageView>
             <Text fill="$x1" layoutX="0.0" layoutY="111.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Date of Birth : " />
-            <Label layoutX="95.0" layoutY="95.0" prefHeight="20.0" prefWidth="102.0" text="27/08/1998" textFill="$x1" />
+            <Label fx:id="birthLabel" layoutX="95.0" layoutY="95.0" prefHeight="20.0" prefWidth="102.0" text="27/08/1998" textFill="$x1" />
             <Text fill="$x1" layoutX="0.0" layoutY="89.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Gender: " wrappingWidth="67.9833984375" />
-            <Label layoutX="62.0" layoutY="72.0" prefHeight="21.0" prefWidth="68.0" text="Male" textFill="$x1" />
+            <Label fx:id="genderLabel" layoutX="62.0" layoutY="72.0" prefHeight="21.0" prefWidth="68.0" text="Male" textFill="$x1" />
             <Text fill="$x1" layoutX="0.0" layoutY="133.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Membership expires in:" />
-            <Label layoutX="158.0" layoutY="116.0" prefHeight="21.0" prefWidth="76.0" text="35 days" textFill="$x1" />
+            <Label fx:id="membershipLabel" layoutX="158.0" layoutY="116.0" prefHeight="21.0" prefWidth="76.0" text="35 days" textFill="$x1" />
             <Text fill="$x1" layoutX="0.0" layoutY="153.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Member status:" />
-            <Label layoutX="109.0" layoutY="137.0" prefHeight="18.0" prefWidth="68.0" text="Active" textFill="$x1" />
+            <Label fx:id="statusLabel" layoutX="109.0" layoutY="137.0" prefHeight="18.0" prefWidth="68.0" text="Active" textFill="$x1" />
             <Text fill="$x1" layoutX="530.0" layoutY="89.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Goal:" wrappingWidth="67.9833984375" />
-            <Label layoutX="578.0" layoutY="73.0" prefHeight="21.0" prefWidth="117.0" text="Builde muscle" textFill="$x1" />
+            <Label fx:id="goalLabel" layoutX="578.0" layoutY="73.0" prefHeight="20.999900000002526" prefWidth="117.0" text="Builde muscle" textFill="$x1" />
             <Text fill="$x1" layoutX="530.0" layoutY="111.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Start date:" wrappingWidth="67.9833984375" />
-            <Label layoutX="603.0" layoutY="94.0" prefHeight="21.0" prefWidth="85.0" text="20/02/2019" textFill="$x1" />
-            <Label layoutX="630.0" layoutY="116.0" prefHeight="21.0" prefWidth="110.0" text="05/03/2019" textFill="$x1" />
+            <Label fx:id="startLabel" layoutX="603.0" layoutY="94.0" prefHeight="21.0" prefWidth="85.0" text="20/02/2019" textFill="$x1" />
+            <Label id="re" fx:id="renewalLabel" layoutX="630.0" layoutY="116.0" prefHeight="21.0" prefWidth="110.0" text="05/03/2019" textFill="$x1" />
             <Text fill="$x1" layoutX="530.0" layoutY="153.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Instructor:" wrappingWidth="67.9833984375" />
-            <Label layoutX="603.0" layoutY="137.0" prefHeight="21.0" prefWidth="102.0" text="Peter Mics" textFill="$x1" />
+            <Label fx:id="instructorNameLabel" layoutX="603.0" layoutY="137.0" prefHeight="21.0" prefWidth="102.0" text="Peter Mics" textFill="$x1" />
             <Text fill="#212426" layoutX="530.0" layoutY="133.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Renewal date:" wrappingWidth="100.0" />
           </children>
         </AnchorPane>
