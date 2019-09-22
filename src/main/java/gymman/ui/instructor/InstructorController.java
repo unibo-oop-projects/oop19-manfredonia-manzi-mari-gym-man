@@ -1,6 +1,5 @@
 package gymman.ui.instructor;
 
-import java.io.IOException;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -37,14 +36,12 @@ public class InstructorController implements Controller {
 
     @FXML private Pane leftPane;
 
-
-
     @FXML private AnchorPane customerDetails;
 
     @FXML private ImageView programIcon, measureIcon, statisticIcon, deleteIcon;
     @FXML private ImageView copyIcon, pdfIcon, printIcon;
 
-    @FXML private Label emailLabel, birthdayLabel, membershipLabel, statusLabel;
+    @FXML private Label emailLabel, birthdayLabel, durationLabel, signInLabel, typeLabel;
     @FXML private Label cardNameLabel;
 
     @FXML private TableView<Customer> customersTable;
@@ -52,7 +49,6 @@ public class InstructorController implements Controller {
     @FXML private Button searchBtn;
 
     @FXML private TextField searchInputTxt;
-
 
 
     @FXML
@@ -80,9 +76,9 @@ public class InstructorController implements Controller {
             TableRow<Customer> row = new TableRow<>();
             row.setOnMouseClicked( event ->{
                 if(!row.isEmpty() && event.getButton()== MouseButton.PRIMARY) {
-                    Customer clickedCustomer = row.getItem();
-                    this.nav.getNavParams().set("selectedCustomer", row.getItem());
-                    showCustomerCard(clickedCustomer);
+                    // Clicked customer  = row.getItem()
+                    passDataToController(row.getItem());
+                    showCustomerCard(row.getItem());
                 }
             });
             return row;
@@ -93,14 +89,36 @@ public class InstructorController implements Controller {
     private void showCustomerCard(Customer cd) {
         this.cardNameLabel.setText(cd.getFirstName()+ " " +cd.getLastName());
         this.birthdayLabel.setText(cd.getBirthday().toString());
+        this.durationLabel.setText(subscriptionDuration(cd.getUserName()));
+        this.typeLabel.setText(subscriptionType(cd.getUserName()));
+        this.signInLabel.setText(signInDate(cd.getUserName()));
         this.emailLabel.setText(cd.getEmail());
         this.leftPane.setVisible(true);
     }
 
-/*
- * Duhet me rregullu card Details me vu naj te dhane prej Subsciptions
- *
-*/
+    private void passDataToController(Customer cd) {
+        this.nav.getNavParams().set("selectedCustomer", cd);
+       //this.nav.getNavParams().set("name", cd.getFirstName()+ " " +cd.getLastName());
+       // this.nav.getNavParams().set("CF", cd.getFiscalCode());
+       // this.nav.getNavParams().set("telephone", cd.getTelephoneNumber());
+        //this.nav.getNavParams().set("signInDate", signInDate(cd.getUserName()));
+        this.nav.getNavParams().set("type", subscriptionType(cd.getUserName()));
+        this.nav.getNavParams().set("duration", subscriptionDuration(cd.getUserName()));
+    }
+
+
+    private String signInDate(String username) {
+        return this.registrationRepo.getByUsername(username).get().getSigningDate().toString();
+    }
+
+    private String subscriptionDuration(String username) {
+        return Integer.toString(this.registrationRepo.getByUsername(username).get().getDuration()) +" days";
+    }
+
+    private String subscriptionType(String username) {
+        return this.registrationRepo.getByUsername(username).get().getType().getName();
+    }
+
     @FXML
     public void onSearchTextChanged() {
         final String text = this.searchInputTxt.getText();
@@ -112,7 +130,6 @@ public class InstructorController implements Controller {
         this.myList.setAll(Stream.of(this.customerRepo.searchByUserName(text).stream(),
                 this.customerRepo.searchByFirstName(text).stream(),
                 this.customerRepo.searchByLastName(text).stream()).flatMap(e->e).distinct().collect(Collectors.toList()));
-        System.out.println(myList);
     }
 
     private ObservableList<Customer> getCustomers(){
@@ -127,37 +144,28 @@ public class InstructorController implements Controller {
     }
 
     public void callEditView() {
-        System.out.println("I called another view: EDIT");
     }
 
-    public void callProgramView() throws IOException {
-        System.out.println("I called another view: PROGRAM");
-
-        this.nav.navigate("trainingProgram");
+    public void callProgramView()  {
+          this.nav.navigate("trainingProgram");
     }
 
     public void callMeasureView() {
-        System.out.println("I called another view: MEASURE");
     }
 
     public void callStatisticView() {
-        System.out.println("I called another view: STATISTIC");
     }
 
     public void callDeleteView() {
-        System.out.println("I called another view: DELETE");
     }
 
     public void copyInfo() {
-        System.out.println("I called: COPY");
     }
 
     public void downloadPDF() {
-        System.out.println("I called: PDF");
     }
 
     public void print() {
-        System.out.println("I called: PRINT");
     }
 
 }

@@ -17,6 +17,10 @@ public class TrainingProgram extends BaseEntity {
         private Date validTo;
         private Goal goal;
         private Set<Exercise> exercises = new HashSet<>();
+        /*
+         * TODO employee as INSTRUCTOR
+         * private Instructor instructor;
+         */
 
         public TrainingProgramBuilder(int key) {
             this.key = key;
@@ -102,11 +106,6 @@ public class TrainingProgram extends BaseEntity {
     public int getKey() {
         return this.key;
     }
-
-    public void setKey(int key) {
-        this.key = key;
-    }
-
 
     public Customer getCustomer() {
         return customer;

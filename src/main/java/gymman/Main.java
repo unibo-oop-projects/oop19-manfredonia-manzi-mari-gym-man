@@ -1,6 +1,9 @@
 package gymman;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.time.LocalDate;
+import java.util.Date;
 
 import gymman.auth.AuthService;
 import gymman.auth.AuthServiceImpl;
@@ -8,6 +11,7 @@ import gymman.auth.RoleRepository;
 import gymman.auth.RoleRepositoryImpl;
 import gymman.auth.UserRepository;
 import gymman.auth.UserRepositoryImpl;
+import gymman.customers.Customer;
 import gymman.customers.CustomerImpl;
 import gymman.customers.CustomerRepository;
 import gymman.customers.CustomerRepositoryImpl;
@@ -19,6 +23,13 @@ import gymman.customers.SubscriptionTypeRepository;
 import gymman.customers.SubscriptionTypeRepositoryImpl;
 import gymman.employees.EmployeeRepository;
 import gymman.employees.EmployeeRepositoryImpl;
+import gymman.fitness.Category;
+import gymman.fitness.ExecutionMetric;
+import gymman.fitness.Exercise;
+import gymman.fitness.Goal;
+import gymman.fitness.TrainingProgram;
+import gymman.fitness.TrainingProgramPlanRepository;
+import gymman.fitness.TrainingProgramPlanRepositoryImpl;
 import gymman.tools.ToolsRepositoryImpl;
 import gymman.ui.Controller;
 import gymman.ui.Page;
@@ -75,11 +86,15 @@ public class Main extends Application {
 		    final CustomerRepository customerRepo = new CustomerRepositoryImpl();
 		    final RegistrationRepository registrationRepo = new RegistrationRepositoryImpl();
 		    final SubscriptionTypeRepository subscriptionTypeRepo = new SubscriptionTypeRepositoryImpl();
+		    final TrainingProgramPlanRepository trainingProgramRepo = new TrainingProgramPlanRepositoryImpl();
+
 		    final ToolsRepositoryImpl toolsrepository =  new ToolsRepositoryImpl();
 
 			// Test data
 			// TODO move to external file
-	        customerRepo.add(new CustomerImpl("dado","daniele", "manfredonia", "fakd5k3lf", LocalDate.of(1998, 07, 10), "dado@gmail.com", "333333333333"));
+		    Customer custDemo = new  CustomerImpl("cokle","sokol", "guri", "grusokww043", LocalDate.of(1998, 07, 10), "cokle@gmail.com", "0687245");
+		    customerRepo.add(custDemo);
+		    customerRepo.add(new CustomerImpl("dado","daniele", "manfredonia", "fakd5k3lf", LocalDate.of(1998, 07, 10), "dado@gmail.com", "333333333333"));
 	        customerRepo.add(new CustomerImpl("anto","antonio", "manfredonia", "fksoppoerwp", LocalDate.of(1997, 02, 25), "anto@gmail.com", "3452195521"));
 	        customerRepo.add(new CustomerImpl("manz","matteo", "manzi", "mnbhdjka34sk",LocalDate.of(1996, 04, 18), "manz@gmail.com", "3469029484"));
 	        customerRepo.add(new CustomerImpl("matti","mattia", "mari", "mngkdj3j5", LocalDate.of(1996, 05, 20), "mat@gmail.com", "345667809"));
@@ -91,15 +106,44 @@ public class Main extends Application {
 	        subscriptionTypeRepo.add(new SubscriptionTypeImpl("crossfit", "fai un percorso",10.0));
 	        subscriptionTypeRepo.add(new SubscriptionTypeImpl("zumba", "salta",08.0));
 	        subscriptionTypeRepo.add(new SubscriptionTypeImpl("pesi", "tira su",15.0));
+	        registrationRepo.add(new RegistrationImpl("cokle", "adv", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 6, 10));
 	        registrationRepo.add(new RegistrationImpl("dado", "adv", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 6, 10));
 	        registrationRepo.add(new RegistrationImpl("anto", "fjafjs", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 3, 30));
-	        registrationRepo.add(new RegistrationImpl("matteo", "sgs", subscriptionTypeRepo.getByName("zumba").get(), LocalDate.now(), 2, 0));
-	        registrationRepo.add(new RegistrationImpl("mattia", "gsfw", subscriptionTypeRepo.getByName("zumba").get(), LocalDate.now(), 12, 20));
-            registrationRepo.add(new RegistrationImpl("gjulio", "dwa", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 12, 20));
-            registrationRepo.add(new RegistrationImpl("danilo", "ddfw", subscriptionTypeRepo.getByName("zumba").get(), LocalDate.now(), 12, 20));
-            registrationRepo.add(new RegistrationImpl("marko", "dwa", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 12, 20));
+	        registrationRepo.add(new RegistrationImpl("manz", "sgs", subscriptionTypeRepo.getByName("zumba").get(), LocalDate.now(), 2, 0));
+	        registrationRepo.add(new RegistrationImpl("matti", "gsfw", subscriptionTypeRepo.getByName("zumba").get(), LocalDate.now(), 12, 20));
+            registrationRepo.add(new RegistrationImpl("jakova", "dwa", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 12, 20));
+            registrationRepo.add(new RegistrationImpl("presti", "ddfw", subscriptionTypeRepo.getByName("zumba").get(), LocalDate.now(), 12, 20));
+            registrationRepo.add(new RegistrationImpl("lelli", "dwa", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 12, 20));
 
-
+            trainingProgramRepo.add(new TrainingProgram.TrainingProgramBuilder(1)
+                                     .customer(custDemo)
+                                     .goal(Goal.BUILD_MUSCLE)
+                                     .periodValidationFrom(parseDate("2019-04-04"))
+                                     .periodValidationTo(parseDate("2019-05-05"))
+                                     .addNewExercise(new Exercise.ExerciseBuilder().name("Ex 1 ")
+                                             .executionMetric(ExecutionMetric.withTimer(10))
+                                             .category(Category.FULL_BODY)
+                                             .buildExercise())
+                                     .addNewExercise(new Exercise.ExerciseBuilder().name("Ex 2 ")
+                                             .executionMetric(ExecutionMetric.withSetsAndRepetitions(10, 10))
+                                             .category(Category.FULL_BODY)
+                                             .buildExercise())
+                                     .buildTrainingProgramPlan());
+            /*
+            trainingProgramRepo.add(new TrainingProgram.TrainingProgramBuilder(2)
+                    .customer(new CustomerImpl("dado","daniele", "manfredonia", "fakd5k3lf", LocalDate.of(1998, 07, 10), "dado@gmail.com", "333333333333"))
+                    .goal(Goal.BUILD_MUSCLE)
+                    .periodValidationFrom(parseDate("2019-04-04"))
+                    .periodValidationTo(parseDate("2019-05-05"))
+                    .addNewExercise(new Exercise.ExerciseBuilder().name("Ex 1 ")
+                            .executionMetric(ExecutionMetric.withTimer(10))
+                            .category(Category.FULL_BODY)
+                            .buildExercise())
+                    .addNewExercise(new Exercise.ExerciseBuilder().name("Ex 2 ")
+                            .executionMetric(ExecutionMetric.withSetsAndRepetitions(10, 10))
+                            .category(Category.FULL_BODY)
+                            .buildExercise())
+                    .buildTrainingProgramPlan()); */
 
 		    // Services
 		    final NavigationService navService = new NavigationServiceImpl();
@@ -167,7 +211,7 @@ public class Main extends Application {
 
 	         // TrainingProgram form
             final Page trainingProgram = new TrainingProgramPage();
-            final Controller trainingProgramCtrl = new TrainingProgramController(navService);
+            final Controller trainingProgramCtrl = new TrainingProgramController(navService, trainingProgramRepo);
             trainingProgram.setController(trainingProgramCtrl);
             navService.registerPage(trainingProgram);
 
@@ -196,6 +240,14 @@ public class Main extends Application {
 			e.printStackTrace();
 		}
 	}
+
+	private static Date parseDate(String date) {
+        try {
+            return new SimpleDateFormat("yyyy-MM-dd").parse(date);
+        } catch (ParseException e) {
+            return null;
+        }
+     }
 
 	@Override
 	public void stop() {
