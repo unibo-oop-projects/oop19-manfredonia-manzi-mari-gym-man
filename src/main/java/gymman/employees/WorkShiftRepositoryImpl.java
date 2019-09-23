@@ -21,7 +21,7 @@ public class WorkShiftRepositoryImpl extends MemoryRepository<WorkShift>
         return this.items.stream()
             .filter(e ->
                 (!e.isRecurring() && e.getDate().get().equals(date))
-                || (e.isRecurring() && e.getWeekDay().get().equals(date.getDayOfWeek()))
+                || (e.isRecurring() && e.getWeekDays().contains(date.getDayOfWeek()))
             )
             .collect(Collectors.toList());
     }

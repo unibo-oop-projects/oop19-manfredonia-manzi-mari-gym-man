@@ -11,6 +11,7 @@ import gymman.common.BaseEntity;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NonNull;
+import lombok.Singular;
 
 public class WorkShift extends BaseEntity {
     @Getter private String employeeId;
@@ -30,7 +31,7 @@ public class WorkShift extends BaseEntity {
     public static WorkShift of(
         String id,
         @NonNull String employeeId,
-        Set<DayOfWeek> weekDays,
+        @Singular Set<DayOfWeek> weekDays,
         LocalDate date,
         @NonNull LocalTime timeStart,
         @NonNull LocalTime timeEnd,
@@ -44,19 +45,15 @@ public class WorkShift extends BaseEntity {
 
         shift.employeeId = employeeId;
 
-        if (weekDays != null && date != null) {
+        if (!weekDays.isEmpty() && date != null) {
             throw new InvalidTimeException("Cannot set both weekDay and date");
         }
 
-        if (weekDays == null && date == null) {
+        if (weekDays.isEmpty() && date == null) {
             throw new InvalidTimeException("One of weekDay or date must be set");
         }
 
-        if (date == null && weekDays.size() == 0) {
-            throw new InvalidTimeException("There must be at least one weekDay");
-        }
-
-        if (weekDays != null && weekDays.size() > 0) {
+        if (!weekDays.isEmpty()) {
             shift.weekDays = weekDays;
         }
 
