@@ -115,20 +115,24 @@ public class Main extends Application {
             registrationRepo.add(new RegistrationImpl("presti", "ddfw", subscriptionTypeRepo.getByName("zumba").get(), LocalDate.now(), 12, 20));
             registrationRepo.add(new RegistrationImpl("lelli", "dwa", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 12, 20));
 
+            Exercise ex1 = new Exercise.ExerciseBuilder().name("Ex 1 ")
+                    .executionMetric(ExecutionMetric.withTimer(10))
+                    .category(Category.FULL_BODY)
+                    .buildExercise();
+
             trainingProgramRepo.add(new TrainingProgram.TrainingProgramBuilder(1)
                                      .customer(custDemo)
                                      .goal(Goal.BUILD_MUSCLE)
                                      .periodValidationFrom(parseDate("2019-04-04"))
                                      .periodValidationTo(parseDate("2019-05-05"))
-                                     .addNewExercise(new Exercise.ExerciseBuilder().name("Ex 1 ")
-                                             .executionMetric(ExecutionMetric.withTimer(10))
-                                             .category(Category.FULL_BODY)
-                                             .buildExercise())
+                                     .addNewExercise(ex1)
                                      .addNewExercise(new Exercise.ExerciseBuilder().name("Ex 2 ")
                                              .executionMetric(ExecutionMetric.withSetsAndRepetitions(10, 10))
                                              .category(Category.FULL_BODY)
                                              .buildExercise())
                                      .buildTrainingProgramPlan());
+
+            System.out.println(trainingProgramRepo.getByUsername("cokle").get().getExercises());
             /*
             trainingProgramRepo.add(new TrainingProgram.TrainingProgramBuilder(2)
                     .customer(new CustomerImpl("dado","daniele", "manfredonia", "fakd5k3lf", LocalDate.of(1998, 07, 10), "dado@gmail.com", "333333333333"))

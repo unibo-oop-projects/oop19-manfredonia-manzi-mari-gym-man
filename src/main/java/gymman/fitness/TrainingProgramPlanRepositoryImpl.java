@@ -1,8 +1,6 @@
 package gymman.fitness;
 
 import java.util.*;
-import java.util.stream.*;
-
 import gymman.common.DuplicateEntityException;
 import gymman.common.MemoryRepository;
 
@@ -16,11 +14,11 @@ public class TrainingProgramPlanRepositoryImpl extends MemoryRepository<Training
     }
 
     @Override
-    public Set<TrainingProgram> getByUsername(String username) {
+    public Optional<TrainingProgram> getByUsername(String username) {
         return  this.items.stream()
                     .filter(e -> e.getCustomer().getUserName().equals(username))
-                    .collect(Collectors.toSet());
-    }
+                    .findFirst();
+       }
 
     @Override
     public boolean thereIsKey(int key) {

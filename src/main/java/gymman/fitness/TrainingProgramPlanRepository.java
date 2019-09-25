@@ -16,7 +16,7 @@ public interface TrainingProgramPlanRepository extends Repository<TrainingProgra
      */
     Optional<TrainingProgram> getByKey(int key);
 
-    Set<TrainingProgram> getByUsername(String username);
+    Optional<TrainingProgram> getByUsername(String username);
 
     /**
      * Checks for key.

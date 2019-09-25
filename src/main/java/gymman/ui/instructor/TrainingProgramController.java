@@ -2,6 +2,9 @@ package gymman.ui.instructor;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.HashSet;
+import java.util.Optional;
+import java.util.Set;
 
 import gymman.customers.*;
 import gymman.fitness.*;
@@ -11,12 +14,13 @@ import javafx.fxml.*;
 import javafx.scene.control.*;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.FlowPane;
 
 public class TrainingProgramController implements Controller{
 
     private final NavigationService nav;
     private final TrainingProgramPlanRepository trainingProgramRepo;
-    private final  Alert noTrainingProgramAlert  = new Alert(AlertType.WARNING,"This customer hasn't a training program.");
+    private final Alert noTrainingProgramAlert  = new Alert(AlertType.WARNING,"This customer hasn't a training program.");
 
 
     public TrainingProgramController(NavigationService nav, TrainingProgramPlanRepository trainingProgramRepo) {
@@ -32,10 +36,12 @@ public class TrainingProgramController implements Controller{
     @FXML
     private AnchorPane trainingProgramAnchorPane;
 
+    @FXML private FlowPane exercisesContainer;
+
 
     @FXML
     public void initialize() {
-        //uploadCustomerDataToView();
+        uploadCustomerDataToView();
     }
 
 
@@ -43,6 +49,7 @@ public class TrainingProgramController implements Controller{
     public void onDisplay() {
         uploadCustomerDataToView();
     }
+
 
     public void uploadCustomerDataToView() {
         final Object customerObj = this.nav.getNavParams().get("selectedCustomer");
@@ -60,31 +67,46 @@ public class TrainingProgramController implements Controller{
                 this.codicefiscaleLabel.setText(customer.getFiscalCode());
                 this.typeLabel.setText(String.class.cast(typeObj));
                 this.durationLabel.setText(String.class.cast(durationObj));
-                this.goalLabel.setText(getTrainingProgramPlanOf(customer.getUserName()).getGoal().toString());
-                this.validFromLabel.setText(parseDateToString(getTrainingProgramPlanOf(customer.getUserName()).getValidFrom()));
-                this.validToLabel.setText(parseDateToString(getTrainingProgramPlanOf(customer.getUserName()).getValidTo()));
+                this.goalLabel.setText(getTrainingProgramPlanOf(customer.getUserName()).get().getGoal().toString());
+                this.validFromLabel.setText(parseDateToString(getTrainingProgramPlanOf(customer.getUserName()).get().getValidFrom()));
+                this.validToLabel.setText(parseDateToString(getTrainingProgramPlanOf(customer.getUserName()).get().getValidTo()));
                 this.instructorNameLabel.setText("To be implemented");
             }
-         }
 
+            getExercisesOf(customer.getUserName()).stream().forEach(exercise -> uploadExercise(exercise));
+        }
+
+    }
+
+
+    private void uploadExercise(Exercise ex) {
+        ExerciseController exercise = new ExerciseController();
+        this.exercisesContainer.getChildren().add(exercise.loadExercises(ex));
     }
 
 
     private boolean hasTrainingProgram(String username) {
-        return !this.trainingProgramRepo.getByUsername(username).isEmpty();
+        return this.trainingProgramRepo.getByUsername(username).isPresent();
     }
+
 
     private static String parseDateToString(Date d) {
         return new SimpleDateFormat("MM/dd/yyyy").format(d);
     }
 
 
-
-
-    private TrainingProgram getTrainingProgramPlanOf(String username) {
-        /* TODO controll th SET OF THE TRAINING PROGRAM PLANS */
-          return this.trainingProgramRepo.getByUsername(username).iterator().next();
+    private Optional<TrainingProgram> getTrainingProgramPlanOf(String username) {
+          return this.trainingProgramRepo.getByUsername(username);
     }
 
+
+    private Set<Exercise> getExercisesOf(String username){
+         if(hasTrainingProgram(username)) {
+             System.out.println(username +"   ---> " + hasTrainingProgram(username) +"  " +this.trainingProgramRepo.getByUsername(username).get().getExercises());
+             return this.trainingProgramRepo.getByUsername(username).get().getExercises();
+         }else {
+            return new HashSet<>();
+        }
+    }
 
 }

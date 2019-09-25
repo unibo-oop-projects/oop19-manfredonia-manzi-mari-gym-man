@@ -76,7 +76,6 @@ public class InstructorController implements Controller {
             TableRow<Customer> row = new TableRow<>();
             row.setOnMouseClicked( event ->{
                 if(!row.isEmpty() && event.getButton()== MouseButton.PRIMARY) {
-                    // Clicked customer  = row.getItem()
                     passDataToController(row.getItem());
                     showCustomerCard(row.getItem());
                 }
@@ -98,10 +97,6 @@ public class InstructorController implements Controller {
 
     private void passDataToController(Customer cd) {
         this.nav.getNavParams().set("selectedCustomer", cd);
-       //this.nav.getNavParams().set("name", cd.getFirstName()+ " " +cd.getLastName());
-       // this.nav.getNavParams().set("CF", cd.getFiscalCode());
-       // this.nav.getNavParams().set("telephone", cd.getTelephoneNumber());
-        //this.nav.getNavParams().set("signInDate", signInDate(cd.getUserName()));
         this.nav.getNavParams().set("type", subscriptionType(cd.getUserName()));
         this.nav.getNavParams().set("duration", subscriptionDuration(cd.getUserName()));
     }

@@ -69,6 +69,7 @@ public class TrainingProgram extends BaseEntity {
             trainingProgram.validFrom = this.validFrom;
             trainingProgram.validTo = this.validTo;
             trainingProgram.goal = this.goal;
+            trainingProgram.exercises = this.exercises;
 
 
                 if(trainingProgram.getCustomer() == null) {
