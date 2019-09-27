@@ -9,7 +9,7 @@ public class EditEmployeePage extends AbstractPage {
 
     @Override
     public String getId() {
-        return "edit_employee";
+        return "page_employee_edit";
     }
 
     @Override

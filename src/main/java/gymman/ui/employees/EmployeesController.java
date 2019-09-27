@@ -73,7 +73,7 @@ public class EmployeesController implements Controller {
 
     @FXML
     public void onNewEmployeeClicked() {
-        this.nav.navigate("edit_employee");
+        this.nav.navigate("page_employee_edit");
     }
 
     private void refreshList() {
@@ -89,7 +89,7 @@ public class EmployeesController implements Controller {
 
         card.onEdit(e -> {
             this.nav.getNavParams().set("employee", e);
-            this.nav.navigate("edit_employee");
+            this.nav.navigate("page_employee_edit");
         });
 
         card.onDelete(e -> {

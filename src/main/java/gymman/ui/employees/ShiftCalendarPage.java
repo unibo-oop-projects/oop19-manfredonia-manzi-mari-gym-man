@@ -10,7 +10,7 @@ public class ShiftCalendarPage extends AbstractPage {
 
     @Override
     public String getId() {
-        return "shift_calendar";
+        return "page_shift_calendar";
     }
 
     @Override

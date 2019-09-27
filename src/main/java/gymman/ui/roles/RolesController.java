@@ -66,7 +66,7 @@ public class RolesController implements Controller {
 
         buttonsFactory.addButton("Edit", role -> {
             this.nav.getNavParams().set("role", role);
-            this.nav.navigate("new_role");
+            this.nav.navigate("page_role_edit");
         });
 
         buttonsFactory.addButton("Delete", role -> {
@@ -98,7 +98,7 @@ public class RolesController implements Controller {
 
     @FXML
     public void onNewRoleClicked() {
-        this.nav.navigate("new_role");
+        this.nav.navigate("page_role_edit");
     }
 
     private void refreshList() {

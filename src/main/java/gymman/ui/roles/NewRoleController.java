@@ -80,7 +80,7 @@ public class NewRoleController implements Controller {
         try {
             this.roleRepo.add(roleBuilder.build());
             this.clearForm();
-            this.nav.backOr("roles_list");
+            this.nav.backOr("page_role_list");
         } catch (DuplicateEntityException e) {
             this.alertDuplicateRole.showAndWait();
         }

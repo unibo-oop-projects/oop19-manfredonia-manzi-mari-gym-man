@@ -102,7 +102,7 @@ public class EditEmployeeController implements Controller {
         try {
             this.employeeRepo.add(employeeBuilder.build());
             this.clearForm();
-            this.nav.backOr("employees_list");
+            this.nav.backOr("page_employee_list");
         } catch (DuplicateEntityException e) {
             this.alertDuplicateRole.showAndWait();
         }
