@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="597.0" prefWidth="745.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="512.0" prefWidth="712.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <top>
       <GridPane hgap="16.0" BorderPane.alignment="CENTER">
         <columnConstraints>
@@ -31,22 +31,22 @@
                   <Font size="18.0" />
                </font>
             </TextField>
+            <Button id="btnnewtool" fx:id="btnNewTool" mnemonicParsing="false" onAction="#onNewToolsClicked" text="New tool" GridPane.columnIndex="1" />
          </children>
       </GridPane>
    </top>
    <center>
-      <AnchorPane prefHeight="538.0" prefWidth="750.0" BorderPane.alignment="CENTER">
+      <AnchorPane prefHeight="519.0" prefWidth="895.0" BorderPane.alignment="CENTER">
          <children>
-            <TableView fx:id="lstTools" layoutX="300.0" layoutY="13.0" prefHeight="239.0" prefWidth="697.0" AnchorPane.bottomAnchor="267.0" AnchorPane.leftAnchor="24.0" AnchorPane.rightAnchor="24.0" AnchorPane.topAnchor="13.0">
+            <TableView fx:id="lstTools" layoutX="14.0" layoutY="14.0" prefHeight="277.0" prefWidth="688.0" AnchorPane.bottomAnchor="143.0" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="14.0">
               <columns>
-                <TableColumn fx:id="colName" prefWidth="136.0" text="Name" />
-                <TableColumn fx:id="colDescription" prefWidth="206.0" text="Description" />
-               <TableColumn fx:id="colSerial" prefWidth="232.0" text="Serial" />
-               <TableColumn fx:id="colMaintenance" prefWidth="122.0" text="Maintenance" />
-               <TableColumn fx:id="colButtons" prefWidth="122.0" text="" />
+                <TableColumn fx:id="colName" prefWidth="128.6666316986084" text="Name" />
+                <TableColumn fx:id="colDescription" prefWidth="193.9999237060547" text="Description" />
+               <TableColumn fx:id="colSerial" prefWidth="122.0" text="Serial" />
+               <TableColumn fx:id="colMaintenance" prefWidth="121.33334350585938" text="Maintenance" />
+               <TableColumn fx:id="colButtons" prefWidth="120.00006103515625" text="" />
               </columns>
             </TableView>
-            <Button id="btnnewtool" fx:id="btnNewTool" layoutX="147.0" layoutY="297.0" mnemonicParsing="false" onAction="#onNewToolsClicked" text="New tool" />
          </children>
       </AnchorPane>
    </center>
