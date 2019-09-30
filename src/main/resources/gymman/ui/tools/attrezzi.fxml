@@ -1,27 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import gymman.ui.selectable_list.SelectableList?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="404.0" prefWidth="792.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="330.0" prefWidth="542.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <AnchorPane prefHeight="404.0" prefWidth="792.0">
+      <AnchorPane prefHeight="330.0" prefWidth="542.0">
          <children>
-            <Label fx:id="namelbl" layoutX="91.0" layoutY="68.0" text="Nome Attrezzo" />
-            <TextField fx:id="nametxt" layoutX="70.0" layoutY="85.0" />
-            <Label fx:id="desclbl" layoutX="91.0" layoutY="119.0" text="Descrizione" />
-            <TextArea fx:id="desctxt" layoutX="72.0" layoutY="143.0" prefHeight="120.0" prefWidth="149.0" />
-            <Label fx:id="taglbl" layoutX="424.0" layoutY="77.0" text="Tipologia Allenamento" />
-            <TextField fx:id="manutenzionetxt" layoutX="72.0" layoutY="295.0" />
-            <Label fx:id="manutenzionelbl" layoutX="82.0" layoutY="270.0" text="Periodo Manutenzione" />
-            <Button fx:id="creabtn" layoutX="417.0" layoutY="295.0" mnemonicParsing="false" onAction="#create" prefHeight="25.0" prefWidth="83.0" text="Crea" />
-            <TextField fx:id="numserietxt" editable="false" layoutX="72.0" layoutY="348.0" />
-            <Label fx:id="manutenzionelbl1" layoutX="96.0" layoutY="327.0" text="Numero di Serie" />
-            <SelectableList fx:id="lstTypes" layoutX="262.0" layoutY="110.0" prefHeight="164.0" prefWidth="437.0" />
+            <Label fx:id="lblnome" layoutX="113.0" layoutY="29.0" text="Nome Attrezzo" />
+            <TextField fx:id="txtname" layoutX="79.0" layoutY="46.0" />
+            <Label fx:id="lblDescrizione" layoutX="125.0" layoutY="81.0" text="Descrizione" />
+            <TextArea fx:id="txtdescrizione" layoutX="81.0" layoutY="104.0" prefHeight="120.0" prefWidth="149.0" />
+            <TextField fx:id="txtmanutenzione" layoutX="304.0" layoutY="46.0" />
+            <Label fx:id="lblmanutenzione" layoutX="293.0" layoutY="29.0" text="Periodo Manutenzione (Mensili 0-12)" />
+            <TextField fx:id="txtnumserie" layoutX="304.0" layoutY="102.0" />
+            <Label fx:id="lblNumSerie" layoutX="335.0" layoutY="81.0" text="Numero di Serie" />
+            <Button fx:id="btncrea" layoutX="337.0" layoutY="165.0" mnemonicParsing="false" onAction="#create" prefHeight="25.0" prefWidth="83.0" text="Crea" />
          </children>
       </AnchorPane>
    </children>

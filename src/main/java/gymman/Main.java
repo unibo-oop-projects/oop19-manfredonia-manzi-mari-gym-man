@@ -14,6 +14,7 @@ import gymman.customers.RegistrationRepository;
 import gymman.customers.RegistrationRepositoryImpl;
 import gymman.customers.SubscriptionTypeRepository;
 import gymman.customers.SubscriptionTypeRepositoryImpl;
+import gymman.tools.ToolRepository;
 import gymman.employees.EmployeeRepository;
 import gymman.employees.EmployeeRepositoryImpl;
 import gymman.tools.ToolsRepositoryImpl;
@@ -40,6 +41,10 @@ import gymman.ui.employees.EditEmployeeController;
 import gymman.ui.employees.EditEmployeePage;
 import gymman.ui.employees.EmployeesController;
 import gymman.ui.employees.EmployeesPage;
+import gymman.ui.infoclient.InfoClientController;
+import gymman.ui.infoclient.InfoClientPage;
+import gymman.ui.infoclient.LoginClientController;
+import gymman.ui.infoclient.LoginClientPage;
 import gymman.ui.instructor.InstructorController;
 import gymman.ui.instructor.InstructorPage;
 import gymman.ui.navigation.NavigationService;
@@ -48,8 +53,10 @@ import gymman.ui.roles.NewRoleController;
 import gymman.ui.roles.NewRolePage;
 import gymman.ui.roles.RolesController;
 import gymman.ui.roles.RolesPage;
-import gymman.ui.tools.ToolsController;
-import gymman.ui.tools.ToolsPage;
+import gymman.ui.tools.ToolController;
+import gymman.ui.tools.ToolPage;
+import gymman.ui.tools.NewToolsController;
+import gymman.ui.tools.NewToolsPage;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -76,12 +83,10 @@ public class Main extends Application {
 		    final CustomerRepository customerRepo = new CustomerRepositoryImpl();
 		    final RegistrationRepository registrationRepo = new RegistrationRepositoryImpl();
 		    final SubscriptionTypeRepository subscriptionTypeRepo = new SubscriptionTypeRepositoryImpl();
-		    final ToolsRepositoryImpl toolsrepository =  new ToolsRepositoryImpl();
+		    final ToolRepository toolsrepository = new ToolsRepositoryImpl();
+		    final AdditionalServiceRepository serviceRepo = new AdditionalServiceRepositoryImpl();
 
-		    final AdditionalServiceRepository serviceRepo=new AdditionalServiceRepositoryImpl();
-
-
-		    // Services
+	        // Services
 		    final NavigationService navService = new NavigationServiceImpl();
 			final AuthService authService = new AuthServiceImpl(userRepo, roleRepo);
 
@@ -164,10 +169,28 @@ public class Main extends Application {
 			navService.registerPage(instructor);
 
 			// Tools
-			final Page tools = new ToolsPage();
-			final Controller toolsCtrl = new ToolsController(toolsrepository, navService, authService);
+			final Page tools = new NewToolsPage();
+			final Controller toolsCtrl = new NewToolsController(toolsrepository, navService, authService);
 			tools.setController(toolsCtrl);
 			navService.registerPage(tools);
+
+			// SearchTools
+	        final Page searchtools = new ToolPage();
+            final Controller searchtoolCtrl = new ToolController(toolsrepository, navService, authService);
+            searchtools.setController(searchtoolCtrl);
+			navService.registerPage(searchtools);
+
+			// InfoClient
+			final Page infoclient = new InfoClientPage();
+			final Controller infoclientCtrl = new InfoClientController(customerRepo, navService, authService);
+			infoclient.setController(infoclientCtrl);
+			navService.registerPage(infoclient);
+
+			// InfoClient
+            final Page loginClient = new LoginClientPage();
+            final Controller loginClientCtrl = new LoginClientController(customerRepo, navService, authService);
+            loginClient.setController(loginClientCtrl);
+            navService.registerPage(loginClient);
 
 			final FXMLLoader loader = new FXMLLoader(getClass().getResource("ui/app/App.fxml"));
 			final AppController appController = new AppController(navService);

@@ -2,15 +2,15 @@ package gymman.ui.tools;
 
 import gymman.ui.AbstractPage;
 
-public class ToolsPage extends AbstractPage  {
+public class NewToolsPage extends AbstractPage  {
 
-    public ToolsPage() {
-        super(ToolsPage.class.getResource("attrezzi.fxml"));
+    public NewToolsPage() {
+        super(NewToolsPage.class.getResource("attrezzi.fxml"));
     }
 
     @Override
     public String getId() {
-        return "Tool_Page";
+        return "page_Tool_Page";
     }
 
     @Override
@@ -20,6 +20,6 @@ public class ToolsPage extends AbstractPage  {
 
     @Override
     public boolean hasMenuEntry() {
-        return true;
+        return false;
     }
 }
