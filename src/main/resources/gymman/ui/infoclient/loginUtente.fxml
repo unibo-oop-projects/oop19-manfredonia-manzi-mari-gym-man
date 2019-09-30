@@ -10,11 +10,11 @@
       <AnchorPane prefHeight="330.0" prefWidth="542.0">
          <children>
             <TextField fx:id="txtUserName" layoutX="197.0" layoutY="86.0" />
-            <Label fx:id="desclbl" layoutX="102.0" layoutY="90.0" text="UserName" />
-            <Button fx:id="btnlogin" layoutX="230.0" layoutY="186.0" mnemonicParsing="false" onAction="#create" prefHeight="25.0" prefWidth="83.0" text="Login" />
-            <Label fx:id="lbllogin" layoutX="230.0" layoutY="50.0" text="Effettua il Login" />
             <TextField fx:id="txtEmail" layoutX="197.0" layoutY="124.0" />
+            <Label fx:id="desclbl" layoutX="102.0" layoutY="90.0" text="UserName" />
+            <Label fx:id="lbllogin" layoutX="230.0" layoutY="50.0" text="Effettua il Login" />
             <Label fx:id="lblEmail" layoutX="116.0" layoutY="128.0" text="Email" />
+            <Button fx:id="btnlogin" layoutX="230.0" layoutY="186.0" mnemonicParsing="false" onAction="#loginClient" prefHeight="25.0" prefWidth="83.0" text="Login" />
          </children>
       </AnchorPane>
    </children>

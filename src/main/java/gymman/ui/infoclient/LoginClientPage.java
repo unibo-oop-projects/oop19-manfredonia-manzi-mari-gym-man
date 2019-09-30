@@ -1,12 +1,10 @@
 package gymman.ui.infoclient;
 
-import java.net.URL;
-
 import gymman.ui.AbstractPage;
 
 public class LoginClientPage extends AbstractPage {
 
-    public LoginClientPage(URL fxml) {
+    public LoginClientPage() {
         super(LoginClientPage.class.getResource("loginUtente.fxml"));
     }
 

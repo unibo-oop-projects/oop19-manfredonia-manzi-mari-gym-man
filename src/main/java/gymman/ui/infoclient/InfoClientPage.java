@@ -10,7 +10,7 @@ public class InfoClientPage extends AbstractPage {
 
     @Override
     public String getId() {
-        return "InfoClient_Page";
+        return "page_InfoClient_Page";
     }
 
     @Override
@@ -20,6 +20,6 @@ public class InfoClientPage extends AbstractPage {
 
     @Override
     public boolean hasMenuEntry() {
-        return true;
+        return false;
     }
 }
