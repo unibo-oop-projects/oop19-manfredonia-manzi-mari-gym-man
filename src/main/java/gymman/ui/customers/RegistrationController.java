@@ -77,11 +77,6 @@ public class RegistrationController implements Controller {
             this.navService.navigate("registration_creation");
         });
 
-        buttonsFactory.addButton("Più info", registration -> {
-            this.lbDuration.setText(String.valueOf(registration.getDuration()));
-            this.lbPrice.setText(String.valueOf(registration.getPrice()));
-            this.lbDiscount.setText(String.valueOf(registration.getDiscount()+" %"));
-        });
 
         buttonsFactory.addButton("Elimina", registration -> {
             registrationRepo.remove(registration);
@@ -90,6 +85,14 @@ public class RegistrationController implements Controller {
 
         buttonsCol.setCellFactory(buttonsFactory.getFactory());
         registrationTable.setItems(values);
+    }
+
+    @FXML
+    public void setRegistrationInfo() {
+        Registration registration = this.registrationTable.getSelectionModel().getSelectedItem();
+        this.lbDuration.setText(String.valueOf(registration.getDuration()));
+        this.lbPrice.setText(String.valueOf(registration.getPrice()));
+        this.lbDiscount.setText(String.valueOf(registration.getDiscount()+" %"));
     }
 
     @Override

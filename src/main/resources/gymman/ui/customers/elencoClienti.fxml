@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.RowConstraints?>
 
-<AnchorPane prefHeight="602.0" prefWidth="853.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane prefHeight="689.0" prefWidth="946.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <TableView fx:id="customerTable" prefHeight="506.0" prefWidth="819.0" AnchorPane.bottomAnchor="16.0" AnchorPane.leftAnchor="24.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="80.0">
          <columns>
@@ -21,7 +21,7 @@
             <TableColumn fx:id="birthdateCol" prefWidth="100.0" text="Data di nascita" />
             <TableColumn fx:id="emailCol" prefWidth="100.0" text="Email" />
             <TableColumn fx:id="telephoneNumberCol" prefWidth="100.0" text="Telefono" />
-            <TableColumn fx:id="buttonsCol" prefWidth="140.00006103515625" />
+            <TableColumn fx:id="buttonsCol" prefWidth="211.20001220703125" />
          </columns></TableView>
       <GridPane hgap="16.0" layoutX="24.0" layoutY="14.0" prefHeight="43.0" prefWidth="576.0" AnchorPane.leftAnchor="24.0" AnchorPane.rightAnchor="24.0">
         <columnConstraints>

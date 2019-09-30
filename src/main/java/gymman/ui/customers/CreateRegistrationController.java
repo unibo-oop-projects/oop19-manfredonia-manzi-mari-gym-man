@@ -200,7 +200,7 @@ public class CreateRegistrationController implements Controller {
             this.cmbSubscription.setValue(registration.getType().getName());
             this.dtpStartDay.setValue(registration.getSigningDate());
         }
-        this.navService.getNavParams().set("customer", customer);
+        this.navService.getNavParams().set("customer", customer.get());
     }
 
 }
