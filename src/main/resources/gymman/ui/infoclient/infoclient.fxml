@@ -26,28 +26,28 @@
             <Text layoutX="38.0" layoutY="173.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Email" />
             <Text layoutX="432.0" layoutY="57.0" strokeType="OUTSIDE" strokeWidth="0.0" text="SCHEDA TECNICA" />
             <Text layoutX="331.0" layoutY="84.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Tutor" />
-            <Text fx:id="lblBMI" layoutX="806.0" layoutY="57.0" strokeType="OUTSIDE" strokeWidth="0.0" text="BMI" />
-            <Text layoutX="674.0" layoutY="94.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Peso in Kg" />
+            <Text fx:id="lblTitoloBMI" layoutX="806.0" layoutY="57.0" strokeType="OUTSIDE" strokeWidth="0.0" text="BMI" />
+            <Text fx:id="lblpeso" layoutX="687.0" layoutY="94.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Peso (Kg)" />
             <Text layoutX="145.0" layoutY="281.0" strokeType="OUTSIDE" strokeWidth="0.0" text="ABBONAMENTO" />
             <Text layoutX="14.0" layoutY="309.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Tipologia Abbonamento" />
             <Text layoutX="15.0" layoutY="345.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Extra Attivi" />
             <TextField fx:id="txtTipoAbbonamento" layoutX="159.0" layoutY="292.0" prefHeight="25.0" prefWidth="101.0" />
             <ListView fx:id="lstExtraAbbo" layoutX="94.0" layoutY="332.0" prefHeight="99.0" prefWidth="208.0" />
             <Text layoutX="331.0" layoutY="120.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Attività" />
-            <Text layoutX="683.0" layoutY="127.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Altezza" />
+            <Text layoutX="682.0" layoutY="129.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Altezza (m)" />
             <Text layoutX="684.0" layoutY="160.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Il tuo BMI " />
-            <TextField fx:id="txtMassaMuscolare" layoutX="776.0" layoutY="74.0" />
-            <TextField fx:id="txtAltezza" layoutX="776.0" layoutY="143.0" />
-            <TextField fx:id="txtPeso" layoutX="776.0" layoutY="109.0" />
             <TextField fx:id="txtNameTutor" layoutX="409.0" layoutY="69.0" />
             <TextField fx:id="txtAttivita" layoutX="409.0" layoutY="104.0" />
-            <Label fx:id="lblNomeCognome" layoutX="154.0" layoutY="72.0" text="NomeCognome" />
-            <Label fx:id="lblData" layoutX="177.0" layoutY="101.0" text="Data" />
-            <Label fx:id="lblCodiceFiscale" layoutX="164.0" layoutY="131.0" text="CodiceFiscale" />
-            <Label fx:id="lblEmail" layoutX="175.0" layoutY="160.0" text="Email" />
+            <Label fx:id="lblNomeCognome" layoutX="156.0" layoutY="73.0" text="NomeCognome" />
+            <Label fx:id="lblData" layoutX="186.0" layoutY="100.0" text="Data" />
+            <Label fx:id="lblCodiceFiscale" layoutX="174.0" layoutY="131.0" text="CodiceFiscale" />
+            <Label fx:id="lblEmail" layoutX="184.0" layoutY="160.0" text="Email" />
             <Text layoutX="29.0" layoutY="201.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Telefono" />
-            <Label fx:id="lblTelefono" layoutX="166.0" layoutY="188.0" text="Telefono" />
-            <Button layoutX="685.0" layoutY="176.0" mnemonicParsing="false" text="Button" />
+            <Label fx:id="lblTelefono" layoutX="175.0" layoutY="188.0" text="Telefono" />
+            <Button fx:id="btnAggiorna" layoutX="772.0" layoutY="176.0" mnemonicParsing="false" onAction="#Aggiorna" text="Aggiorna Dati" />
+            <Label fx:id="lblKg" layoutX="809.0" layoutY="83.0" text="Kg" />
+            <Label fx:id="lblAltezza" layoutX="797.0" layoutY="116.0" text="Altezza" />
+            <Label fx:id="lblBMI" layoutX="806.0" layoutY="147.0" text="BMI" />
          </children>
       </AnchorPane>
    </center>

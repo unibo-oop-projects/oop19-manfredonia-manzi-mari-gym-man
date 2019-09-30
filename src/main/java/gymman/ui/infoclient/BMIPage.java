@@ -1,0 +1,25 @@
+package gymman.ui.infoclient;
+
+import gymman.ui.AbstractPage;
+
+public class BMIPage extends AbstractPage {
+
+    public BMIPage() {
+        super(BMIPage.class.getResource("BMI.fxml"));
+    }
+
+    @Override
+    public String getId() {
+        return "page_BMI_Page";
+    }
+
+    @Override
+    public String getTitle() {
+        return "BMI Client";
+    }
+
+    @Override
+    public boolean hasMenuEntry() {
+        return false;
+    }
+}

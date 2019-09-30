@@ -1,5 +1,7 @@
 package gymman;
 
+import java.time.LocalDate;
+
 import gymman.auth.AuthService;
 import gymman.auth.AuthServiceImpl;
 import gymman.auth.RoleRepository;
@@ -8,6 +10,7 @@ import gymman.auth.UserRepository;
 import gymman.auth.UserRepositoryImpl;
 import gymman.customers.AdditionalServiceRepository;
 import gymman.customers.AdditionalServiceRepositoryImpl;
+import gymman.customers.Customer;
 import gymman.customers.CustomerRepository;
 import gymman.customers.CustomerRepositoryImpl;
 import gymman.customers.RegistrationRepository;
@@ -43,6 +46,8 @@ import gymman.ui.employees.EditEmployeeController;
 import gymman.ui.employees.EditEmployeePage;
 import gymman.ui.employees.EmployeesController;
 import gymman.ui.employees.EmployeesPage;
+import gymman.ui.infoclient.BMIController;
+import gymman.ui.infoclient.BMIPage;
 import gymman.ui.infoclient.InfoClientController;
 import gymman.ui.infoclient.InfoClientPage;
 import gymman.ui.infoclient.LoginClientController;
@@ -90,6 +95,16 @@ public class Main extends Application {
 		    final ToolRepository toolsrepository = new ToolsRepositoryImpl();
 		    final AdditionalServiceRepository serviceRepo = new AdditionalServiceRepositoryImpl();
 		    final TrainingProgramPlanRepository trainingProgramRepo = new TrainingProgramPlanRepositoryImpl();
+
+		     Customer.CustomerBuilder customerBuilder = Customer.builder()
+		            .firstname("Matteo")
+                    .lastname("Manzi")
+                    .fiscalCode("MNZMTT95E22C573O")
+                    .birthdate(LocalDate.of(1995, 05, 22))
+                    .email("ad@gmail.com")
+                    .telephoneNumber("3317426961")
+                    .username("ad");
+		     customerRepo.add(customerBuilder.build());
 
 		    // Services
 		    final NavigationService navService = new NavigationServiceImpl();
@@ -202,6 +217,12 @@ public class Main extends Application {
             final Controller loginClientCtrl = new LoginClientController(customerRepo, navService, authService);
             loginClient.setController(loginClientCtrl);
             navService.registerPage(loginClient);
+
+            // BMIClient
+            final Page BMIClient = new BMIPage();
+            final Controller BMICtrl = new BMIController(customerRepo, navService, authService);
+            BMIClient.setController(BMICtrl);
+            navService.registerPage(BMIClient);
 
 			final FXMLLoader loader = new FXMLLoader(getClass().getResource("ui/app/App.fxml"));
 			final AppController appController = new AppController(navService);

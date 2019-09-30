@@ -17,6 +17,9 @@ public class InfoClientController implements Controller {
     @FXML private Label lblCodiceFiscale;
     @FXML private Label lblEmail;
     @FXML private Label lblTelefono;
+    @FXML private Label lblKg;
+    @FXML private Label lblAltezza;
+
 
     private Optional<Customer> customer = Optional.empty();
     private final CustomerRepository custRepo;
@@ -34,7 +37,8 @@ public class InfoClientController implements Controller {
     }
 
     public void initialize() {
-
+        this.lblAltezza.setText("0");
+        this.lblKg.setText("0");
     }
     @Override
     public void onDisplay() {
@@ -54,6 +58,10 @@ public class InfoClientController implements Controller {
         }
     }
 
+   @FXML
+   public void Aggiorna() {
+       this.nav.navigate("page_BMI_Page");
+   }
 
 
 }
