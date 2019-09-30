@@ -10,11 +10,8 @@ import gymman.tools.ToolRepository;
 import gymman.tools.Tools;
 import gymman.tools.ToolsImpl;
 import gymman.tools.Type;
-import gymman.tools.TypeImpl;
 import gymman.ui.Controller;
 import gymman.ui.navigation.NavigationService;
-import gymman.ui.navigation.Navigator;
-import gymman.ui.selectable_list.SelectableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
@@ -29,15 +26,15 @@ public class NewToolsController implements Controller{
     private final ToolRepository  toolsRepositoryImpl;
     private final NavigationService nav;
 
-    @FXML private Button creabtn;
+    @FXML private Button btncrea;
 
-    @FXML private TextField nametxt;
+    @FXML private TextField txtname;
 
-    @FXML private TextArea desctxt;
+    @FXML private TextArea txtdescrizione;
 
-    @FXML private TextField manutenzionetxt;
+    @FXML private TextField txtmanutenzione;
 
-    @FXML private TextField numserietxt;
+    @FXML private TextField txtnumserie;
 
     List<Type> type = new ArrayList<Type>();
 
@@ -59,32 +56,32 @@ public class NewToolsController implements Controller{
     @Override
     public void onDisplay() {
         this.tool = Optional.empty();
-        
+
         final Object toolObj = this.nav.getNavParams().get("tool");
         if (toolObj != null && Tools.class.isInstance(toolObj)) {
             final Tools tool = Tools.class.cast(toolObj);
             this.tool = Optional.of(tool);
-            this.nametxt.setText(tool.getName());
-            this.desctxt.setText(tool.getDesc());
-            this.manutenzionetxt.setText(tool.getMaintenance().toString());
-            this.numserietxt.setText(tool.getNumSerial());
+            this.txtname.setText(tool.getName());
+            this.txtdescrizione.setText(tool.getDesc());
+            this.txtmanutenzione.setText(tool.getMaintenance().toString());
+            this.txtnumserie.setText(tool.getNumSerial());
         }
     }
 
     public String getName() {
-        return this.nametxt.getText();
+        return this.txtname.getText();
     }
 
     public String getDescription() {
-        return this.desctxt.getText();
+        return this.txtdescrizione.getText();
     }
 
     public String getManutenzione() {
-        return this.manutenzionetxt.getText();
+        return this.txtmanutenzione.getText();
     }
 
     public String getNumSerie() {
-        return this.numserietxt.getText();
+        return this.txtnumserie.getText();
 
     }
 
@@ -104,15 +101,15 @@ public class NewToolsController implements Controller{
                                             getDescription(),
                                             getNumSerie(),
                                             Integer.valueOf(getManutenzione()));
-                
+
                 try {
                     this.toolsRepositoryImpl.add(tools);
-                    this.nav.backOr("SearchTool_Page");
+                    this.nav.backOr("page_SearchTool_Page");
                 } catch (DuplicateEntityException e) {
                     alert=new Alert(AlertType.WARNING,"Esiste già un Attrezzo con questo Nome - Seriale",ButtonType.OK);
                     alert.showAndWait();
                 }
-               
+
               //  System.out.println(toolsRepositoryImpl.contains(tools) +" \n");
                // System.out.println(tools.getName() + "\n" + tools.getDesc() + "\n" + tools.getNumSerial() + "\n" + tools.getMaintenance()+ "\n");
                 clearAll();
@@ -123,34 +120,34 @@ public class NewToolsController implements Controller{
     public boolean isFilledOut() {
         String er= "Errore nei i campi\n";
         String error = er;
-        if (this.nametxt.getText().trim().length() == 0 ) {
-            this.highlight(this.nametxt);
+        if (this.txtname.getText().trim().length() == 0 ) {
+            this.highlight(this.txtname);
             error += "- Nome\n";
         }else {
-            this.nametxt.setStyle("");
+            this.txtname.setStyle("");
         }
-        if (this.desctxt.getText().trim().length() == 0) {
-            this.highlight(this.desctxt);
+        if (this.txtdescrizione.getText().trim().length() == 0) {
+            this.highlight(this.txtdescrizione);
             error += "- Descrizione\n";
         }else {
-            this.desctxt.setStyle("");
+            this.txtdescrizione.setStyle("");
         }
-        //if(this.manutenzionetxt)
-        if (this.manutenzionetxt.getText().isEmpty() || !this.checkValue(this.getManutenzione())) {
-            this.highlight(this.manutenzionetxt);
+        //if(this.txtmanutenzione)
+        if (this.txtmanutenzione.getText().isEmpty() || !this.checkValue(this.getManutenzione())) {
+            this.highlight(this.txtmanutenzione);
             error += "- Periodo manutenzione";
-            if(!this.manutenzionetxt.getText().isEmpty() && !this.checkValue(this.getManutenzione())) {
+            if(!this.txtmanutenzione.getText().isEmpty() && !this.checkValue(this.getManutenzione())) {
                 error += " valore inserito errato";
             }
             error += "\n";
         }else {
-            this.manutenzionetxt.setStyle("");
+            this.txtmanutenzione.setStyle("");
         }
-        if(this.numserietxt.getText().trim().length()== 0) {
-            this.highlight(this.numserietxt);
+        if(this.txtnumserie.getText().trim().length()== 0) {
+            this.highlight(this.txtnumserie);
             error += "- Seriale \n";
         }else {
-            this.numserietxt.setStyle("");
+            this.txtnumserie.setStyle("");
         }
         if (error != er ) {
             Alert alert=new Alert(AlertType.WARNING,error,ButtonType.OK);
@@ -162,10 +159,10 @@ public class NewToolsController implements Controller{
     }
 
     public void clearAll() {
-        this.nametxt.clear();
-        this.desctxt.clear();
-        this.manutenzionetxt.clear();
-        this.numserietxt.clear();
+        this.txtname.clear();
+        this.txtdescrizione.clear();
+        this.txtmanutenzione.clear();
+        this.txtnumserie.clear();
         initialize();
     }
 
@@ -182,10 +179,10 @@ public class NewToolsController implements Controller{
             return false;
         }
         return false;
-        
+
    }
 
-   
+
 
 
 }

@@ -10,7 +10,7 @@ public class NewToolsPage extends AbstractPage  {
 
     @Override
     public String getId() {
-        return "Tool_Page";
+        return "page_Tool_Page";
     }
 
     @Override

@@ -1,8 +1,5 @@
 package gymman.ui.tools;
 
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
-
 import gymman.auth.AuthService;
 import gymman.tools.ToolRepository;
 import gymman.tools.Tools;
@@ -54,7 +51,7 @@ public class ToolController implements Controller {
         final ButtonsCellFactory<Tools> factory = new ButtonsCellFactory<>(4, 4);
         factory.addButton("Edit", (tool) -> {
             this.nav.getNavParams().set("tool", tool);
-            this.nav.navigate("Tool_Page");
+            this.nav.navigate("page_Tool_Page");
         });
         factory.addButton("Delete", (tool) -> {
             toolRepo.remove(tool);
@@ -83,7 +80,7 @@ public class ToolController implements Controller {
 
     @FXML
     public void onNewToolsClicked() {
-        this.nav.navigate("Tool_Page");
+        this.nav.navigate("page_Tool_Page");
     }
 
 }

@@ -10,15 +10,15 @@
    <children>
       <AnchorPane prefHeight="330.0" prefWidth="542.0">
          <children>
-            <Label fx:id="namelbl" layoutX="113.0" layoutY="29.0" text="Nome Attrezzo" />
-            <TextField fx:id="nametxt" layoutX="79.0" layoutY="46.0" />
-            <Label fx:id="desclbl" layoutX="125.0" layoutY="81.0" text="Descrizione" />
-            <TextArea fx:id="desctxt" layoutX="81.0" layoutY="104.0" prefHeight="120.0" prefWidth="149.0" />
-            <TextField fx:id="manutenzionetxt" layoutX="304.0" layoutY="46.0" />
-            <Label fx:id="manutenzionelbl" layoutX="293.0" layoutY="29.0" text="Periodo Manutenzione (Mensili)" />
-            <TextField fx:id="numserietxt" layoutX="304.0" layoutY="102.0" />
-            <Label fx:id="manutenzionelbl1" layoutX="335.0" layoutY="81.0" text="Numero di Serie" />
-            <Button fx:id="creabtn" layoutX="337.0" layoutY="165.0" mnemonicParsing="false" onAction="#create" prefHeight="25.0" prefWidth="83.0" text="Crea" />
+            <Label fx:id="lblnome" layoutX="113.0" layoutY="29.0" text="Nome Attrezzo" />
+            <TextField fx:id="txtname" layoutX="79.0" layoutY="46.0" />
+            <Label fx:id="lblDescrizione" layoutX="125.0" layoutY="81.0" text="Descrizione" />
+            <TextArea fx:id="txtdescrizione" layoutX="81.0" layoutY="104.0" prefHeight="120.0" prefWidth="149.0" />
+            <TextField fx:id="txtmanutenzione" layoutX="304.0" layoutY="46.0" />
+            <Label fx:id="lblmanutenzione" layoutX="293.0" layoutY="29.0" text="Periodo Manutenzione (Mensili 0-12)" />
+            <TextField fx:id="txtnumserie" layoutX="304.0" layoutY="102.0" />
+            <Label fx:id="lblNumSerie" layoutX="335.0" layoutY="81.0" text="Numero di Serie" />
+            <Button fx:id="btncrea" layoutX="337.0" layoutY="165.0" mnemonicParsing="false" onAction="#create" prefHeight="25.0" prefWidth="83.0" text="Crea" />
          </children>
       </AnchorPane>
    </children>
