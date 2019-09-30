@@ -12,7 +12,6 @@ import lombok.Setter;
  */
 public class Customer extends BaseEntity {
 
-    /** The username. */
     @Getter @Setter private String username;
     @Getter @Setter private String firstname;
     @Getter @Setter private String lastname;
@@ -20,14 +19,6 @@ public class Customer extends BaseEntity {
     @Getter @Setter private LocalDate birthdate;
     @Getter @Setter private String email;
     @Getter @Setter private String telephoneNumber;
-
-
-    /**
-     * Instantiates a new costumer impl.
-     *
-     * @param username the username
-     * @param myRegistration the my registration
-     */
 
     private Customer() { }
 
@@ -58,7 +49,4 @@ public class Customer extends BaseEntity {
 
         return customer;
     }
-
-
-
 }

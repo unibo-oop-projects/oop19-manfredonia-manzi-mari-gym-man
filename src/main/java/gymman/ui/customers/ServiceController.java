@@ -28,6 +28,18 @@ public class ServiceController implements Controller {
     @FXML
     private Button btnDelete;
 
+    @FXML
+    private TableColumn<AdditionalService, String> nameCol;
+
+    @FXML
+    private TableColumn<AdditionalService, String> descriptionCol;
+
+    @FXML
+    private TableColumn<AdditionalService,Double> priceCol;
+
+    @FXML
+    private TableColumn<AdditionalService, Void> buttonsCol;
+
     private AdditionalServiceRepository serviceRepo;
     private NavigationService navService;
 
@@ -43,30 +55,26 @@ public class ServiceController implements Controller {
 
     @FXML
     private void initialize() {
-        TableColumn<AdditionalService,String> nameCol = new TableColumn<AdditionalService, String>("name");
         nameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
 
-        TableColumn<AdditionalService,String> descriptionCol = new TableColumn<AdditionalService, String>("description");
         descriptionCol.setCellValueFactory(new PropertyValueFactory<>("description"));
 
-        TableColumn<AdditionalService,Double> priceCol = new TableColumn<AdditionalService, Double>("price");
         priceCol.setCellValueFactory(new PropertyValueFactory<>("price"));
 
-        TableColumn<AdditionalService, Void> buttonsCol = new TableColumn<AdditionalService, Void>();
         final ButtonsCellFactory<AdditionalService> buttonsFactory = new ButtonsCellFactory<>(0, 0);
 
-        buttonsFactory.addButton("Edit", addService -> {
+        buttonsFactory.addButton("Modifica", addService -> {
             this.navService.getNavParams().set("AdditionalService_creation", addService);
             this.navService.navigate("AdditionalService_creation");
         });
 
-        buttonsFactory.addButton("Delete", customer -> {
-            handleDeleteService();
+        buttonsFactory.addButton("Elimina", service -> {
+            serviceRepo.remove(service);
+            serviceTable.getItems().remove(service);
         });
 
         buttonsCol.setCellFactory(buttonsFactory.getFactory());
 
-        serviceTable.getColumns().addAll(nameCol,descriptionCol,priceCol,buttonsCol);
         serviceTable.setItems(values);
     }
 
@@ -78,13 +86,6 @@ public class ServiceController implements Controller {
             return;
         }
         this.values.setAll(this.serviceRepo.searchByName(text));
-    }
-
-    private void handleDeleteService() {
-        //int selectedIndex = subscriptionTable.getSelectionModel().getSelectedIndex();
-        AdditionalService s = serviceTable.getSelectionModel().getSelectedItem();
-        serviceRepo.remove(s);
-        serviceTable.getItems().remove(s);
     }
 
     @FXML

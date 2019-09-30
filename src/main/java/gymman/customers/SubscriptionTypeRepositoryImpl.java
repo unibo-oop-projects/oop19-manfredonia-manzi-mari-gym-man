@@ -8,15 +8,8 @@ import java.util.stream.Collectors;
 import gymman.common.DuplicateEntityException;
 import gymman.common.MemoryRepository;
 
-// TODO: Auto-generated Javadoc
-/**
- * The Class SubscriptionTypeRepositoryImpl.
- */
 public class SubscriptionTypeRepositoryImpl extends MemoryRepository<SubscriptionType> implements SubscriptionTypeRepository {
 
-    /* (non-Javadoc)
-     * @see model.MemoryRepository#add(model.Entity)
-     */
     @Override
     public void add(SubscriptionType subscription) throws DuplicateEntityException {
 		Optional<SubscriptionType> existing = this.items.stream()
@@ -28,9 +21,6 @@ public class SubscriptionTypeRepositoryImpl extends MemoryRepository<Subscriptio
 		super.add(subscription);
 	}
 
-    /* (non-Javadoc)
-     * @see model.SubscriptionTypeRepository#getByUsername(java.lang.String)
-     */
     @Override
     public Optional<SubscriptionType> getByName(String name) {
     	 return this.items.stream()
@@ -38,9 +28,6 @@ public class SubscriptionTypeRepositoryImpl extends MemoryRepository<Subscriptio
                  .findFirst();
     }
 
-    /* (non-Javadoc)
-     * @see model.SubscriptionTypeRepository#hasUsername(java.lang.String)
-     */
     @Override
     public boolean hasName(String name) {
         return this.items.stream()
@@ -59,7 +46,4 @@ public class SubscriptionTypeRepositoryImpl extends MemoryRepository<Subscriptio
                 .filter(e -> e.getName().contains(name))
                 .collect(Collectors.toList());
     }
-
-
-
 }

@@ -24,7 +24,8 @@ public class CustomerPage implements Page {
 
     @Override
     public String getTitle() {
-        return "Customers list";    }
+        return "Customers list";
+    }
 
     @Override
     public boolean hasMenuEntry() {

@@ -31,6 +31,29 @@ public class CustomerController implements Controller {
     @FXML
     private Button btnCreate;
 
+    @FXML
+    private TableColumn<Customer, String> usernameCol;
+
+    @FXML
+    private TableColumn<Customer, String> firstnameCol;
+
+    @FXML
+    private TableColumn<Customer, String> lastnameCol;
+
+    @FXML
+    private TableColumn<Customer, String> fiscalCodeCol;
+
+    @FXML
+    private TableColumn<Customer, LocalDate> birthdateCol;
+
+    @FXML
+    private TableColumn<Customer, String> emailCol;
+
+    @FXML
+    private TableColumn<Customer, String> telephoneNumberCol;
+
+    @FXML
+    private TableColumn<Customer, Void> buttonsCol;
 
     private CustomerRepository customerRepo;
     private SubscriptionTypeRepository subscriptionRepo;
@@ -53,47 +76,43 @@ public class CustomerController implements Controller {
 
     @FXML
     private void initialize() {
-        TableColumn<Customer,String> usernameCol = new TableColumn<Customer, String>("username");
         usernameCol.setCellValueFactory(new PropertyValueFactory<>("username"));
 
-        TableColumn<Customer,String> firstnameCol = new TableColumn<Customer, String>("firstname");
         firstnameCol.setCellValueFactory(new PropertyValueFactory<>("firstname"));
 
-        TableColumn<Customer,String> lastnameCol = new TableColumn<Customer, String>("lastname");
         lastnameCol.setCellValueFactory(new PropertyValueFactory<>("lastname"));
 
-        TableColumn<Customer,String> fiscalCodeCol = new TableColumn<Customer, String>("fiscalCode");
         fiscalCodeCol.setCellValueFactory(new PropertyValueFactory<>("fiscalCode"));
 
-        TableColumn<Customer,LocalDate> birthdateCol = new TableColumn<Customer, LocalDate>("birthdate");
         birthdateCol.setCellValueFactory(new PropertyValueFactory<>("birthdate"));
 
-        TableColumn<Customer,String> emailCol = new TableColumn<Customer, String>("email");
         emailCol.setCellValueFactory(new PropertyValueFactory<>("email"));
 
-        TableColumn<Customer,String> telephoneNumberCol = new TableColumn<Customer, String>("telephoneNumber");
         telephoneNumberCol.setCellValueFactory(new PropertyValueFactory<>("telephoneNumber"));
 
-        TableColumn<Customer, Void> buttonsCol = new TableColumn<Customer, Void>();
         final ButtonsCellFactory<Customer> buttonsFactory = new ButtonsCellFactory<>(0, 0);
 
-        buttonsFactory.addButton("Edit", customer -> {
+        buttonsFactory.addButton("Modifica", customer -> {
             this.navService.getNavParams().set("customer", customer);
             this.navService.navigate("customer_creation");
         });
 
-        buttonsFactory.addButton("New registration", customer -> {
+        buttonsFactory.addButton("Nuova iscrizione", customer -> {
             this.navService.getNavParams().set("customer", customer);
             this.navService.navigate("registration_creation");
         });
 
-        buttonsFactory.addButton("Delete", customer -> {
-            handleDeleteCustomer();
+        buttonsFactory.addButton("Mostra iscrizioni", customer -> {
+            this.navService.getNavParams().set("customer", customer);
+            this.navService.navigate("registrations_list");
+        });
+
+        buttonsFactory.addButton("Elimina", customer -> {
+            customerRepo.remove(customer);
+            customerTable.getItems().remove(customer);
         });
 
         buttonsCol.setCellFactory(buttonsFactory.getFactory());
-
-        customerTable.getColumns().addAll(usernameCol,firstnameCol,lastnameCol,fiscalCodeCol,birthdateCol,emailCol,telephoneNumberCol,buttonsCol);
         customerTable.setItems(values);
     }
 
@@ -113,14 +132,6 @@ public class CustomerController implements Controller {
     @FXML
     private void handleNewCustomer() {
         this.navService.navigate("customer_creation");
-    }
-
-
-    private void handleDeleteCustomer() {
-        //int selectedIndex = subscriptionTable.getSelectionModel().getSelectedIndex();
-        Customer cs = customerTable.getSelectionModel().getSelectedItem();
-        customerRepo.remove(cs);
-        customerTable.getItems().remove(cs);
     }
 
     @Override

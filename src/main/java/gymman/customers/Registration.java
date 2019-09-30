@@ -19,39 +19,24 @@ import lombok.Setter;
  */
 public class Registration extends BaseEntity {
 
-    /** The username. */
     @Getter @Setter private String username;
-    /** The id. */
+
     @Getter @Setter private String ID;
 
-    /** The ID client. */
     @Getter @Setter private String IDClient;
 
-    /** The ID subscription. */
     @Getter @Setter private String IDSubscription;
 
-    /** The type. */
     @Getter @Setter private SubscriptionType type;
 
-    /** The signing date. */
     @Getter @Setter private LocalDate signingDate;
 
-    /** The duration. */
     @Getter @Setter private int duration;
 
     @Getter @Setter private double discount;
 
     @Getter @Setter private List<AdditionalService> additionalService;
 
-    /**
-     * Instantiates a new registration impl.
-     *
-     * @param username the username
-     * @param IDClient the ID client
-     * @param type the type
-     * @param signingDate the start day
-     * @param duration the duration
-     */
     private Registration() { }
 
     @Builder
@@ -94,6 +79,4 @@ public class Registration extends BaseEntity {
         data.add(Calendar.MONTH, duration );
         return data.after(d);
     }
-
-
 }

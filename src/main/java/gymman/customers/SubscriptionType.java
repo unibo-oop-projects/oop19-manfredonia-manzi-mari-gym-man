@@ -5,19 +5,13 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 
-// TODO: Auto-generated Javadoc
-/**
- * The Class SubscriptionTypeImpl.
- */
 public class SubscriptionType extends BaseEntity {
 
-    /** The name. */
+
     @Getter @Setter private String name;
 
-    /** The description. */
     @Getter @Setter private String description;
 
-    /** The unit price. */
     @Getter @Setter private double unitPrice;
 
 
@@ -43,5 +37,4 @@ public class SubscriptionType extends BaseEntity {
 
         return subscription;
     }
-
 }

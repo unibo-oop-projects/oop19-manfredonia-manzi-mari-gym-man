@@ -30,7 +30,9 @@ import gymman.ui.customers.CreateServiceController;
 import gymman.ui.customers.CreateSubscriptionController;
 import gymman.ui.customers.CustomerController;
 import gymman.ui.customers.CustomerPage;
+import gymman.ui.customers.RegistrationController;
 import gymman.ui.customers.RegistrationPage;
+import gymman.ui.customers.AddRegistrationPage;
 import gymman.ui.customers.ServiceController;
 import gymman.ui.customers.SubscriptionController;
 import gymman.ui.customers.SubscriptionPage;
@@ -119,11 +121,17 @@ public class Main extends Application {
             addCustomer.setController(createCustomerCtrl);
             navService.registerPage(addCustomer);
 
-		    // Registration
-		    final Page registration = new RegistrationPage();
-		    final Controller registrationCtrl = new CreateRegistrationController(customerRepo, subscriptionTypeRepo, registrationRepo,serviceRepo,navService);
-		    registration.setController(registrationCtrl);
-		    navService.registerPage(registration);
+            // Registration
+            final Page registration = new RegistrationPage();
+            final Controller registrationCtrl = new RegistrationController(customerRepo, subscriptionTypeRepo, registrationRepo,navService);
+            registration.setController(registrationCtrl);
+            navService.registerPage(registration);
+
+		    // New Registration
+		    final Page addRegistration = new AddRegistrationPage();
+		    final Controller createRegistrationCtrl = new CreateRegistrationController(customerRepo, subscriptionTypeRepo, registrationRepo,serviceRepo,navService);
+		    addRegistration.setController(createRegistrationCtrl);
+		    navService.registerPage(addRegistration);
 
 		    // Subscription
 		    final Page subscription = new SubscriptionPage();

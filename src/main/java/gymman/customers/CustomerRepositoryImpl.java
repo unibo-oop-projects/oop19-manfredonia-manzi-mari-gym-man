@@ -8,15 +8,8 @@ import java.util.stream.Collectors;
 import gymman.common.DuplicateEntityException;
 import gymman.common.MemoryRepository;
 
-// TODO: Auto-generated Javadoc
-/**
- * The Class CostumerRepositoryImpl.
- */
 public class CustomerRepositoryImpl extends MemoryRepository<Customer> implements CustomerRepository {
 
-    /* (non-Javadoc)
-     * @see model.MemoryRepository#add(model.Entity)
-     */
     @Override
     public void add(Customer customer) throws DuplicateEntityException {
         Optional<Customer> existing = this.items.stream()
@@ -28,9 +21,6 @@ public class CustomerRepositoryImpl extends MemoryRepository<Customer> implement
         super.add(customer);
     }
 
-    /* (non-Javadoc)
-     * @see model.CostumerRepository#getByUsername(java.lang.String)
-     */
     @Override
     public Optional<Customer> getByFiscalCode(String fiscalCode) {
         return this.items.stream()
@@ -38,9 +28,6 @@ public class CustomerRepositoryImpl extends MemoryRepository<Customer> implement
                 .findFirst();
     }
 
-    /* (non-Javadoc)
-     * @see model.CostumerRepository#hasUsername(java.lang.String)
-     */
     @Override
     public boolean hasUsername(String username) {
         return this.items.stream()

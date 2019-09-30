@@ -26,7 +26,7 @@ public class CreateServiceController implements Controller {
     private TextField txfName;
 
     @FXML
-    private TextArea txfDescription;
+    private TextArea txaDescription;
 
     @FXML
     private TextField txfPrice;
@@ -44,21 +44,24 @@ public class CreateServiceController implements Controller {
     }
 
     public String getDescription() {
-        return this.txfDescription.getText();
+        return this.txaDescription.getText();
     }
 
     public String getPrice() {
-        return this.txfPrice.getText();
+        return this.txfPrice.getText().trim();
     }
 
     @FXML
     public void createService() {
         this.txfName.setStyle("");
-        this.txfDescription.setStyle("");
+        this.txaDescription.setStyle("");
         this.txfPrice.setStyle("");
+
+        this.txfPrice.setText(this.txfPrice.getText().trim());
+
         if (!this.isFilledOut()) {
 
-        }else if (!this.checkValue(this.getPrice())) {
+        }else if (!this.checkPrice(this.getPrice())) {
             this.highlight(this.txfPrice);
             Alert alert = new Alert(AlertType.WARNING, "Inserito valore non valido nel campo prezzo", ButtonType.OK);
             alert.showAndWait();
@@ -68,7 +71,7 @@ public class CreateServiceController implements Controller {
             if(alert.getResult()==ButtonType.YES) {
                 AdditionalService.AdditionalServiceBuilder addServiceBuilder = AdditionalService.builder()
                         .name(this.txfName.getText())
-                        .description(this.txfDescription.getText())
+                        .description(this.txaDescription.getText())
                         .price(Double.valueOf(this.txfPrice.getText()));
                 if (this.service.isPresent()) {
                     addServiceBuilder.id(this.service.get().getId());
@@ -86,7 +89,7 @@ public class CreateServiceController implements Controller {
 
     public void clearAll() {
         this.txfName.clear();
-        this.txfDescription.clear();
+        this.txaDescription.clear();
         this.txfPrice.clear();
     }
 
@@ -95,11 +98,11 @@ public class CreateServiceController implements Controller {
         String error="I seguenti campi non sono stati compilati\n";
         if (getName().isEmpty()) {
             this.highlight(this.txfName);
-            error+=" name \n";
+            error+=" nome \n";
             check=true;
         }
         if (getDescription().isEmpty()) {
-            this.highlight(this.txfDescription);
+            this.highlight(this.txaDescription);
             error+=" descrizione \n";
             check=true;
         }
@@ -121,8 +124,8 @@ public class CreateServiceController implements Controller {
         cont.setStyle("-fx-border-color: red");
     }
 
-    public boolean checkValue(String text) {
-        return text.matches("[0-9]{1,2}");
+    public boolean checkPrice(String text) {
+        return text.matches("^\\d+[\\.,]{0,1}\\d{0,2}$");
    }
 
     @Override
@@ -132,7 +135,7 @@ public class CreateServiceController implements Controller {
             final AdditionalService service = AdditionalService.class.cast(addServiceObj);
             this.service = Optional.of(service);
             this.txfName.setText(service.getName());
-            this.txfDescription.setText(service.getDescription());
+            this.txaDescription.setText(service.getDescription());
             this.txfPrice.setText(String.valueOf(service.getPrice()));
         }
 

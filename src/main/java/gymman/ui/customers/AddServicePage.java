@@ -5,7 +5,7 @@ import gymman.ui.AbstractPage;
 public class AddServicePage extends AbstractPage {
 
     public AddServicePage() {
-        super(AddServicePage.class.getResource("creazioneServiziAggiuntivi.fxml"));
+        super(AddServicePage.class.getResource("creazioneServizioAggiuntivo.fxml"));
     }
 
     @Override

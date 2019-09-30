@@ -25,9 +25,8 @@ public class CreateCustomerController implements Controller {
     private RegistrationRepository registrationRepo;
     private final NavigationService navService;
     private Optional<Customer> customer = Optional.empty();
-    private Optional<String> id = Optional.empty();
 
-    private Alert alertDuplicateCustomer = new Alert(AlertType.WARNING, "A role with the same name already exists.");
+    private Alert alertDuplicateCustomer = new Alert(AlertType.WARNING, "A customer with the same name already exists.");
 
     public CreateCustomerController(
             CustomerRepository customerRepo,
@@ -149,22 +148,22 @@ public class CreateCustomerController implements Controller {
         String error="I seguenti campi non sono stati compilati\n";
         if (this.txfFirstName.getText().isEmpty()) {
             this.highlight(this.txfFirstName);
-            error+=" firstname \n";
+            error+=" nome\n";
             check=true;
         }
         if (this.txfLastName.getText().isEmpty()) {
             this.highlight(this.txfLastName);
-            error+=" lastname \n";
+            error+=" cognome\n";
             check=true;
         }
         if (this.dtpBirthdate.getValue()==null) {
             this.highlight(this.dtpBirthdate);
-            error+=" birthday\n";
+            error+=" data di nascita\n";
             check=true;
         }
         if (this.txfFiscalCode.getText().isEmpty()) {
             this.highlight(this.txfFiscalCode);
-            error+=" fiscal code\n";
+            error+=" codice fiscale\n";
             check=true;
         }
         if (this.txfEmail.getText().isEmpty()) {
@@ -174,7 +173,12 @@ public class CreateCustomerController implements Controller {
         }
         if (this.txfTelephoneNumber.getText().isEmpty()) {
             this.highlight(this.txfTelephoneNumber);
-            error+=" telephone number\n";
+            error+=" numero di telefono\n";
+            check=true;
+        }
+        if (this.txfUsername.getText().isEmpty()) {
+            this.highlight(this.txfUsername);
+            error+=" nome utente\n";
             check=true;
         }
         if(check) {

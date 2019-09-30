@@ -29,7 +29,7 @@ public class CreateRegistrationController implements Controller {
     private AdditionalServiceRepository serviceRepo;
     private NavigationService navService;
     private Optional<Customer> customer;
-    //private Optional<Customer> cu;
+    private Optional<Registration> registration = Optional.empty();
 
     public CreateRegistrationController(
         CustomerRepository customerRepo,
@@ -47,61 +47,33 @@ public class CreateRegistrationController implements Controller {
 
 
     @FXML
-    private Button btnConferma;
+    private Button btnCreate;
 
     @FXML
-    private Button btnSearch;
+    private Label lbCustomer;
 
     @FXML
-    private TextField labelForSearch;
+    private Label lbBirthDate;
 
     @FXML
-    private TextField labelForDuration;
+    private TextField txfDuration;
 
     @FXML
     private TextField labelForPrice;
 
     @FXML
-    private TextField labelForUsername;
+    private TextField txfDiscount;
 
     @FXML
-    private TextField labelForDiscount;
+    private DatePicker dtpStartDay;
 
     @FXML
-    private TextField labelForID;
+    private ComboBox<String> cmbSubscription;
 
-    @FXML
-    private DatePicker datePicker;
-
-    @FXML
-    private ComboBox<String> comboBoxSubscription;
     @FXML
     private SelectableList<AdditionalService> lstAdditionalService;
 
     public void initialize() {
-      this.lstAdditionalService.setItems(this.serviceRepo.getList());
-        this.comboBoxSubscription.
-            setItems(FXCollections.observableArrayList(this.subscriptionRepo.getItems().
-                        stream().map(SubscriptionType::getName).
-                        collect(Collectors.toList())));
-    }
-
-    public void search() {
-        if(this.labelForSearch.getText().isEmpty()) {
-            Alert alert=new Alert(AlertType.WARNING,"Inserire username",ButtonType.OK);
-            alert.showAndWait();
-        }
-        else {
-            customer=customerRepo.getByUserName(this.labelForSearch.getText());
-            if (customer.isPresent()) {
-               this.labelForUsername.setText(customer.get().getUsername());
-               this.labelForID.setText(customer.get().getId());
-            }else {
-                Alert alert=new Alert(AlertType.WARNING,"Nessuna corrispondenza",ButtonType.OK);
-                alert.showAndWait();
-            }
-        }
-
     }
 
     public void highlight(Control cont) {
@@ -109,23 +81,21 @@ public class CreateRegistrationController implements Controller {
     }
 
     public void create(){
-        this.comboBoxSubscription.setStyle("");
-        this.labelForDuration.setStyle("");
-        this.datePicker.setStyle("");
-        this.labelForID.setStyle("");
-        this.labelForSearch.setStyle("");
+        this.cmbSubscription.setStyle("");
+        this.txfDuration.setStyle("");
+        this.dtpStartDay.setStyle("");
         if (!this.isFilledOut()) {
 
-        }else if(!this.checkValue(this.labelForDuration.getText())) {
-            this.highlight(this.labelForDuration);
+        }else if(!this.checkDuration(this.txfDuration.getText())) {
+            this.highlight(this.txfDuration);
             Alert alert = new Alert(AlertType.WARNING, "Inserito valore non valido nel campo durata", ButtonType.OK);
             alert.showAndWait();
-        }else if(!this.checkValue(this.labelForDiscount.getText())) {
-            this.highlight(this.labelForDiscount);
+        }else if(!this.checkDiscount(this.txfDiscount.getText())) {
+            this.highlight(this.txfDiscount);
             Alert alert = new Alert(AlertType.WARNING, "Inserito valore non valido nel campo sconto", ButtonType.OK);
             alert.showAndWait();
-        }else if(this.datePicker.getValue().isBefore(LocalDate.now())) {
-            this.highlight(this.labelForDiscount);
+        }else if(this.dtpStartDay.getValue().isBefore(LocalDate.now())) {
+            this.highlight(this.dtpStartDay);
             Alert alert = new Alert(AlertType.WARNING, "Inserito valore non valido nel campo giorno di inizio", ButtonType.OK);
             alert.showAndWait();
         }else {
@@ -134,12 +104,15 @@ public class CreateRegistrationController implements Controller {
             if(alert.getResult().equals(ButtonType.YES)) {
                 Registration.RegistrationBuilder registrationBuilder=Registration.builder()
                         .username(customer.get().getUsername())
-                        .type(subscriptionRepo.getByName(this.comboBoxSubscription.getValue()).get())
+                        .type(subscriptionRepo.getByName(this.cmbSubscription.getValue()).get())
                         .IDClient(customer.get().getId())
-                        .signingDate(this.datePicker.getValue())
-                        .discount(Double.valueOf(this.labelForDiscount.getText()))
-                        .duration(Integer.valueOf(this.labelForDuration.getText()))
+                        .signingDate(this.dtpStartDay.getValue())
+                        .discount(Double.valueOf(this.txfDiscount.getText()))
+                        .duration(Integer.valueOf(this.txfDuration.getText()))
                         .additionalService(this.lstAdditionalService.getSelectedItems());
+                if (this.registration.isPresent()) {
+                    registrationBuilder.id(this.registration.get().getId());
+                }
 
                 Alert confirmPrice = new Alert(AlertType.INFORMATION, "Costo abbonamento"+" "+String.valueOf(registrationBuilder.build().getPrice())+"€"+"\nConfermare?", ButtonType.YES,ButtonType.NO);
                 confirmPrice.showAndWait();
@@ -158,37 +131,27 @@ public class CreateRegistrationController implements Controller {
     }
 
     private void clearAll() {
-        this.labelForID.clear();
-        this.labelForUsername.clear();
-        this.labelForDiscount.setText("0");
-        this.labelForDuration.clear();
-        this.datePicker.setValue(null);
-        this.labelForSearch.clear();
-        this.comboBoxSubscription.setValue(null);
-
-    }
+        this.txfDiscount.setText("0");
+        this.txfDuration.clear();
+        this.dtpStartDay.setValue(null);
+        this.cmbSubscription.setValue(null);
+   }
 
     public boolean isFilledOut() {
         boolean tmp=false;
         String error="Alcuni campi non sono stati compilati\n";
-        if (customer==null) {
-            this.highlight(this.labelForID);
-            this.highlight(this.labelForSearch);
-            error+=" cliente \n";
-            tmp=true;
-        }
-        if (this.comboBoxSubscription.getValue()==null) {
-            this.highlight(this.comboBoxSubscription);
+        if (this.cmbSubscription.getValue()==null) {
+            this.highlight(this.cmbSubscription);
             error+=" abbonamento \n";
             tmp=true;
         }
-        if (this.labelForDuration.getText().isEmpty()) {
-           this.highlight(this.labelForDuration);
+        if (this.txfDuration.getText().isEmpty()) {
+           this.highlight(this.txfDuration);
             error+=" durata \n";
             tmp=true;
         }
-        if (this.datePicker.getValue()==null) {
-            this.highlight(this.datePicker);
+        if (this.dtpStartDay.getValue()==null) {
+            this.highlight(this.dtpStartDay);
             error+=" data\n";
             tmp=true;
         }
@@ -202,23 +165,42 @@ public class CreateRegistrationController implements Controller {
 
     }
 
-    public boolean checkValue(String text) {
-         return text.matches("[0-9]{1,3}");
+    public boolean checkDiscount(String text) {
+         return text.trim().matches("^\\d+[\\.,]{0,1}\\d{0,2}$");
     }
+
+    public boolean checkDuration(String text) {
+        return text.trim().matches("[1-9][0-9]*");
+   }
 
     @Override
     public void onDisplay() {
+        clearAll();
+        this.lstAdditionalService.setItems(this.serviceRepo.getList());
+        this.cmbSubscription.
+            setItems(FXCollections.observableArrayList(this.subscriptionRepo.getItems().
+                        stream().map(SubscriptionType::getName).
+                        collect(Collectors.toList())));
+
         final Object customerObj = this.navService.getNavParams().get("customer");
         if (customerObj != null && Customer.class.isInstance(customerObj)) {
             final Customer customer = Customer.class.cast(customerObj);
             this.customer = Optional.of(customer);
-            this.labelForSearch.setText(customer.getUsername());
-            this.labelForID.setText(customer.getId());
-            /*this.txfLastName.setText(customer.getLastname());
-            this.txfFiscalCode.setText(customer.getFiscalCode());
-            this.txfEmail.setText(customer.getEmail());
-            this.txfTelephoneNumber.setText(customer.getTelephoneNumber());
-            this.dtpBirthdate.setValue(customer.getBirthdate());*/
+            this.lbCustomer.setText(customer.getFirstname()+ " "+customer.getLastname());
+            this.lbBirthDate.setText(customer.getBirthdate().toString());
         }
+        final Object registrationObj = this.navService.getNavParams().get("registration");
+        if (registrationObj != null && Registration.class.isInstance(registrationObj)) {
+            final Registration registration = Registration.class.cast(registrationObj);
+            this.registration = Optional.of(registration);
+            this.lbCustomer.setText(this.customerRepo.get(registration.getIDClient()).get().getFirstname()+ " "+this.customerRepo.get(registration.getIDClient()).get().getLastname());
+            this.lbBirthDate.setText(this.customerRepo.get(registration.getIDClient()).get().getBirthdate().toString());
+            this.txfDuration.setText(String.valueOf(registration.getDuration()));
+            this.txfDiscount.setText(String.valueOf(registration.getDiscount()));
+            this.cmbSubscription.setValue(registration.getType().getName());
+            this.dtpStartDay.setValue(registration.getSigningDate());
+        }
+        this.navService.getNavParams().set("customer", customer);
     }
+
 }
