@@ -6,26 +6,12 @@ import java.util.Optional;
 
 import gymman.common.Repository;
 
-// TODO: Auto-generated Javadoc
-/**
- * The Interface CostumerRepository.
- */
 public interface CustomerRepository extends Repository<Customer> {
 
-    /**
-     * Gets the by username.
-     *
-     * @param username the username
-     * @return the by username
-     */
-    Optional<Customer> getByUsername(String username);
+    Optional<Customer> getByUserName(String username);
 
-    /**
-     * Checks for username.
-     *
-     * @param username the username
-     * @return true, if successful
-     */
+    Optional<Customer> getByFiscalCode(String fiscalCode);
+
     boolean hasUsername(String username);
 
     Collection<Customer> getItems();

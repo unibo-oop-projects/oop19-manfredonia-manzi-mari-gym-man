@@ -5,21 +5,69 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="410.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <TextField fx:id="txfFirstName" layoutX="105.0" layoutY="69.0" />
-      <TextField fx:id="txfLastName" layoutX="300.0" layoutY="69.0" />
-      <TextField fx:id="txfEmail" layoutX="105.0" layoutY="174.0" />
-      <Label layoutX="105.0" layoutY="52.0" text="Insert firstname" />
-      <Label layoutX="300.0" layoutY="52.0" text="Insert lastname" />
-      <Label layoutX="105.0" layoutY="105.0" text="Insert birthday" />
-      <Label layoutX="300.0" layoutY="105.0" text="Insert fiscal code" />
-      <TextField fx:id="txfFiscalCode" layoutX="300.0" layoutY="123.0" />
-      <TextField fx:id="txfTelephoneNumber" layoutX="300.0" layoutY="174.0" />
-      <Label layoutX="105.0" layoutY="156.0" text="Insert email" />
-      <Label layoutX="300.0" layoutY="156.0" text="Insert telephone number" />
-      <Button fx:id="btnCreate" layoutX="105.0" layoutY="244.0" mnemonicParsing="false" onAction="#create" text="Create" />
-      <DatePicker fx:id="dtpBirthday" layoutX="105.0" layoutY="123.0" prefHeight="26.0" prefWidth="149.0" />
+      <HBox layoutX="29.0" layoutY="44.0" prefHeight="318.0" prefWidth="367.0" spacing="40.0">
+         <children>
+            <VBox prefHeight="295.0" prefWidth="142.0" spacing="16.0">
+               <children>
+                  <VBox spacing="8.0">
+                     <children>
+                        <Label text="Nome" />
+                        <TextField fx:id="txfFirstName" promptText="Inserire nome..." />
+                     </children>
+                  </VBox>
+                  <VBox spacing="8.0">
+                     <children>
+                        <Label text="Data di nascita" />
+                        <DatePicker fx:id="dtpBirthdate" prefHeight="26.0" prefWidth="149.0" promptText="Inserire data di nascita..." />
+                     </children>
+                  </VBox>
+                  <VBox spacing="8.0">
+                     <children>
+                        <Label text="Email" />
+                        <TextField fx:id="txfEmail" promptText="Inserire indirizzo email..." />
+                     </children>
+                  </VBox>
+                  <VBox spacing="8.0">
+                     <children>
+                        <Label text="Nome utente" />
+                        <TextField fx:id="txfUsername" promptText="Inserire nome utente..." />
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+            <VBox prefHeight="295.0" prefWidth="158.0" spacing="16.0">
+               <children>
+                  <VBox spacing="8.0">
+                     <children>
+                        <Label text="Cognome" />
+                        <TextField fx:id="txfLastName" promptText="Inserire codice fiscale..." />
+                     </children>
+                  </VBox>
+                  <VBox spacing="8.0">
+                     <children>
+                        <Label text="Codice fiscale" />
+                        <TextField fx:id="txfFiscalCode" promptText="Inserire codice fiscale..." />
+                     </children>
+                  </VBox>
+                  <VBox spacing="8.0">
+                     <children>
+                        <Label text="Telefono" />
+                        <TextField fx:id="txfTelephoneNumber" promptText="Inserire numero di telefono..." />
+                     </children>
+                  </VBox>
+                  <HBox>
+                     <children>
+                        <Button fx:id="btnCreate" mnemonicParsing="false" onAction="#create" text="Crea" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
    </children>
 </AnchorPane>

@@ -1,34 +1,52 @@
 package gymman.customers;
 
 import java.time.LocalDate;
-
-import gymman.common.Entity;
+import gymman.common.BaseEntity;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.Setter;
 
 // TODO: Auto-generated Javadoc
 /**
- * The Interface Costumer.
+ * The Class CostumerImpl.
  */
-public interface Customer extends Entity {
+public class Customer extends BaseEntity {
 
-    /**
-     * Gets the username.
-     *
-     * @return the username
-     */
-    String getUserName();
+    @Getter @Setter private String username;
+    @Getter @Setter private String firstname;
+    @Getter @Setter private String lastname;
+    @Getter @Setter private String fiscalCode;
+    @Getter @Setter private LocalDate birthdate;
+    @Getter @Setter private String email;
+    @Getter @Setter private String telephoneNumber;
 
-    String getFirstName();
+    private Customer() { }
 
-    String getLastName();
+    @Builder
+    public static Customer of(
+        String id,
+        String firstname,
+        String lastname,
+        LocalDate birthdate,
+        String fiscalCode,
+        String email,
+        String telephoneNumber,
+        String username
+    ) {
+        Customer customer  = new Customer();
 
-    String getFiscalCode();
+        if (id != null) {
+            customer.id = id;
+        }
 
-    LocalDate getBirthday();
+        customer.firstname = firstname;
+        customer.lastname = lastname;
+        customer.birthdate = birthdate;
+        customer.fiscalCode = fiscalCode;
+        customer.email = email;
+        customer.telephoneNumber = telephoneNumber;
+        customer.username = username;
 
-    String getEmail();
-
-    String getTelephoneNumber();
-
-
-
+        return customer;
+    }
 }

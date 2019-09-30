@@ -8,6 +8,7 @@ import gymman.customers.Customer;
 import gymman.customers.CustomerRepository;
 import gymman.customers.RegistrationRepository;
 import gymman.customers.SubscriptionTypeRepository;
+import gymman.ui.ButtonsCellFactory;
 import gymman.ui.Controller;
 import gymman.ui.navigation.NavigationService;
 import javafx.collections.FXCollections;
@@ -31,7 +32,28 @@ public class CustomerController implements Controller {
     private Button btnCreate;
 
     @FXML
-    private Button btnDelete;
+    private TableColumn<Customer, String> usernameCol;
+
+    @FXML
+    private TableColumn<Customer, String> firstnameCol;
+
+    @FXML
+    private TableColumn<Customer, String> lastnameCol;
+
+    @FXML
+    private TableColumn<Customer, String> fiscalCodeCol;
+
+    @FXML
+    private TableColumn<Customer, LocalDate> birthdateCol;
+
+    @FXML
+    private TableColumn<Customer, String> emailCol;
+
+    @FXML
+    private TableColumn<Customer, String> telephoneNumberCol;
+
+    @FXML
+    private TableColumn<Customer, Void> buttonsCol;
 
     private CustomerRepository customerRepo;
     private SubscriptionTypeRepository subscriptionRepo;
@@ -54,28 +76,43 @@ public class CustomerController implements Controller {
 
     @FXML
     private void initialize() {
-        TableColumn<Customer,String> userNameCol = new TableColumn<Customer, String>("userName");
-        userNameCol.setCellValueFactory(new PropertyValueFactory<>("userName"));
+        usernameCol.setCellValueFactory(new PropertyValueFactory<>("username"));
 
-        TableColumn<Customer,String> firstNameCol = new TableColumn<Customer, String>("firstName");
-        firstNameCol.setCellValueFactory(new PropertyValueFactory<>("firstName"));
+        firstnameCol.setCellValueFactory(new PropertyValueFactory<>("firstname"));
 
-        TableColumn<Customer,String> lastNameCol = new TableColumn<Customer, String>("lastName");
-        lastNameCol.setCellValueFactory(new PropertyValueFactory<>("lastName"));
+        lastnameCol.setCellValueFactory(new PropertyValueFactory<>("lastname"));
 
-        TableColumn<Customer,String> fiscalCodeCol = new TableColumn<Customer, String>("fiscalCode");
         fiscalCodeCol.setCellValueFactory(new PropertyValueFactory<>("fiscalCode"));
 
-        TableColumn<Customer,LocalDate> birthdayCol = new TableColumn<Customer, LocalDate>("birthday");
-        birthdayCol.setCellValueFactory(new PropertyValueFactory<>("birthday"));
+        birthdateCol.setCellValueFactory(new PropertyValueFactory<>("birthdate"));
 
-        TableColumn<Customer,String> emailCol = new TableColumn<Customer, String>("email");
         emailCol.setCellValueFactory(new PropertyValueFactory<>("email"));
 
-        TableColumn<Customer,String> telephoneNumberCol = new TableColumn<Customer, String>("telephoneNumber");
         telephoneNumberCol.setCellValueFactory(new PropertyValueFactory<>("telephoneNumber"));
 
-        customerTable.getColumns().addAll(userNameCol,firstNameCol,lastNameCol,fiscalCodeCol,birthdayCol,emailCol,telephoneNumberCol);
+        final ButtonsCellFactory<Customer> buttonsFactory = new ButtonsCellFactory<>(0, 0);
+
+        buttonsFactory.addButton("Modifica", customer -> {
+            this.navService.getNavParams().set("customer", customer);
+            this.navService.navigate("customer_creation");
+        });
+
+        buttonsFactory.addButton("Nuova iscrizione", customer -> {
+            this.navService.getNavParams().set("customer", customer);
+            this.navService.navigate("registration_creation");
+        });
+
+        buttonsFactory.addButton("Mostra iscrizioni", customer -> {
+            this.navService.getNavParams().set("customer", customer);
+            this.navService.navigate("registrations_list");
+        });
+
+        buttonsFactory.addButton("Elimina", customer -> {
+            customerRepo.remove(customer);
+            customerTable.getItems().remove(customer);
+        });
+
+        buttonsCol.setCellFactory(buttonsFactory.getFactory());
         customerTable.setItems(values);
     }
 
@@ -95,14 +132,6 @@ public class CustomerController implements Controller {
     @FXML
     private void handleNewCustomer() {
         this.navService.navigate("customer_creation");
-    }
-
-    @FXML
-    private void handleDeleteCustomer() {
-        //int selectedIndex = subscriptionTable.getSelectionModel().getSelectedIndex();
-        Customer cs = customerTable.getSelectionModel().getSelectedItem();
-        customerRepo.remove(cs);
-        customerTable.getItems().remove(cs);
     }
 
     @Override
