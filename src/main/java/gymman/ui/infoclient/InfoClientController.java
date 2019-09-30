@@ -46,8 +46,8 @@ public class InfoClientController implements Controller {
             this.lblEmail.setText(cust.getEmail().toString());
             this.lblTelefono.setText(cust.getTelephoneNumber().toString());
             this.lblCodiceFiscale.setText(cust.getFiscalCode().toString());
-            this.lblData.setText(cust.getBirthday().toString());
-            this.lblNomeCognome.setText(cust.getFirstName().toString() + " " + cust.getLastName().toString());
+            this.lblData.setText(cust.getBirthdate().toString());
+            this.lblNomeCognome.setText(cust.getFirstname().toString() + " " + cust.getLastname().toString());
         }
         else {
             System.out.println("non entrato");

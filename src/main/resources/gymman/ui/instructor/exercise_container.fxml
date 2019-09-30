@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.net.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane fx:id="exerciseCard" prefHeight="123.00009999999747" prefWidth="352.0001220703125" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/2.2" fx:controller="gymman.ui.instructor.ExerciseController">
+  <!-- TODO Add Nodes -->
+  <children>
+    <ImageView fx:id="exerciseImage" fitHeight="74.0" fitWidth="74.0" layoutX="28.0" layoutY="30.0" pickOnBounds="true" preserveRatio="true">
+      <image>
+        <Image url="@images/exercise1.png" />
+      </image>
+    </ImageView>
+    <Text fill="#212426" layoutX="136.0" layoutY="25.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Category :" wrappingWidth="67.9833984375" />
+    <Label fx:id="categoryLabel" layoutX="210.0" layoutY="8.0" prefHeight="21.0" prefWidth="117.0" text="Strength" textFill="BLACK" />
+    <Label fx:id="metricLabel" layoutX="232.0" layoutY="49.0" prefHeight="21.0" prefWidth="120.0" text="with timer(1 min)" textFill="BLACK" />
+    <Text fill="BLACK" layoutX="197.0" layoutY="105.0" strokeType="OUTSIDE" strokeWidth="0.0" text="See involved muscles" wrappingWidth="0.0" />
+    <Text fill="BLACK" layoutX="136.0" layoutY="65.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Exec. Metric :" wrappingWidth="0.0" />
+    <Text fill="BLACK" layoutX="134.0" layoutY="45.0" scaleX="0.91" scaleY="1.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Type :" wrappingWidth="50.0" />
+    <Label fx:id="nameLabel" layoutX="15.0" layoutY="10.0" prefWidth="117.0" text="JACK BURPEES" />
+    <Label  fx:id="typeLabel" layoutX="179.0" layoutY="28.0" prefHeight="21.0" prefWidth="117.0" text="Crosfit" textFill="#212426" />
+  </children>
+  <stylesheets>
+    <URL value="@trainingProgram_interface.css" />
+  </stylesheets>
+</AnchorPane>

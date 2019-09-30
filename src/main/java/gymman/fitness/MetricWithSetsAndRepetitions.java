@@ -5,7 +5,7 @@ public class MetricWithSetsAndRepetitions implements Metric {
 	private int sets;
 	private int repetitions;
 
-	MetricWithSetsAndRepetitions(int nrSets, int nrRepetitions){
+	public MetricWithSetsAndRepetitions(int nrSets, int nrRepetitions){
 		this.sets = nrSets;
 		this.repetitions = nrRepetitions;
 	}

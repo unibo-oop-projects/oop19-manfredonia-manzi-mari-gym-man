@@ -52,7 +52,7 @@ public class LoginClientController implements Controller {
         }
     }
     public boolean login() {
-        customer = custRepo.getAll().stream().filter(c -> c.getUserName().equals(this.txtUserName.getText()))
+        customer = custRepo.getAll().stream().filter(c -> c.getUsername().equals(this.txtUserName.getText()))
                                              .filter(c -> c.getEmail().equals(this.txtEmail.getText())).findFirst();
         return customer.isPresent();
     }

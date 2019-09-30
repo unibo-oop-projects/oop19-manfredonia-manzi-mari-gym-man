@@ -2,19 +2,18 @@ package gymman.fitness;
 
 public class MetricWithTimer implements Metric{
 
-	private double minutes;
+    private double minutes;
 
-	MetricWithTimer(double min){
-		this.minutes = min;
-	}
+    public MetricWithTimer(double min){
+        this.minutes = min;
+    }
 
-	public double getMinutes() {
-		return minutes;
-	}
+    public double getMinutes() {
+        return minutes;
+    }
 
-	public void setMinutes(double minutes) {
-		this.minutes = minutes;
-	}
+    public void setMinutes(double minutes) {
+        this.minutes = minutes;
+    }
 
 }
-

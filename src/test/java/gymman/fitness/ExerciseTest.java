@@ -1,45 +1,48 @@
 package gymman.fitness;
 
+import gymman.fitness.Exercise.ExerciseBuilder;
 import static org.junit.Assert.*;
 import org.junit.*;
 
+
 public class ExerciseTest {
 
-    public ExerciseBuilder exerciseBuilder = new ExerciseBuilderImpl();
     public Exercise exercise;
+    public ExerciseBuilder exerciseBuilder = new Exercise.ExerciseBuilder();
 
     @Before
     public void setUp() {
-        exercise = exerciseBuilder.name("abs")
+        exercise = exerciseBuilder
+                .name("HelloExercise")
                 .category(Category.CARDIO)
                 .executionMetric(ExecutionMetric.withTimer(10))
-                .getExercise();
+                .buildExercise();
     }
 
 
     @Test(expected = IllegalStateException.class)
     public void failBuildingNewExerciseTest() {
-        ExerciseBuilder eb = (ExerciseBuilder) new ExerciseBuilderImpl()
+        Exercise exerciseF = new Exercise.ExerciseBuilder()
                        .name("abs")
                        .executionMetric(ExecutionMetric.withTimer(10))
-                       .getExercise();
+                       .buildExercise();
     }
 
     @Test
     public void successfullyBuildingNewExerciseTest() {
         assertNotNull(exercise);
         assertEquals(exercise.getCategory(), Category.CARDIO);
-        assertEquals(exercise.getName(), "abs");
+        assertEquals(exercise.getName(), "HelloExercise");
         /*
          * Will fail because the static class ExecutionMetric will create another object with different
          * adress in memory
          */
         assertFalse(exercise.getExecutionMetric().equals(ExecutionMetric.withTimer(10)));
 
-        exerciseBuilder.name("abs2");
+        exercise.setName("abs2");
         assertEquals(exercise.getName(), "abs2");
 
-        exerciseBuilder.category(Category.CORE);
+        exercise.setCategory(Category.CORE);
         assertEquals(exercise.getCategory(), Category.CORE);
     }
 

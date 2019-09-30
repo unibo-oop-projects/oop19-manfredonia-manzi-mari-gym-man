@@ -17,6 +17,8 @@ import gymman.customers.SubscriptionTypeRepositoryImpl;
 import gymman.tools.ToolRepository;
 import gymman.employees.EmployeeRepository;
 import gymman.employees.EmployeeRepositoryImpl;
+import gymman.fitness.TrainingProgramPlanRepository;
+import gymman.fitness.TrainingProgramPlanRepositoryImpl;
 import gymman.tools.ToolsRepositoryImpl;
 import gymman.ui.Controller;
 import gymman.ui.Page;
@@ -47,6 +49,8 @@ import gymman.ui.infoclient.LoginClientController;
 import gymman.ui.infoclient.LoginClientPage;
 import gymman.ui.instructor.InstructorController;
 import gymman.ui.instructor.InstructorPage;
+import gymman.ui.instructor.TrainingProgramController;
+import gymman.ui.instructor.TrainingProgramPage;
 import gymman.ui.navigation.NavigationService;
 import gymman.ui.navigation.NavigationServiceImpl;
 import gymman.ui.roles.NewRoleController;
@@ -85,8 +89,9 @@ public class Main extends Application {
 		    final SubscriptionTypeRepository subscriptionTypeRepo = new SubscriptionTypeRepositoryImpl();
 		    final ToolRepository toolsrepository = new ToolsRepositoryImpl();
 		    final AdditionalServiceRepository serviceRepo = new AdditionalServiceRepositoryImpl();
+		    final TrainingProgramPlanRepository trainingProgramRepo = new TrainingProgramPlanRepositoryImpl();
 
-	        // Services
+		    // Services
 		    final NavigationService navService = new NavigationServiceImpl();
 			final AuthService authService = new AuthServiceImpl(userRepo, roleRepo);
 
@@ -116,57 +121,63 @@ public class Main extends Application {
 
 		    //Customer
 		    final Page customer = new CustomerPage();
-            final Controller customerCtrl = new CustomerController(customerRepo, subscriptionTypeRepo, registrationRepo,navService);
+            final Controller customerCtrl = new CustomerController(customerRepo, subscriptionTypeRepo, registrationRepo, navService);
             customer.setController(customerCtrl);
             navService.registerPage(customer);
 
             // New Customer
             final Page addCustomer = new AddCustomerPage();
-            final Controller createCustomerCtrl = new CreateCustomerController(customerRepo, subscriptionTypeRepo, registrationRepo,navService);
+            final Controller createCustomerCtrl = new CreateCustomerController(customerRepo, subscriptionTypeRepo, registrationRepo, navService);
             addCustomer.setController(createCustomerCtrl);
             navService.registerPage(addCustomer);
 
             // Registration
             final Page registration = new RegistrationPage();
-            final Controller registrationCtrl = new RegistrationController(customerRepo, subscriptionTypeRepo, registrationRepo,navService);
+            final Controller registrationCtrl = new RegistrationController(customerRepo, subscriptionTypeRepo, registrationRepo, navService);
             registration.setController(registrationCtrl);
             navService.registerPage(registration);
 
 		    // New Registration
 		    final Page addRegistration = new AddRegistrationPage();
-		    final Controller createRegistrationCtrl = new CreateRegistrationController(customerRepo, subscriptionTypeRepo, registrationRepo,serviceRepo,navService);
+		    final Controller createRegistrationCtrl = new CreateRegistrationController(customerRepo, subscriptionTypeRepo, registrationRepo,serviceRepo, navService);
 		    addRegistration.setController(createRegistrationCtrl);
 		    navService.registerPage(addRegistration);
 
 		    // Subscription
 		    final Page subscription = new SubscriptionPage();
-		    final Controller subscriptionCtrl = new SubscriptionController(customerRepo, subscriptionTypeRepo, registrationRepo,navService);
+		    final Controller subscriptionCtrl = new SubscriptionController(customerRepo, subscriptionTypeRepo, registrationRepo, navService);
 		    subscription.setController(subscriptionCtrl);
 		    navService.registerPage(subscription);
 
 		    // New Subscription
 		    final Page addSubscription = new AddSubscriptionPage();
-		    final Controller createSubscriptionCtrl = new CreateSubscriptionController(customerRepo, subscriptionTypeRepo, registrationRepo,navService);
+		    final Controller createSubscriptionCtrl = new CreateSubscriptionController(customerRepo, subscriptionTypeRepo, registrationRepo, navService);
 		    addSubscription.setController(createSubscriptionCtrl);
 		    navService.registerPage(addSubscription);
 
 		    // AdditionalService
 		    final Page additionalService = new AdditionalServicePage();
-            final Controller addServiceCtrl = new ServiceController(serviceRepo,navService);
+            final Controller addServiceCtrl = new ServiceController(serviceRepo, navService);
             additionalService.setController(addServiceCtrl);
             navService.registerPage(additionalService);
 
 		    // New AdditionalService
             final Page addService = new AddServicePage();
-            final Controller createServiceCtrl = new CreateServiceController(serviceRepo,navService);
+            final Controller createServiceCtrl = new CreateServiceController(serviceRepo, navService);
             addService.setController(createServiceCtrl);
             navService.registerPage(addService);
 
 		    // Instructor form
 		    final Page instructor = new InstructorPage();
-		    final Controller instructorCtrl = new InstructorController();
+		    final Controller instructorCtrl = new InstructorController(navService, customerRepo, registrationRepo);
 		    instructor.setController(instructorCtrl);
 			navService.registerPage(instructor);
+
+	         // TrainingProgram form
+            final Page trainingProgram = new TrainingProgramPage();
+            final Controller trainingProgramCtrl = new TrainingProgramController(navService, trainingProgramRepo);
+            trainingProgram.setController(trainingProgramCtrl);
+            navService.registerPage(trainingProgram);
 
 			// Tools
 			final Page tools = new NewToolsPage();
