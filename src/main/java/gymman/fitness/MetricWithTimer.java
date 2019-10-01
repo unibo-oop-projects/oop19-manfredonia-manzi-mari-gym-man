@@ -1,10 +1,11 @@
 package gymman.fitness;
 
-public class MetricWithTimer implements Metric{
+public class MetricWithTimer extends Metric {
 
     private double minutes;
 
-    public MetricWithTimer(double min){
+    public MetricWithTimer(double min) {
+        this.metricType = MetricType.METRIC_WITH_TIMER;
         this.minutes = min;
     }
 

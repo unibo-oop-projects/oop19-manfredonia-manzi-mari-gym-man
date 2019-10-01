@@ -4,16 +4,16 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
-import gymman.fitness.Category;
-import gymman.fitness.ExecutionMetric;
 import gymman.fitness.Exercise;
 import gymman.ui.Controller;
 import javafx.fxml.*;
+import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.image.*;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.VBox;
 
 public class ExerciseController  implements Controller{
 
@@ -27,11 +27,6 @@ public class ExerciseController  implements Controller{
     private ImageView exerciseImage;
 
     private final static String imagePath = "";
-    private final Exercise e1 = new Exercise.ExerciseBuilder().name("Ex 1 ")
-            .executionMetric(ExecutionMetric.withTimer(10)).category(Category.FULL_BODY)
-            .buildExercise();
-
-
 
 
     public AnchorPane loadExercises(Exercise exercise) {
@@ -68,7 +63,6 @@ public class ExerciseController  implements Controller{
 
         container.getChildren().forEach((component) -> {
             if (component.getId() != null) {
-                System.out.println("Entered If " + component.getId());
                 components.put(component.getId(), component);
             }
         });
@@ -81,6 +75,17 @@ public class ExerciseController  implements Controller{
         this.categoryLabel.setText(ex.getCategory().toString());
         this.typeLabel.setText(ex.getCategory().getType().toString());
         this.metricLabel.setText(ex.getExecutionMetric().toString());
+    }
+
+
+    @FXML
+    public VBox showMusclesPopUp() {
+        System.out.println("Show me muscles");
+
+        final VBox wizBox = new VBox(5);
+        wizBox.setAlignment(Pos.CENTER);
+
+        return wizBox;
     }
 
 }

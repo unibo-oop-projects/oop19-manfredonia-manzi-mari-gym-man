@@ -11,19 +11,18 @@ public class TrainingProgram extends BaseEntity {
 
     public static class TrainingProgramBuilder {
 
-        private int key;
+       // private int key;
         private Customer customer;
         private Date validFrom;
         private Date validTo;
         private Goal goal;
         private Set<Exercise> exercises = new HashSet<>();
         /*
-         * TODO employee as INSTRUCTOR
-         * private Instructor instructor;
+         * TODO employee as INSTRUCTOR private Instructor instructor;
          */
 
-        public TrainingProgramBuilder(int key) {
-            this.key = key;
+        public TrainingProgramBuilder() {
+
         }
 
         public TrainingProgramBuilder customer(Customer c) {
@@ -31,15 +30,15 @@ public class TrainingProgram extends BaseEntity {
             return this;
         }
 
-        public TrainingProgramBuilder periodValidationFrom(Date dF) {
-            this.validFrom =dF;
+        public TrainingProgramBuilder periodValidationFrom(Date dateFrom) {
+            this.validFrom = dateFrom;
             return this;
         }
 
-        public TrainingProgramBuilder periodValidationTo(Date dT) {
-            if(getDateDiff(this.validFrom, dT, TimeUnit.DAYS) > MIN_VALIDATION_DAYS) {
-                this.validTo = dT;
-            }else {
+        public TrainingProgramBuilder periodValidationTo(Date dateTo) {
+            if (getDateDiff(this.validFrom, dateTo, TimeUnit.DAYS) > MIN_VALIDATION_DAYS) {
+                this.validTo = dateTo;
+            } else {
                 throw new IllegalStateException("Validation Date not corrct");
             }
             return this;
@@ -50,17 +49,14 @@ public class TrainingProgram extends BaseEntity {
             return this;
         }
 
-
         public TrainingProgramBuilder addNewExercise(Exercise e) {
-            if(this.exercises.contains(e)) {
+            if (this.exercises.contains(e)) {
                 throw new IllegalStateException("Exercise already added");
-            }else {
+            } else {
                 this.exercises.add(e);
                 return this;
             }
         }
-
-
 
         public TrainingProgram buildTrainingProgramPlan() {
             TrainingProgram trainingProgram = new TrainingProgram();
@@ -71,22 +67,21 @@ public class TrainingProgram extends BaseEntity {
             trainingProgram.goal = this.goal;
             trainingProgram.exercises = this.exercises;
 
-
-                if(trainingProgram.getCustomer() == null) {
-                    throw new IllegalStateException("Training Program not assing to any customer");
-                }else {
-                    if(trainingProgram.getValidFrom() == null) {
-                        throw new IllegalStateException("Validation Date From not specified");
-                    }else {
-                        if(trainingProgram.getValidTo() == null) {
-                            throw new IllegalStateException("Validation Date To not specified");
-                        }else {
-                             return trainingProgram;
-                        }
+            if (trainingProgram.getCustomer() == null) {
+                throw new IllegalStateException("Training Program not assing to any customer");
+            } else {
+                if (trainingProgram.getValidFrom() == null) {
+                    throw new IllegalStateException("Validation Date From not specified");
+                } else {
+                    if (trainingProgram.getValidTo() == null) {
+                        throw new IllegalStateException("Validation Date To not specified");
+                    } else {
+                        return trainingProgram;
                     }
                 }
             }
         }
+    }
 
 
 
@@ -116,7 +111,6 @@ public class TrainingProgram extends BaseEntity {
         this.customer = client;
     }
 
-
     public Date getValidFrom() {
         return validFrom;
     }
@@ -124,7 +118,6 @@ public class TrainingProgram extends BaseEntity {
     public void setValidFrom(Date validFrom) {
         this.validFrom = validFrom;
     }
-
 
     public Date getValidTo() {
         return validTo;
@@ -150,7 +143,6 @@ public class TrainingProgram extends BaseEntity {
     public void setGoal(Goal goal) {
         this.goal = goal;
     }
-
 
     public Set<Exercise> getExercises() {
         return this.exercises;

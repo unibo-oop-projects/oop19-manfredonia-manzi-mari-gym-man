@@ -20,7 +20,7 @@ public class TrainingProgramController implements Controller{
 
     private final NavigationService nav;
     private final TrainingProgramPlanRepository trainingProgramRepo;
-    private final Alert noTrainingProgramAlert  = new Alert(AlertType.WARNING,"This customer hasn't a training program.");
+    private final Alert noTrainingProgramAlert  = new Alert(AlertType.WARNING,"This customer hasn't any training program.");
 
 
     public TrainingProgramController(NavigationService nav, TrainingProgramPlanRepository trainingProgramRepo) {
@@ -80,8 +80,8 @@ public class TrainingProgramController implements Controller{
 
 
     private void uploadExercise(Exercise ex) {
-        ExerciseController exercise = new ExerciseController();
-        this.exercisesContainer.getChildren().add(exercise.loadExercises(ex));
+         ExerciseController exercise = new ExerciseController();
+         this.exercisesContainer.getChildren().add(exercise.loadExercises(ex));
     }
 
 
@@ -102,7 +102,6 @@ public class TrainingProgramController implements Controller{
 
     private Set<Exercise> getExercisesOf(String username){
          if(hasTrainingProgram(username)) {
-             System.out.println(username +"   ---> " + hasTrainingProgram(username) +"  " +this.trainingProgramRepo.getByUsername(username).get().getExercises());
              return this.trainingProgramRepo.getByUsername(username).get().getExercises();
          }else {
             return new HashSet<>();

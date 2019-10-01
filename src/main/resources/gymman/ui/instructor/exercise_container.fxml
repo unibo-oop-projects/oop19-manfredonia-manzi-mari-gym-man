@@ -9,6 +9,7 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.paint.*?>
 <?import javafx.scene.paint.Color?>
 <?import javafx.scene.text.*?>
 <?import javafx.scene.text.Text?>
@@ -21,14 +22,18 @@
         <Image url="@images/exercise1.png" />
       </image>
     </ImageView>
-    <Text fill="#212426" layoutX="136.0" layoutY="25.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Category :" wrappingWidth="67.9833984375" />
+    <Text layoutX="136.0" layoutY="25.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Category :" wrappingWidth="67.9833984375">
+      <fill>
+        <Color blue="0.149" green="0.141" red="0.129" fx:id="x1" />
+      </fill>
+    </Text>
     <Label fx:id="categoryLabel" layoutX="210.0" layoutY="8.0" prefHeight="21.0" prefWidth="117.0" text="Strength" textFill="BLACK" />
     <Label fx:id="metricLabel" layoutX="232.0" layoutY="49.0" prefHeight="21.0" prefWidth="120.0" text="with timer(1 min)" textFill="BLACK" />
-    <Text fill="BLACK" layoutX="197.0" layoutY="105.0" strokeType="OUTSIDE" strokeWidth="0.0" text="See involved muscles" wrappingWidth="0.0" />
+    <Text fill="BLACK" layoutX="197.0" layoutY="105.0" onMouseClicked="#showMusclesPopUp" strokeType="OUTSIDE" strokeWidth="0.0" text="See involved muscles" wrappingWidth="0.0" />
     <Text fill="BLACK" layoutX="136.0" layoutY="65.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Exec. Metric :" wrappingWidth="0.0" />
     <Text fill="BLACK" layoutX="134.0" layoutY="45.0" scaleX="0.91" scaleY="1.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Type :" wrappingWidth="50.0" />
     <Label fx:id="nameLabel" layoutX="15.0" layoutY="10.0" prefWidth="117.0" text="JACK BURPEES" />
-    <Label  fx:id="typeLabel" layoutX="179.0" layoutY="28.0" prefHeight="21.0" prefWidth="117.0" text="Crosfit" textFill="#212426" />
+    <Label fx:id="typeLabel" layoutX="179.0" layoutY="28.0" prefHeight="21.0" prefWidth="117.0" text="Crosfit" textFill="$x1" />
   </children>
   <stylesheets>
     <URL value="@trainingProgram_interface.css" />

@@ -76,7 +76,7 @@ public class InstructorController implements Controller {
             TableRow<Customer> row = new TableRow<>();
             row.setOnMouseClicked( event ->{
                 if(!row.isEmpty() && event.getButton()== MouseButton.PRIMARY) {
-                    passDataToController(row.getItem());
+                    passDataToController(this.nav, row.getItem());
                     showCustomerCard(row.getItem());
                 }
             });
@@ -85,20 +85,20 @@ public class InstructorController implements Controller {
 
     }
 
-    private void showCustomerCard(Customer cd) {
-        this.cardNameLabel.setText(cd.getFirstName()+ " " +cd.getLastName());
-        this.birthdayLabel.setText(cd.getBirthday().toString());
-        this.durationLabel.setText(subscriptionDuration(cd.getUserName()));
-        this.typeLabel.setText(subscriptionType(cd.getUserName()));
-        this.signInLabel.setText(signInDate(cd.getUserName()));
-        this.emailLabel.setText(cd.getEmail());
+    private void showCustomerCard(Customer customer) {
+        this.cardNameLabel.setText(customer.getFirstName()+ " " +customer.getLastName());
+        this.birthdayLabel.setText(customer.getBirthday().toString());
+        this.durationLabel.setText(subscriptionDuration(customer.getUserName()));
+        this.typeLabel.setText(subscriptionType(customer.getUserName()));
+        this.signInLabel.setText(signInDate(customer.getUserName()));
+        this.emailLabel.setText(customer.getEmail());
         this.leftPane.setVisible(true);
     }
 
-    private void passDataToController(Customer cd) {
-        this.nav.getNavParams().set("selectedCustomer", cd);
-        this.nav.getNavParams().set("type", subscriptionType(cd.getUserName()));
-        this.nav.getNavParams().set("duration", subscriptionDuration(cd.getUserName()));
+    private void passDataToController(NavigationService nav, Customer customer) {
+        nav.getNavParams().set("selectedCustomer", customer);
+        nav.getNavParams().set("type", subscriptionType(customer.getUserName()));
+        nav.getNavParams().set("duration", subscriptionDuration(customer.getUserName()));
     }
 
 

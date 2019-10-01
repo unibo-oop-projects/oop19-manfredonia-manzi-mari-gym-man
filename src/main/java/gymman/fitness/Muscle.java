@@ -20,26 +20,12 @@ public enum Muscle {
 
     private final String actualName;
 
-    private Muscle(final String actualName){
+    private Muscle(final String actualName) {
         this.actualName = actualName;
     }
 
     @Override
-    public String toString(){
+    public String toString() {
         return this.actualName;
     }
-
-
-    /*
-    public List<Muscle> getAllMuscles(){
-        List<Muscle> musclesList = new ArrayList<>();
-
-        for (final Muscle m: Muscle.values()){
-             musclesList.add(m);
-        }
-
-        return musclesList;
-    }
-    */
- }
-
+}
