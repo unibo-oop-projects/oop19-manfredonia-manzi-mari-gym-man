@@ -29,7 +29,7 @@ public interface Tools extends Entity {
      *
      * @return the maintenance
      */
-    int getMaintenance();
+    Integer getMaintenance();
 
     /**
      * Checks if is active.

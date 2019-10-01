@@ -4,6 +4,7 @@ import gymman.customers.CustomerRepository;
 import gymman.customers.RegistrationRepository;
 import gymman.customers.SubscriptionType;
 import gymman.customers.SubscriptionTypeRepository;
+import gymman.ui.ButtonsCellFactory;
 import gymman.ui.Controller;
 import gymman.ui.navigation.NavigationService;
 import javafx.collections.FXCollections;
@@ -29,6 +30,18 @@ public class SubscriptionController implements Controller {
     @FXML
     private Button btnDelete;
 
+    @FXML
+    private TableColumn<SubscriptionType, String> nameCol;
+
+    @FXML
+    private TableColumn<SubscriptionType, String> descriptionCol;
+
+    @FXML
+    private TableColumn<SubscriptionType, String> priceCol;
+
+    @FXML
+    private TableColumn<SubscriptionType, Void> buttonsCol;
+
     private CustomerRepository customerRepo;
     private SubscriptionTypeRepository subscriptionRepo;
     private RegistrationRepository registrationRepo;
@@ -53,16 +66,26 @@ public class SubscriptionController implements Controller {
 
     @FXML
     private void initialize() {
-    	TableColumn<SubscriptionType,String> usernameCol = new TableColumn<SubscriptionType, String>("username");
-    	usernameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
+    	nameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
 
-    	TableColumn<SubscriptionType,String> descriptionCol = new TableColumn<SubscriptionType, String>("description");
     	descriptionCol.setCellValueFactory(new PropertyValueFactory<>("description"));
 
-    	TableColumn<SubscriptionType,Double> priceCol = new TableColumn<SubscriptionType, Double>("unitPrice");
     	priceCol.setCellValueFactory(new PropertyValueFactory<>("unitPrice"));
 
-    	subscriptionTable.getColumns().addAll(usernameCol,descriptionCol,priceCol);
+        final ButtonsCellFactory<SubscriptionType> buttonsFactory = new ButtonsCellFactory<>(0, 0);
+
+        buttonsFactory.addButton("Modifica", subscription -> {
+            this.navService.getNavParams().set("subscription", subscription);
+            this.navService.navigate("subscription_creation");
+        });
+
+        buttonsFactory.addButton("Elimina", subscription -> {
+            subscriptionRepo.remove(subscription);
+            subscriptionTable.getItems().remove(subscription);
+        });
+
+        buttonsCol.setCellFactory(buttonsFactory.getFactory());
+
         subscriptionTable.setItems(values);
     }
 
@@ -77,14 +100,6 @@ public class SubscriptionController implements Controller {
     }
 
     @FXML
-    private void handleDeleteSubscription() {
-        //int selectedIndex = subscriptionTable.getSelectionModel().getSelectedIndex();
-        SubscriptionType s = subscriptionTable.getSelectionModel().getSelectedItem();
-        subscriptionRepo.remove(s);
-        subscriptionTable.getItems().remove(s);
-    }
-
-    @FXML
     private void handleNewSubscription() {
         this.navService.navigate("subscription_creation");
     }
@@ -93,5 +108,4 @@ public class SubscriptionController implements Controller {
     public void onDisplay() {
         this.values.setAll(this.subscriptionRepo.getItems());
     }
-
 }

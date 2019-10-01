@@ -19,3 +19,7 @@
 .back-button:hover {
 	-fx-fill: rgb(252, 235, 5);
 }
+
+.card {
+	-fx-background-color: #fff;
+}

@@ -1,78 +1,82 @@
 package gymman.customers;
 
 import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.List;
+import java.util.Locale;
+import java.util.TimeZone;
 
-import gymman.common.Entity;
+import gymman.common.BaseEntity;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.Setter;
 
 // TODO: Auto-generated Javadoc
 /**
- * The Interface Registration.
+ * The Class RegistrationImpl.
  */
-public interface Registration extends Entity {
+public class Registration extends BaseEntity {
 
-    /**
-     * Gets the username.
-     *
-     * @return the username
-     */
-    String getUsername();
-    /**
-     * Gets the id.
-     *
-     * @return the id
-     */
-    String getID();
+    @Getter @Setter private String username;
 
-    /**
-     * Gets the ID client.
-     *
-     * @return the ID client
-     */
-    String getIDClient();
+    @Getter @Setter private String ID;
 
-    /**
-     * Gets the ID subscription.
-     *
-     * @return the ID subscription
-     */
-    String getIDSubscription();
+    @Getter @Setter private String IDClient;
 
-    /**
-     * Gets the type.
-     *
-     * @return the type
-     */
-    SubscriptionType getType();
+    @Getter @Setter private String IDSubscription;
 
-    /**
-     * Gets the signing date.
-     *
-     * @return the signing date
-     */
-    LocalDate getSigningDate();
+    @Getter @Setter private SubscriptionType type;
 
-    /**
-     * Gets the duration.
-     *
-     * @return the duration
-     */
-    int getDuration();
+    @Getter @Setter private LocalDate signingDate;
 
-    /**
-     * Gets the price.
-     *
-     * @return the price
-     */
-    double getPrice();
+    @Getter @Setter private int duration;
 
-    double getDiscount();
+    @Getter @Setter private double discount;
 
-    /**
-     * Checks if is active.
-     *
-     * @return true, if is active
-     */
-    boolean isActive();
+    @Getter @Setter private List<AdditionalService> additionalService;
 
+    private Registration() { }
 
+    @Builder
+    public static Registration of(
+        String id,
+        String IDClient,
+        SubscriptionType type,
+        LocalDate signingDate,
+        int duration,
+        double discount,
+        List<AdditionalService> additionalService,
+        String username
+    ) {
+        Registration registration  = new Registration();
+
+        if (id != null) {
+            registration.id = id;
+        }
+
+        registration.IDClient = IDClient;
+        registration.type = type;
+        registration.signingDate = signingDate;
+        registration.duration = duration;
+        registration.discount = discount;
+        registration.additionalService = additionalService;
+        registration.username = username;
+
+        return registration;
+    }
+
+    public double getPrice() {
+        return this.duration * (this.additionalService.stream().mapToDouble(e->e.getPrice()).sum()+this.type.getUnitPrice()*(1-this.getDiscount()/100));
+    }
+
+    public boolean isActive(LocalDate date) {
+        Calendar data = Calendar.getInstance(TimeZone.getTimeZone("Europe/Rome"), Locale.ITALY);
+        Calendar d = Calendar.getInstance(TimeZone.getTimeZone("Europe/Rome"), Locale.ITALY);
+        data.setTime(Date.from(this.getSigningDate().atStartOfDay(ZoneId.systemDefault()).toInstant()));
+        d.setTime(Date.from(date.atStartOfDay(ZoneId.systemDefault()).toInstant()));
+        data.add(Calendar.MONTH, duration );
+        return data.after(d);
+    }
 }

@@ -96,6 +96,7 @@ public class EmployeesController implements Controller {
             Optional<ButtonType> res = this.alertDelete.showAndWait();
             if (res.isPresent() && res.get() == ButtonType.OK) {
                 this.employeeRepo.remove(e);
+                this.listData.remove(e);
             }
         });
 

@@ -17,8 +17,6 @@ public class ToolsImpl extends BaseEntity implements Tools {
     /** maintenance period */
     private int maintenance;
 
-    private List<Type> type;
-
     @Override
     public String getName() {
         return this.name;
@@ -35,7 +33,7 @@ public class ToolsImpl extends BaseEntity implements Tools {
     }
 
     @Override
-    public int getMaintenance() {
+    public Integer getMaintenance() {
         return this.maintenance;
     }
 
@@ -46,30 +44,17 @@ public class ToolsImpl extends BaseEntity implements Tools {
         return false;
     }
 
-    public ToolsImpl(String name, String desc, String numseriale, int maintenance, List<Type> type) {
+    public ToolsImpl(String name, String desc, String numseriale, int maintenance) {
+        this(null, name, desc, numseriale, maintenance);
+    }
+
+    public ToolsImpl(String id, String name, String desc, String numseriale, int maintenance) {
+        if (id != null) {
+            this.id = id;
+        }
         this.name = name;
         this.desc = desc;
         this.numseriale = numseriale;
         this.maintenance = maintenance;
-        this.type = type;
-
-    }
-
-
-
-    public boolean hasTipologia(final Type tipologia) {
-        return this.type.contains(tipologia);
-    }
-
-    public void addTipologia(final Type tipologia) {
-        this.type.add(tipologia);
-    }
-
-    public void removeTipologia(final Type tipologia) {
-        this.type.remove(tipologia);
-    }
-
-    public Set<Type> getTipologia() {
-        return new HashSet<Type>(this.type);
     }
 }

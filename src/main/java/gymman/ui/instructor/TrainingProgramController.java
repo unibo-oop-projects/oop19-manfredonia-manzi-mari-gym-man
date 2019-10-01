@@ -58,22 +58,22 @@ public class TrainingProgramController implements Controller{
 
         if(Customer.class.isInstance(customerObj)) {
             final Customer customer = Customer.class.cast(customerObj);
-            if(!hasTrainingProgram(customer.getUserName())) {
+            if(!hasTrainingProgram(customer.getUsername())) {
                 this.noTrainingProgramAlert.showAndWait();
                 this.nav.back();
             }else {
-                this.customerName.setText(customer.getFirstName()+ " " +customer.getLastName());
+                this.customerName.setText(customer.getFirstname()+ " " +customer.getLastname());
                 this.contactLabel.setText(customer.getTelephoneNumber());
                 this.codicefiscaleLabel.setText(customer.getFiscalCode());
                 this.typeLabel.setText(String.class.cast(typeObj));
                 this.durationLabel.setText(String.class.cast(durationObj));
-                this.goalLabel.setText(getTrainingProgramPlanOf(customer.getUserName()).get().getGoal().toString());
-                this.validFromLabel.setText(parseDateToString(getTrainingProgramPlanOf(customer.getUserName()).get().getValidFrom()));
-                this.validToLabel.setText(parseDateToString(getTrainingProgramPlanOf(customer.getUserName()).get().getValidTo()));
+                this.goalLabel.setText(getTrainingProgramPlanOf(customer.getUsername()).get().getGoal().toString());
+                this.validFromLabel.setText(parseDateToString(getTrainingProgramPlanOf(customer.getUsername()).get().getValidFrom()));
+                this.validToLabel.setText(parseDateToString(getTrainingProgramPlanOf(customer.getUsername()).get().getValidTo()));
                 this.instructorNameLabel.setText("To be implemented");
             }
 
-            getExercisesOf(customer.getUserName()).stream().forEach(exercise -> uploadExercise(exercise));
+            getExercisesOf(customer.getUsername()).stream().forEach(exercise -> uploadExercise(exercise));
         }
 
     }
