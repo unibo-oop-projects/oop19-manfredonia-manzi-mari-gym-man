@@ -120,7 +120,7 @@ public class Main extends Application {
                     .category(Category.FULL_BODY)
                     .buildExercise();
 
-            trainingProgramRepo.add(new TrainingProgram.TrainingProgramBuilder(1)
+            trainingProgramRepo.add(new TrainingProgram.TrainingProgramBuilder()
                                      .customer(custDemo)
                                      .goal(Goal.BUILD_MUSCLE)
                                      .periodValidationFrom(parseDate("2019-04-04"))
