@@ -1,54 +1,137 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Text?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="729.0" prefWidth="967.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1">
-   <bottom>
-      <AnchorPane prefHeight="275.0" prefWidth="967.0" BorderPane.alignment="CENTER">
+
+<VBox prefHeight="507.0" prefWidth="867.0" spacing="8.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <HBox prefWidth="200.0">
          <children>
-            <Text layoutX="442.0" layoutY="16.0" strokeType="OUTSIDE" strokeWidth="0.0" text="CALENDARIO ATTIVITA" />
+            <VBox prefWidth="100.0" />
+            <VBox prefWidth="100.0">
+               <children>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="DATI PERSONALI" />
+               </children>
+            </VBox>
+            <VBox prefWidth="100.0" />
+            <VBox prefWidth="100.0">
+               <children>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="SCHEDA TECNICA" />
+               </children>
+            </VBox>
+            <VBox prefWidth="100.0" />
+            <VBox prefWidth="100.0">
+               <children>
+                  <Text fx:id="lblTitoloBMI" strokeType="OUTSIDE" strokeWidth="0.0" text="BMI" />
+               </children>
+            </VBox>
          </children>
-      </AnchorPane>
-   </bottom>
-   <center>
-      <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets top="5.0" />
+         </padding>
+      </HBox>
+      <HBox spacing="24.0">
          <children>
-            <Text layoutX="145.0" layoutY="57.0" strokeType="OUTSIDE" strokeWidth="0.0" text="DATI PERSONALI" />
-            <Text layoutX="15.0" layoutY="113.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Data di Nascita" />
-            <Text layoutX="14.0" layoutY="85.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Nome Cognome" />
-            <Text layoutX="15.0" layoutY="144.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Codice Fiscale" />
-            <Text layoutX="38.0" layoutY="173.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Email" />
-            <Text layoutX="432.0" layoutY="57.0" strokeType="OUTSIDE" strokeWidth="0.0" text="SCHEDA TECNICA" />
-            <Text layoutX="331.0" layoutY="84.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Tutor" />
-            <Text fx:id="lblTitoloBMI" layoutX="806.0" layoutY="57.0" strokeType="OUTSIDE" strokeWidth="0.0" text="BMI" />
-            <Text fx:id="lblpeso" layoutX="687.0" layoutY="94.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Peso (Kg)" />
-            <Text layoutX="145.0" layoutY="281.0" strokeType="OUTSIDE" strokeWidth="0.0" text="ABBONAMENTO" />
-            <Text layoutX="14.0" layoutY="309.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Tipologia Abbonamento" />
-            <Text layoutX="15.0" layoutY="345.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Extra Attivi" />
-            <TextField fx:id="txtTipoAbbonamento" layoutX="159.0" layoutY="292.0" prefHeight="25.0" prefWidth="101.0" />
-            <ListView fx:id="lstExtraAbbo" layoutX="94.0" layoutY="332.0" prefHeight="99.0" prefWidth="208.0" />
-            <Text layoutX="331.0" layoutY="120.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Attività" />
-            <Text layoutX="682.0" layoutY="129.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Altezza (m)" />
-            <Text layoutX="684.0" layoutY="160.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Il tuo BMI " />
-            <TextField fx:id="txtNameTutor" layoutX="409.0" layoutY="69.0" />
-            <TextField fx:id="txtAttivita" layoutX="409.0" layoutY="104.0" />
-            <Label fx:id="lblNomeCognome" layoutX="156.0" layoutY="73.0" text="NomeCognome" />
-            <Label fx:id="lblData" layoutX="186.0" layoutY="100.0" text="Data" />
-            <Label fx:id="lblCodiceFiscale" layoutX="174.0" layoutY="131.0" text="CodiceFiscale" />
-            <Label fx:id="lblEmail" layoutX="184.0" layoutY="160.0" text="Email" />
-            <Text layoutX="29.0" layoutY="201.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Telefono" />
-            <Label fx:id="lblTelefono" layoutX="175.0" layoutY="188.0" text="Telefono" />
-            <Button fx:id="btnAggiorna" layoutX="772.0" layoutY="176.0" mnemonicParsing="false" onAction="#Aggiorna" text="Aggiorna Dati" />
-            <Label fx:id="lblKg" layoutX="809.0" layoutY="83.0" text="Kg" />
-            <Label fx:id="lblAltezza" layoutX="797.0" layoutY="116.0" text="Altezza" />
-            <Label fx:id="lblBMI" layoutX="806.0" layoutY="147.0" text="BMI" />
+            <VBox>
+               <children>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Data di Nascita" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Nome Cognome" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Codice Fiscale" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Email" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Telefono" />
+               </children>
+            </VBox>
+            <VBox>
+               <children>
+                  <Label fx:id="lblNomeCognome" text="NomeCognome" />
+                  <Label fx:id="lblData" text="Data" />
+                  <Label fx:id="lblCodiceFiscale" text="CodiceFiscale" />
+                  <Label fx:id="lblEmail" text="Email" />
+                  <Label fx:id="lblTelefono" text="Telefono" />
+               </children>
+            </VBox>
+            <VBox>
+               <children>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Tutor" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Attività" />
+               </children>
+            </VBox>
+            <VBox>
+               <children>
+                  <TextField fx:id="txtNameTutor" />
+                  <TextField fx:id="txtAttivita" />
+               </children>
+            </VBox>
+            <VBox>
+               <children>
+                  <Text fx:id="lblpeso" strokeType="OUTSIDE" strokeWidth="0.0" text="Peso (Kg)" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Altezza (m)" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Il tuo BMI " />
+               </children>
+            </VBox>
+            <VBox>
+               <children>
+                  <Label fx:id="lblKg" text="Kg" />
+                  <Label fx:id="lblAltezza" text="Altezza" />
+                  <Label fx:id="lblBMI" text="BMI" />
+                  <Button fx:id="btnAggiorna" mnemonicParsing="false" onAction="#Aggiorna" text="Aggiorna Dati" />
+               </children>
+            </VBox>
          </children>
-      </AnchorPane>
-   </center>
-</BorderPane>
+         <padding>
+            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+         </padding>
+      </HBox>
+      <HBox prefWidth="200.0">
+         <children>
+            <VBox prefWidth="100.0" />
+            <VBox prefWidth="100.0">
+               <children>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="ABBONAMENTI" />
+               </children>
+            </VBox>
+            <VBox prefWidth="100.0" />
+            <VBox prefWidth="100.0" />
+            <VBox prefWidth="100.0" />
+            <VBox prefWidth="100.0">
+               <children>
+                  <Text fx:id="lblTitoloBMI2" strokeType="OUTSIDE" strokeWidth="0.0" text="GRAFICO BMI" />
+               </children>
+            </VBox>
+         </children>
+         <padding>
+            <Insets top="5.0" />
+         </padding>
+      </HBox>
+      <HBox spacing="20.0">
+         <children>
+            <VBox>
+               <children>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Tipologia Abbonamento" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Extra Attivi" />
+               </children>
+            </VBox>
+            <VBox>
+               <children>
+                  <TextField fx:id="txtTipoAbbonamento" prefHeight="25.0" prefWidth="101.0" />
+                  <ListView fx:id="lstExtraAbbo" prefHeight="99.0" prefWidth="208.0" />
+               </children>
+            </VBox>
+            <VBox />
+            <VBox />
+            <VBox />
+            <VBox />
+         </children>
+         <padding>
+            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+         </padding>
+      </HBox>
+   </children>
+</VBox>
