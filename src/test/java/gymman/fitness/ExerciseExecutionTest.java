@@ -8,7 +8,7 @@ public class ExerciseExecutionTest {
 
 	@Test
 	public void metricWithSetsAndRepetitionsTest() {
-	    MetricWithSetsAndRepetitions metricSR = ExecutionMetric.withSetsAndRepetitions(10, 10);
+	    MetricWithSetsAndRepetitions metricSR = ExecutionMetric.withRepetitions(10, 10);
 	    assertTrue(metricSR.getSets() == 10);
         assertTrue(metricSR.getRepetitions() == 10);
 

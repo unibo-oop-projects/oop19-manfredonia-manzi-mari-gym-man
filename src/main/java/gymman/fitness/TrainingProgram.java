@@ -11,7 +11,7 @@ public class TrainingProgram extends BaseEntity {
 
     public static class TrainingProgramBuilder {
 
-       // private int key;
+        private String key;
         private Customer customer;
         private Date validFrom;
         private Date validTo;
@@ -27,6 +27,7 @@ public class TrainingProgram extends BaseEntity {
 
         public TrainingProgramBuilder customer(Customer c) {
             this.customer = c;
+            this.key = c.getUsername();
             return this;
         }
 
@@ -36,10 +37,10 @@ public class TrainingProgram extends BaseEntity {
         }
 
         public TrainingProgramBuilder periodValidationTo(Date dateTo) {
-            if (getDateDiff(this.validFrom, dateTo, TimeUnit.DAYS) > MIN_VALIDATION_DAYS) {
-                this.validTo = dateTo;
+            if (DateUtils.getDateDiff(this.validFrom, dateTo, TimeUnit.DAYS) < MIN_VALIDATION_DAYS) {
+                throw new IllegalStateException("Validation Date not correct");
             } else {
-                throw new IllegalStateException("Validation Date not corrct");
+                this.validTo = dateTo;
             }
             return this;
         }
@@ -61,6 +62,7 @@ public class TrainingProgram extends BaseEntity {
         public TrainingProgram buildTrainingProgramPlan() {
             TrainingProgram trainingProgram = new TrainingProgram();
 
+            trainingProgram.key = this.key;
             trainingProgram.customer = this.customer;
             trainingProgram.validFrom = this.validFrom;
             trainingProgram.validTo = this.validTo;
@@ -81,14 +83,12 @@ public class TrainingProgram extends BaseEntity {
                 }
             }
         }
+
     }
 
+    private final static int MIN_VALIDATION_DAYS = 1;
 
-
-
-    private final static int MIN_VALIDATION_DAYS = 15;
-
-    private int key;
+    private String key;
     private Customer customer;
     private Date validFrom;
     private Date validTo;
@@ -99,7 +99,7 @@ public class TrainingProgram extends BaseEntity {
 
     }
 
-    public int getKey() {
+    public String getKey() {
         return this.key;
     }
 
@@ -128,10 +128,10 @@ public class TrainingProgram extends BaseEntity {
             throw new IllegalStateException("Validation From Date not corrct");
         }
         else {
-            if(getDateDiff(this.getValidFrom(), validTo, TimeUnit.DAYS) > MIN_VALIDATION_DAYS) {
-                this.validTo = validTo;
-            }else {
+            if(DateUtils.getDateDiff(this.getValidFrom(), validTo, TimeUnit.DAYS) < MIN_VALIDATION_DAYS) {
                 throw new IllegalStateException("Validation To Date not corrct");
+            }else {
+                this.validTo = validTo;
             }
         }
     }
@@ -148,16 +148,9 @@ public class TrainingProgram extends BaseEntity {
         return this.exercises;
     }
 
-    /**
-     * Get a diff between two dates
-     * @param date1 the oldest date
-     * @param date2 the newest date
-     * @param timeUnit the unit in which you want the diff
-     * @return the diff value, in the provided unit
-     */
-    private static long getDateDiff(Date date1, Date date2, TimeUnit timeUnit) {
-        long diffInMillies = date2.getTime() - date1.getTime();
-        return timeUnit.convert(diffInMillies, timeUnit);
+    public void addNewExercise(Exercise ex) {
+        this.exercises.add(ex);
     }
+
 
 }

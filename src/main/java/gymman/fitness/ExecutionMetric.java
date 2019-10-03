@@ -9,20 +9,20 @@ public final class ExecutionMetric {
     private final static int MAX_REPETITIONS = 50;
     private final static int MIN_REPETITIONS = 0;
 
-    public static Metric withTimer(double minutes) {
-        if (minutes < MIN_MINUTES_ALLOWED || minutes > MAX_MINUTES_ALLOWED) {
+    public static Metric withTimer(int sets, int seconds) {
+        if (seconds < MIN_MINUTES_ALLOWED || seconds > MAX_MINUTES_ALLOWED) {
             throw new IllegalArgumentException("Illegal minute value");
         } else {
-            return new MetricWithTimer(minutes);
+            return new MetricWithTimer(sets, seconds);
         }
     }
 
-    public static Metric withSetsAndRepetitions(int nrSets, int nrRepetitions) {
+    public static Metric withRepetitions(int sets, int nrRepetitions) {
 
-        if (nrSets < MIN_SETS || nrSets > MAX_SETS || nrRepetitions < MIN_REPETITIONS || nrRepetitions > MAX_REPETITIONS) {
+        if (sets < MIN_SETS || sets > MAX_SETS || nrRepetitions < MIN_REPETITIONS || nrRepetitions > MAX_REPETITIONS) {
             throw new IllegalArgumentException("Illegal sets or repetitions value");
         } else {
-            return new MetricWithSetsAndRepetitions(nrSets, nrRepetitions);
+            return new MetricWithRepetitions(sets, nrRepetitions);
         }
     }
 

@@ -59,11 +59,11 @@ public class InstructorController implements Controller {
         TableColumn<Customer, String> telephoneCol = new TableColumn<Customer, String>("Contact");
         TableColumn<Customer, String> birthdayCol = new TableColumn<Customer, String>("Birthday");
 
-        surnameCol.setCellValueFactory(new PropertyValueFactory<Customer, String>("lastName"));
-        nameCol.setCellValueFactory(new PropertyValueFactory<Customer, String>("firstName"));
+        surnameCol.setCellValueFactory(new PropertyValueFactory<Customer, String>("lastname"));
+        nameCol.setCellValueFactory(new PropertyValueFactory<Customer, String>("firstname"));
         codiceFiscaleCol.setCellValueFactory(new PropertyValueFactory<Customer, String>("fiscalCode"));
         telephoneCol.setCellValueFactory(new PropertyValueFactory<Customer, String>("telephoneNumber"));
-        birthdayCol.setCellValueFactory(new PropertyValueFactory<Customer, String>("birthday"));
+        birthdayCol.setCellValueFactory(new PropertyValueFactory<Customer, String>("birthdate"));
 
         attachListenerToRows();
         this.leftPane.setVisible(false);
@@ -86,19 +86,19 @@ public class InstructorController implements Controller {
     }
 
     private void showCustomerCard(Customer customer) {
-        this.cardNameLabel.setText(customer.getFirstName()+ " " +customer.getLastName());
-        this.birthdayLabel.setText(customer.getBirthday().toString());
-        this.durationLabel.setText(subscriptionDuration(customer.getUserName()));
-        this.typeLabel.setText(subscriptionType(customer.getUserName()));
-        this.signInLabel.setText(signInDate(customer.getUserName()));
+        this.cardNameLabel.setText(customer.getFirstname()+ " " + customer.getLastname());
+        this.birthdayLabel.setText(customer.getBirthdate().toString());
+        this.durationLabel.setText(String.valueOf(subscriptionDuration(customer.getUsername())+" days"));
+        this.typeLabel.setText(subscriptionType(customer.getUsername()));
+        this.signInLabel.setText(signInDate(customer.getUsername()));
         this.emailLabel.setText(customer.getEmail());
         this.leftPane.setVisible(true);
     }
 
     private void passDataToController(NavigationService nav, Customer customer) {
         nav.getNavParams().set("selectedCustomer", customer);
-        nav.getNavParams().set("type", subscriptionType(customer.getUserName()));
-        nav.getNavParams().set("duration", subscriptionDuration(customer.getUserName()));
+        nav.getNavParams().set("type", subscriptionType(customer.getUsername()));
+        nav.getNavParams().set("duration", subscriptionDuration(customer.getUsername()));
     }
 
 
@@ -107,9 +107,10 @@ public class InstructorController implements Controller {
         return this.registrationRepo.getByUsername(username).get().getSigningDate().toString();
     }
 
-    private String subscriptionDuration(String username) {
-        return Integer.toString(this.registrationRepo.getByUsername(username).get().getDuration()) +" days";
+    private int subscriptionDuration(String username) {
+        return this.registrationRepo.getByUsername(username).get().getDuration();
     }
+
 
     private String subscriptionType(String username) {
         return this.registrationRepo.getByUsername(username).get().getType().getName();

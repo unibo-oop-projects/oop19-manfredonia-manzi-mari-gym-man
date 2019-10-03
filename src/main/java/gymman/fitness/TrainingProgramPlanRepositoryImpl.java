@@ -6,14 +6,8 @@ import gymman.common.MemoryRepository;
 
 public class TrainingProgramPlanRepositoryImpl extends MemoryRepository<TrainingProgram> implements TrainingProgramPlanRepository {
 
-    @Override
-    public Optional<TrainingProgram> getByKey(int key) {
-        return this.items.stream()
-                .filter(e -> e.getKey() == key)
-                .findFirst();
-    }
 
-    @Override
+   @Override
     public Optional<TrainingProgram> getByUsername(String username) {
         return  this.items.stream()
                     .filter(e -> e.getCustomer().getUsername().equals(username))
@@ -21,9 +15,9 @@ public class TrainingProgramPlanRepositoryImpl extends MemoryRepository<Training
        }
 
     @Override
-    public boolean thereIsKey(int key) {
+    public boolean thereIsKey(String key) {
         return this.items.stream()
-                .filter(e -> e.getKey() == key)
+                .filter(e -> e.getKey().equals(key))
                 .findFirst().isPresent();
     }
 

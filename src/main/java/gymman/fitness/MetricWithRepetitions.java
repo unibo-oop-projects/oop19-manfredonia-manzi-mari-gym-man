@@ -1,20 +1,21 @@
 package gymman.fitness;
 
-public class MetricWithSetsAndRepetitions extends Metric {
+public class MetricWithRepetitions extends Metric {
 
-    private int sets;
     private int repetitions;
 
-    public MetricWithSetsAndRepetitions(int nrSets, int nrRepetitions) {
+    public MetricWithRepetitions(int nrSets, int nrRepetitions) {
         this.metricType = MetricType.METRIC_WITH_SETS_AND_REPETITIONS;
         this.sets = nrSets;
         this.repetitions = nrRepetitions;
     }
 
+    @Override
     public int getSets() {
         return sets;
     }
 
+    @Override
     public void setSets(int sets) {
         this.sets = sets;
     }

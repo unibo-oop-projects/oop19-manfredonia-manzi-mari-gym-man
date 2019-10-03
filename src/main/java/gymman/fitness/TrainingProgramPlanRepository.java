@@ -14,7 +14,6 @@ public interface TrainingProgramPlanRepository extends Repository<TrainingProgra
      * @param key the key
      * @return the by training Program
      */
-    Optional<TrainingProgram> getByKey(int key);
 
     Optional<TrainingProgram> getByUsername(String username);
 
@@ -24,6 +23,6 @@ public interface TrainingProgramPlanRepository extends Repository<TrainingProgra
      * @param key the key
      * @return true, if successful
      */
-    boolean thereIsKey(int key);
+    boolean thereIsKey(String username);
 
 }

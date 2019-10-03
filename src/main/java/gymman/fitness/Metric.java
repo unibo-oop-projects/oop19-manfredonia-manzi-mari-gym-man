@@ -1,8 +1,12 @@
 package gymman.fitness;
 
+import lombok.*;
+import lombok.Setter;
+
 public abstract class Metric {
 
-    protected MetricType metricType;
+    @Getter @Setter protected MetricType metricType;
+    @Getter @Setter protected int sets;
 
     public MetricType getMetric() {
         return this.metricType;
@@ -10,7 +14,7 @@ public abstract class Metric {
 
     public enum MetricType {
         METRIC_WITH_TIMER("with timer"),
-        METRIC_WITH_SETS_AND_REPETITIONS("with sets and repetitions");
+        METRIC_WITH_SETS_AND_REPETITIONS("with repetitions");
 
         private String type;
 

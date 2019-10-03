@@ -74,7 +74,7 @@ public class ExerciseController  implements Controller{
         this.nameLabel.setText(ex.getName());
         this.categoryLabel.setText(ex.getCategory().toString());
         this.typeLabel.setText(ex.getCategory().getType().toString());
-        this.metricLabel.setText(ex.getExecutionMetric().toString());
+        this.metricLabel.setText(ex.getExecutionMetric().getMetric().toString());
     }
 
 

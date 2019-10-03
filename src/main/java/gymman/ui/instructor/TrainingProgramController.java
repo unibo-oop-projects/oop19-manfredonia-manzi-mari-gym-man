@@ -20,8 +20,9 @@ public class TrainingProgramController implements Controller{
 
     private final NavigationService nav;
     private final TrainingProgramPlanRepository trainingProgramRepo;
-    private final Alert noTrainingProgramAlert  = new Alert(AlertType.WARNING,"This customer hasn't any training program.");
-
+    private final Alert noTrainingProgramAlert  = new Alert(AlertType.WARNING,
+                                                           "This customer hasn't any training program. Do you want to compile his Training Program ?!",
+                                                            ButtonType.YES, ButtonType.NO);
 
     public TrainingProgramController(NavigationService nav, TrainingProgramPlanRepository trainingProgramRepo) {
         this.nav = nav;
@@ -41,7 +42,7 @@ public class TrainingProgramController implements Controller{
 
     @FXML
     public void initialize() {
-        uploadCustomerDataToView();
+        //uploadCustomerDataToView();
     }
 
 
@@ -58,15 +59,15 @@ public class TrainingProgramController implements Controller{
 
         if(Customer.class.isInstance(customerObj)) {
             final Customer customer = Customer.class.cast(customerObj);
-            if(!hasTrainingProgram(customer.getUsername())) {
-                this.noTrainingProgramAlert.showAndWait();
-                this.nav.back();
-            }else {
+            if (!hasTrainingProgram(customer.getUsername())) {
+                sendDataToController(customer, String.class.cast(typeObj), Integer.class.cast(durationObj));
+                askToCompileProgram();
+            } else {
                 this.customerName.setText(customer.getFirstname()+ " " +customer.getLastname());
                 this.contactLabel.setText(customer.getTelephoneNumber());
                 this.codicefiscaleLabel.setText(customer.getFiscalCode());
                 this.typeLabel.setText(String.class.cast(typeObj));
-                this.durationLabel.setText(String.class.cast(durationObj));
+                this.durationLabel.setText(Integer.class.cast(durationObj).toString());
                 this.goalLabel.setText(getTrainingProgramPlanOf(customer.getUsername()).get().getGoal().toString());
                 this.validFromLabel.setText(parseDateToString(getTrainingProgramPlanOf(customer.getUsername()).get().getValidFrom()));
                 this.validToLabel.setText(parseDateToString(getTrainingProgramPlanOf(customer.getUsername()).get().getValidTo()));
@@ -78,17 +79,40 @@ public class TrainingProgramController implements Controller{
 
     }
 
+    private void sendDataToController(Customer c, String type, int duration) {
+            this.nav.getNavParams().set("customer", c);
+            this.nav.getNavParams().set("type", type);
+            this.nav.getNavParams().set("duration", duration);
 
-    private void uploadExercise(Exercise ex) {
-         ExerciseController exercise = new ExerciseController();
-         this.exercisesContainer.getChildren().add(exercise.loadExercises(ex));
     }
 
+    private void askToCompileProgram() {
+        Optional<ButtonType> result = this.noTrainingProgramAlert.showAndWait();
+        if (result.get() == ButtonType.YES) {
+            System.out.println("Adding new TP");
+            compileTrainingProgram();
+        } else {
+            System.out.println("NO new TP");
+            this.nav.getNavParams().get("customer");
+            this.nav.getNavParams().get("type");
+            this.nav.getNavParams().get("duration");
+            this.nav.back();
+        }
+    }
+
+    private void compileTrainingProgram() {
+        this.nav.navigate("page_compileTrainingProgram");
+    }
+
+    private void uploadExercise(Exercise ex) {
+        ExerciseController exercise = new ExerciseController();
+        System.out.println("Entered on TP : " + ex.getName());
+        this.exercisesContainer.getChildren().add(exercise.loadExercises(ex));
+    }
 
     private boolean hasTrainingProgram(String username) {
         return this.trainingProgramRepo.getByUsername(username).isPresent();
     }
-
 
     private static String parseDateToString(Date d) {
         return new SimpleDateFormat("MM/dd/yyyy").format(d);

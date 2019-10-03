@@ -19,4 +19,5 @@ public enum Goal {
     public String toString(){
         return this.goal;
     }
+
 }

@@ -1,20 +1,15 @@
 package gymman.fitness;
 
+import lombok.*;
+
 public class MetricWithTimer extends Metric {
 
-    private double minutes;
+    @Getter @Setter private double minutes;
 
-    public MetricWithTimer(double min) {
+    public MetricWithTimer(int sets, double min) {
+        this.sets = sets;
         this.metricType = MetricType.METRIC_WITH_TIMER;
         this.minutes = min;
-    }
-
-    public double getMinutes() {
-        return minutes;
-    }
-
-    public void setMinutes(double minutes) {
-        this.minutes = minutes;
     }
 
 }
