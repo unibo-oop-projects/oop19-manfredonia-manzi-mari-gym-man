@@ -23,7 +23,6 @@ public class TrainingProgramController implements Controller{
     private final Alert noTrainingProgramAlert  = new Alert(AlertType.WARNING,
                                                            "This customer hasn't any training program. Do you want to compile his Training Program ?!",
                                                             ButtonType.YES, ButtonType.NO);
-
     public TrainingProgramController(NavigationService nav, TrainingProgramPlanRepository trainingProgramRepo) {
         this.nav = nav;
         this.trainingProgramRepo = trainingProgramRepo;
@@ -40,19 +39,32 @@ public class TrainingProgramController implements Controller{
     @FXML private FlowPane exercisesContainer;
 
 
+
     @FXML
     public void initialize() {
+        System.out.println("Initilaize");
         //uploadCustomerDataToView();
     }
 
 
     @Override
     public void onDisplay() {
+
+        System.out.println("Display");
         uploadCustomerDataToView();
     }
 
+    @FXML
+    public void editTrainingProgram() {
+        System.out.println("The data in nav: "+this.nav.getNavParams());
+        this.nav.navigate("editTrainingProgram");
+    }
 
-    public void uploadCustomerDataToView() {
+
+    private void uploadCustomerDataToView() {
+        if(this.exercisesContainer.getChildren().size()>0) {
+            this.exercisesContainer.getChildren().removeAll(this.exercisesContainer.getChildren());
+        }
         final Object customerObj = this.nav.getNavParams().get("selectedCustomer");
         final Object durationObj = this.nav.getNavParams().get("duration");
         final Object typeObj = this.nav.getNavParams().get("type");
@@ -63,6 +75,7 @@ public class TrainingProgramController implements Controller{
                 sendDataToController(customer, String.class.cast(typeObj), Integer.class.cast(durationObj));
                 askToCompileProgram();
             } else {
+                sendDataToController(customer, String.class.cast(typeObj), Integer.class.cast(durationObj));
                 this.customerName.setText(customer.getFirstname()+ " " +customer.getLastname());
                 this.contactLabel.setText(customer.getTelephoneNumber());
                 this.codicefiscaleLabel.setText(customer.getFiscalCode());

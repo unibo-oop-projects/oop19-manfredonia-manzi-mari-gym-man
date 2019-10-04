@@ -1,6 +1,8 @@
 package gymman.fitness;
 
 import java.util.*;
+
+import gymman.fitness.Category.Type;
 import javafx.util.*; // Import Pair class
 
 public class Exercise {
@@ -77,6 +79,10 @@ public class Exercise {
 
     public void setCategory(Category category) {
         this.category = category;
+    }
+
+    public Type getType() {
+        return this.category.getType();
     }
 
     public Metric getExecutionMetric() {

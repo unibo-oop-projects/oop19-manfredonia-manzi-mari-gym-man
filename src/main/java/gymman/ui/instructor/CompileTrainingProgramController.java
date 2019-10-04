@@ -59,6 +59,7 @@ public class CompileTrainingProgramController implements Controller{
 
         if(Customer.class.isInstance(customerObj)) {
             this.customer = Customer.class.cast(customerObj);
+            this.nav.getNavParams().set("customer", this.customer);
         }
             this.nameLabel.setText(customer.getFirstname()+ " " + customer.getLastname());
             this.contactLabel.setText(customer.getTelephoneNumber());

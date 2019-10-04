@@ -12,6 +12,15 @@ public abstract class Metric {
         return this.metricType;
     }
 
+
+    @Override
+    public String toString() {
+        return this.metricType.toString();
+    }
+
+
+
+
     public enum MetricType {
         METRIC_WITH_TIMER("with timer"),
         METRIC_WITH_SETS_AND_REPETITIONS("with repetitions");

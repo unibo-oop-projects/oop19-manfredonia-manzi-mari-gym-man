@@ -35,7 +35,7 @@
     <Text fill="BLACK" layoutX="134.0" layoutY="45.0" scaleX="0.91" scaleY="1.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Type :" wrappingWidth="50.0" />
     <Label fx:id="nameLabel" layoutX="15.0" layoutY="10.0" prefWidth="117.0" text="JACK BURPEES" />
     <Label fx:id="typeLabel" layoutX="170.0" layoutY="30.0" prefHeight="21.0" prefWidth="117.0" text="Crosfit" textFill="$x1" />
-    <ImageView fitHeight="23.999855041503906" fitWidth="23.999855041503906" layoutX="314.0" layoutY="8.0" onMouseClicked="#callEditView" pickOnBounds="true" preserveRatio="true">
+    <ImageView fitHeight="23.999855041503906" fitWidth="23.999855041503906" layoutX="314.0" layoutY="8.0"  pickOnBounds="true" preserveRatio="true">
       <effect>
         <Lighting>
           <bumpInput>
@@ -46,9 +46,6 @@
           </light>
         </Lighting>
       </effect>
-      <image>
-        <Image url="@images/icons/icons8-edit-80.png" />
-      </image>
     </ImageView>
   </children>
   <stylesheets>

@@ -153,4 +153,8 @@ public class TrainingProgram extends BaseEntity {
     }
 
 
+    public void removeExercise(String name) {
+        this.exercises.removeIf((ex) -> ex.getName().equals(name));
+    }
+
 }

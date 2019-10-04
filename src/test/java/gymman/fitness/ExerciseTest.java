@@ -37,7 +37,7 @@ public class ExerciseTest {
          * Will fail because the static class ExecutionMetric will create another object with different
          * adress in memory
          */
-        assertFalse(exercise.getExecutionMetric().equals(ExecutionMetric.withTimer(10)));
+        assertFalse(exercise.getMetric().equals(ExecutionMetric.withTimer(10)));
 
         exercise.setName("abs2");
         assertEquals(exercise.getName(), "abs2");

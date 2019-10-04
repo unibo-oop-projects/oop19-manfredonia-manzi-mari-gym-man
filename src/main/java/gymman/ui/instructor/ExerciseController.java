@@ -43,11 +43,15 @@ public class ExerciseController  implements Controller{
         return exerciseCard;
     }
 
-
     @Override
     public void onDisplay() {
     }
 
+    @FXML
+    public void deleteExercise() {
+
+        System.out.println("Delete exercise "+ this.nameLabel.getText());
+    }
 
     private void initialiseExercisePane(Map<String, Node> nodesMap) {
         this.exerciseImage = (ImageView) nodesMap.entrySet().stream().filter(node -> node.getKey().equals("exerciseImage")).map(Map.Entry::getValue).findFirst().orElse(null);
