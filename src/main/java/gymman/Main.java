@@ -13,8 +13,10 @@ import gymman.customers.AdditionalServiceRepositoryImpl;
 import gymman.customers.Customer;
 import gymman.customers.CustomerRepository;
 import gymman.customers.CustomerRepositoryImpl;
+import gymman.customers.Registration;
 import gymman.customers.RegistrationRepository;
 import gymman.customers.RegistrationRepositoryImpl;
+import gymman.customers.SubscriptionType;
 import gymman.customers.SubscriptionTypeRepository;
 import gymman.customers.SubscriptionTypeRepositoryImpl;
 import gymman.tools.ToolRepository;
@@ -22,6 +24,8 @@ import gymman.employees.EmployeeRepository;
 import gymman.employees.EmployeeRepositoryImpl;
 import gymman.fitness.TrainingProgramPlanRepository;
 import gymman.fitness.TrainingProgramPlanRepositoryImpl;
+import gymman.infoclient.BmiRepository;
+import gymman.infoclient.BmiRepositoryImpl;
 import gymman.tools.ToolsRepositoryImpl;
 import gymman.ui.Controller;
 import gymman.ui.Page;
@@ -95,6 +99,7 @@ public class Main extends Application {
 		    final ToolRepository toolsrepository = new ToolsRepositoryImpl();
 		    final AdditionalServiceRepository serviceRepo = new AdditionalServiceRepositoryImpl();
 		    final TrainingProgramPlanRepository trainingProgramRepo = new TrainingProgramPlanRepositoryImpl();
+            final BmiRepository bmirepo = new BmiRepositoryImpl();
 
 		     Customer.CustomerBuilder customerBuilder = Customer.builder()
 		            .firstname("Matteo")
@@ -105,6 +110,38 @@ public class Main extends Application {
                     .telephoneNumber("3317426961")
                     .username("ad");
 		     customerRepo.add(customerBuilder.build());
+
+		    customerBuilder = Customer.builder()
+	                    .firstname("daniele")
+	                    .lastname("Manfredonia")
+	                    .fiscalCode("MNZMTT84E22C573O")
+	                    .birthdate(LocalDate.of(1995, 05, 22))
+	                    .email("da@gmail.com")
+	                    .telephoneNumber("3317426966")
+	                    .username("da");
+	             customerRepo.add(customerBuilder.build());
+
+	             Customer customers = Customer.builder()
+	                     .firstname("Mario")
+	                     .lastname("Rossi")
+	                     .username("ma")
+	                     .fiscalCode("RSSMRA80A01H199L")
+	                     .birthdate(LocalDate.of(1980, 1, 1))
+	                     .email("ma@gmail.com")
+	                     .telephoneNumber("3312468247")
+	                     .build();
+	             customerRepo.add(customers);
+	             SubscriptionType subscriptions = SubscriptionType.builder().name("sala pesi").description("tirare su pesi").unitPrice(10).build();
+	             subscriptionTypeRepo.add(subscriptions);
+	             Registration registrations = Registration.builder().username(customers.getUsername())
+	                     .IDClient(customers.getId())
+	                     .type(subscriptions)
+	                     .signingDate(LocalDate.of(2030, 1, 1))
+	                     .duration(4)
+	                     .discount(10)
+	                     .additionalService(null).build();
+	             registrationRepo.add(registrations);
+
 
 		    // Services
 		    final NavigationService navService = new NavigationServiceImpl();
@@ -208,7 +245,7 @@ public class Main extends Application {
 
 			// InfoClient
 			final Page infoclient = new InfoClientPage();
-			final Controller infoclientCtrl = new InfoClientController(customerRepo, navService, authService);
+			final Controller infoclientCtrl = new InfoClientController(registrationRepo, customerRepo, bmirepo, navService, authService);
 			infoclient.setController(infoclientCtrl);
 			navService.registerPage(infoclient);
 
@@ -220,7 +257,7 @@ public class Main extends Application {
 
             // BMIClient
             final Page BMIClient = new BMIPage();
-            final Controller BMICtrl = new BMIController(customerRepo, navService, authService);
+            final Controller BMICtrl = new BMIController(bmirepo, navService, authService);
             BMIClient.setController(BMICtrl);
             navService.registerPage(BMIClient);
 

@@ -15,7 +15,7 @@ public class ToolPage extends AbstractPage {
 
     @Override
     public String getTitle() {
-        return "Search Tools";
+        return "Cerca Attrezzo";
     }
 
     @Override

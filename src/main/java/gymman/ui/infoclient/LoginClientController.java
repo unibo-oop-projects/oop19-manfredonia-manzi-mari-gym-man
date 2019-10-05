@@ -37,13 +37,11 @@ public class LoginClientController implements Controller {
 
     @Override
     public void onDisplay() {
-        // TODO Auto-generated method stub
-
     }
+
     @FXML
     public void loginClient() {
         if(login()) {
-            System.out.println(customer.get().getEmail());
             this.nav.getNavParams().set("customer", customer.get());
             this.nav.navigate("page_InfoClient_Page");
         }else{
@@ -52,8 +50,8 @@ public class LoginClientController implements Controller {
         }
     }
     public boolean login() {
-        customer = custRepo.getAll().stream().filter(c -> c.getUsername().equals(this.txtUserName.getText()))
-                                             .filter(c -> c.getEmail().equals(this.txtEmail.getText())).findFirst();
+        customer = custRepo.getAll().stream().filter(c -> c.getUsername().equals(this.txtUserName.getText().trim()))
+                                             .filter(c -> c.getEmail().equals(this.txtEmail.getText().trim())).findFirst();
         return customer.isPresent();
     }
 

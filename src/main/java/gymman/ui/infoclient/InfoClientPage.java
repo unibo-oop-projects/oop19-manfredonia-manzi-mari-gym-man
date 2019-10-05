@@ -15,7 +15,7 @@ public class InfoClientPage extends AbstractPage {
 
     @Override
     public String getTitle() {
-        return "Info Client";
+        return "Info Cliente";
     }
 
     @Override

@@ -15,7 +15,7 @@ public class BMIPage extends AbstractPage {
 
     @Override
     public String getTitle() {
-        return "BMI Client";
+        return "BMI Cliente";
     }
 
     @Override

@@ -82,7 +82,6 @@ public class NewToolsController implements Controller{
 
     public String getNumSerie() {
         return this.txtnumserie.getText();
-
     }
 
 
@@ -96,27 +95,26 @@ public class NewToolsController implements Controller{
                 if (this.tool.isPresent()) {
                     id = this.tool.get().getId();
                 }
-                Tools tools = new ToolsImpl(id,
-                                            getName(),
-                                            getDescription(),
-                                            getNumSerie(),
-                                            Integer.valueOf(getManutenzione()));
-
                 try {
+                Tools tools = new ToolsImpl(id,
+                                            getName().toLowerCase().trim(),
+                                            getDescription(),
+                                            getNumSerie().toUpperCase().trim(),
+                                            Integer.valueOf(getManutenzione()));
                     this.toolsRepositoryImpl.add(tools);
                     this.nav.backOr("page_SearchTool_Page");
+                    clearAll();
+
                 } catch (DuplicateEntityException e) {
                     alert=new Alert(AlertType.WARNING,"Esiste già un Attrezzo con questo Nome - Seriale",ButtonType.OK);
                     alert.showAndWait();
+                } catch (NumberFormatException e) {
+                    alert=new Alert(AlertType.WARNING,"Valore Manutenzione Errato",ButtonType.OK);
+                    alert.showAndWait();
                 }
-
-              //  System.out.println(toolsRepositoryImpl.contains(tools) +" \n");
-               // System.out.println(tools.getName() + "\n" + tools.getDesc() + "\n" + tools.getNumSerial() + "\n" + tools.getMaintenance()+ "\n");
-                clearAll();
             }
         }
     }
-
     public boolean isFilledOut() {
         String er= "Errore nei i campi\n";
         String error = er;
@@ -132,13 +130,9 @@ public class NewToolsController implements Controller{
         }else {
             this.txtdescrizione.setStyle("");
         }
-        //if(this.txtmanutenzione)
-        if (this.txtmanutenzione.getText().isEmpty() || !this.checkValue(this.getManutenzione())) {
+        if (this.txtmanutenzione.getText().isEmpty()) {
             this.highlight(this.txtmanutenzione);
             error += "- Periodo manutenzione";
-            if(!this.txtmanutenzione.getText().isEmpty() && !this.checkValue(this.getManutenzione())) {
-                error += " valore inserito errato";
-            }
             error += "\n";
         }else {
             this.txtmanutenzione.setStyle("");
@@ -169,20 +163,4 @@ public class NewToolsController implements Controller{
     private void highlight(Control cont) {
         cont.setStyle("-fx-border-color: red");
     }
-
-    public boolean checkValue(String text) {
-        try {
-            if(!(Integer.parseInt(text) > 12 || Integer.parseInt(text) < 0 )){
-                return true;
-            }
-        } catch (NumberFormatException e) {
-            return false;
-        }
-        return false;
-
-   }
-
-
-
-
 }

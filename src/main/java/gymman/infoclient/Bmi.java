@@ -1,16 +1,20 @@
 package gymman.infoclient;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 import gymman.common.Entity;
 
 public interface Bmi extends Entity{
 
 
-    Double getKg();
 
-    Double getAltezza();
+    Double getWeight();
 
-    LocalDate getData();
+    Double getHeight();
 
+    LocalDateTime getDate();
+
+    String getCustomerID();
+
+    Double getBmicalc();
 }

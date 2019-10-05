@@ -1,36 +1,48 @@
 package gymman.infoclient;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 import gymman.common.BaseEntity;
 
 public class BmiImpl extends BaseEntity implements Bmi{
 
-    private Double kg;
-    private Double altezza;
-    private LocalDate data;
+    private String customerid;
+    private Double weight;
+    private Double height;
+    private LocalDateTime date;
 
 
     @Override
-    public Double getKg() {
-        return this.kg;
+    public Double getWeight() {
+        return this.weight;
     }
 
     @Override
-    public Double getAltezza() {
-        return this.altezza;
+    public Double getHeight() {
+        return this.height;
     }
 
     @Override
-    public LocalDate getData() {
-        return this.data;
+    public LocalDateTime getDate() {
+        return this.date;
     }
 
+    @Override
+    public String getCustomerID() {
+        return this.customerid;
+    }
 
-    public BmiImpl(Double kg, Double altezza, LocalDate data) {
-        this.altezza = altezza;
-        this.kg = kg;
-        this.data = data;
+    @Override
+    public Double getBmicalc() {
+        //BMI Peso * 1.3 / altezza ^ 2.5
+        return (getWeight()*1.3)/ Math.pow(getHeight(),2.5);
+    }
+
+    public BmiImpl(Double weight, Double height, LocalDateTime date, String customerid) {
+        this.height = height;
+        this.weight = weight;
+        this.date = date;
+        this.customerid = customerid;
     }
 
 }

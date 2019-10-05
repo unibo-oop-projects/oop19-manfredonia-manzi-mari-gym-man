@@ -1,8 +1,10 @@
 package gymman.infoclient;
 
-import gymman.common.Entity;
+import java.util.List;
+import gymman.common.Repository;
 
-public interface BmiRepository extends Entity {
 
+public interface BmiRepository  extends Repository<Bmi> {
+    List<Bmi> getByCustomerId(String name);
 
 }
