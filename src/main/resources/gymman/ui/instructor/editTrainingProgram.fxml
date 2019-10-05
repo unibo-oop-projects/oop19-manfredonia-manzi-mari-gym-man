@@ -63,7 +63,7 @@
             <HBox prefHeight="38.0" prefWidth="220.0">
               <children>
                 <Label prefWidth="66.0" text="Duration :" />
-                <Label fx:id="durationLabel" alignment="CENTER_LEFT" prefHeight="18.0" prefWidth="71.0" text="5 days" />
+                <Label fx:id="durationLabel" alignment="CENTER_LEFT" prefHeight="18.0" prefWidth="77.0" text="5 days" />
               </children>
             </HBox>
             <HBox prefHeight="38.0" prefWidth="220.0">
@@ -71,11 +71,7 @@
                 <Label text="Goal :" />
                 <ComboBox fx:id="goalCombo">
                   <items>
-                    <FXCollections fx:factory="observableArrayList">
-                      <String fx:value="Item 1" />
-                      <String fx:value="Item 2" />
-                      <String fx:value="Item 3" />
-                    </FXCollections>
+                    <FXCollections fx:factory="observableArrayList" />
                   </items>
                 </ComboBox>
               </children>
@@ -90,15 +86,15 @@
         <AnchorPane id="customerExercises" layoutX="23.0" layoutY="253.0" minHeight="196.0" minWidth="526.0" prefHeight="196.0" prefWidth="526.0">
           <children>
             <Label layoutX="236.0" layoutY="20.0" text="Denomination : " />
-            <TextField id="exerciseTextField" layoutX="328.0" layoutY="20.0" prefWidth="154.0" />
+            <TextField fx:id="exerciseTextField" layoutX="328.0" layoutY="20.0" prefWidth="154.0" />
             <Label layoutX="23.0" layoutY="26.0" text="Category :" />
             <Label layoutX="23.0" layoutY="63.0" text="Type :" />
             <Label layoutX="24.0" layoutY="98.0" text="Metric :" />
-            <Label id="minuteLabel" layoutX="238.0" layoutY="88.0" text="Seconds :" />
+            <Label id="minuteLabel" fx:id="secondsLabel" layoutX="238.0" layoutY="88.0" text="Seconds :" />
             <Label layoutX="21.0" layoutY="137.0" text="Sets :" />
-            <Label id="repetitionLabel" layoutX="236.0" layoutY="54.0" text="Repetitions :" />
-            <Button id="addButton" layoutX="405.0" layoutY="161.0" mnemonicParsing="false" onMouseClicked="#addExercise" text="Add exercise" />
-            <ComboBox id="categoryCombo" layoutX="89.0" layoutY="27.0">
+            <Label fx:id="repetitionLabel" layoutX="236.0" layoutY="54.0" text="Repetitions :" />
+            <Button id="addButton" layoutX="405.0" layoutY="161.0" mnemonicParsing="false" onMouseClicked="#addExerciseToTable" text="Add exercise" />
+            <ComboBox fx:id="categoryCombo" layoutX="89.0" layoutY="27.0">
               <items>
                 <FXCollections fx:factory="observableArrayList">
                   <String fx:value="Item 1" />
@@ -107,7 +103,7 @@
                 </FXCollections>
               </items>
             </ComboBox>
-            <ComboBox id="typeCombo" layoutX="68.0" layoutY="59.0">
+            <ComboBox fx:id="typeCombo" layoutX="68.0" layoutY="59.0">
               <items>
                 <FXCollections fx:factory="observableArrayList">
                   <String fx:value="Item 1" />
@@ -116,7 +112,7 @@
                 </FXCollections>
               </items>
             </ComboBox>
-            <ComboBox id="metricCombo" layoutX="73.0" layoutY="98.0" onAction="#hideOnSelectedMetric">
+            <ComboBox fx:id="metricCombo" layoutX="73.0" layoutY="98.0" onAction="#hideOnSelectedMetric">
               <items>
                 <FXCollections fx:factory="observableArrayList">
                   <String fx:value="Item 1" />
@@ -125,7 +121,7 @@
                 </FXCollections>
               </items>
             </ComboBox>
-            <ComboBox id="minutesCombo" layoutX="299.0" layoutY="83.0">
+            <ComboBox id="minutesCombo" fx:id="secondsCombo" layoutX="299.0" layoutY="83.0">
               <items>
                 <FXCollections fx:factory="observableArrayList">
                   <String fx:value="Item 1" />
@@ -134,7 +130,7 @@
                 </FXCollections>
               </items>
             </ComboBox>
-            <ComboBox id="setCombo" layoutX="64.0" layoutY="132.0">
+            <ComboBox fx:id="setCombo" layoutX="64.0" layoutY="132.0">
               <items>
                 <FXCollections fx:factory="observableArrayList">
                   <String fx:value="Item 1" />
@@ -143,7 +139,7 @@
                 </FXCollections>
               </items>
             </ComboBox>
-            <ComboBox id="repetitionsCombo" layoutX="322.0" layoutY="50.0">
+            <ComboBox id="repetitionsCombo" fx:id="repetitionCombo" layoutX="322.0" layoutY="50.0">
               <items>
                 <FXCollections fx:factory="observableArrayList">
                   <String fx:value="Item 1" />
@@ -152,11 +148,13 @@
                 </FXCollections>
               </items>
             </ComboBox>
+            <Label layoutX="19.0" layoutY="166.0" text="Exercises to the list: " />
+            <Label fx:id="exSizeLabel" layoutX="142.0" layoutY="166.0" text="10" />
           </children>
         </AnchorPane>
       </children>
     </AnchorPane>
-    <Button fx:id="saveButton" layoutX="686.0" layoutY="14.0" mnemonicParsing="false" onMouseClicked="#saveTrainingProgram" text="Save" />
+    <Button fx:id="saveButton" layoutX="686.0" layoutY="14.0" mnemonicParsing="false" onMouseClicked="#saveEditedTrainingProgram" text="Save" />
     <Button fx:id="cancelButton" layoutX="753.0" layoutY="14.0" mnemonicParsing="false" onAction="#backToInstructorPage" text="Cancel" />
   </children>
   <stylesheets>

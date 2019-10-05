@@ -1,5 +1,6 @@
 package gymman.fitness;
 
+import java.text.SimpleDateFormat;
 import java.time.*;
 import java.util.*;
 import java.util.concurrent.*;
@@ -26,6 +27,12 @@ public class DateUtils {
           .toInstant());
     }
 
+    public static LocalDate convertToLocalDateViaInstant(Date dateToConvert) {
+        return dateToConvert.toInstant()
+          .atZone(ZoneId.systemDefault())
+          .toLocalDate();
+    }
+
     public static long daysBetweenLocalDates(LocalDate d1, LocalDate d2) {
         return DateUtils.getDateDiff(DateUtils.convertToDateViaInstant(d1), DateUtils.convertToDateViaInstant(d2), TimeUnit.DAYS);
     }
@@ -33,6 +40,15 @@ public class DateUtils {
     public static long daysBetweenDates(Date d1, Date d2) {
         return DateUtils.getDateDiff(d1, d2, TimeUnit.DAYS);
     }
+
+    public static String parseDateToString(Date d) {
+        return new SimpleDateFormat("MM/dd/yyyy").format(d);
+    }
+
+
+
+
+
 
 
 }

@@ -1,127 +1,124 @@
 package gymman.ui.instructor;
 
-import gymman.customers.Customer;
+import java.util.ArrayList;
+import java.util.List;
+
+import gymman.common.DuplicateEntityException;
 import gymman.fitness.*;
 import gymman.ui.*;
 import gymman.ui.navigation.*;
 import javafx.collections.*;
 import javafx.fxml.*;
 import javafx.scene.control.*;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.cell.*;
-import javafx.scene.input.*;
+import lombok.Getter;
+import lombok.Setter;
 
-public class EditTrainingProgramController implements Controller {
+public class EditTrainingProgramController extends AbstractModifyProgramController {
 
-    private final NavigationService nav;
-    private final TrainingProgramPlanRepository trainingProgramRepo;
-    private ObservableList<Customer> exercisesList = FXCollections.observableArrayList();
+    private TableColumn<Exercise, String> nameCol;
+    private TableColumn<Exercise, String> categoryCol;
+    private TableColumn<Exercise, String> typeCol;
+    private TableColumn<Exercise, String> metricCol;
+    private TableColumn<Exercise, Void> deleteCol;
 
+    @Getter @Setter private TrainingProgram  trainingProgram;
+    @Getter private List<Exercise> deletedEx = new ArrayList<>();
 
     public EditTrainingProgramController(NavigationService nav, TrainingProgramPlanRepository trainingProgramRepo) {
-        this.nav = nav;
-        this.trainingProgramRepo = trainingProgramRepo;
+        super(nav, trainingProgramRepo);
     }
-
-    TableColumn<Exercise, String> nameCol;
-    TableColumn<Exercise, String> categoryCol;
-    TableColumn<Exercise, String> typeCol;
-    TableColumn<Exercise, String> metricCol;
-    TableColumn<Exercise, Void> deleteCol;
-
-    @FXML
-    private TextField exerciseTextField;
-    @FXML
-    private ComboBox<String> goalCombo, categoryCombo, typeCombo, metricCombo, secondsCombo, setCombo, repetitionCombo;
-
 
     @FXML
     private TableView<Exercise> exercisesTable;
 
     @FXML
     public void initialize() {
+
         nameCol = new TableColumn<Exercise, String>("Name");
         categoryCol = new TableColumn<Exercise, String>("Category");
         typeCol = new TableColumn<Exercise, String>("Type");
         metricCol = new TableColumn<Exercise, String>("Metric");
-        deleteCol = new TableColumn<Exercise, Void>("");;
-
+        deleteCol = new TableColumn<Exercise, Void>("");
 
         nameCol.setCellValueFactory(new PropertyValueFactory<Exercise, String>("name"));
         categoryCol.setCellValueFactory(new PropertyValueFactory<Exercise, String>("category"));
         typeCol.setCellValueFactory(new PropertyValueFactory<Exercise, String>("type"));
         metricCol.setCellValueFactory(new PropertyValueFactory<Exercise, String>("executionMetric"));
-        attachListenerToRows();
         this.exercisesTable.getColumns().addAll(nameCol,categoryCol,typeCol,metricCol, deleteCol);
 
     }
 
-    private ObservableList<Exercise> getExercises(TrainingProgram tp){
-        return  FXCollections.observableArrayList(tp.getExercises());
+    @FXML
+    public void addExerciseToTable() {
+        addExercise();
+        this.exercisesTable.setItems(FXCollections.observableArrayList(getAllExercises()));
     }
 
-    private void attachListenerToRows() {
-        this.exercisesTable.setRowFactory(t-> {
-            TableRow<Exercise> row = new TableRow<>();
-            row.setOnMouseClicked( event ->{
-                if(!row.isEmpty() && event.getButton()== MouseButton.PRIMARY) {
-                    System.out.println("Name: " + row.getItem().getName());
-                }
-            });
-            return row;
-        });
-
+    private ObservableList<Exercise> getExercises(TrainingProgram tp) {
+        return FXCollections.observableArrayList(tp.getExercises());
     }
 
     @Override
     public void onDisplay() {
-        final Object customerObj = this.nav.getNavParams().get("customer");
-        final Customer customer = Customer.class.cast(customerObj);
-        TrainingProgram tp = trainingProgramRepo.getByUsername(customer.getUsername()).get();
-        this.exercisesTable.setItems(getExercises(tp));
 
-        ButtonsCellFactory<Exercise> buttonsFactory  = new ButtonsCellFactory<>(0, 0);
+        updateView();
+        this.setTrainingProgram(trainingProgramRepo.getByUsername(getCustomer().getUsername()).get());
+
+        fromDateP.setValue(DateUtils.convertToLocalDateViaInstant(trainingProgram.getValidFrom()));
+        toDateP.setValue(DateUtils.convertToLocalDateViaInstant(trainingProgram.getValidTo()));
+        durationLabel.setText(String.valueOf(DateUtils.daysBetweenDates(trainingProgram.getValidFrom(), trainingProgram.getValidTo())));
+        goalCombo.setValue(trainingProgram.getGoal().toString());
+
+        this.addExerciesToList(trainingProgram.getExercises());
+        this.exercisesTable.setItems(getExercises(trainingProgram));
+        this.exSizeLabel.setText(String.valueOf(trainingProgram.getExercises().size()));
+
+        ButtonsCellFactory<Exercise> buttonsFactory = new ButtonsCellFactory<>(0, 0);
 
         buttonsFactory.addButton("Delete", ex -> {
-            tp.getExercises().remove(ex);
+            deletedEx.add(ex);
+            this.getAllExercises().removeAll(deletedEx);
+            this.exSizeLabel.setText(String.valueOf(this.getAllExercises().size()));
             exercisesTable.getItems().remove(ex);
         });
 
         deleteCol.setCellFactory(buttonsFactory.getFactory());
     }
 
-    @FXML
-    public void isPeriodValidationCorrect() {
-       /*if(DateUtils.daysBetweenLocalDates(this.fromDateP.getValue(), this.toDateP.getValue())< MIN_VALIDATION_DAYS|| DateUtils.daysBetweenLocalDates(this.fromDateP.getValue(), this.toDateP.getValue())> Long.valueOf(subscriptionDuration) ) {
-            System.out.println(DateUtils.daysBetweenLocalDates(this.fromDateP.getValue(), this.toDateP.getValue()) +" vs "+ Long.valueOf(subscriptionDuration) );
-            this.highlight(this.fromDateP);
-            this.highlight(this.toDateP);
-            Alert alert = new Alert(AlertType.WARNING, "Training Program Validation period is not correct", ButtonType.OK);
-            alert.showAndWait();
-        }else {
-            this.durationLabel.setText(DateUtils.daysBetweenLocalDates(this.fromDateP.getValue(), this.toDateP.getValue()) + "days");
-        } */
+    public void saveEditedTrainingProgram() throws DuplicateEntityException {
+        trainingProgramRepo.remove(trainingProgram);
+
+        if (!areInfoFieldsSelected()) {
+
+        } else {
+            if (getAllExercises().size() == 0) {
+                Alert alert = new Alert(AlertType.WARNING, "Training Program should have at least one exercise", ButtonType.OK);
+                alert.showAndWait();
+            } else {
+                Alert alert = new Alert(AlertType.CONFIRMATION,"Confirm this training program", ButtonType.YES, ButtonType.NO);
+                alert.showAndWait();
+                if (alert.getResult().equals(ButtonType.YES)) {
+                    TrainingProgram tp = new TrainingProgram.TrainingProgramBuilder()
+                            .customer(getCustomer())
+                            .goal(getGoal(this.goalCombo.getValue().toString()))
+                            .periodValidationFrom(DateUtils.convertToDateViaInstant(this.fromDateP.getValue()))
+                            .periodValidationTo(DateUtils.convertToDateViaInstant(this.toDateP.getValue()))
+                            .buildTrainingProgramPlan();
+                    getAllExercises().forEach((exercise) -> tp.addNewExercise(exercise));
+                    getAllExercises().removeAll(getAllExercises());
+                    this.trainingProgramRepo.add(tp);
+                } else if (alert.getResult().equals(ButtonType.NO)) {
+                    resetExerciseFields();
+                    this.nav.navigate("instructor");
+                }
+            }
+        }
+
+        resetExerciseFields();
+        this.nav.navigate("instructor");
     }
 
-    @FXML
-    public void addExercise() {
-       /*if(DateUtils.daysBetweenLocalDates(this.fromDateP.getValue(), this.toDateP.getValue())< MIN_VALIDATION_DAYS|| DateUtils.daysBetweenLocalDates(this.fromDateP.getValue(), this.toDateP.getValue())> Long.valueOf(subscriptionDuration) ) {
-            System.out.println(DateUtils.daysBetweenLocalDates(this.fromDateP.getValue(), this.toDateP.getValue()) +" vs "+ Long.valueOf(subscriptionDuration) );
-            this.highlight(this.fromDateP);
-            this.highlight(this.toDateP);
-            Alert alert = new Alert(AlertType.WARNING, "Training Program Validation period is not correct", ButtonType.OK);
-            alert.showAndWait();
-        }else {
-            this.durationLabel.setText(DateUtils.daysBetweenLocalDates(this.fromDateP.getValue(), this.toDateP.getValue()) + "days");
-        } */
-    }
 
-    public void hideOnSelectedMetric() {
-
-    }
-    public void saveTrainingProgram() {
-
-    }
-    public void backToInstructorPage(){
-
-    }
 }

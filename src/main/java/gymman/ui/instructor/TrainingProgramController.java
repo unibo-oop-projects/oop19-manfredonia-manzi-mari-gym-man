@@ -1,7 +1,5 @@
 package gymman.ui.instructor;
 
-import java.text.SimpleDateFormat;
-import java.util.Date;
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
@@ -29,23 +27,17 @@ public class TrainingProgramController implements Controller{
     }
 
 
-    @FXML
-    private Label customerName, contactLabel, codicefiscaleLabel, typeLabel, durationLabel,
-                  goalLabel, validFromLabel, validToLabel, instructorNameLabel;
+    @FXML private Label customerName, contactLabel, codicefiscaleLabel, typeLabel, durationLabel, goalLabel, validFromLabel, validToLabel, instructorNameLabel;
 
-    @FXML
-    private AnchorPane trainingProgramAnchorPane;
+    @FXML private AnchorPane trainingProgramAnchorPane;
 
     @FXML private FlowPane exercisesContainer;
 
 
-
     @FXML
     public void initialize() {
-        System.out.println("Initilaize");
-        //uploadCustomerDataToView();
-    }
 
+    }
 
     @Override
     public void onDisplay() {
@@ -56,7 +48,6 @@ public class TrainingProgramController implements Controller{
 
     @FXML
     public void editTrainingProgram() {
-        System.out.println("The data in nav: "+this.nav.getNavParams());
         this.nav.navigate("editTrainingProgram");
     }
 
@@ -81,8 +72,8 @@ public class TrainingProgramController implements Controller{
                 this.typeLabel.setText(String.class.cast(typeObj));
                 this.durationLabel.setText(Integer.class.cast(durationObj).toString());
                 this.goalLabel.setText(getTrainingProgramPlanOf(customer.getUsername()).get().getGoal().toString());
-                this.validFromLabel.setText(parseDateToString(getTrainingProgramPlanOf(customer.getUsername()).get().getValidFrom()));
-                this.validToLabel.setText(parseDateToString(getTrainingProgramPlanOf(customer.getUsername()).get().getValidTo()));
+                this.validFromLabel.setText(DateUtils.parseDateToString(getTrainingProgramPlanOf(customer.getUsername()).get().getValidFrom()));
+                this.validToLabel.setText(DateUtils.parseDateToString(getTrainingProgramPlanOf(customer.getUsername()).get().getValidTo()));
                 this.instructorNameLabel.setText("To be implemented");
             }
 
@@ -124,10 +115,6 @@ public class TrainingProgramController implements Controller{
 
     private boolean hasTrainingProgram(String username) {
         return this.trainingProgramRepo.getByUsername(username).isPresent();
-    }
-
-    private static String parseDateToString(Date d) {
-        return new SimpleDateFormat("MM/dd/yyyy").format(d);
     }
 
 

@@ -11,8 +11,9 @@ import javafx.collections.*;
 import javafx.fxml.*;
 import javafx.scene.control.*;
 import javafx.scene.control.Alert.*;
+import lombok.*;
 
-public abstract class ProgramController implements Controller {
+public abstract class AbstractModifyProgramController implements Controller {
 
     protected final NavigationService nav;
     protected final TrainingProgramPlanRepository trainingProgramRepo;
@@ -20,20 +21,21 @@ public abstract class ProgramController implements Controller {
     private final static int MIN_VALIDATION_DAYS = 1;
     private static int subscriptionDuration = 0;
 
-    private Customer customer;
-    private List<Exercise> exercises = new ArrayList<>();
+    @Getter @Setter private Customer customer;
+    @Getter private List<Exercise> allExercises = new ArrayList<>();
 
     private ObservableList<String> seconds = FXCollections.observableArrayList(Arrays.asList("30","60", "90", "120", "150", "180", "210"));
     private ObservableList<String> sets = FXCollections.observableArrayList(Arrays.asList("1", "2", "3", "4", "5", "6", "7", "8", "9", "10"));
     private ObservableList<String> repetitions =  FXCollections.observableArrayList(Arrays.asList( "3", "5", "8", "10", "12", "15"));
 
-    @FXML private ComboBox<String> goalCombo, categoryCombo, typeCombo, metricCombo, secondsCombo, setCombo, repetitionCombo;
-    @FXML private Label nameLabel, contactLabel, typeLabel, instructorLabel, durationLabel, secondsLabel, repetitionLabel, exSizeLabel;
-    @FXML private TextField exerciseTextField;
-    @FXML private DatePicker fromDateP, toDateP;
+    @FXML protected ComboBox<String> goalCombo, categoryCombo, typeCombo, metricCombo, secondsCombo, setCombo, repetitionCombo;
+
+    @FXML protected Label nameLabel, contactLabel, typeLabel, instructorLabel, durationLabel, secondsLabel, repetitionLabel, exSizeLabel;
+    @FXML protected TextField exerciseTextField;
+    @FXML protected DatePicker fromDateP, toDateP;
 
 
-    public ProgramController(NavigationService nav, TrainingProgramPlanRepository trainingProgramRepo) {
+    public AbstractModifyProgramController(NavigationService nav, TrainingProgramPlanRepository trainingProgramRepo) {
         this.nav = nav;
         this.trainingProgramRepo = trainingProgramRepo;
     }
@@ -44,12 +46,12 @@ public abstract class ProgramController implements Controller {
     }
 
 
-    private void updateView() {
-        this.customer = Customer.class.cast(this.nav.getNavParams().get("customer"));
+    protected void updateView() {
+        this.setCustomer(Customer.class.cast(this.nav.getNavParams().get("customer")));
         String type = String.class.cast(this.nav.getNavParams().get("type"));
         subscriptionDuration = Integer.class.cast(this.nav.getNavParams().get("duration"));
 
-        sendDataToControllers(customer,type, subscriptionDuration);
+        sendDataToControllers(this.getCustomer(), type, subscriptionDuration);
 
         this.nameLabel.setText(customer.getFirstname() + " " + customer.getLastname());
         this.contactLabel.setText(customer.getTelephoneNumber());
@@ -74,13 +76,13 @@ public abstract class ProgramController implements Controller {
 
         this.repetitionCombo.setItems(repetitions);
 
+        this.durationLabel.setText(" - ");
         this.exSizeLabel.setText("0");
     }
 
     @FXML
     public void addExercise() {
         setDefaultStyle();
-
         if (!areExerciseFieldsSelected()) {
 
         } else {
@@ -99,8 +101,8 @@ public abstract class ProgramController implements Controller {
                     .executionMetric(exerciseMetric)
                     .category(getCategory(this.categoryCombo.getValue()))
                     .buildExercise();
-            this.exercises.add(ex);
-            this.exSizeLabel.setText(Integer.toString(this.exercises.size()));
+            this.getAllExercises().add(ex);
+            this.exSizeLabel.setText(Integer.toString(this.allExercises.size()));
             resetExerciseFields();
         }
     }
@@ -137,6 +139,10 @@ public abstract class ProgramController implements Controller {
             this.repetitionLabel.setVisible(true);
             this.repetitionCombo.setDisable(false);
         }
+    }
+
+    protected void addExerciesToList(Set<Exercise> exList) {
+        this.allExercises.addAll(exList);
     }
 
     protected String getSelectedMetric() {
@@ -225,10 +231,6 @@ public abstract class ProgramController implements Controller {
 
 
     }
-
-    protected Customer getCustomer() {
-        return this.customer;
-     }
 
     protected Category getCategory(String category) {
         return Arrays.asList(Category.values()).stream().filter((c)-> c.toString().equals(category)).findFirst().get();
