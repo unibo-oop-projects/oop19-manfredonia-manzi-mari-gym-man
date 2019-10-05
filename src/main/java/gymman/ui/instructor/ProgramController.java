@@ -1,0 +1,282 @@
+package gymman.ui.instructor;
+
+import java.util.*;
+import java.util.stream.*;
+
+import gymman.customers.*;
+import gymman.fitness.*;
+import gymman.ui.*;
+import gymman.ui.navigation.*;
+import javafx.collections.*;
+import javafx.fxml.*;
+import javafx.scene.control.*;
+import javafx.scene.control.Alert.*;
+
+public abstract class ProgramController implements Controller {
+
+    protected final NavigationService nav;
+    protected final TrainingProgramPlanRepository trainingProgramRepo;
+
+    private final static int MIN_VALIDATION_DAYS = 1;
+    private static int subscriptionDuration = 0;
+
+    private Customer customer;
+    private List<Exercise> exercises = new ArrayList<>();
+
+    private ObservableList<String> seconds = FXCollections.observableArrayList(Arrays.asList("30","60", "90", "120", "150", "180", "210"));
+    private ObservableList<String> sets = FXCollections.observableArrayList(Arrays.asList("1", "2", "3", "4", "5", "6", "7", "8", "9", "10"));
+    private ObservableList<String> repetitions =  FXCollections.observableArrayList(Arrays.asList( "3", "5", "8", "10", "12", "15"));
+
+    @FXML private ComboBox<String> goalCombo, categoryCombo, typeCombo, metricCombo, secondsCombo, setCombo, repetitionCombo;
+    @FXML private Label nameLabel, contactLabel, typeLabel, instructorLabel, durationLabel, secondsLabel, repetitionLabel, exSizeLabel;
+    @FXML private TextField exerciseTextField;
+    @FXML private DatePicker fromDateP, toDateP;
+
+
+    public ProgramController(NavigationService nav, TrainingProgramPlanRepository trainingProgramRepo) {
+        this.nav = nav;
+        this.trainingProgramRepo = trainingProgramRepo;
+    }
+
+    @Override
+    public void onDisplay() {
+        updateView();
+    }
+
+
+    private void updateView() {
+        this.customer = Customer.class.cast(this.nav.getNavParams().get("customer"));
+        String type = String.class.cast(this.nav.getNavParams().get("type"));
+        subscriptionDuration = Integer.class.cast(this.nav.getNavParams().get("duration"));
+
+        sendDataToControllers(customer,type, subscriptionDuration);
+
+        this.nameLabel.setText(customer.getFirstname() + " " + customer.getLastname());
+        this.contactLabel.setText(customer.getTelephoneNumber());
+        this.typeLabel.setText(type);
+        this.instructorLabel.setText("Mister Giusepppppe");
+
+        this.goalCombo.setItems(FXCollections.observableArrayList(Arrays.asList(Goal.values())
+                      .stream().map(Goal::toString).collect(Collectors.toList())));
+
+        this.categoryCombo.setItems(FXCollections.observableArrayList(Arrays.asList(Category.values())
+                      .stream().map(Category::toString).collect(Collectors.toList())));
+
+        this.typeCombo.setItems(FXCollections.observableArrayList(Arrays.asList(Category.Type.values())
+                      .stream().map(Category.Type::toString).collect(Collectors.toList())));
+
+        this.metricCombo.setItems(FXCollections.observableArrayList(Arrays.asList(Metric.MetricType.values())
+                      .stream().map(Metric.MetricType::toString).collect(Collectors.toList())));
+
+        this.secondsCombo.setItems(seconds);
+
+        this.setCombo.setItems(sets);
+
+        this.repetitionCombo.setItems(repetitions);
+
+        this.exSizeLabel.setText("0");
+    }
+
+    @FXML
+    public void addExercise() {
+        setDefaultStyle();
+
+        if (!areExerciseFieldsSelected()) {
+
+        } else {
+            final Metric exerciseMetric;
+            if(getSelectedMetric().equals("with timer")) {
+                exerciseMetric = ExecutionMetric.withTimer(
+                        Integer.valueOf(this.setCombo.getValue()),
+                        Integer.valueOf(this.secondsCombo.getValue()));
+            } else {
+                exerciseMetric = ExecutionMetric.withRepetitions(
+                        Integer.valueOf(this.setCombo.getValue()),
+                        Integer.valueOf(this.repetitionCombo.getValue()));
+            }
+            final Exercise ex = new Exercise.ExerciseBuilder()
+                    .name(this.exerciseTextField.getText())
+                    .executionMetric(exerciseMetric)
+                    .category(getCategory(this.categoryCombo.getValue()))
+                    .buildExercise();
+            this.exercises.add(ex);
+            this.exSizeLabel.setText(Integer.toString(this.exercises.size()));
+            resetExerciseFields();
+        }
+    }
+
+    @FXML
+    public void backToInstructorPage() {
+        resetAllFields();
+        this.nav.navigate("instructor");
+    }
+
+    @FXML
+    public void isPeriodValidationCorrect() {
+       if (DateUtils.daysBetweenLocalDates(this.fromDateP.getValue(), this.toDateP.getValue())< MIN_VALIDATION_DAYS ||
+               DateUtils.daysBetweenLocalDates(this.fromDateP.getValue(), this.toDateP.getValue())> Long.valueOf(subscriptionDuration)) {
+            this.highlight(this.fromDateP);
+            this.highlight(this.toDateP);
+            Alert alert = new Alert(AlertType.WARNING, "Training Program Validation period is not correct", ButtonType.OK);
+            alert.showAndWait();
+        }else {
+            this.durationLabel.setText(DateUtils.daysBetweenLocalDates(this.fromDateP.getValue(), this.toDateP.getValue()) + " days");
+        }
+    }
+
+    @FXML
+    public void hideOnSelectedMetric() {
+        if (this.metricCombo.getValue() != null && this.metricCombo.getValue() == "with timer") {
+            this.secondsLabel.setVisible(true);
+            this.secondsCombo.setDisable(false);
+            this.repetitionLabel.setVisible(false);
+            this.repetitionCombo.setDisable(true);
+        } else {
+            this.secondsLabel.setVisible(false);
+            this.secondsCombo.setDisable(true);
+            this.repetitionLabel.setVisible(true);
+            this.repetitionCombo.setDisable(false);
+        }
+    }
+
+    protected String getSelectedMetric() {
+        return this.metricCombo.getValue();
+    }
+
+    public void highlight(Control cont) {
+        cont.setStyle("-fx-border-color: red");
+    }
+
+    public boolean areInfoFieldsSelected() {
+        boolean tmp = true;
+        String error = "Alcuni campi non sono stati compilati\n";
+
+        if (this.fromDateP.getValue() == null) {
+            this.highlight(this.fromDateP);
+            error += " from date \n";
+            tmp = false;
+        }
+        if (this.toDateP.getValue() == null) {
+            this.highlight(this.toDateP);
+            error += " to date \n";
+            tmp = false;
+        }
+        if (this.goalCombo.getValue() == null) {
+            this.highlight(this.goalCombo);
+            error += " goal \n";
+            tmp = false;
+        }
+        if (!tmp) {
+            Alert alert = new Alert(AlertType.WARNING, error, ButtonType.OK);
+            alert.showAndWait();
+            return false;
+        } else {
+            return true;
+        }
+
+    }
+
+    public boolean areExerciseFieldsSelected() {
+        boolean tmp = true;
+        String error = "Alcuni campi non sono stati compilati\n";
+
+        if (this.exerciseTextField.getText().equals("")) {
+            this.highlight(this.exerciseTextField);
+            error += " name \n";
+            tmp = false;
+        }
+        if (this.categoryCombo.getValue() == null) {
+            this.highlight(this.categoryCombo);
+            error += " category \n";
+            tmp = false;
+        }
+        if (this.typeCombo.getValue() == null) {
+            this.highlight(this.typeCombo);
+            error += " type \n";
+            tmp = false;
+        }
+        if (this.metricCombo.getValue() == null) {
+            this.highlight(this.metricCombo);
+            error += " metric \n";
+            tmp = false;
+        }
+        if (getSelectedMetric().equals("with timer") && this.secondsCombo.getValue() == null) {
+            this.highlight(this.secondsCombo);
+            error += " minute \n";
+            tmp = false;
+        }
+        if (this.setCombo.getValue() == null) {
+            this.highlight(this.setCombo);
+            error += " sets \n";
+            tmp = false;
+        }
+        if (getSelectedMetric().equals("with repetitions") && this.repetitionCombo.getValue() == null) {
+            this.highlight(this.repetitionCombo);
+            error += " repetitions \n";
+            tmp = false;
+        }
+        if (!tmp) {
+            Alert alert = new Alert(AlertType.WARNING, error, ButtonType.OK);
+            alert.showAndWait();
+            return false;
+        } else {
+            return true;
+        }
+
+
+    }
+
+    protected Customer getCustomer() {
+        return this.customer;
+     }
+
+    protected Category getCategory(String category) {
+        return Arrays.asList(Category.values()).stream().filter((c)-> c.toString().equals(category)).findFirst().get();
+    }
+
+    protected Goal getGoal(String goal) {
+        return Arrays.asList(Goal.values()).stream().filter((g)-> g.toString().equals(goal)).findFirst().get();
+    }
+
+    private void sendDataToControllers(Customer c, String type, Integer duration) {
+        this.nav.getNavParams().set("customer", c);
+        this.nav.getNavParams().set("type", type);
+        this.nav.getNavParams().set("duration", duration);
+
+    }
+
+    private void setDefaultStyle() {
+        this.categoryCombo.setStyle("");
+        this.typeCombo.setStyle("");
+        this.metricCombo.setStyle("");
+        this.secondsCombo.setStyle("");
+        this.setCombo.setStyle("");
+        this.repetitionCombo.setStyle("");
+    }
+
+    private void resetAllFields() {
+        /* Info fields */
+        this.goalCombo.setValue(null);
+        this.fromDateP.getEditor().clear();
+        this.toDateP.getEditor().clear();
+        resetExerciseFields();
+    }
+
+    protected void resetExerciseFields() {
+        /* Exercise fields */
+        this.exerciseTextField.setText("");
+        this.categoryCombo.setValue(null);
+        this.metricCombo.setValue(null);
+        this.typeCombo.setValue(null);
+        this.setCombo.setValue(null);
+
+        this.secondsCombo.setValue(null);
+        this.secondsCombo.setDisable(false);
+        this.secondsLabel.setVisible(true);
+
+        this.repetitionCombo.setValue(null);
+        this.repetitionCombo.setDisable(false);
+        this.repetitionLabel.setVisible(true);
+    }
+
+}

@@ -1,29 +1,24 @@
 package gymman.ui.instructor;
 
 import java.util.*;
-import java.util.stream.*;
-
 import gymman.common.DuplicateEntityException;
 import gymman.customers.*;
 import gymman.fitness.*;
-import gymman.ui.*;
 import gymman.ui.navigation.*;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.Alert.AlertType;
-import javafx.collections.*;
 
 
-public class CompileTrainingProgramController implements Controller{
+public class CompileTrainingProgramController extends ProgramController{
 
-    private final NavigationService nav;
-    private final TrainingProgramPlanRepository trainingProgramRepo;
+   // private final NavigationService nav;
+   // private final TrainingProgramPlanRepository trainingProgramRepo;
 
-    private final static int MIN_VALIDATION_DAYS = 1;
+   // private final static int MIN_VALIDATION_DAYS = 1;
 
     public CompileTrainingProgramController(NavigationService nav, TrainingProgramPlanRepository trainingProgramRepo) {
-        this.nav = nav;
-        this.trainingProgramRepo = trainingProgramRepo;
+        super(nav, trainingProgramRepo);
     }
 
 
@@ -52,7 +47,7 @@ public class CompileTrainingProgramController implements Controller{
     public void initialize() {}
 
 
-    private void updateView() {
+  /*  private void updateView() {
         final Object customerObj = this.nav.getNavParams().get("customer");
         final Object typeObj = this.nav.getNavParams().get("type");
         subscriptionDuration = Integer.class.cast(this.nav.getNavParams().get("duration"));
@@ -81,8 +76,6 @@ public class CompileTrainingProgramController implements Controller{
             this.metricCombo
                 .setItems(FXCollections.observableArrayList(Arrays.asList(Metric.MetricType.values())
                         .stream().map(Metric.MetricType::toString).collect(Collectors.toList())));
-           // this.metricCombo.addA
-
 
             this.secondsCombo
                 .setItems(FXCollections.observableArrayList(Arrays.asList("30","60", "90", "120", "150", "180", "210")));
@@ -95,7 +88,7 @@ public class CompileTrainingProgramController implements Controller{
 
             this.exSizeLabel.setText("0");
 
-    }
+    } */
 
     @FXML
     public void saveTrainingProgram() throws DuplicateEntityException {
@@ -112,7 +105,7 @@ public class CompileTrainingProgramController implements Controller{
                     alert.showAndWait();
                     if(alert.getResult().equals(ButtonType.YES)) {
                         TrainingProgram tp = new TrainingProgram.TrainingProgramBuilder()
-                                    .customer(customer)
+                                    .customer(getCustomer())
                                     .goal(getGoal(this.goalCombo.getValue().toString()))
                                     .periodValidationFrom(DateUtils.convertToDateViaInstant(this.fromDateP.getValue()))
                                     .periodValidationTo(DateUtils.convertToDateViaInstant(this.toDateP.getValue()))
@@ -131,6 +124,7 @@ public class CompileTrainingProgramController implements Controller{
         this.nav.navigate("instructor");
     }
 
+    @Override
     @FXML
     public void addExercise() {
         this.categoryCombo.setStyle("");
@@ -161,7 +155,7 @@ public class CompileTrainingProgramController implements Controller{
             resetExerciseFields();
            }
     }
-
+/*
     @FXML
     public void backToInstructorPage() {
         resetAllFields();
@@ -343,7 +337,7 @@ public class CompileTrainingProgramController implements Controller{
     }
 
     private void resetAllFields() {
-        /* Info fields */
+        //Info fields
         this.goalCombo.setValue(null);
         this.fromDateP.getEditor().clear();
         this.toDateP.getEditor().clear();
@@ -351,7 +345,7 @@ public class CompileTrainingProgramController implements Controller{
     }
 
     private void resetExerciseFields() {
-        /* Exercise fields */
+        // Exercise fields
         this.exerciseTextField.setText("");
         this.categoryCombo.setValue(null);
         this.metricCombo.setValue(null);
@@ -371,5 +365,7 @@ public class CompileTrainingProgramController implements Controller{
     public void onDisplay() {
         updateView();
     }
+
+    */
 
 }

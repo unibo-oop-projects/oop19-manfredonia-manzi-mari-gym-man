@@ -8,7 +8,7 @@ import java.util.Set;
 
 import gymman.customers.*;
 import gymman.fitness.*;
-import gymman.ui.*;
+import gymman.ui.Controller;
 import gymman.ui.navigation.*;
 import javafx.fxml.*;
 import javafx.scene.control.*;
@@ -59,7 +59,6 @@ public class TrainingProgramController implements Controller{
         System.out.println("The data in nav: "+this.nav.getNavParams());
         this.nav.navigate("editTrainingProgram");
     }
-
 
     private void uploadCustomerDataToView() {
         if(this.exercisesContainer.getChildren().size()>0) {

@@ -86,7 +86,74 @@
     </AnchorPane>
     <AnchorPane id="customerExercises" fx:id="exercisesPane" layoutX="258.0" layoutY="42.0" minWidth="526.0" prefHeight="455.0" prefWidth="571.0">
       <children>
-        <TableView fx:id="exercisesTable" layoutX="14.0" layoutY="14.0" prefHeight="225.00009999999747" prefWidth="537.0" />
+        <TableView fx:id="exercisesTable" layoutX="14.0" layoutY="13.0" prefHeight="218.0" prefWidth="537.0" />
+        <AnchorPane id="customerExercises" layoutX="23.0" layoutY="253.0" minHeight="196.0" minWidth="526.0" prefHeight="196.0" prefWidth="526.0">
+          <children>
+            <Label layoutX="236.0" layoutY="20.0" text="Denomination : " />
+            <TextField id="exerciseTextField" layoutX="328.0" layoutY="20.0" prefWidth="154.0" />
+            <Label layoutX="23.0" layoutY="26.0" text="Category :" />
+            <Label layoutX="23.0" layoutY="63.0" text="Type :" />
+            <Label layoutX="24.0" layoutY="98.0" text="Metric :" />
+            <Label id="minuteLabel" layoutX="238.0" layoutY="88.0" text="Seconds :" />
+            <Label layoutX="21.0" layoutY="137.0" text="Sets :" />
+            <Label id="repetitionLabel" layoutX="236.0" layoutY="54.0" text="Repetitions :" />
+            <Button id="addButton" layoutX="405.0" layoutY="161.0" mnemonicParsing="false" onMouseClicked="#addExercise" text="Add exercise" />
+            <ComboBox id="categoryCombo" layoutX="89.0" layoutY="27.0">
+              <items>
+                <FXCollections fx:factory="observableArrayList">
+                  <String fx:value="Item 1" />
+                  <String fx:value="Item 2" />
+                  <String fx:value="Item 3" />
+                </FXCollections>
+              </items>
+            </ComboBox>
+            <ComboBox id="typeCombo" layoutX="68.0" layoutY="59.0">
+              <items>
+                <FXCollections fx:factory="observableArrayList">
+                  <String fx:value="Item 1" />
+                  <String fx:value="Item 2" />
+                  <String fx:value="Item 3" />
+                </FXCollections>
+              </items>
+            </ComboBox>
+            <ComboBox id="metricCombo" layoutX="73.0" layoutY="98.0" onAction="#hideOnSelectedMetric">
+              <items>
+                <FXCollections fx:factory="observableArrayList">
+                  <String fx:value="Item 1" />
+                  <String fx:value="Item 2" />
+                  <String fx:value="Item 3" />
+                </FXCollections>
+              </items>
+            </ComboBox>
+            <ComboBox id="minutesCombo" layoutX="299.0" layoutY="83.0">
+              <items>
+                <FXCollections fx:factory="observableArrayList">
+                  <String fx:value="Item 1" />
+                  <String fx:value="Item 2" />
+                  <String fx:value="Item 3" />
+                </FXCollections>
+              </items>
+            </ComboBox>
+            <ComboBox id="setCombo" layoutX="64.0" layoutY="132.0">
+              <items>
+                <FXCollections fx:factory="observableArrayList">
+                  <String fx:value="Item 1" />
+                  <String fx:value="Item 2" />
+                  <String fx:value="Item 3" />
+                </FXCollections>
+              </items>
+            </ComboBox>
+            <ComboBox id="repetitionsCombo" layoutX="322.0" layoutY="50.0">
+              <items>
+                <FXCollections fx:factory="observableArrayList">
+                  <String fx:value="Item 1" />
+                  <String fx:value="Item 2" />
+                  <String fx:value="Item 3" />
+                </FXCollections>
+              </items>
+            </ComboBox>
+          </children>
+        </AnchorPane>
       </children>
     </AnchorPane>
     <Button fx:id="saveButton" layoutX="686.0" layoutY="14.0" mnemonicParsing="false" onMouseClicked="#saveTrainingProgram" text="Save" />

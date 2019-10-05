@@ -29,6 +29,12 @@ public class EditTrainingProgramController implements Controller {
     TableColumn<Exercise, Void> deleteCol;
 
     @FXML
+    private TextField exerciseTextField;
+    @FXML
+    private ComboBox<String> goalCombo, categoryCombo, typeCombo, metricCombo, secondsCombo, setCombo, repetitionCombo;
+
+
+    @FXML
     private TableView<Exercise> exercisesTable;
 
     @FXML
