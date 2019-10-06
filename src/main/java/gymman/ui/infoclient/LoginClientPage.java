@@ -15,7 +15,7 @@ public class LoginClientPage extends AbstractPage {
 
     @Override
     public String getTitle() {
-        return "Login Client";
+        return "Login Cliente";
     }
 
     @Override

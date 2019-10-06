@@ -1,9 +1,5 @@
 package gymman.tools;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-
 import gymman.common.BaseEntity;
 
 public class ToolsImpl extends BaseEntity implements Tools {
@@ -56,5 +52,23 @@ public class ToolsImpl extends BaseEntity implements Tools {
         this.desc = desc;
         this.numseriale = numseriale;
         this.maintenance = maintenance;
+        if(!checkValue(this.maintenance)) {
+            throw new NumberFormatException();
+        }
     }
+
+    public boolean checkValue(int text) {
+        try {
+            if(!(text > 12) || (text < 0 )){
+                return true;
+            }
+        } catch (NumberFormatException e) {
+            return false;
+        }
+        return false;
+   }
+
+
+
+
 }

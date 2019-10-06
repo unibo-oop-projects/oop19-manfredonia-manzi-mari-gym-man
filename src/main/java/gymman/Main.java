@@ -6,6 +6,8 @@ import gymman.auth.RoleRepository;
 import gymman.auth.RoleRepositoryImpl;
 import gymman.auth.UserRepository;
 import gymman.auth.UserRepositoryImpl;
+import gymman.customers.AdditionalServiceRepository;
+import gymman.customers.AdditionalServiceRepositoryImpl;
 import gymman.customers.CustomerRepository;
 import gymman.customers.CustomerRepositoryImpl;
 import gymman.customers.RegistrationRepository;
@@ -14,30 +16,41 @@ import gymman.customers.SubscriptionTypeRepository;
 import gymman.customers.SubscriptionTypeRepositoryImpl;
 import gymman.employees.EmployeeRepository;
 import gymman.employees.EmployeeRepositoryImpl;
-import gymman.fitness.Category;
-import gymman.fitness.ExecutionMetric;
-import gymman.fitness.Exercise;
-import gymman.fitness.Goal;
 import gymman.fitness.TrainingProgramPlanRepository;
 import gymman.fitness.TrainingProgramPlanRepositoryImpl;
+import gymman.infoclient.BmiRepository;
+import gymman.infoclient.BmiRepositoryImpl;
+import gymman.tools.ToolRepository;
 import gymman.tools.ToolsRepositoryImpl;
 import gymman.ui.Controller;
 import gymman.ui.Page;
 import gymman.ui.app.AppController;
 import gymman.ui.customers.AddCustomerPage;
+import gymman.ui.customers.AddRegistrationPage;
+import gymman.ui.customers.AddServicePage;
 import gymman.ui.customers.AddSubscriptionPage;
+import gymman.ui.customers.AdditionalServicePage;
 import gymman.ui.customers.CreateCustomerController;
 import gymman.ui.customers.CreateRegistrationController;
+import gymman.ui.customers.CreateServiceController;
 import gymman.ui.customers.CreateSubscriptionController;
 import gymman.ui.customers.CustomerController;
 import gymman.ui.customers.CustomerPage;
+import gymman.ui.customers.RegistrationController;
 import gymman.ui.customers.RegistrationPage;
+import gymman.ui.customers.ServiceController;
 import gymman.ui.customers.SubscriptionController;
 import gymman.ui.customers.SubscriptionPage;
 import gymman.ui.employees.EditEmployeeController;
 import gymman.ui.employees.EditEmployeePage;
 import gymman.ui.employees.EmployeesController;
 import gymman.ui.employees.EmployeesPage;
+import gymman.ui.infoclient.BMIController;
+import gymman.ui.infoclient.BMIPage;
+import gymman.ui.infoclient.InfoClientController;
+import gymman.ui.infoclient.InfoClientPage;
+import gymman.ui.infoclient.LoginClientController;
+import gymman.ui.infoclient.LoginClientPage;
 import gymman.ui.instructor.InstructorController;
 import gymman.ui.instructor.InstructorPage;
 import gymman.ui.instructor.TrainingProgramController;
@@ -48,6 +61,10 @@ import gymman.ui.roles.NewRoleController;
 import gymman.ui.roles.NewRolePage;
 import gymman.ui.roles.RolesController;
 import gymman.ui.roles.RolesPage;
+import gymman.ui.tools.NewToolsController;
+import gymman.ui.tools.NewToolsPage;
+import gymman.ui.tools.ToolController;
+import gymman.ui.tools.ToolPage;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -77,50 +94,7 @@ public class Main extends Application {
 		    final ToolRepository toolsrepository = new ToolsRepositoryImpl();
 		    final AdditionalServiceRepository serviceRepo = new AdditionalServiceRepositoryImpl();
 		    final TrainingProgramPlanRepository trainingProgramRepo = new TrainingProgramPlanRepositoryImpl();
-
-
-
-			// Test data
-			// TODO move to external file
-		    Customer custDemo = new  CustomerImpl("cokle","sokol", "guri", "grusokww043", LocalDate.of(1998, 07, 10), "cokle@gmail.com", "0687245");
-		    customerRepo.add(custDemo);
-		    customerRepo.add(new CustomerImpl("dado","daniele", "manfredonia", "fakd5k3lf", LocalDate.of(1998, 07, 10), "dado@gmail.com", "333333333333"));
-	        customerRepo.add(new CustomerImpl("anto","antonio", "manfredonia", "fksoppoerwp", LocalDate.of(1997, 02, 25), "anto@gmail.com", "3452195521"));
-	        customerRepo.add(new CustomerImpl("manz","matteo", "manzi", "mnbhdjka34sk",LocalDate.of(1996, 04, 18), "manz@gmail.com", "3469029484"));
-	        customerRepo.add(new CustomerImpl("matti","mattia", "mari", "mngkdj3j5", LocalDate.of(1996, 05, 20), "mat@gmail.com", "345667809"));
-	        customerRepo.add(new CustomerImpl("jakova","gjulio", "paulo", "fakdwad5k3lf", LocalDate.of(1998, 07, 22), "gjulio@gmail.com", "3807975519"));
-            customerRepo.add(new CustomerImpl("presti","danilo", "vigo", "dani123dkw", LocalDate.of(1995, 06, 8), "danilo@gmail.com", "338705795"));
-            customerRepo.add(new CustomerImpl("lelli","marko", "terni", "marfko21da", LocalDate.of(1976, 11, 22), "marko@gmail.com", "87953205"));
-
-
-	        subscriptionTypeRepo.add(new SubscriptionTypeImpl("crossfit", "fai un percorso",10.0));
-	        subscriptionTypeRepo.add(new SubscriptionTypeImpl("zumba", "salta",08.0));
-	        subscriptionTypeRepo.add(new SubscriptionTypeImpl("pesi", "tira su",15.0));
-	        registrationRepo.add(new RegistrationImpl("cokle", "adv", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 6, 10));
-	        registrationRepo.add(new RegistrationImpl("dado", "adv", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 6, 10));
-	        registrationRepo.add(new RegistrationImpl("anto", "fjafjs", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 3, 30));
-	        registrationRepo.add(new RegistrationImpl("manz", "sgs", subscriptionTypeRepo.getByName("zumba").get(), LocalDate.now(), 2, 0));
-	        registrationRepo.add(new RegistrationImpl("matti", "gsfw", subscriptionTypeRepo.getByName("zumba").get(), LocalDate.now(), 12, 20));
-            registrationRepo.add(new RegistrationImpl("jakova", "dwa", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 12, 20));
-            registrationRepo.add(new RegistrationImpl("presti", "ddfw", subscriptionTypeRepo.getByName("zumba").get(), LocalDate.now(), 12, 20));
-            registrationRepo.add(new RegistrationImpl("lelli", "dwa", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 12, 20));
-
-            Exercise ex1 = new Exercise.ExerciseBuilder().name("Ex 1 ")
-                    .executionMetric(ExecutionMetric.withTimer(10))
-                    .category(Category.FULL_BODY)
-                    .buildExercise();
-
-            trainingProgramRepo.add(new TrainingProgram.TrainingProgramBuilder()
-                                     .customer(custDemo)
-                                     .goal(Goal.BUILD_MUSCLE)
-                                     .periodValidationFrom(parseDate("2019-04-04"))
-                                     .periodValidationTo(parseDate("2019-05-05"))
-                                     .addNewExercise(ex1)
-                                     .addNewExercise(new Exercise.ExerciseBuilder().name("Ex 2 ")
-                                             .executionMetric(ExecutionMetric.withSetsAndRepetitions(10, 10))
-                                             .category(Category.FULL_BODY)
-                                             .buildExercise())
-                                     .buildTrainingProgramPlan());
+            final BmiRepository bmirepo = new BmiRepositoryImpl();
 
 		    // Services
 		    final NavigationService navService = new NavigationServiceImpl();
@@ -224,7 +198,7 @@ public class Main extends Application {
 
 			// InfoClient
 			final Page infoclient = new InfoClientPage();
-			final Controller infoclientCtrl = new InfoClientController(customerRepo, navService, authService);
+			final Controller infoclientCtrl = new InfoClientController(registrationRepo, customerRepo, bmirepo, navService, authService);
 			infoclient.setController(infoclientCtrl);
 			navService.registerPage(infoclient);
 
@@ -233,6 +207,12 @@ public class Main extends Application {
             final Controller loginClientCtrl = new LoginClientController(customerRepo, navService, authService);
             loginClient.setController(loginClientCtrl);
             navService.registerPage(loginClient);
+
+            // BMIClient
+            final Page BMIClient = new BMIPage();
+            final Controller BMICtrl = new BMIController(bmirepo, navService, authService);
+            BMIClient.setController(BMICtrl);
+            navService.registerPage(BMIClient);
 
 			final FXMLLoader loader = new FXMLLoader(getClass().getResource("ui/app/App.fxml"));
 			final AppController appController = new AppController(navService);
