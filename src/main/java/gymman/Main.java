@@ -1,15 +1,14 @@
 package gymman;
 
-
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.util.Date;
-
 import gymman.auth.*;
 import gymman.customers.*;
 import gymman.employees.*;
 import gymman.fitness.*;
+import gymman.infoclient.*;
 import gymman.tools.*;
 import gymman.ui.*;
 import gymman.ui.app.*;
@@ -21,11 +20,10 @@ import gymman.ui.navigation.*;
 import gymman.ui.roles.*;
 import gymman.ui.tools.*;
 import javafx.application.*;
-import javafx.fxml.*;
-import javafx.scene.*;
-import javafx.scene.layout.*;
-import javafx.stage.*;
-
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.scene.layout.Pane;
+import javafx.stage.Stage;
 
 public class Main extends Application {
 	public static final int WINDOW_WIDTH_MIN = 1200;
@@ -49,7 +47,7 @@ public class Main extends Application {
 		    final ToolRepository toolsrepository = new ToolsRepositoryImpl();
 		    final AdditionalServiceRepository serviceRepo = new AdditionalServiceRepositoryImpl();
 		    final TrainingProgramPlanRepository trainingProgramRepo = new TrainingProgramPlanRepositoryImpl();
-
+		    final BmiRepository bmirepo = new BmiRepositoryImpl();
 
 
 			// Test data
@@ -97,7 +95,6 @@ public class Main extends Application {
                                              .category(Category.FULL_BODY)
                                              .buildExercise())
                                      .buildTrainingProgramPlan());
-
 
 
 		    // Services
@@ -215,7 +212,7 @@ public class Main extends Application {
 
 			// InfoClient
 			final Page infoclient = new InfoClientPage();
-			final Controller infoclientCtrl = new InfoClientController(customerRepo, navService, authService);
+			final Controller infoclientCtrl = new InfoClientController(registrationRepo, customerRepo, bmirepo, navService, authService);
 			infoclient.setController(infoclientCtrl);
 			navService.registerPage(infoclient);
 
@@ -224,6 +221,12 @@ public class Main extends Application {
             final Controller loginClientCtrl = new LoginClientController(customerRepo, navService, authService);
             loginClient.setController(loginClientCtrl);
             navService.registerPage(loginClient);
+
+            // BMIClient
+            final Page BMIClient = new BMIPage();
+            final Controller BMICtrl = new BMIController(bmirepo, navService, authService);
+            BMIClient.setController(BMICtrl);
+            navService.registerPage(BMIClient);
 
 			final FXMLLoader loader = new FXMLLoader(getClass().getResource("ui/app/App.fxml"));
 			final AppController appController = new AppController(navService);

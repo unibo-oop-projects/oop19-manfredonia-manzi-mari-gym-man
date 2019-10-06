@@ -10,10 +10,13 @@ import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Alert.AlertType;
 
 public class ToolController implements Controller {
 
@@ -49,13 +52,17 @@ public class ToolController implements Controller {
                 cellTool.getValue().getMaintenance().toString()));
 
         final ButtonsCellFactory<Tools> factory = new ButtonsCellFactory<>(4, 4);
-        factory.addButton("Edit", (tool) -> {
+        factory.addButton("Modifica", (tool) -> {
             this.nav.getNavParams().set("tool", tool);
             this.nav.navigate("page_Tool_Page");
         });
-        factory.addButton("Delete", (tool) -> {
+        factory.addButton("Elimina", (tool) -> {
+            Alert alert = new Alert(AlertType.CONFIRMATION, "Sicuro di Cancellare?", ButtonType.YES,ButtonType.NO);
+            alert.showAndWait();
+            if(alert.getResult()==ButtonType.YES) {
             toolRepo.remove(tool);
             lstTools.getItems().remove(tool);
+            }
         });
         this.colButtons.setCellFactory(factory.getFactory());
 
