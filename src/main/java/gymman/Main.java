@@ -41,6 +41,8 @@ import gymman.ui.customers.RegistrationPage;
 import gymman.ui.customers.ServiceController;
 import gymman.ui.customers.SubscriptionController;
 import gymman.ui.customers.SubscriptionPage;
+import gymman.ui.dashboard.DashboardController;
+import gymman.ui.dashboard.DashboardPage;
 import gymman.ui.employees.EditEmployeeController;
 import gymman.ui.employees.EditEmployeePage;
 import gymman.ui.employees.EmployeesController;
@@ -55,6 +57,8 @@ import gymman.ui.instructor.InstructorController;
 import gymman.ui.instructor.InstructorPage;
 import gymman.ui.instructor.TrainingProgramController;
 import gymman.ui.instructor.TrainingProgramPage;
+import gymman.ui.login.LoginController;
+import gymman.ui.login.LoginPage;
 import gymman.ui.navigation.NavigationService;
 import gymman.ui.navigation.NavigationServiceImpl;
 import gymman.ui.roles.NewRoleController;
@@ -70,7 +74,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
-
 
 public class Main extends Application {
 	public static final int WINDOW_WIDTH_MIN = 1200;
@@ -99,6 +102,18 @@ public class Main extends Application {
 		    // Services
 		    final NavigationService navService = new NavigationServiceImpl();
 			final AuthService authService = new AuthServiceImpl(userRepo, roleRepo);
+
+			// Login
+			final Page login = new LoginPage();
+			final Controller loginCtrl = new LoginController(authService, navService);
+			login.setController(loginCtrl);
+			navService.registerPage(login);
+
+			// Dashboard
+			final Page dashboard = new DashboardPage();
+			final Controller dashboardCtrl = new DashboardController(authService);
+			dashboard.setController(dashboardCtrl);
+			navService.registerPage(dashboard);
 
 			// Roles
 		    final Page roles = new RolesPage();

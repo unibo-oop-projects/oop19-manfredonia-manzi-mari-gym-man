@@ -27,7 +27,7 @@ public class AppController implements Controller {
 	}
 
 	public void initialize() {
-        this.pageTitle.setText("Dashboard");
+        this.navService.navigate("page_login");
         this.populateMenu();
 	}
 
