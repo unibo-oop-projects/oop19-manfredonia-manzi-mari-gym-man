@@ -12,7 +12,7 @@ import gymman.common.DuplicateEntityException;
 
 public class RoleRepositoryTest {
 	RoleRepository repo;
-	
+
 	@Before
 	public void setUp() throws Exception {
 		this.repo = new RoleRepositoryImpl();
@@ -26,31 +26,31 @@ public class RoleRepositoryTest {
 		} catch (DuplicateEntityException e) {
 			fail();
 		}
-		
+
 		assertThat(this.repo.containsId("123"), is(true));
 	}
-	
+
 	@Test(expected = DuplicateEntityException.class)
 	public void testPreventAddingDuplicate() throws DuplicateEntityException {
 		Role a = new Role.Builder("foo").withId("123").build();
 		Role b = new Role.Builder("foo").withId("456").build();
-		
+
 		try {
 			this.repo.add(a);
 		} catch (DuplicateEntityException e) {
 			fail();
 		}
-		
+
 		this.repo.add(b);
 	}
-	
+
 	@Test
 	public void testCanGetExistingRoleByName() throws DuplicateEntityException {
 		Role role = new Role.Builder("foo").build();
 		this.repo.add(role);
 		assertThat(this.repo.getByName(role.getName()).isPresent(), is(true));
 	}
-	
+
 	@Test
 	public void testEmptyOptionalOnNonexistingName() {
 		Optional<Role> role = this.repo.getByName("foo");

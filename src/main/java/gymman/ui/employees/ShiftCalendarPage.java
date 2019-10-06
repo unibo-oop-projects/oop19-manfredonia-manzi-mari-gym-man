@@ -3,7 +3,7 @@ package gymman.ui.employees;
 import gymman.ui.AbstractPage;
 
 public class ShiftCalendarPage extends AbstractPage {
-    
+
     public ShiftCalendarPage() {
         super(ShiftCalendarPage.class.getResource("ShiftCalendar.fxml"));
     }
@@ -22,5 +22,5 @@ public class ShiftCalendarPage extends AbstractPage {
     public boolean hasMenuEntry() {
         return true;
     }
-    
+
 }

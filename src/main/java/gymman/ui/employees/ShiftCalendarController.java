@@ -5,7 +5,7 @@ import gymman.ui.Controller;
 public class ShiftCalendarController implements Controller {
 
     public ShiftCalendarController() {
-        
+
     }
 
     @Override
@@ -13,5 +13,5 @@ public class ShiftCalendarController implements Controller {
         // TODO Auto-generated method stub
 
     }
-    
+
 }

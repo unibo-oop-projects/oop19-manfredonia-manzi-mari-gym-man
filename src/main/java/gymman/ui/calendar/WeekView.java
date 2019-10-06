@@ -101,5 +101,5 @@ public final class WeekView extends GridPane implements CalendarView {
         return null;
     }
 
-    
+
 }
