@@ -1,58 +1,30 @@
 package gymman;
 
-import gymman.auth.AuthService;
-import gymman.auth.AuthServiceImpl;
-import gymman.auth.RoleRepository;
-import gymman.auth.RoleRepositoryImpl;
-import gymman.auth.UserRepository;
-import gymman.auth.UserRepositoryImpl;
-import gymman.customers.CustomerRepository;
-import gymman.customers.CustomerRepositoryImpl;
-import gymman.customers.RegistrationRepository;
-import gymman.customers.RegistrationRepositoryImpl;
-import gymman.customers.SubscriptionTypeRepository;
-import gymman.customers.SubscriptionTypeRepositoryImpl;
-import gymman.employees.EmployeeRepository;
-import gymman.employees.EmployeeRepositoryImpl;
-import gymman.fitness.Category;
-import gymman.fitness.ExecutionMetric;
-import gymman.fitness.Exercise;
-import gymman.fitness.Goal;
-import gymman.fitness.TrainingProgramPlanRepository;
-import gymman.fitness.TrainingProgramPlanRepositoryImpl;
-import gymman.tools.ToolsRepositoryImpl;
-import gymman.ui.Controller;
-import gymman.ui.Page;
-import gymman.ui.app.AppController;
-import gymman.ui.customers.AddCustomerPage;
-import gymman.ui.customers.AddSubscriptionPage;
-import gymman.ui.customers.CreateCustomerController;
-import gymman.ui.customers.CreateRegistrationController;
-import gymman.ui.customers.CreateSubscriptionController;
-import gymman.ui.customers.CustomerController;
-import gymman.ui.customers.CustomerPage;
-import gymman.ui.customers.RegistrationPage;
-import gymman.ui.customers.SubscriptionController;
-import gymman.ui.customers.SubscriptionPage;
-import gymman.ui.employees.EditEmployeeController;
-import gymman.ui.employees.EditEmployeePage;
-import gymman.ui.employees.EmployeesController;
-import gymman.ui.employees.EmployeesPage;
-import gymman.ui.instructor.InstructorController;
-import gymman.ui.instructor.InstructorPage;
-import gymman.ui.instructor.TrainingProgramController;
-import gymman.ui.instructor.TrainingProgramPage;
-import gymman.ui.navigation.NavigationService;
-import gymman.ui.navigation.NavigationServiceImpl;
-import gymman.ui.roles.NewRoleController;
-import gymman.ui.roles.NewRolePage;
-import gymman.ui.roles.RolesController;
-import gymman.ui.roles.RolesPage;
-import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
-import javafx.scene.layout.Pane;
-import javafx.stage.Stage;
+
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.util.Date;
+
+import gymman.auth.*;
+import gymman.customers.*;
+import gymman.employees.*;
+import gymman.fitness.*;
+import gymman.tools.*;
+import gymman.ui.*;
+import gymman.ui.app.*;
+import gymman.ui.customers.*;
+import gymman.ui.employees.*;
+import gymman.ui.infoclient.*;
+import gymman.ui.instructor.*;
+import gymman.ui.navigation.*;
+import gymman.ui.roles.*;
+import gymman.ui.tools.*;
+import javafx.application.*;
+import javafx.fxml.*;
+import javafx.scene.*;
+import javafx.scene.layout.*;
+import javafx.stage.*;
 
 
 public class Main extends Application {
@@ -82,31 +54,35 @@ public class Main extends Application {
 
 			// Test data
 			// TODO move to external file
-		    Customer custDemo = new  CustomerImpl("cokle","sokol", "guri", "grusokww043", LocalDate.of(1998, 07, 10), "cokle@gmail.com", "0687245");
+		    Customer custDemo = Customer.of("123", "sokol", "guri",  LocalDate.of(1998, 07, 10), "grusokww043", "cokle@gmail.com", "0687245", "cokle");
 		    customerRepo.add(custDemo);
-		    customerRepo.add(new CustomerImpl("dado","daniele", "manfredonia", "fakd5k3lf", LocalDate.of(1998, 07, 10), "dado@gmail.com", "333333333333"));
-	        customerRepo.add(new CustomerImpl("anto","antonio", "manfredonia", "fksoppoerwp", LocalDate.of(1997, 02, 25), "anto@gmail.com", "3452195521"));
-	        customerRepo.add(new CustomerImpl("manz","matteo", "manzi", "mnbhdjka34sk",LocalDate.of(1996, 04, 18), "manz@gmail.com", "3469029484"));
-	        customerRepo.add(new CustomerImpl("matti","mattia", "mari", "mngkdj3j5", LocalDate.of(1996, 05, 20), "mat@gmail.com", "345667809"));
-	        customerRepo.add(new CustomerImpl("jakova","gjulio", "paulo", "fakdwad5k3lf", LocalDate.of(1998, 07, 22), "gjulio@gmail.com", "3807975519"));
-            customerRepo.add(new CustomerImpl("presti","danilo", "vigo", "dani123dkw", LocalDate.of(1995, 06, 8), "danilo@gmail.com", "338705795"));
-            customerRepo.add(new CustomerImpl("lelli","marko", "terni", "marfko21da", LocalDate.of(1976, 11, 22), "marko@gmail.com", "87953205"));
+		    customerRepo.add(Customer.of("456", "daniele", "manfredonia",  LocalDate.of(1998, 07, 10), "fakd5k3lf","dado@gmail.com", "333333333333", "dado"));
+	        customerRepo.add(Customer.of("789", "antonio", "manfredonia",  LocalDate.of(1997, 02, 25), "fksoppoerwp", "anto@gmail.com", "3452195521", "anto"));
+	        customerRepo.add(Customer.of("147","matteo", "manzi", LocalDate.of(1996, 04, 18), "mnbhdjka34sk", "manz@gmail.com", "3469029484", "manz"));
+	        customerRepo.add(Customer.of("258","mattia", "mari",  LocalDate.of(1996, 05, 20), "mngkdj3j5", "mat@gmail.com", "345667809", "matti"));
+	        customerRepo.add(Customer.of("369","gjulio", "paulo",  LocalDate.of(1998, 07, 22), "fakdwad5k3lf", "gjulio@gmail.com", "3807975519", "jakova"));
+            customerRepo.add(Customer.of("951","danilo", "vigo",  LocalDate.of(1995, 06, 8), "dani123dkw", "danilo@gmail.com", "338705795", "presti"));
+            customerRepo.add(Customer.of("159","marko", "terni",  LocalDate.of(1976, 11, 22), "marfko21da", "marko@gmail.com", "87953205", "lelli"));
 
 
-	        subscriptionTypeRepo.add(new SubscriptionTypeImpl("crossfit", "fai un percorso",10.0));
-	        subscriptionTypeRepo.add(new SubscriptionTypeImpl("zumba", "salta",08.0));
-	        subscriptionTypeRepo.add(new SubscriptionTypeImpl("pesi", "tira su",15.0));
-	        registrationRepo.add(new RegistrationImpl("cokle", "adv", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 6, 10));
-	        registrationRepo.add(new RegistrationImpl("dado", "adv", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 6, 10));
-	        registrationRepo.add(new RegistrationImpl("anto", "fjafjs", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 3, 30));
-	        registrationRepo.add(new RegistrationImpl("manz", "sgs", subscriptionTypeRepo.getByName("zumba").get(), LocalDate.now(), 2, 0));
-	        registrationRepo.add(new RegistrationImpl("matti", "gsfw", subscriptionTypeRepo.getByName("zumba").get(), LocalDate.now(), 12, 20));
-            registrationRepo.add(new RegistrationImpl("jakova", "dwa", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 12, 20));
-            registrationRepo.add(new RegistrationImpl("presti", "ddfw", subscriptionTypeRepo.getByName("zumba").get(), LocalDate.now(), 12, 20));
-            registrationRepo.add(new RegistrationImpl("lelli", "dwa", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 12, 20));
+	        subscriptionTypeRepo.add(SubscriptionType.of("123","crossfit", "fai un percorso", 10.0));
+	        subscriptionTypeRepo.add(SubscriptionType.of("456", "corpo", "salta", 08.0));
+	        subscriptionTypeRepo.add(SubscriptionType.of("789", "tira", "tira su", 15.0));
+	        subscriptionTypeRepo.add(SubscriptionType.of("147", "zumba", "tira su", 15.0));
 
-            Exercise ex1 = new Exercise.ExerciseBuilder().name("Ex 1 ")
-                    .executionMetric(ExecutionMetric.withTimer(10))
+
+
+	        registrationRepo.add(Registration.of("123", "ad1v", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 10, 10, null, "cokle"));
+	        registrationRepo.add(Registration.of("456", "adv", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 10, 10, null, "dado"));
+	        registrationRepo.add(Registration.of("896", "fjas", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 10, 30, null,"anto"));
+	        registrationRepo.add(Registration.of("789", "sgs", subscriptionTypeRepo.getByName("zumba").get(), LocalDate.now(), 10, 0, null,"manz"));
+	        registrationRepo.add(Registration.of("147", "gsfw", subscriptionTypeRepo.getByName("zumba").get(), LocalDate.now(), 10, 20, null,"matti"));
+            registrationRepo.add(Registration.of("258", "dw1a", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 10, 20, null, "jakova"));
+            registrationRepo.add(Registration.of("369", "ddfw", subscriptionTypeRepo.getByName("zumba").get(), LocalDate.now(), 10, 20, null, "presti"));
+            registrationRepo.add(Registration.of("951", "dw5a", subscriptionTypeRepo.getByName("crossfit").get(), LocalDate.now(), 10, 20, null, "lelli"));
+
+             Exercise ex1 = new Exercise.ExerciseBuilder().name("Ex 1")
+                    .executionMetric(ExecutionMetric.withTimer(10, 10))
                     .category(Category.FULL_BODY)
                     .buildExercise();
 
@@ -116,11 +92,13 @@ public class Main extends Application {
                                      .periodValidationFrom(parseDate("2019-04-04"))
                                      .periodValidationTo(parseDate("2019-05-05"))
                                      .addNewExercise(ex1)
-                                     .addNewExercise(new Exercise.ExerciseBuilder().name("Ex 2 ")
-                                             .executionMetric(ExecutionMetric.withSetsAndRepetitions(10, 10))
+                                     .addNewExercise(new Exercise.ExerciseBuilder().name("Ex 2")
+                                             .executionMetric(ExecutionMetric.withRepetitions(10, 10))
                                              .category(Category.FULL_BODY)
                                              .buildExercise())
                                      .buildTrainingProgramPlan());
+
+
 
 		    // Services
 		    final NavigationService navService = new NavigationServiceImpl();
@@ -210,6 +188,19 @@ public class Main extends Application {
             trainingProgram.setController(trainingProgramCtrl);
             navService.registerPage(trainingProgram);
 
+            // Compile TrainingProgram form
+           final Page compileTrainingProgram = new CompileTrainingProgramPage();
+           final Controller compileTrainingCtrl = new CompileTrainingProgramController(navService, trainingProgramRepo);
+           compileTrainingProgram.setController(compileTrainingCtrl);
+           navService.registerPage(compileTrainingProgram);
+
+           // Edit TrainingProgram form
+          final Page editTrainingProgram = new EditTrainingProgramPage();
+          final Controller editTrainingCtrl = new EditTrainingProgramController(navService, trainingProgramRepo);
+          editTrainingProgram.setController(editTrainingCtrl);
+          navService.registerPage(editTrainingProgram);
+
+
 			// Tools
 			final Page tools = new NewToolsPage();
 			final Controller toolsCtrl = new NewToolsController(toolsrepository, navService, authService);
@@ -253,6 +244,15 @@ public class Main extends Application {
 			e.printStackTrace();
 		}
 	}
+
+	   private static Date parseDate(String date) {
+	        try {
+	            return new SimpleDateFormat("yyyy-MM-dd").parse(date);
+	        } catch (ParseException e) {
+	            return null;
+	        }
+	     }
+
 
 	@Override
 	public void stop() {
