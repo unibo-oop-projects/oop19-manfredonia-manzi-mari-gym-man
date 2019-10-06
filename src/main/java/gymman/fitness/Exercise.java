@@ -2,8 +2,9 @@ package gymman.fitness;
 
 import java.util.*;
 
-import gymman.fitness.Category.Type;
 import javafx.util.*; // Import Pair class
+import lombok.Getter;
+import lombok.Setter;
 
 public class Exercise {
 
@@ -38,7 +39,7 @@ public class Exercise {
         public Exercise buildExercise() {
             this.exercise.name = this.name;
             this.exercise.category = this.category;
-            this.exercise.executionMode = this.executionMode;
+            this.exercise.executionMetric = this.executionMode;
 
             if(exercise.getName() == null) {
                 throw new IllegalStateException("Missing exercise denomination");
@@ -56,16 +57,16 @@ public class Exercise {
         }
     }
 
-    private String name;
-    private Category category;
-    private Metric executionMode;
-    private Set<Pair<Muscle, Integer>> involvedMuscles = new HashSet<>();
+    @Getter @Setter private String name;
+    @Getter @Setter private Category category;
+    @Getter @Setter private Metric executionMetric;
+    @Getter @Setter private Set<Pair<Muscle, Integer>> involvedMuscles = new HashSet<>();
 
     private Exercise() {
          //Constructor is now private.
     }
 
-    public String getName() {
+    /*public String getName() {
         return name;
     }
 
@@ -99,22 +100,20 @@ public class Exercise {
 
     public void setInvolvedMuscles(Set<Pair<Muscle, Integer>> involvedMuscles) {
         this.involvedMuscles = involvedMuscles;
-    }
-
+    } */
 
     public void addInvolvedMuscle(Muscle m, int percentage) {
-        if(this.isMuscleInvolved(m)) {
+        if (this.isMuscleInvolved(m)) {
             throw new IllegalStateException("Muscle already involved");
         }
         this.involvedMuscles.add(new Pair<>(m, percentage));
 
     }
 
-
     public void removeInvolvedMuscle(Muscle m) {
-        if(this.isMuscleInvolved(m)) {
+        if (this.isMuscleInvolved(m)) {
             this.involvedMuscles.removeIf(muscle -> this.isMuscleInvolved(m));
-        }else {
+        } else {
             throw new IllegalStateException("Muscle not involved");
         }
 
@@ -122,12 +121,11 @@ public class Exercise {
 
     private boolean isMuscleInvolved(Muscle muscle) {
         Iterator<Pair<Muscle, Integer>> it = this.involvedMuscles.iterator();
-         while(it.hasNext()) {
-             if(it.next().getKey().equals(muscle)) {
-                 return true;
-             }
-         }
-         return false;
+        while (it.hasNext()) {
+            if (it.next().getKey().equals(muscle)) {
+                return true;
+            }
+        }
+        return false;
     }
 }
-

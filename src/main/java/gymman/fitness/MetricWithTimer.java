@@ -2,14 +2,14 @@ package gymman.fitness;
 
 import lombok.*;
 
-public class MetricWithTimer extends Metric {
+public class MetricWithTimer extends Metric{
 
-    @Getter @Setter private double minutes;
+    @Getter @Setter private int seconds;
 
-    public MetricWithTimer(int sets, double min) {
-        this.sets = sets;
+    public MetricWithTimer(int nrSets, int sec) {
+        super(nrSets);
         this.metricType = MetricType.METRIC_WITH_TIMER;
-        this.minutes = min;
+        this.seconds = sec;
     }
 
 }

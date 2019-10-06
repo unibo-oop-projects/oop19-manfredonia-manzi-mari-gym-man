@@ -10,9 +10,8 @@ import javafx.scene.control.Alert.AlertType;
 
 public class CompileTrainingProgramController extends AbstractModifyProgramController{
 
-
-    public CompileTrainingProgramController(NavigationService nav, TrainingProgramPlanRepository trainingProgramRepo) {
-        super(nav, trainingProgramRepo);
+    public CompileTrainingProgramController(final NavigationService nav, final TrainingProgramPlanRepository tProgramRepo) {
+        super(nav, tProgramRepo);
     }
 
 

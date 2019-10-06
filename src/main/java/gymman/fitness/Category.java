@@ -1,6 +1,7 @@
 package gymman.fitness;
 
 import static gymman.fitness.Category.Type.*;
+
 import java.util.*;
 
 public enum Category {
