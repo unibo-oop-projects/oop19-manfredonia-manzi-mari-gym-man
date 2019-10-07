@@ -68,7 +68,7 @@
                   </VBox>
                   <VBox prefHeight="85.0" prefWidth="105.0" spacing="10.0">
                      <children>
-                        <Label fx:id="txtNameTutor" text="NomeTutor" />
+                        <Label fx:id="lblNameTutor" text="NomeTutor" />
                         <Button fx:id="btnScheda" mnemonicParsing="false" onAction="#viewScheda" text="Visiona Scheda" />
                      </children>
                   </VBox>

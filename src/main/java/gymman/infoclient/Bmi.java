@@ -23,7 +23,7 @@ public class Bmi extends BaseEntity{
             Double weight,
             Double height,
             LocalDateTime date
-            ) {
+    ) {
         Bmi bmi = new Bmi();
         if(id!=null) {
             bmi.id = id;
@@ -35,7 +35,7 @@ public class Bmi extends BaseEntity{
         return bmi;
 
     }
-    
+
     public Double getBmicalc() {
         //BMI Peso * 1.3 / altezza ^ 2.5
         return (getWeight()*1.3)/ Math.pow(getHeight(),2.5);
