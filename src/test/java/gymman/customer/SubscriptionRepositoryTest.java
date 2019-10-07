@@ -49,9 +49,14 @@ public class SubscriptionRepositoryTest {
 
     @Test
     public void testCanGetExistingSubscriptionByName() throws DuplicateEntityException {
-        SubscriptionType subscription = SubscriptionType.builder().name("sala pesi").description("tirare su pesi").build();
+        SubscriptionType subscription = SubscriptionType.builder().name("sala pesi").description("tirare su pesi").unitPrice(10).build();
         this.repo.add(subscription);
         assertThat(this.repo.getByName(subscription.getName()).isPresent(), is(true));
+    }
+
+    @Test(expected = NumberFormatException.class)
+    public void testPreventAddingInvalidValuePrice() throws NumberFormatException{
+        SubscriptionType.builder().name("sala pesi").description("tirare su pesi").unitPrice(Double.valueOf("val")).build();
     }
 
 }

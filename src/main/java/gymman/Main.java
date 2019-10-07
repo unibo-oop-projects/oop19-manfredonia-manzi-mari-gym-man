@@ -1,5 +1,7 @@
 package gymman;
 
+import java.time.LocalDate;
+
 import gymman.auth.AuthService;
 import gymman.auth.AuthServiceImpl;
 import gymman.auth.RoleRepository;
@@ -8,10 +10,13 @@ import gymman.auth.UserRepository;
 import gymman.auth.UserRepositoryImpl;
 import gymman.customers.AdditionalServiceRepository;
 import gymman.customers.AdditionalServiceRepositoryImpl;
+import gymman.customers.Customer;
 import gymman.customers.CustomerRepository;
 import gymman.customers.CustomerRepositoryImpl;
+import gymman.customers.Registration;
 import gymman.customers.RegistrationRepository;
 import gymman.customers.RegistrationRepositoryImpl;
+import gymman.customers.SubscriptionType;
 import gymman.customers.SubscriptionTypeRepository;
 import gymman.customers.SubscriptionTypeRepositoryImpl;
 import gymman.employees.EmployeeRepository;
@@ -69,6 +74,8 @@ public class Main extends Application {
 	@Override
 	public void start(Stage primaryStage) {
 		try {
+
+
 		    // Repositories
 		    final UserRepository userRepo = new UserRepositoryImpl();
 			final RoleRepository roleRepo = new RoleRepositoryImpl();
@@ -79,6 +86,49 @@ public class Main extends Application {
 		    final ToolsRepositoryImpl toolsrepository =  new ToolsRepositoryImpl();
 
 		    final AdditionalServiceRepository serviceRepo=new AdditionalServiceRepositoryImpl();
+
+
+		    Customer.CustomerBuilder customerBuilder = Customer.builder()
+                    .firstname("Matteo")
+                        .lastname("Manzi")
+                        .fiscalCode("MNZMTT95E22C573O")
+                        .birthdate(LocalDate.of(1995, 05, 22))
+                        .email("ad@gmail.com")
+                        .telephoneNumber("3317426961")
+                        .username("ad");
+             customerRepo.add(customerBuilder.build());
+
+            customerBuilder = Customer.builder()
+                          .firstname("daniele")
+                          .lastname("Manfredonia")
+                          .fiscalCode("MNZMTT84E22C573O")
+                          .birthdate(LocalDate.of(1995, 05, 22))
+                          .email("da@gmail.com")
+                          .telephoneNumber("3317426966")
+                          .username("da");
+                   customerRepo.add(customerBuilder.build());
+
+                   Customer c = Customer.builder()
+                           .firstname("Mario")
+                           .lastname("Rossi")
+                           .username("mRed")
+                           .fiscalCode("RSSMRA80A01H199L")
+                           .birthdate(LocalDate.of(1980, 1, 1))
+                           .email("mariorossi@gmail.com")
+                           .telephoneNumber("3312468247")
+                           .build();
+                   customerRepo.add(c);
+                   SubscriptionType s = SubscriptionType.builder().name("sala pesi").description("tirare su pesi").unitPrice(10).build();
+                   subscriptionTypeRepo.add(s);
+                   Registration r = Registration.builder().username(c.getUsername())
+                           .IDClient(c.getId())
+                           .type(s)
+                           .signingDate(LocalDate.of(2020, 1, 1))
+                           .duration(4)
+                           .discount(10)
+                           .additionalService(null).build();
+                   registrationRepo.add(r);
+
 
 
 		    // Services
@@ -111,19 +161,19 @@ public class Main extends Application {
 
 		    //Customer
 		    final Page customer = new CustomerPage();
-            final Controller customerCtrl = new CustomerController(customerRepo, subscriptionTypeRepo, registrationRepo,navService);
+            final Controller customerCtrl = new CustomerController(customerRepo, navService, authService);
             customer.setController(customerCtrl);
             navService.registerPage(customer);
 
             // New Customer
             final Page addCustomer = new AddCustomerPage();
-            final Controller createCustomerCtrl = new CreateCustomerController(customerRepo, subscriptionTypeRepo, registrationRepo,navService);
+            final Controller createCustomerCtrl = new CreateCustomerController(customerRepo, navService);
             addCustomer.setController(createCustomerCtrl);
             navService.registerPage(addCustomer);
 
             // Registration
             final Page registration = new RegistrationPage();
-            final Controller registrationCtrl = new RegistrationController(customerRepo, subscriptionTypeRepo, registrationRepo,navService);
+            final Controller registrationCtrl = new RegistrationController(registrationRepo,navService,authService);
             registration.setController(registrationCtrl);
             navService.registerPage(registration);
 
@@ -135,19 +185,19 @@ public class Main extends Application {
 
 		    // Subscription
 		    final Page subscription = new SubscriptionPage();
-		    final Controller subscriptionCtrl = new SubscriptionController(customerRepo, subscriptionTypeRepo, registrationRepo,navService);
+		    final Controller subscriptionCtrl = new SubscriptionController(subscriptionTypeRepo, navService, authService);
 		    subscription.setController(subscriptionCtrl);
 		    navService.registerPage(subscription);
 
 		    // New Subscription
 		    final Page addSubscription = new AddSubscriptionPage();
-		    final Controller createSubscriptionCtrl = new CreateSubscriptionController(customerRepo, subscriptionTypeRepo, registrationRepo,navService);
+		    final Controller createSubscriptionCtrl = new CreateSubscriptionController(subscriptionTypeRepo, navService);
 		    addSubscription.setController(createSubscriptionCtrl);
 		    navService.registerPage(addSubscription);
 
 		    // AdditionalService
 		    final Page additionalService = new AdditionalServicePage();
-            final Controller addServiceCtrl = new ServiceController(serviceRepo,navService);
+            final Controller addServiceCtrl = new ServiceController(serviceRepo,navService,authService);
             additionalService.setController(addServiceCtrl);
             navService.registerPage(additionalService);
 
