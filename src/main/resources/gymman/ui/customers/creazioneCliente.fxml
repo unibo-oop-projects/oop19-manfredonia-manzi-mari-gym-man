@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -17,25 +16,25 @@
                   <VBox spacing="8.0">
                      <children>
                         <Label text="Nome" />
-                        <TextField fx:id="txfFirstName" promptText="Inserire nome..." />
+                        <TextField fx:id="txfFirstName" />
                      </children>
                   </VBox>
                   <VBox spacing="8.0">
                      <children>
                         <Label text="Data di nascita" />
-                        <DatePicker fx:id="dtpBirthdate" prefHeight="26.0" prefWidth="149.0" promptText="Inserire data di nascita..." />
+                        <TextField fx:id="txfBirthdate" promptText="gg/mm/aaaa" />
                      </children>
                   </VBox>
                   <VBox spacing="8.0">
                      <children>
                         <Label text="Email" />
-                        <TextField fx:id="txfEmail" promptText="Inserire indirizzo email..." />
+                        <TextField fx:id="txfEmail" />
                      </children>
                   </VBox>
                   <VBox spacing="8.0">
                      <children>
                         <Label text="Nome utente" />
-                        <TextField fx:id="txfUsername" promptText="Inserire nome utente..." />
+                        <TextField fx:id="txfUsername" />
                      </children>
                   </VBox>
                </children>
@@ -45,19 +44,19 @@
                   <VBox spacing="8.0">
                      <children>
                         <Label text="Cognome" />
-                        <TextField fx:id="txfLastName" promptText="Inserire codice fiscale..." />
+                        <TextField fx:id="txfLastName" />
                      </children>
                   </VBox>
                   <VBox spacing="8.0">
                      <children>
                         <Label text="Codice fiscale" />
-                        <TextField fx:id="txfFiscalCode" promptText="Inserire codice fiscale..." />
+                        <TextField fx:id="txfFiscalCode" />
                      </children>
                   </VBox>
                   <VBox spacing="8.0">
                      <children>
                         <Label text="Telefono" />
-                        <TextField fx:id="txfTelephoneNumber" promptText="Inserire numero di telefono..." />
+                        <TextField fx:id="txfTelephoneNumber" />
                      </children>
                   </VBox>
                   <HBox>

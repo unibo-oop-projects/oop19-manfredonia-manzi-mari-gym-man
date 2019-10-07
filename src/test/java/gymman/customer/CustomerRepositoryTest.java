@@ -13,6 +13,7 @@ import gymman.common.DuplicateEntityException;
 import gymman.customers.Customer;
 import gymman.customers.CustomerRepository;
 import gymman.customers.CustomerRepositoryImpl;
+import gymman.customers.InvalidValueException;
 
 public class CustomerRepositoryTest {
 
@@ -24,13 +25,13 @@ public class CustomerRepositoryTest {
     }
 
     @Test
-    public void testCanAddCustomer() {
+    public void testCanAddCustomer() throws InvalidValueException {
         Customer customer = Customer.builder()
                 .firstname("Mario")
                 .lastname("Rossi")
                 .username("mRed")
                 .fiscalCode("RSSMRA80A01H199L")
-                .birthdate(LocalDate.of(1980, 1, 1))
+                .birthdate(LocalDate.of(1980, 01, 01))
                 .email("mariorossi@gmail.com")
                 .telephoneNumber("3312468247")
                 .build();
@@ -44,13 +45,13 @@ public class CustomerRepositoryTest {
     }
 
     @Test(expected = DuplicateEntityException.class)
-    public void testPreventAddingDuplicateFiscalCode() throws DuplicateEntityException {
+    public void testPreventAddingDuplicateFiscalCode() throws DuplicateEntityException, InvalidValueException {
         Customer a = Customer.builder()
                 .firstname("Mario")
                 .lastname("Rossi")
                 .username("mRed")
                 .fiscalCode("RSSMRA80A01H199L")
-                .birthdate(LocalDate.of(1980, 1, 1))
+                .birthdate(LocalDate.of(1980, 01, 01))
                 .email("mariorossi@gmail.com")
                 .telephoneNumber("3312468247")
                 .build();
@@ -59,7 +60,7 @@ public class CustomerRepositoryTest {
                 .lastname("Bianchi")
                 .username("lwhite")
                 .fiscalCode("RSSMRA80A01H199L")
-                .birthdate(LocalDate.of(1985, 5, 22))
+                .birthdate(LocalDate.of(1985, 05, 22))
                 .email("lucabianchi@gmail.com")
                 .telephoneNumber("3474853784")
                 .build();
@@ -73,13 +74,13 @@ public class CustomerRepositoryTest {
     }
 
     @Test(expected = DuplicateEntityException.class)
-    public void testPreventAddingDuplicateUserName() throws DuplicateEntityException {
+    public void testPreventAddingDuplicateUserName() throws DuplicateEntityException, InvalidValueException {
         Customer a = Customer.builder()
                 .firstname("Mario")
                 .lastname("Rossi")
                 .username("mRed")
                 .fiscalCode("RSSMRA80A01H199L")
-                .birthdate(LocalDate.of(1980, 1, 1))
+                .birthdate(LocalDate.of(1980, 01, 01))
                 .email("mariorossi@gmail.com")
                 .telephoneNumber("3312468247")
                 .build();
@@ -88,7 +89,7 @@ public class CustomerRepositoryTest {
                 .lastname("Bianchi")
                 .username("mRed")
                 .fiscalCode("RSSMRA80A01H199L")
-                .birthdate(LocalDate.of(1985, 5, 22))
+                .birthdate(LocalDate.of(1985, 05, 22))
                 .email("lucabianchi@gmail.com")
                 .telephoneNumber("3474853784")
                 .build();
@@ -103,12 +104,12 @@ public class CustomerRepositoryTest {
     }
 
     @Test
-    public void testCanGetExistingCustomerByUserName() throws DuplicateEntityException {
+    public void testCanGetExistingCustomerByUserName() throws DuplicateEntityException, InvalidValueException {
         Customer customer=Customer.builder()
                 .firstname("Mario")
                 .lastname("Rossi")
                 .fiscalCode("RSSMRA80A01H199L")
-                .birthdate(LocalDate.of(1980, 1, 1))
+                .birthdate(LocalDate.of(1980, 01, 01))
                 .email("mariorossi@gmail.com")
                 .telephoneNumber("3312468247")
                 .username("mRed").build();

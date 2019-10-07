@@ -1,6 +1,8 @@
 package gymman.fitness;
 
 import gymman.customers.Customer;
+import gymman.customers.InvalidValueException;
+
 import static org.junit.Assert.*;
 
 import java.time.LocalDate;
@@ -8,13 +10,13 @@ import org.junit.*;
 
 public class TrainingProgramTest {
 
-    private TrainingProgram trainingProgram;
-    private Customer customer;
+        private TrainingProgram trainingProgram;
+        private Customer customer;
 
-    private Exercise ex1, ex2, ex3, ex4, ex5;
+        private Exercise ex1, ex2, ex3, ex4, ex5;
 
-    @Before
-    public void setUp() {
+        @Before
+        public void setUp() throws InvalidValueException {
         ex1 = new Exercise.ExerciseBuilder().name("first")
                 .executionMetric(ExecutionMetric.withTimer(10, 10))
                 .category(Category.FULL_BODY).buildExercise();
