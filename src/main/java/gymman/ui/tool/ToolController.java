@@ -1,8 +1,8 @@
-package gymman.ui.tools;
+package gymman.ui.tool;
 
 import gymman.auth.AuthService;
-import gymman.tools.ToolRepository;
-import gymman.tools.Tools;
+import gymman.tool.Tool;
+import gymman.tool.ToolRepository;
 import gymman.ui.ButtonsCellFactory;
 import gymman.ui.Controller;
 import gymman.ui.navigation.NavigationService;
@@ -22,17 +22,17 @@ public class ToolController implements Controller {
 
     @FXML private Button btnNewTool;
     @FXML private TextField txtSearch;
-    @FXML private TableView<Tools> lstTools;
-    @FXML private TableColumn<Tools, String> colName;
-    @FXML private TableColumn<Tools, String> colDescription;
-    @FXML private TableColumn<Tools, String> colSerial;
-    @FXML private TableColumn<Tools, String> colMaintenance;
-    @FXML private TableColumn<Tools, Void> colButtons;
+    @FXML private TableView<Tool> lstTools;
+    @FXML private TableColumn<Tool, String> colName;
+    @FXML private TableColumn<Tool, String> colDescription;
+    @FXML private TableColumn<Tool, String> colSerial;
+    @FXML private TableColumn<Tool, String> colMaintenance;
+    @FXML private TableColumn<Tool, Void> colButtons;
 
     private final ToolRepository toolRepo;
     private final NavigationService nav;
 
-    private ObservableList<Tools> listTool = FXCollections.observableArrayList();
+    private ObservableList<Tool> listTool = FXCollections.observableArrayList();
 
     public ToolController(ToolRepository toolRepo, NavigationService nav,
             AuthService authService) {
@@ -47,11 +47,11 @@ public class ToolController implements Controller {
         this.colDescription.setCellValueFactory(
                 cellTool -> new ReadOnlyStringWrapper(cellTool.getValue().getDesc()));
         this.colSerial.setCellValueFactory(cellTool -> new ReadOnlyStringWrapper(
-                cellTool.getValue().getNumSerial()));
+                cellTool.getValue().getNumseriale()));
         this.colMaintenance.setCellValueFactory(cellTool -> new ReadOnlyStringWrapper(
                 cellTool.getValue().getMaintenance().toString()));
 
-        final ButtonsCellFactory<Tools> factory = new ButtonsCellFactory<>(4, 4);
+        final ButtonsCellFactory<Tool> factory = new ButtonsCellFactory<>(0,0);
         factory.addButton("Modifica", (tool) -> {
             this.nav.getNavParams().set("tool", tool);
             this.nav.navigate("page_Tool_Page");

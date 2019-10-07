@@ -19,9 +19,7 @@ import gymman.employees.EmployeeRepositoryImpl;
 import gymman.fitness.TrainingProgramPlanRepository;
 import gymman.fitness.TrainingProgramPlanRepositoryImpl;
 import gymman.infoclient.BmiRepository;
-import gymman.infoclient.BmiRepositoryImpl;
-import gymman.tools.ToolRepository;
-import gymman.tools.ToolsRepositoryImpl;
+import gymman.tool.ToolRepository;
 import gymman.ui.Controller;
 import gymman.ui.Page;
 import gymman.ui.app.AppController;
@@ -61,10 +59,10 @@ import gymman.ui.roles.NewRoleController;
 import gymman.ui.roles.NewRolePage;
 import gymman.ui.roles.RolesController;
 import gymman.ui.roles.RolesPage;
-import gymman.ui.tools.NewToolsController;
-import gymman.ui.tools.NewToolsPage;
-import gymman.ui.tools.ToolController;
-import gymman.ui.tools.ToolPage;
+import gymman.ui.tool.NewToolController;
+import gymman.ui.tool.NewToolPage;
+import gymman.ui.tool.ToolController;
+import gymman.ui.tool.ToolPage;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -91,10 +89,10 @@ public class Main extends Application {
 		    final CustomerRepository customerRepo = new CustomerRepositoryImpl();
 		    final RegistrationRepository registrationRepo = new RegistrationRepositoryImpl();
 		    final SubscriptionTypeRepository subscriptionTypeRepo = new SubscriptionTypeRepositoryImpl();
-		    final ToolRepository toolsrepository = new ToolsRepositoryImpl();
+		    final ToolRepository toolrepository = new ToolRepository();
 		    final AdditionalServiceRepository serviceRepo = new AdditionalServiceRepositoryImpl();
 		    final TrainingProgramPlanRepository trainingProgramRepo = new TrainingProgramPlanRepositoryImpl();
-            final BmiRepository bmirepo = new BmiRepositoryImpl();
+            final BmiRepository bmirepo = new BmiRepository();
 
 		    // Services
 		    final NavigationService navService = new NavigationServiceImpl();
@@ -184,17 +182,17 @@ public class Main extends Application {
             trainingProgram.setController(trainingProgramCtrl);
             navService.registerPage(trainingProgram);
 
-			// Tools
-			final Page tools = new NewToolsPage();
-			final Controller toolsCtrl = new NewToolsController(toolsrepository, navService, authService);
-			tools.setController(toolsCtrl);
-			navService.registerPage(tools);
+			// Tool
+			final Page tool = new NewToolPage();
+			final Controller toolCtrl = new NewToolController(toolrepository, navService, authService);
+			tool.setController(toolCtrl);
+			navService.registerPage(tool);
 
 			// SearchTools
-	        final Page searchtools = new ToolPage();
-            final Controller searchtoolCtrl = new ToolController(toolsrepository, navService, authService);
-            searchtools.setController(searchtoolCtrl);
-			navService.registerPage(searchtools);
+	        final Page searchtool = new ToolPage();
+            final Controller searchtoolCtrl = new ToolController(toolrepository, navService, authService);
+            searchtool.setController(searchtoolCtrl);
+			navService.registerPage(searchtool);
 
 			// InfoClient
 			final Page infoclient = new InfoClientPage();
