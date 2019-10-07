@@ -49,6 +49,10 @@ import gymman.ui.infoclient.InfoClientController;
 import gymman.ui.infoclient.InfoClientPage;
 import gymman.ui.infoclient.LoginClientController;
 import gymman.ui.infoclient.LoginClientPage;
+import gymman.ui.instructor.CompileTrainingProgramController;
+import gymman.ui.instructor.CompileTrainingProgramPage;
+import gymman.ui.instructor.EditTrainingProgramController;
+import gymman.ui.instructor.EditTrainingProgramPage;
 import gymman.ui.instructor.InstructorController;
 import gymman.ui.instructor.InstructorPage;
 import gymman.ui.instructor.TrainingProgramController;
@@ -68,7 +72,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
-
 
 public class Main extends Application {
 	public static final int WINDOW_WIDTH_MIN = 1200;
@@ -176,7 +179,7 @@ public class Main extends Application {
 		    instructor.setController(instructorCtrl);
 			navService.registerPage(instructor);
 
-	         // TrainingProgram form
+	        // TrainingProgram form
             final Page trainingProgram = new TrainingProgramPage();
             final Controller trainingProgramCtrl = new TrainingProgramController(navService, trainingProgramRepo);
             trainingProgram.setController(trainingProgramCtrl);
@@ -187,6 +190,19 @@ public class Main extends Application {
 			final Controller toolCtrl = new NewToolController(toolrepository, navService, authService);
 			tool.setController(toolCtrl);
 			navService.registerPage(tool);
+
+			// Compile TrainingProgram form
+			final Page compileTrainingProgram = new CompileTrainingProgramPage();
+			final Controller compileTrainingCtrl = new CompileTrainingProgramController(navService, trainingProgramRepo);
+			compileTrainingProgram.setController(compileTrainingCtrl);
+			navService.registerPage(compileTrainingProgram);
+
+			// Edit TrainingProgram form
+			final Page editTrainingProgram = new EditTrainingProgramPage();
+			final Controller editTrainingCtrl = new EditTrainingProgramController(navService, trainingProgramRepo);
+			editTrainingProgram.setController(editTrainingCtrl);
+			navService.registerPage(editTrainingProgram);
+
 
 			// SearchTools
 	        final Page searchtool = new ToolPage();

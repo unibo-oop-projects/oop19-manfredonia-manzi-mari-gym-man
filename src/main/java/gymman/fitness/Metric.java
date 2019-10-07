@@ -5,25 +5,21 @@ import lombok.Setter;
 
 public abstract class Metric {
 
-    @Getter @Setter protected MetricType metricType;
-    @Getter @Setter protected int sets;
+    @Getter @Setter private int sets;
+    @Getter  protected MetricType metricType;
 
-    public MetricType getMetric() {
-        return this.metricType;
+
+    public Metric(int nrSets) {
+        this.sets = nrSets;
     }
-
 
     @Override
     public String toString() {
         return this.metricType.toString();
     }
 
-
-
-
     public enum MetricType {
-        METRIC_WITH_TIMER("with timer"),
-        METRIC_WITH_SETS_AND_REPETITIONS("with repetitions");
+        METRIC_WITH_TIMER("with timer"), METRIC_WITH_REPETITIONS("with repetitions");
 
         private String type;
 
@@ -37,4 +33,6 @@ public abstract class Metric {
         }
 
     }
+
+
 }
