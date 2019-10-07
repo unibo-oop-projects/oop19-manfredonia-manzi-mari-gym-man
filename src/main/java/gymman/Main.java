@@ -17,8 +17,11 @@ import gymman.customers.RegistrationRepositoryImpl;
 import gymman.customers.SubscriptionTypeImpl;
 import gymman.customers.SubscriptionTypeRepository;
 import gymman.customers.SubscriptionTypeRepositoryImpl;
+import gymman.employees.CalendarService;
 import gymman.employees.EmployeeRepository;
 import gymman.employees.EmployeeRepositoryImpl;
+import gymman.employees.WorkShiftRepository;
+import gymman.employees.WorkShiftRepositoryImpl;
 import gymman.tools.ToolsRepositoryImpl;
 import gymman.ui.Controller;
 import gymman.ui.Page;
@@ -37,6 +40,8 @@ import gymman.ui.employees.EditEmployeeController;
 import gymman.ui.employees.EditEmployeePage;
 import gymman.ui.employees.EmployeesController;
 import gymman.ui.employees.EmployeesPage;
+import gymman.ui.employees.ShiftCalendarController;
+import gymman.ui.employees.ShiftCalendarPage;
 import gymman.ui.instructor.InstructorController;
 import gymman.ui.instructor.InstructorPage;
 import gymman.ui.navigation.NavigationService;
@@ -73,7 +78,8 @@ public class Main extends Application {
 		    final CustomerRepository customerRepo = new CustomerRepositoryImpl();
 		    final RegistrationRepository registrationRepo = new RegistrationRepositoryImpl();
 		    final SubscriptionTypeRepository subscriptionTypeRepo = new SubscriptionTypeRepositoryImpl();
-		    final ToolsRepositoryImpl toolsrepository =  new ToolsRepositoryImpl();
+			final ToolsRepositoryImpl toolsrepository = new ToolsRepositoryImpl();
+			final WorkShiftRepository shiftRepository = new WorkShiftRepositoryImpl();
 
 			// Test data
 			// TODO move to external file
@@ -92,6 +98,7 @@ public class Main extends Application {
 		    // Services
 		    final NavigationService navService = new NavigationServiceImpl();
 			final AuthService authService = new AuthServiceImpl(userRepo, roleRepo);
+			final CalendarService calendarService = new CalendarService(shiftRepository);
 
 			// Roles
 		    final Page roles = new RolesPage();
@@ -116,6 +123,12 @@ public class Main extends Application {
 			final Controller editEmployeeCtrl = new EditEmployeeController(authService, employeeRepo, navService);
 			editEmployee.setController(editEmployeeCtrl);
 			navService.registerPage(editEmployee);
+
+			// Shifts Calendar
+			final Page shiftCalendar = new ShiftCalendarPage();
+			final Controller shiftCalendarCtrl = new ShiftCalendarController(calendarService);
+			shiftCalendar.setController(shiftCalendarCtrl);
+			navService.registerPage(shiftCalendar);
 
 		    //Customer
 		    final Page customer = new CustomerPage();
