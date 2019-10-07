@@ -2,19 +2,42 @@ package gymman.infoclient;
 
 import java.time.LocalDateTime;
 
-import gymman.common.Entity;
+import gymman.common.BaseEntity;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.Setter;
 
-public interface Bmi extends Entity{
+public class Bmi extends BaseEntity{
 
+    @Getter @Setter private String customerid;
+    @Getter @Setter private Double weight;
+    @Getter @Setter private Double height;
+    @Getter @Setter private LocalDateTime date;
 
+    private Bmi() {}
 
-    Double getWeight();
+    @Builder
+    public static Bmi of(
+            String id,
+            String customerid,
+            Double weight,
+            Double height,
+            LocalDateTime date
+            ) {
+        Bmi bmi = new Bmi();
+        if(id!=null) {
+            bmi.id = id;
+        }
+        bmi.customerid = customerid;
+        bmi.weight = weight;
+        bmi.height = height;
+        bmi.date = date;
+        return bmi;
 
-    Double getHeight();
-
-    LocalDateTime getDate();
-
-    String getCustomerID();
-
-    Double getBmicalc();
+    }
+    
+    public Double getBmicalc() {
+        //BMI Peso * 1.3 / altezza ^ 2.5
+        return (getWeight()*1.3)/ Math.pow(getHeight(),2.5);
+    }
 }

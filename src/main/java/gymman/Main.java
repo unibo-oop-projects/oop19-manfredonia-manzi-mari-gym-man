@@ -1,5 +1,7 @@
 package gymman;
 
+import java.time.LocalDate;
+
 import gymman.auth.AuthService;
 import gymman.auth.AuthServiceImpl;
 import gymman.auth.RoleRepository;
@@ -8,10 +10,13 @@ import gymman.auth.UserRepository;
 import gymman.auth.UserRepositoryImpl;
 import gymman.customers.AdditionalServiceRepository;
 import gymman.customers.AdditionalServiceRepositoryImpl;
+import gymman.customers.Customer;
 import gymman.customers.CustomerRepository;
 import gymman.customers.CustomerRepositoryImpl;
+import gymman.customers.Registration;
 import gymman.customers.RegistrationRepository;
 import gymman.customers.RegistrationRepositoryImpl;
+import gymman.customers.SubscriptionType;
 import gymman.customers.SubscriptionTypeRepository;
 import gymman.customers.SubscriptionTypeRepositoryImpl;
 import gymman.employees.EmployeeRepository;
@@ -19,9 +24,7 @@ import gymman.employees.EmployeeRepositoryImpl;
 import gymman.fitness.TrainingProgramPlanRepository;
 import gymman.fitness.TrainingProgramPlanRepositoryImpl;
 import gymman.infoclient.BmiRepository;
-import gymman.infoclient.BmiRepositoryImpl;
-import gymman.tools.ToolRepository;
-import gymman.tools.ToolsRepositoryImpl;
+import gymman.tool.ToolRepository;
 import gymman.ui.Controller;
 import gymman.ui.Page;
 import gymman.ui.app.AppController;
@@ -53,6 +56,10 @@ import gymman.ui.infoclient.InfoClientController;
 import gymman.ui.infoclient.InfoClientPage;
 import gymman.ui.infoclient.LoginClientController;
 import gymman.ui.infoclient.LoginClientPage;
+import gymman.ui.instructor.CompileTrainingProgramController;
+import gymman.ui.instructor.CompileTrainingProgramPage;
+import gymman.ui.instructor.EditTrainingProgramController;
+import gymman.ui.instructor.EditTrainingProgramPage;
 import gymman.ui.instructor.InstructorController;
 import gymman.ui.instructor.InstructorPage;
 import gymman.ui.instructor.TrainingProgramController;
@@ -65,10 +72,10 @@ import gymman.ui.roles.NewRoleController;
 import gymman.ui.roles.NewRolePage;
 import gymman.ui.roles.RolesController;
 import gymman.ui.roles.RolesPage;
-import gymman.ui.tools.NewToolsController;
-import gymman.ui.tools.NewToolsPage;
-import gymman.ui.tools.ToolController;
-import gymman.ui.tools.ToolPage;
+import gymman.ui.tool.NewToolController;
+import gymman.ui.tool.NewToolPage;
+import gymman.ui.tool.ToolController;
+import gymman.ui.tool.ToolPage;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -94,10 +101,51 @@ public class Main extends Application {
 		    final CustomerRepository customerRepo = new CustomerRepositoryImpl();
 		    final RegistrationRepository registrationRepo = new RegistrationRepositoryImpl();
 		    final SubscriptionTypeRepository subscriptionTypeRepo = new SubscriptionTypeRepositoryImpl();
-		    final ToolRepository toolsrepository = new ToolsRepositoryImpl();
+		    final ToolRepository toolrepository = new ToolRepository();
 		    final AdditionalServiceRepository serviceRepo = new AdditionalServiceRepositoryImpl();
 		    final TrainingProgramPlanRepository trainingProgramRepo = new TrainingProgramPlanRepositoryImpl();
-            final BmiRepository bmirepo = new BmiRepositoryImpl();
+            final BmiRepository bmirepo = new BmiRepository();
+
+		    Customer.CustomerBuilder customerBuilder = Customer.builder()
+				.firstname("Matteo")
+				.lastname("Manzi")
+				.fiscalCode("MNZMTT95E22C573O")
+				.birthdate(LocalDate.of(1995, 05, 22))
+				.email("ad@gmail.com")
+				.telephoneNumber("3317426961")
+				.username("ad");
+            customerRepo.add(customerBuilder.build());
+
+            customerBuilder = Customer.builder()
+				.firstname("daniele")
+				.lastname("Manfredonia")
+				.fiscalCode("MNZMTT84E22C573O")
+				.birthdate(LocalDate.of(1995, 05, 22))
+				.email("da@gmail.com")
+				.telephoneNumber("3317426966")
+				.username("da");
+            customerRepo.add(customerBuilder.build());
+
+			Customer c = Customer.builder()
+				.firstname("Mario")
+				.lastname("Rossi")
+				.username("mRed")
+				.fiscalCode("RSSMRA80A01H199L")
+				.birthdate(LocalDate.of(1980, 1, 1))
+				.email("mariorossi@gmail.com")
+				.telephoneNumber("3312468247")
+				.build();
+			customerRepo.add(c);
+			SubscriptionType s = SubscriptionType.builder().name("sala pesi").description("tirare su pesi").unitPrice(10).build();
+			subscriptionTypeRepo.add(s);
+			Registration r = Registration.builder().username(c.getUsername())
+				.IDClient(c.getId())
+				.type(s)
+				.signingDate(LocalDate.of(2020, 1, 1))
+				.duration(4)
+				.discount(10)
+				.additionalService(null).build();
+			registrationRepo.add(r);
 
 		    // Services
 		    final NavigationService navService = new NavigationServiceImpl();
@@ -141,19 +189,19 @@ public class Main extends Application {
 
 		    //Customer
 		    final Page customer = new CustomerPage();
-            final Controller customerCtrl = new CustomerController(customerRepo, subscriptionTypeRepo, registrationRepo, navService);
+            final Controller customerCtrl = new CustomerController(customerRepo, navService, authService);
             customer.setController(customerCtrl);
             navService.registerPage(customer);
 
             // New Customer
             final Page addCustomer = new AddCustomerPage();
-            final Controller createCustomerCtrl = new CreateCustomerController(customerRepo, subscriptionTypeRepo, registrationRepo, navService);
+            final Controller createCustomerCtrl = new CreateCustomerController(customerRepo, navService);
             addCustomer.setController(createCustomerCtrl);
             navService.registerPage(addCustomer);
 
             // Registration
             final Page registration = new RegistrationPage();
-            final Controller registrationCtrl = new RegistrationController(customerRepo, subscriptionTypeRepo, registrationRepo, navService);
+            final Controller registrationCtrl = new RegistrationController(registrationRepo,navService,authService);
             registration.setController(registrationCtrl);
             navService.registerPage(registration);
 
@@ -165,19 +213,19 @@ public class Main extends Application {
 
 		    // Subscription
 		    final Page subscription = new SubscriptionPage();
-		    final Controller subscriptionCtrl = new SubscriptionController(customerRepo, subscriptionTypeRepo, registrationRepo, navService);
+		    final Controller subscriptionCtrl = new SubscriptionController(subscriptionTypeRepo, navService, authService);
 		    subscription.setController(subscriptionCtrl);
 		    navService.registerPage(subscription);
 
 		    // New Subscription
 		    final Page addSubscription = new AddSubscriptionPage();
-		    final Controller createSubscriptionCtrl = new CreateSubscriptionController(customerRepo, subscriptionTypeRepo, registrationRepo, navService);
+		    final Controller createSubscriptionCtrl = new CreateSubscriptionController(subscriptionTypeRepo, navService);
 		    addSubscription.setController(createSubscriptionCtrl);
 		    navService.registerPage(addSubscription);
 
 		    // AdditionalService
 		    final Page additionalService = new AdditionalServicePage();
-            final Controller addServiceCtrl = new ServiceController(serviceRepo, navService);
+            final Controller addServiceCtrl = new ServiceController(serviceRepo,navService,authService);
             additionalService.setController(addServiceCtrl);
             navService.registerPage(additionalService);
 
@@ -193,23 +241,36 @@ public class Main extends Application {
 		    instructor.setController(instructorCtrl);
 			navService.registerPage(instructor);
 
-	         // TrainingProgram form
+	        // TrainingProgram form
             final Page trainingProgram = new TrainingProgramPage();
             final Controller trainingProgramCtrl = new TrainingProgramController(navService, trainingProgramRepo);
             trainingProgram.setController(trainingProgramCtrl);
             navService.registerPage(trainingProgram);
 
-			// Tools
-			final Page tools = new NewToolsPage();
-			final Controller toolsCtrl = new NewToolsController(toolsrepository, navService, authService);
-			tools.setController(toolsCtrl);
-			navService.registerPage(tools);
+			// Tool
+			final Page tool = new NewToolPage();
+			final Controller toolCtrl = new NewToolController(toolrepository, navService, authService);
+			tool.setController(toolCtrl);
+			navService.registerPage(tool);
+
+			// Compile TrainingProgram form
+			final Page compileTrainingProgram = new CompileTrainingProgramPage();
+			final Controller compileTrainingCtrl = new CompileTrainingProgramController(navService, trainingProgramRepo);
+			compileTrainingProgram.setController(compileTrainingCtrl);
+			navService.registerPage(compileTrainingProgram);
+
+			// Edit TrainingProgram form
+			final Page editTrainingProgram = new EditTrainingProgramPage();
+			final Controller editTrainingCtrl = new EditTrainingProgramController(navService, trainingProgramRepo);
+			editTrainingProgram.setController(editTrainingCtrl);
+			navService.registerPage(editTrainingProgram);
+
 
 			// SearchTools
-	        final Page searchtools = new ToolPage();
-            final Controller searchtoolCtrl = new ToolController(toolsrepository, navService, authService);
-            searchtools.setController(searchtoolCtrl);
-			navService.registerPage(searchtools);
+	        final Page searchtool = new ToolPage();
+            final Controller searchtoolCtrl = new ToolController(toolrepository, navService, authService);
+            searchtool.setController(searchtoolCtrl);
+			navService.registerPage(searchtool);
 
 			// InfoClient
 			final Page infoclient = new InfoClientPage();

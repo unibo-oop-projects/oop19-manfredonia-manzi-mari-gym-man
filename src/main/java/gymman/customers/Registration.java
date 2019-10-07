@@ -49,13 +49,21 @@ public class Registration extends BaseEntity {
         double discount,
         List<AdditionalService> additionalService,
         String username
-    ) {
+    ) throws InvalidValueException {
         Registration registration  = new Registration();
 
         if (id != null) {
             registration.id = id;
         }
-
+        if(signingDate.isBefore(LocalDate.now())) {
+            throw new InvalidValueException("giorno di inizio");
+        }
+        if(duration==0){
+            throw new InvalidValueException("durata");
+        }
+        if(discount > 100 || discount < 0){
+            throw new InvalidValueException("sconto");
+        }
         registration.IDClient = IDClient;
         registration.type = type;
         registration.signingDate = signingDate;

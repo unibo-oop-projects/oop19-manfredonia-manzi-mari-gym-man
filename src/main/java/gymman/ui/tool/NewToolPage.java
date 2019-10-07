@@ -1,11 +1,11 @@
-package gymman.ui.tools;
+package gymman.ui.tool;
 
 import gymman.ui.AbstractPage;
 
-public class NewToolsPage extends AbstractPage  {
+public class NewToolPage extends AbstractPage  {
 
-    public NewToolsPage() {
-        super(NewToolsPage.class.getResource("attrezzi.fxml"));
+    public NewToolPage() {
+        super(NewToolPage.class.getResource("attrezzi.fxml"));
     }
 
     @Override

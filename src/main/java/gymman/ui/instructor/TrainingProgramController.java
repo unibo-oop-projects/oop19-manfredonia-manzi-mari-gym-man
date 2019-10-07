@@ -21,6 +21,7 @@ public class TrainingProgramController implements Controller{
     private final Alert noTrainingProgramAlert  = new Alert(AlertType.WARNING,
                                                            "This customer hasn't any training program. Do you want to compile his Training Program ?!",
                                                             ButtonType.YES, ButtonType.NO);
+
     public TrainingProgramController(NavigationService nav, TrainingProgramPlanRepository trainingProgramRepo) {
         this.nav = nav;
         this.trainingProgramRepo = trainingProgramRepo;
@@ -36,13 +37,10 @@ public class TrainingProgramController implements Controller{
 
     @FXML
     public void initialize() {
-
     }
 
     @Override
     public void onDisplay() {
-
-        System.out.println("Display");
         uploadCustomerDataToView();
     }
 
@@ -52,10 +50,8 @@ public class TrainingProgramController implements Controller{
     }
 
     private void uploadCustomerDataToView() {
-        if(this.exercisesContainer.getChildren().size()>0) {
-            this.exercisesContainer.getChildren().removeAll(this.exercisesContainer.getChildren());
-        }
-        final Object customerObj = this.nav.getNavParams().get("selectedCustomer");
+
+        final Object customerObj = this.nav.getNavParams().get("customer");
         final Object durationObj = this.nav.getNavParams().get("duration");
         final Object typeObj = this.nav.getNavParams().get("type");
 
@@ -76,7 +72,9 @@ public class TrainingProgramController implements Controller{
                 this.validToLabel.setText(DateUtils.parseDateToString(getTrainingProgramPlanOf(customer.getUsername()).get().getValidTo()));
                 this.instructorNameLabel.setText("To be implemented");
             }
-
+            if(this.exercisesContainer.getChildren().size()>0) {
+                this.exercisesContainer.getChildren().removeAll(this.exercisesContainer.getChildren());
+            }
             getExercisesOf(customer.getUsername()).stream().forEach(exercise -> uploadExercise(exercise));
         }
 
@@ -92,10 +90,8 @@ public class TrainingProgramController implements Controller{
     private void askToCompileProgram() {
         Optional<ButtonType> result = this.noTrainingProgramAlert.showAndWait();
         if (result.get() == ButtonType.YES) {
-            System.out.println("Adding new TP");
             compileTrainingProgram();
         } else {
-            System.out.println("NO new TP");
             this.nav.getNavParams().get("customer");
             this.nav.getNavParams().get("type");
             this.nav.getNavParams().get("duration");
@@ -109,7 +105,6 @@ public class TrainingProgramController implements Controller{
 
     private void uploadExercise(Exercise ex) {
         ExerciseController exercise = new ExerciseController();
-        System.out.println("Entered on TP : " + ex.getName());
         this.exercisesContainer.getChildren().add(exercise.loadExercises(ex));
     }
 
@@ -117,16 +112,14 @@ public class TrainingProgramController implements Controller{
         return this.trainingProgramRepo.getByUsername(username).isPresent();
     }
 
-
     private Optional<TrainingProgram> getTrainingProgramPlanOf(String username) {
-          return this.trainingProgramRepo.getByUsername(username);
+        return this.trainingProgramRepo.getByUsername(username);
     }
-
 
     private Set<Exercise> getExercisesOf(String username){
          if(hasTrainingProgram(username)) {
              return this.trainingProgramRepo.getByUsername(username).get().getExercises();
-         }else {
+        } else {
             return new HashSet<>();
         }
     }

@@ -53,4 +53,9 @@ public class AdditionalServiceRepositoryTest {
         this.repo.add(addService);
         assertThat(this.repo.getByName(addService.getName()).isPresent(), is(true));
     }
+
+    @Test(expected = NumberFormatException.class)
+    public void testPreventAddingInvalidValuePrice() throws NumberFormatException{
+        AdditionalService.builder().name("sauna").description("rilassarsi col vapore caldo").price(Double.valueOf("fdfsd")).build();
+    }
 }

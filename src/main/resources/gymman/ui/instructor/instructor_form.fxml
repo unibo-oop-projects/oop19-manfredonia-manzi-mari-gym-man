@@ -36,7 +36,7 @@
       <children>
         <TableView id="table-details" fx:id="customersTable" layoutX="14.0" layoutY="107.0" prefHeight="350.0" prefWidth="482.0000999999975">
           <effect>
-            <DropShadow blurType="GAUSSIAN" color="#81827b" radius="7.615291137695312" spread="0.09" width="16.23" />
+            <DropShadow blurType="GAUSSIAN" color="#81827b" radius="7.615145568847655" spread="0.09" width="16.23" />
           </effect>
         </TableView>
         <TextField fx:id="searchInputTxt" layoutX="14.0" layoutY="73.0" onKeyReleased="#onSearchTextChanged" prefHeight="24.0" prefWidth="303.48779296875" promptText="Search by name or surname" />
@@ -74,51 +74,21 @@
                 <Color blue="0.149" green="0.141" red="0.129" fx:id="x1" />
               </textFill>
             </Label>
-            <Text fill="$x1" layoutX="11.0" layoutY="120.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Date of Birth : " />
-            <Label fx:id="birthdayLabel" layoutX="109.0" layoutY="104.0" prefHeight="20.0" prefWidth="122.70263671875" text="27/08/1998" textFill="$x1" />
-            <Text id="genderText" fill="$x1" layoutX="11.0" layoutY="200.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Email :" wrappingWidth="45.0" />
-            <Label fx:id="emailLabel" layoutX="59.0" layoutY="183.0" prefHeight="21.0" prefWidth="173.0" text="sokol@gmail.com" textFill="$x1" />
-            <Text fill="$x1" layoutX="12.0" layoutY="140.0" scaleX="1.0546069125724689" scaleY="1.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Duration :" />
-            <Label fx:id="durationLabel" layoutX="84.0" layoutY="124.0" prefHeight="21.0" prefWidth="133.0" text="35 days" textFill="$x1" />
-            <Text fill="$x1" layoutX="11.0" layoutY="180.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Subscription type :" />
-            <Label id="statusLabel" fx:id="typeLabel" layoutX="140.0" layoutY="163.0" prefHeight="20.0" prefWidth="95.26611328125" text="Crossfit" textFill="$x1" />
-            <ImageView fitHeight="23.999855041503906" fitWidth="23.999855041503906" layoutX="45.0" layoutY="248.0" onMouseClicked="#callEditView" pickOnBounds="true" preserveRatio="true">
-              <effect>
-                <Lighting>
-                  <bumpInput>
-                    <Shadow />
-                  </bumpInput>
-                  <light>
-                    <javafx.scene.effect.Light.Distant color="#c7afaf" />
-                  </light>
-                </Lighting>
-              </effect>
-              <image>
-                <Image url="@images/icons/icons8-edit-80.png" />
-              </image>
-            </ImageView>
-            <ImageView fitHeight="23.999855041503906" fitWidth="23.999855041503906" layoutX="72.0" layoutY="248.0" onMouseClicked="#callProgramView" pickOnBounds="true" preserveRatio="true">
-              <image>
-                <Image url="@images/icons/icons8-deadlift-64.png" />
-              </image>
-            </ImageView>
-            <ImageView fitHeight="24.0" fitWidth="24.0" layoutX="100.0" layoutY="248.0" pickOnBounds="true" preserveRatio="true">
-              <image>
-                <Image url="@images/icons/icons8-scale-64.png" />
-              </image>
-            </ImageView>
-            <ImageView fitHeight="26.999977111816406" fitWidth="26.999977111816406" layoutX="135.0" layoutY="246.0" pickOnBounds="true" preserveRatio="true">
+            <Text fill="$x1" layoutX="25.0" layoutY="120.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Date of Birth : " />
+            <Label fx:id="birthdayLabel" layoutX="105.0" layoutY="105.0" prefHeight="20.0" prefWidth="122.70263671875" text="27/08/1998" textFill="$x1" />
+            <Text id="genderText" fill="$x1" layoutX="25.0" layoutY="200.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Email :" wrappingWidth="45.0" />
+            <Label fx:id="emailLabel" layoutX="68.0" layoutY="184.0" prefHeight="21.0" prefWidth="173.0" text="sokol@gmail.com" textFill="$x1" />
+            <Text fill="$x1" layoutX="26.0" layoutY="140.0" scaleX="1.0546069125724689" scaleY="1.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Duration :" />
+            <Label fx:id="durationLabel" layoutX="93.0" layoutY="124.0" prefHeight="21.0" prefWidth="133.0" text="35 days" textFill="$x1" />
+            <Text fill="$x1" layoutX="25.0" layoutY="180.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Subscription type :" />
+            <Label id="statusLabel" fx:id="typeLabel" layoutX="132.0" layoutY="165.0" prefHeight="20.0" prefWidth="95.26611328125" text="Crossfit" textFill="$x1" />
+            <ImageView fitHeight="43.999977111816406" fitWidth="43.999977111816406" layoutX="98.0" layoutY="278.0" onMouseClicked="#callProgramView" pickOnBounds="true" preserveRatio="true">
               <image>
                 <Image url="@images/icons/icons8-statistics-64.png" />
               </image>
             </ImageView>
-            <ImageView fitHeight="23.9998779296875" fitWidth="23.9998779296875" layoutX="175.0" layoutY="248.0" pickOnBounds="true" preserveRatio="true">
-              <image>
-                <Image url="@images/icons/icons8-denied-50.png" />
-              </image>
-            </ImageView>
-            <Text fill="$x1" layoutX="11.0" layoutY="160.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Signin date :" />
-            <Label id="statusLabel" fx:id="signInLabel" layoutX="99.0" layoutY="144.0" prefHeight="20.0" prefWidth="133.0" text="20/20/2000" textFill="$x1" />
+            <Text fill="$x1" layoutX="30.0" layoutY="160.0" scaleX="1.16310471251006" scaleY="1.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Signin date :" />
+            <Label id="statusLabel" fx:id="signInLabel" layoutX="101.0" layoutY="144.0" prefHeight="20.0" prefWidth="133.0" text="20/20/2000" textFill="$x1" />
           </children>
         </AnchorPane>
       </children>

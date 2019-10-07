@@ -1,7 +1,6 @@
 package gymman.ui.instructor;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 import gymman.common.DuplicateEntityException;
 import gymman.fitness.*;
@@ -24,7 +23,7 @@ public class EditTrainingProgramController extends AbstractModifyProgramControll
     private TableColumn<Exercise, Void> deleteCol;
 
     @Getter @Setter private TrainingProgram  trainingProgram;
-    @Getter private List<Exercise> deletedEx = new ArrayList<>();
+    @Getter private Set<Exercise> deletedEx = new HashSet<>();
 
     public EditTrainingProgramController(NavigationService nav, TrainingProgramPlanRepository trainingProgramRepo) {
         super(nav, trainingProgramRepo);
@@ -33,8 +32,11 @@ public class EditTrainingProgramController extends AbstractModifyProgramControll
     @FXML
     private TableView<Exercise> exercisesTable;
 
+    @FXML Button saveButton;
+
     @FXML
     public void initialize() {
+        saveButton.setVisible(false);
 
         nameCol = new TableColumn<Exercise, String>("Name");
         categoryCol = new TableColumn<Exercise, String>("Category");
@@ -46,6 +48,7 @@ public class EditTrainingProgramController extends AbstractModifyProgramControll
         categoryCol.setCellValueFactory(new PropertyValueFactory<Exercise, String>("category"));
         typeCol.setCellValueFactory(new PropertyValueFactory<Exercise, String>("type"));
         metricCol.setCellValueFactory(new PropertyValueFactory<Exercise, String>("executionMetric"));
+
         this.exercisesTable.getColumns().addAll(nameCol,categoryCol,typeCol,metricCol, deleteCol);
 
     }
@@ -56,13 +59,15 @@ public class EditTrainingProgramController extends AbstractModifyProgramControll
         this.exercisesTable.setItems(FXCollections.observableArrayList(getAllExercises()));
     }
 
-    private ObservableList<Exercise> getExercises(TrainingProgram tp) {
-        return FXCollections.observableArrayList(tp.getExercises());
+    private ObservableList<Exercise> getExercises(List<Exercise> exList) {
+           return FXCollections.observableArrayList(exList);
     }
+
+
 
     @Override
     public void onDisplay() {
-
+        this.deletedEx = new HashSet<>();
         updateView();
         this.setTrainingProgram(trainingProgramRepo.getByUsername(getCustomer().getUsername()).get());
 
@@ -71,16 +76,18 @@ public class EditTrainingProgramController extends AbstractModifyProgramControll
         durationLabel.setText(String.valueOf(DateUtils.daysBetweenDates(trainingProgram.getValidFrom(), trainingProgram.getValidTo())));
         goalCombo.setValue(trainingProgram.getGoal().toString());
 
-        this.addExerciesToList(trainingProgram.getExercises());
-        this.exercisesTable.setItems(getExercises(trainingProgram));
-        this.exSizeLabel.setText(String.valueOf(trainingProgram.getExercises().size()));
+        if(getAllExercises().size()==0) {
+            addExerciesToList(trainingProgram.getExercises());
+        }
+        this.exercisesTable.setItems(getExercises(getAllExercises()));
+        this.exSizeLabel.setText(String.valueOf(getAllExercises().size()));
 
         ButtonsCellFactory<Exercise> buttonsFactory = new ButtonsCellFactory<>(0, 0);
 
         buttonsFactory.addButton("Delete", ex -> {
+            saveButton.setVisible(true);
             deletedEx.add(ex);
-            this.getAllExercises().removeAll(deletedEx);
-            this.exSizeLabel.setText(String.valueOf(this.getAllExercises().size()));
+            this.exSizeLabel.setText(String.valueOf(getAllExercises().size()-getDeletedEx().size()));
             exercisesTable.getItems().remove(ex);
         });
 
@@ -88,37 +95,36 @@ public class EditTrainingProgramController extends AbstractModifyProgramControll
     }
 
     public void saveEditedTrainingProgram() throws DuplicateEntityException {
+        System.out.println("BEFORE :"+ trainingProgramRepo.contains(trainingProgram));
         trainingProgramRepo.remove(trainingProgram);
+        System.out.println("AFTER :"+ trainingProgramRepo.contains(trainingProgram));
+
+        removeExercises(deletedEx);
+        saveButton.setVisible(true);
 
         if (!areInfoFieldsSelected()) {
 
         } else {
-            if (getAllExercises().size() == 0) {
-                Alert alert = new Alert(AlertType.WARNING, "Training Program should have at least one exercise", ButtonType.OK);
-                alert.showAndWait();
-            } else {
-                Alert alert = new Alert(AlertType.CONFIRMATION,"Confirm this training program", ButtonType.YES, ButtonType.NO);
-                alert.showAndWait();
-                if (alert.getResult().equals(ButtonType.YES)) {
-                    TrainingProgram tp = new TrainingProgram.TrainingProgramBuilder()
-                            .customer(getCustomer())
-                            .goal(getGoal(this.goalCombo.getValue().toString()))
-                            .periodValidationFrom(DateUtils.convertToDateViaInstant(this.fromDateP.getValue()))
-                            .periodValidationTo(DateUtils.convertToDateViaInstant(this.toDateP.getValue()))
-                            .buildTrainingProgramPlan();
-                    getAllExercises().forEach((exercise) -> tp.addNewExercise(exercise));
-                    getAllExercises().removeAll(getAllExercises());
-                    this.trainingProgramRepo.add(tp);
-                } else if (alert.getResult().equals(ButtonType.NO)) {
-                    resetExerciseFields();
-                    this.nav.navigate("instructor");
-                }
+            Alert alert = new Alert(AlertType.CONFIRMATION, "Confirm this training program", ButtonType.YES, ButtonType.NO);
+            alert.showAndWait();
+            if (alert.getResult().equals(ButtonType.YES)) {
+                TrainingProgram tp = new TrainingProgram.TrainingProgramBuilder()
+                        .customer(getCustomer())
+                        .goal(getGoal(this.goalCombo.getValue().toString()))
+                        .periodValidationFrom(DateUtils.convertToDateViaInstant(this.fromDateP.getValue()))
+                        .periodValidationTo(DateUtils.convertToDateViaInstant(this.toDateP.getValue()))
+                        .buildTrainingProgramPlan();
+                getAllExercises().forEach((exercise) -> tp.addNewExercise(exercise));
+                getAllExercises().removeAll(getAllExercises());
+                this.trainingProgramRepo.add(tp);
+            } else if (alert.getResult().equals(ButtonType.NO)) {
+                resetExerciseFields();
+                this.nav.navigate("instructor");
             }
         }
 
         resetExerciseFields();
         this.nav.navigate("instructor");
     }
-
 
 }

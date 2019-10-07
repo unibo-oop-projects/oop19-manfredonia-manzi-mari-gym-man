@@ -14,6 +14,7 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.Control;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.control.TextFormatter;
 import javafx.scene.control.Alert.AlertType;
 
 public class CreateServiceController implements Controller {
@@ -51,6 +52,17 @@ public class CreateServiceController implements Controller {
         return this.txfPrice.getText().trim();
     }
 
+    public void initialize() {
+        this.txfPrice.setTextFormatter(new TextFormatter<String>((TextFormatter.Change change)-> {
+            String newText = change.getControlNewText();
+            if(!newText.matches("^\\d{0,2}+[\\.]{0,1}\\d{0,2}$")) {
+                return null;
+            } else {
+                return change;
+            }
+        }));
+    }
+
     @FXML
     public void createService() {
         this.txfName.setStyle("");
@@ -61,28 +73,27 @@ public class CreateServiceController implements Controller {
 
         if (!this.isFilledOut()) {
 
-        }else if (!this.checkPrice(this.getPrice())) {
-            this.highlight(this.txfPrice);
-            Alert alert = new Alert(AlertType.WARNING, "Inserito valore non valido nel campo prezzo", ButtonType.OK);
-            alert.showAndWait();
         }else {
             Alert alert = new Alert(AlertType.CONFIRMATION, "Creare il servizio aggiuntivo?", ButtonType.YES,ButtonType.NO);
             alert.showAndWait();
             if(alert.getResult()==ButtonType.YES) {
-                AdditionalService.AdditionalServiceBuilder addServiceBuilder = AdditionalService.builder()
-                        .name(this.txfName.getText())
+                try {
+                    AdditionalService.AdditionalServiceBuilder addServiceBuilder = AdditionalService.builder()
+                        .name(this.txfName.getText().trim().toLowerCase())
                         .description(this.txaDescription.getText())
                         .price(Double.valueOf(this.txfPrice.getText()));
                 if (this.service.isPresent()) {
                     addServiceBuilder.id(this.service.get().getId());
                 }
-                try {
                     this.addServiceRepo.add(addServiceBuilder.build());
-                } catch (DuplicateEntityException e) {
+                    clearAll();
+                }catch (DuplicateEntityException e) {
                     Alert al = new Alert(AlertType.WARNING, "Questo servizio risulta già presente", ButtonType.OK);
                     al.showAndWait();
+                }catch (NumberFormatException e) {
+                    Alert a = new Alert(AlertType.ERROR, "Inserito valore non valido nel campo prezzo", ButtonType.OK);
+                    a.showAndWait();
                 }
-                clearAll();
             }
         }
     }
@@ -112,7 +123,7 @@ public class CreateServiceController implements Controller {
             check=true;
         }
         if(check) {
-            Alert alert=new Alert(AlertType.WARNING,error,ButtonType.OK);
+            Alert alert=new Alert(AlertType.ERROR,error,ButtonType.OK);
             alert.showAndWait();
             return false;
         }else {
@@ -124,12 +135,11 @@ public class CreateServiceController implements Controller {
         cont.setStyle("-fx-border-color: red");
     }
 
-    public boolean checkPrice(String text) {
-        return text.matches("^\\d+[\\.,]{0,1}\\d{0,2}$");
-   }
-
     @Override
     public void onDisplay() {
+        this.txfName.setStyle("");
+        this.txaDescription.setStyle("");
+        this.txfPrice.setStyle("");
         final Object addServiceObj = this.navService.getNavParams().get("addService");
         if (addServiceObj != null && AdditionalService.class.isInstance(addServiceObj)) {
             final AdditionalService service = AdditionalService.class.cast(addServiceObj);

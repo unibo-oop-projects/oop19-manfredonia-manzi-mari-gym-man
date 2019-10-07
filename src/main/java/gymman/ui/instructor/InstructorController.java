@@ -96,7 +96,7 @@ public class InstructorController implements Controller {
     }
 
     private void passDataToController(NavigationService nav, Customer customer) {
-        nav.getNavParams().set("selectedCustomer", customer);
+        nav.getNavParams().set("customer", customer);
         nav.getNavParams().set("type", subscriptionType(customer.getUsername()));
         nav.getNavParams().set("duration", subscriptionDuration(customer.getUsername()));
     }

@@ -9,14 +9,14 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.RowConstraints?>
 
-<AnchorPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane prefHeight="526.0" prefWidth="797.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <TableView fx:id="subscriptionTable" AnchorPane.bottomAnchor="16.0" AnchorPane.leftAnchor="24.0" AnchorPane.rightAnchor="24.0" AnchorPane.topAnchor="80.0">
          <columns>
-            <TableColumn fx:id="nameCol" prefWidth="160.0" text="Nome" />
-            <TableColumn fx:id="descriptionCol" prefWidth="160.0" text="Descrizione" />
-            <TableColumn fx:id="priceCol" prefWidth="160.0" text="Prezzo" />
-            <TableColumn fx:id="buttonsCol" prefWidth="160.0" />
+            <TableColumn fx:id="nameCol" prefWidth="178.39998817443848" text="Nome" />
+            <TableColumn fx:id="descriptionCol" prefWidth="149.60003662109375" text="Descrizione" />
+            <TableColumn fx:id="priceCol" prefWidth="166.40005493164062" text="Prezzo" />
+            <TableColumn fx:id="buttonsCol" prefWidth="254.39996337890625" />
          </columns></TableView>
       <GridPane hgap="16.0" layoutX="24.0" layoutY="32.0" prefHeight="30.0" prefWidth="639.0" AnchorPane.leftAnchor="24.0" AnchorPane.rightAnchor="24.0">
         <columnConstraints>

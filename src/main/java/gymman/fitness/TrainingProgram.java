@@ -67,7 +67,7 @@ public class TrainingProgram extends BaseEntity {
             trainingProgram.validFrom = this.validFrom;
             trainingProgram.validTo = this.validTo;
             trainingProgram.goal = this.goal;
-            trainingProgram.exercises = this.exercises;
+            trainingProgram.exercises =this.exercises;
 
             if (trainingProgram.getCustomer() == null) {
                 throw new IllegalStateException("Training Program not assing to any customer");
@@ -93,9 +93,10 @@ public class TrainingProgram extends BaseEntity {
     private Date validFrom;
     private Date validTo;
     private Goal goal;
-    private Set<Exercise> exercises = new HashSet<>();
+    private Set<Exercise> exercises;
 
     private TrainingProgram() {
+        exercises = new HashSet<>();
 
     }
 
@@ -148,10 +149,24 @@ public class TrainingProgram extends BaseEntity {
         return this.exercises;
     }
 
-    public void addNewExercise(Exercise ex) {
-        this.exercises.add(ex);
+    public void addNewExercise(Exercise e) {
+        if (containsExercise(e.getName())) {
+            throw new IllegalStateException("Exercise already added");
+        } else {
+            this.exercises.add(e);
+        }
     }
 
+    private List<String> getExercisesNames(){
+        List<String> exNames  = new ArrayList<>();
+        this.exercises.forEach((ex)-> exNames.add(ex.getName()));
+        System.out.println(exNames);
+        return exNames;
+    }
+
+    private boolean containsExercise(String name) {
+        return this.getExercisesNames().stream().filter((ex)-> ex.equals(name)).findAny().isPresent();
+    }
 
     public void removeExercise(String name) {
         this.exercises.removeIf((ex) -> ex.getName().equals(name));

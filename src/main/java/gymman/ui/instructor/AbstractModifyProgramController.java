@@ -29,7 +29,6 @@ public abstract class AbstractModifyProgramController implements Controller {
     private ObservableList<String> repetitions =  FXCollections.observableArrayList(Arrays.asList( "3", "5", "8", "10", "12", "15"));
 
     @FXML protected ComboBox<String> goalCombo, categoryCombo, typeCombo, metricCombo, secondsCombo, setCombo, repetitionCombo;
-
     @FXML protected Label nameLabel, contactLabel, typeLabel, instructorLabel, durationLabel, secondsLabel, repetitionLabel, exSizeLabel;
     @FXML protected TextField exerciseTextField;
     @FXML protected DatePicker fromDateP, toDateP;
@@ -101,7 +100,7 @@ public abstract class AbstractModifyProgramController implements Controller {
                     .executionMetric(exerciseMetric)
                     .category(getCategory(this.categoryCombo.getValue()))
                     .buildExercise();
-            this.getAllExercises().add(ex);
+            this.allExercises.add(ex);
             this.exSizeLabel.setText(Integer.toString(this.allExercises.size()));
             resetExerciseFields();
         }
@@ -119,7 +118,7 @@ public abstract class AbstractModifyProgramController implements Controller {
                DateUtils.daysBetweenLocalDates(this.fromDateP.getValue(), this.toDateP.getValue())> Long.valueOf(subscriptionDuration)) {
             this.highlight(this.fromDateP);
             this.highlight(this.toDateP);
-            Alert alert = new Alert(AlertType.WARNING, "Training Program Validation period is not correct", ButtonType.OK);
+            Alert alert = new Alert(AlertType.WARNING, "Training Program Validation period is not correct or exceeded the membership", ButtonType.OK);
             alert.showAndWait();
         }else {
             this.durationLabel.setText(DateUtils.daysBetweenLocalDates(this.fromDateP.getValue(), this.toDateP.getValue()) + " days");
@@ -145,8 +144,19 @@ public abstract class AbstractModifyProgramController implements Controller {
         this.allExercises.addAll(exList);
     }
 
+    protected void removeExercises(Set<Exercise> exList) {
+        System.out.println("Before deleting: " + this.allExercises);
+        this.allExercises.removeAll(exList);
+        System.out.println("After deleting: " + this.allExercises);
+
+    }
+
     protected String getSelectedMetric() {
-        return this.metricCombo.getValue();
+        if(this.metricCombo.getValue()!=null) {
+            return this.metricCombo.getValue();
+        }else {
+            return "none";
+        }
     }
 
     public void highlight(Control cont) {
@@ -155,7 +165,7 @@ public abstract class AbstractModifyProgramController implements Controller {
 
     public boolean areInfoFieldsSelected() {
         boolean tmp = true;
-        String error = "Alcuni campi non sono stati compilati\n";
+        String error = "Some fields where not completed\n";
 
         if (this.fromDateP.getValue() == null) {
             this.highlight(this.fromDateP);
@@ -184,9 +194,9 @@ public abstract class AbstractModifyProgramController implements Controller {
 
     public boolean areExerciseFieldsSelected() {
         boolean tmp = true;
-        String error = "Alcuni campi non sono stati compilati\n";
+        String error = "Some fields where not completed or already existed\n";
 
-        if (this.exerciseTextField.getText().equals("")) {
+        if (this.exerciseTextField.getText().equals("") || thereIsExercise(getAllExercises(), this.exerciseTextField.getText())) {
             this.highlight(this.exerciseTextField);
             error += " name \n";
             tmp = false;
@@ -206,7 +216,7 @@ public abstract class AbstractModifyProgramController implements Controller {
             error += " metric \n";
             tmp = false;
         }
-        if (getSelectedMetric().equals("with timer") && this.secondsCombo.getValue() == null) {
+        if ( getSelectedMetric().equals("with timer") && this.secondsCombo.getValue() == null) {
             this.highlight(this.secondsCombo);
             error += " minute \n";
             tmp = false;
@@ -229,7 +239,10 @@ public abstract class AbstractModifyProgramController implements Controller {
             return true;
         }
 
+    }
 
+    private boolean thereIsExercise(List<Exercise> exList, String name) {
+        return exList.stream().anyMatch((ex -> ex.getName().equals(name)));
     }
 
     protected Category getCategory(String category) {

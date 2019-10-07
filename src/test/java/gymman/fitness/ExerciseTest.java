@@ -7,15 +7,15 @@ import org.junit.*;
 
 public class ExerciseTest {
 
-    public Exercise exercise;
-    public ExerciseBuilder exerciseBuilder = new Exercise.ExerciseBuilder();
+    private  Exercise exercise;
+    private ExerciseBuilder exerciseBuilder = new Exercise.ExerciseBuilder();
 
     @Before
     public void setUp() {
         exercise = exerciseBuilder
                 .name("HelloExercise")
                 .category(Category.CARDIO)
-                .executionMetric(ExecutionMetric.withTimer(10))
+                .executionMetric(ExecutionMetric.withTimer(10, 10))
                 .buildExercise();
     }
 
@@ -24,7 +24,7 @@ public class ExerciseTest {
     public void failBuildingNewExerciseTest() {
         Exercise exerciseF = new Exercise.ExerciseBuilder()
                        .name("abs")
-                       .executionMetric(ExecutionMetric.withTimer(10))
+                       .executionMetric(ExecutionMetric.withTimer(10, 10))
                        .buildExercise();
     }
 
@@ -35,9 +35,9 @@ public class ExerciseTest {
         assertEquals(exercise.getName(), "HelloExercise");
         /*
          * Will fail because the static class ExecutionMetric will create another object with different
-         * adress in memory
+         * address in memory
          */
-        assertFalse(exercise.getMetric().equals(ExecutionMetric.withTimer(10)));
+        assertNotEquals(exercise.getExecutionMetric(), ExecutionMetric.withTimer(10, 10));
 
         exercise.setName("abs2");
         assertEquals(exercise.getName(), "abs2");
