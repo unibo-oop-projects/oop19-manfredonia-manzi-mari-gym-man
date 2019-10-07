@@ -39,6 +39,7 @@ public class BMIController implements Controller {
     Optional<Bmi> bminew = Optional.empty();
     private ObservableList<Bmi> listbmi = FXCollections.observableArrayList();
 
+    private Alert alertDuplicateCustomer = new Alert(AlertType.WARNING, "Id uguale");
 
     public BMIController(
             BmiRepository bmirepo,
@@ -58,7 +59,7 @@ public class BMIController implements Controller {
         final ButtonsCellFactory<Bmi> factory = new ButtonsCellFactory<>(4,4);
         factory.addButton("Modifica", (bmi) ->{
             bminew = Optional.of(bmi);
-            this.nav.getNavParams().set("customer", customer.get());
+            //this.nav.getNavParams().set("customer", customer.get());
             this.txtHeight.setText(bmi.getHeight().toString());
             this.txtWeight.setText(bmi.getWeight().toString());
 
@@ -71,8 +72,10 @@ public class BMIController implements Controller {
             alert.showAndWait();
             if(alert.getResult().equals(ButtonType.YES)) {
                 bmirepo.remove(bmi);
-                System.out.println(lstBMI.getItems().get(0).getHeight().toString());
-                lstBMI.getItems().remove(bmi);
+                // System.out.println(lstBMI.getItems().get(0).getHeight().toString());
+                this.nav.getNavParams().set("customer", customer.get());
+                listbmi.remove(bmi);
+                lstBMI.refresh();
             }
         });
 
@@ -127,9 +130,13 @@ public class BMIController implements Controller {
                 if(this.bminew.isPresent()) {
                     bmiBuilder.id(bminew.get().getId());
                 }
-                this.bmirepo.add(bmiBuilder.build());
+                try {
+                    this.bmirepo.add(bmiBuilder.build());
+                }catch (DuplicateEntityException e) {
+                    this.alertDuplicateCustomer.showAndWait();
+                }
                 listbmi.add(bmiBuilder.build());
-                this.bmirepo.add(bmiBuilder.build());
+                cleartxt();
                 this.nav.getNavParams().set("customer", customer.get());
                 this.nav.backOr("page_InfoClient_Page");
             }

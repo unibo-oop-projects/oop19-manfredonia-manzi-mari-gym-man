@@ -13,7 +13,7 @@ public class BmiRepository extends MemoryRepository<Bmi>{
     @Override
     public void add(Bmi bmi) throws DuplicateEntityException {
         Optional<Bmi> existing = this.items.stream()
-                .filter(e -> !(e.getId().equals(bmi.getId()))).findFirst();
+                .filter(e -> e.getId().equals(bmi.getId())).findFirst();
         if(existing.isPresent()) {
             throw new DuplicateEntityException(bmi.toString(),existing.get().toString());
         }

@@ -125,10 +125,10 @@ public class Main extends Application {
 			Customer c = Customer.builder()
 				.firstname("Mario")
 				.lastname("Rossi")
-				.username("mRed")
+				.username("ma")
 				.fiscalCode("RSSMRA80A01H199L")
 				.birthdate(LocalDate.of(1980, 1, 1))
-				.email("mariorossi@gmail.com")
+				.email("ma@gmail.com")
 				.telephoneNumber("3312468247")
 				.build();
 			customerRepo.add(c);
@@ -258,7 +258,7 @@ public class Main extends Application {
 
 			// InfoClient
 			final Page infoclient = new InfoClientPage();
-			final Controller infoclientCtrl = new InfoClientController(registrationRepo, customerRepo, bmirepo, navService, authService);
+			final Controller infoclientCtrl = new InfoClientController(registrationRepo, bmirepo, navService, authService);
 			infoclient.setController(infoclientCtrl);
 			navService.registerPage(infoclient);
 

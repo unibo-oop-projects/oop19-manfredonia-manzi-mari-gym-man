@@ -10,7 +10,7 @@ public class TrainingProgramPage extends AbstractPage{
 
     @Override
     public String getId() {
-        return "trainingProgram";
+        return "page_trainingProgram";
 
     }
 

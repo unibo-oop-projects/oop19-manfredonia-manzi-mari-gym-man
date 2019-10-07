@@ -5,7 +5,6 @@ import java.util.Optional;
 
 import gymman.auth.AuthService;
 import gymman.customers.Customer;
-import gymman.customers.CustomerRepository;
 import gymman.customers.Registration;
 import gymman.customers.RegistrationRepository;
 import gymman.infoclient.Bmi;
@@ -31,6 +30,7 @@ public class InfoClientController implements Controller {
     @FXML private Label lblDataAbb;
     @FXML private Label lblDurataAbb;
     @FXML private Button btnUpdates;
+    @FXML private Button btnScheda;
     @FXML private GridPane grdGraphBmi;
     @FXML private Label lblBmi1;
     @FXML private Label lblBmi2;
@@ -44,6 +44,7 @@ public class InfoClientController implements Controller {
     @FXML private Label lblBmi10;
     @FXML private Label lblBmi11;
     @FXML private Label lblBmi12;
+    @FXML private Label lblNameTutor;
 
     private final BmiRepository bmirepo;
     Optional<Registration> regi = Optional.empty();
@@ -51,7 +52,6 @@ public class InfoClientController implements Controller {
     Optional<Customer> customer = Optional.empty();
 
     private final RegistrationRepository regiRepo;
-    private final CustomerRepository custRepo;
     private final NavigationService nav;
     private final AuthService authService;
     private String id;
@@ -59,12 +59,10 @@ public class InfoClientController implements Controller {
 
     public InfoClientController(
             RegistrationRepository regiRepo,
-            CustomerRepository custRepo,
             BmiRepository bmirepo,
             NavigationService nav,
             AuthService auth) {
         this.regiRepo = regiRepo;
-        this.custRepo = custRepo;
         this.bmirepo = bmirepo;
         this.nav = nav;
         this.authService = auth;
@@ -88,7 +86,6 @@ public class InfoClientController implements Controller {
             this.lblDate.setText(cust.getBirthdate().toString());
             this.lblNameSurname.setText(cust.getFirstname().toString() + " " + cust.getLastname().toString());
             this.id = cust.getId();
-
             // SECONDO SETTORE CALCOLO BMI
             Optional<Bmi> bmis = this.bmirepo.getByCustomerId(cust.getId()).stream()
                     .sorted((a,b) -> b.getDate().compareTo(a.getDate()))
@@ -98,12 +95,9 @@ public class InfoClientController implements Controller {
                        bmis.get().getHeight().toString());
                this.lblWeight.setText(
                        bmis.get().getWeight().toString());
-               Double media = bmis.get().getBmicalc();
-             //new BigDecimal(r.getPrice()).setScale(2 , BigDecimal.ROUND_UP).doubleValue()
-               String valore = new BigDecimal(bmis.get().getBmicalc()).setScale(2,BigDecimal.ROUND_UP).toString();
+                   String valore = new BigDecimal(bmis.get().getBmicalc()).setScale(2,BigDecimal.ROUND_UP).toString();
                this.lblBMI.setText(valore + GetCalcBmi(valore));
            }
-
            // TERZO SETTORE ABBONAMENTI
            Optional<Registration> regis = this.regiRepo.getByIDClient(cust.getId()).stream().findFirst();
            if(regis.isPresent()) {
@@ -119,6 +113,13 @@ public class InfoClientController implements Controller {
    public void Updates() {
        this.nav.getNavParams().set("customer", customer.get());
        this.nav.navigate("page_BMI_Page");
+   }
+
+   @FXML
+   public void viewScheda() {
+       this.nav.getNavParams().set("customer", customer.get());
+       this.nav.navigate("page_trainingProgram");
+
    }
 
    public void clearAll() {
@@ -137,21 +138,8 @@ public class InfoClientController implements Controller {
    }
 
    public String GetCalcBmi(String medias) {
-     /*this.lblBmi1.setStyle("-fx-background-color: #66c2ff ");
-       this.lblBmi2.setStyle("-fx-background-color: #66c2ff ");
-       this.lblBmi3.setStyle("-fx-background-color: Aqua");
-       this.lblBmi4.setStyle("-fx-background-color: Aqua");
-       this.lblBmi5.setStyle("-fx-background-color: GreenYellow");
-       this.lblBmi6.setStyle("-fx-background-color: GreenYellow");
-       this.lblBmi7.setStyle("-fx-background-color: Yellow");
-       this.lblBmi8.setStyle("-fx-background-color: Yellow");
-       this.lblBmi9.setStyle("-fx-background-color: Orange");
-       this.lblBmi10.setStyle("-fx-background-color: Orange");
-       this.lblBmi11.setStyle("-fx-background-color: #ff6666");
-       this.lblBmi12.setStyle("-fx-background-color: #ff6666");*/
        styleclear();
        Double media = Double.parseDouble(medias);
-       //media = new BigDecimal(media.setScale(2, BigDecimal.ROUND_UP);
        if(media < 18.5) {
            this.lblBmi1.setStyle("-fx-background-color: #66c2ff ");
            this.lblBmi2.setStyle("-fx-background-color: #66c2ff ");

@@ -57,6 +57,9 @@ public class NewToolController implements Controller{
                            .desc(this.txtdescrizione.getText().trim())
                            .numseriale(this.txtnumserie.getText().toUpperCase().trim())
                            .maintenance(Integer.valueOf(this.txtmanutenzione.getText()));
+                   if(this.tool.isPresent()) {
+                       toolBuilder.id(tool.get().getId());
+                   }
                     this.toolsRepositoryImpl.add(toolBuilder.build());
                     this.nav.backOr("page_SearchTool_Page");
                     clearAll();
