@@ -2,7 +2,7 @@ package gymman.common;
 
 public class DuplicateEntityException extends Exception {
 	/**
-	 * 
+	 *
 	 */
 	private static final long serialVersionUID = 270211175010120511L;
 
