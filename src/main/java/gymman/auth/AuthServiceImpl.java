@@ -24,7 +24,7 @@ public class AuthServiceImpl implements AuthService {
     public void login(final String username, final String password) throws LoginException {
 		if (username.equals("superadmin")) {
 			this.loggedIn = true;
-			this.user = Optional.of(new User.Builder("superadmin").build());
+			this.user = Optional.of(User.builder().username("superadmin").build());
 			return;
 		}
 

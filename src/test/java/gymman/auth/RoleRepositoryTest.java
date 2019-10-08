@@ -12,7 +12,7 @@ import gymman.common.DuplicateEntityException;
 
 public class RoleRepositoryTest {
 	RoleRepository repo;
-	
+
 	@Before
 	public void setUp() throws Exception {
 		this.repo = new RoleRepositoryImpl();
@@ -20,37 +20,37 @@ public class RoleRepositoryTest {
 
 	@Test
 	public void testCanAddRole() {
-		Role role = new Role.Builder("foo").withId("123").build();
+		Role role = Role.builder().name("foo").id("123").build();
 		try {
 			this.repo.add(role);
 		} catch (DuplicateEntityException e) {
 			fail();
 		}
-		
+
 		assertThat(this.repo.containsId("123"), is(true));
 	}
-	
+
 	@Test(expected = DuplicateEntityException.class)
 	public void testPreventAddingDuplicate() throws DuplicateEntityException {
-		Role a = new Role.Builder("foo").withId("123").build();
-		Role b = new Role.Builder("foo").withId("456").build();
-		
+		Role a = Role.builder().name("foo").id("123").build();
+		Role b = Role.builder().name("foo").id("456").build();
+
 		try {
 			this.repo.add(a);
 		} catch (DuplicateEntityException e) {
 			fail();
 		}
-		
+
 		this.repo.add(b);
 	}
-	
+
 	@Test
 	public void testCanGetExistingRoleByName() throws DuplicateEntityException {
-		Role role = new Role.Builder("foo").build();
+		Role role = Role.builder().name("foo").build();
 		this.repo.add(role);
 		assertThat(this.repo.getByName(role.getName()).isPresent(), is(true));
 	}
-	
+
 	@Test
 	public void testEmptyOptionalOnNonexistingName() {
 		Optional<Role> role = this.repo.getByName("foo");

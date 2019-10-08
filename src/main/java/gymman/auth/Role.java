@@ -1,29 +1,19 @@
 package gymman.auth;
 
 import java.util.HashSet;
-import java.util.Optional;
 import java.util.Set;
 
 import gymman.common.BaseEntity;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.Singular;
 
 public class Role extends BaseEntity {
-	private String name;
-	private String description;
-	private Set<Permission> permissions;
+	@Getter private String name;
+	@Getter private String description;
+	@Singular Set<Permission> permissions;
 
 	private Role() { }
-
-	public String getName() {
-		return this.name;
-	}
-
-	public String getDescription() {
-		return this.description;
-	}
-
-	public void setDescription(final String description) {
-		this.description = description;
-	}
 
 	public boolean hasPermission(final Permission permission) {
 		return this.permissions.contains(permission);
@@ -50,43 +40,27 @@ public class Role extends BaseEntity {
 		return String.format("<Role name=%s>", this.name);
 	}
 
-	public static class Builder {
-		private Optional<String> id = Optional.empty();
-		private String name;
-		private String description = "";
-		private Set<Permission> permissions = new HashSet<Permission>();
+	@Builder
+	public static Role of(
+		String id,
+		String name,
+		String description,
+		Set<Permission> permissions
+	) {
+		final Role role = new Role();
 
-		public Builder(final String name) {
-			this.name = name;
+		if (id != null) {
+			role.id = id;
 		}
 
-		public Builder withId(final String id) {
-			this.id = Optional.of(id);
-			return this;
+		role.name = name;
+		role.description = description != null ? description : "";
+		role.permissions = new HashSet<>();
+
+		if (permissions != null) {
+			role.permissions.addAll(permissions);
 		}
 
-		public Builder description(final String description) {
-			this.description = description;
-			return this;
-		}
-
-		public Builder permissions(final Set<Permission> permissions) {
-			this.permissions = new HashSet<>(permissions);
-			return this;
-		}
-
-		public Role build() {
-			Role role = new Role();
-
-			if (this.id.isPresent()) {
-				role.id = this.id.get();
-			}
-
-			role.name = this.name;
-			role.description = this.description;
-			role.permissions = this.permissions;
-			return role;
-		}
+		return role;
 	}
-
 }

@@ -19,7 +19,7 @@ public class UserTest {
 
 	@Test
 	public void testCanVerifyPassword() {
-		User user = new User.Builder("pippo").password("pluto").build();
+		User user = User.builder().username("pippo").password("pluto").build();
 
 		assertThat(user.verifyPassword("pluto"), is(true));
 		assertThat(user.verifyPassword("paperino"), is(false));
@@ -27,7 +27,7 @@ public class UserTest {
 
 	@Test
 	public void testCanGetRoles() {
-		User user = new User.Builder("pippo")
+		User user = User.builder().username("pippo")
 			.password("pluto")
 			.roles(new HashSet<>(Arrays.asList("role1")))
 			.build();
@@ -39,7 +39,7 @@ public class UserTest {
 	public void testRolesCollectionCannotBeModifiedExternally() {
 		Set<String> buildRoles = new HashSet<>(Arrays.asList("role1", "role2"));
 
-		User user = new User.Builder("pippo")
+		User user = User.builder().username("pippo")
 			.password("pluto")
 			.roles(buildRoles)
 			.build();

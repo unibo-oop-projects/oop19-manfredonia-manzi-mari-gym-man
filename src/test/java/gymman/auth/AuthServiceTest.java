@@ -18,14 +18,14 @@ public class AuthServiceTest {
 
 	@Before
 	public void setUp() throws Exception {
-		User user1 = new User.Builder("pippo")
-			.withId("123")
+		User user1 = User.builder().username("pippo")
+			.id("123")
 			.password("pass")
 			.roles(new HashSet<>(Arrays.asList("ROLE_1", "ROLE_2")))
 			.build();
 
-		User user2 = new User.Builder("pluto")
-			.withId("456")
+		User user2 = User.builder().username("pluto")
+			.id("456")
 			.password("pass")
 			.roles(new HashSet<>(Arrays.asList("ROLE_2")))
 			.build();
@@ -39,11 +39,11 @@ public class AuthServiceTest {
 			new PermissionImpl("PERM_1", "foobar 1")
 		));
 
-		Role role1 = new Role.Builder("ROLE_1")
+		Role role1 = Role.builder().name("ROLE_1")
 			.permissions(permissions1)
 			.build();
 
-		Role role2 = new Role.Builder("ROLE_2")
+		Role role2 = Role.builder().name("ROLE_2")
 			.permissions(permissions2)
 			.build();
 

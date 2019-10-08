@@ -69,12 +69,12 @@ public class NewRoleController implements Controller {
             return;
         }
 
-        Role.Builder roleBuilder = new Role.Builder(this.txtName.getText().trim())
+        Role.RoleBuilder roleBuilder = Role.builder().name(this.txtName.getText().trim())
             .description(this.txtDescription.getText().trim())
             .permissions(new HashSet<>(this.lstPermissions.getSelectedItems()));
 
         if (this.role.isPresent()) {
-            roleBuilder.withId(this.role.get().getId());
+            roleBuilder.id(this.role.get().getId());
         }
 
         try {
