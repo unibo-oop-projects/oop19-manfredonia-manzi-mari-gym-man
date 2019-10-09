@@ -30,8 +30,7 @@ public class EmployeesController implements Controller {
     private final EmployeeRepository employeeRepo;
     private final NavigationService nav;
 
-    private final Permission PERM_VIEW_EMPLOYEE = new PermissionImpl("view_employees", "Can open employees page");
-    private final Permission PERM_ADD_EMPLOYEE = new PermissionImpl("add_employee", "Can add new employees");
+    private final Permission PERM_ADD_EMPLOYEE = new PermissionImpl("employee_add", "Can add new employees");
 
     private final Alert alertDelete = new Alert(AlertType.CONFIRMATION, "Do you really want to delete this employee?");
 
@@ -45,7 +44,6 @@ public class EmployeesController implements Controller {
         this.employeeRepo = employeeRepo;
         this.nav = nav;
 
-        auth.registerPermission(PERM_VIEW_EMPLOYEE);
         auth.registerPermission(PERM_ADD_EMPLOYEE);
 
         this.listData.addListener((Change<? extends Employee> c) -> this.refreshList());

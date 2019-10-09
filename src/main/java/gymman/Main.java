@@ -6,6 +6,7 @@ import gymman.auth.AuthService;
 import gymman.auth.AuthServiceImpl;
 import gymman.auth.RoleRepository;
 import gymman.auth.RoleRepositoryImpl;
+import gymman.auth.User;
 import gymman.auth.UserRepository;
 import gymman.auth.UserRepositoryImpl;
 import gymman.customers.AdditionalServiceRepository;
@@ -19,8 +20,10 @@ import gymman.customers.RegistrationRepositoryImpl;
 import gymman.customers.SubscriptionType;
 import gymman.customers.SubscriptionTypeRepository;
 import gymman.customers.SubscriptionTypeRepositoryImpl;
+import gymman.employees.Employee;
 import gymman.employees.EmployeeRepository;
 import gymman.employees.EmployeeRepositoryImpl;
+import gymman.employees.EmployeeService;
 import gymman.fitness.TrainingProgramPlanRepository;
 import gymman.fitness.TrainingProgramPlanRepositoryImpl;
 import gymman.infoclient.BmiRepository;
@@ -106,6 +109,18 @@ public class Main extends Application {
 		    final TrainingProgramPlanRepository trainingProgramRepo = new TrainingProgramPlanRepositoryImpl();
             final BmiRepository bmirepo = new BmiRepository();
 
+			userRepo.add(User.builder()
+				.username("superadmin")
+				.password("admin123")
+				.build());
+
+			employeeRepo.add(Employee.builder()
+				.firstname("Admin")
+				.lastname("Admin")
+				.username("superadmin")
+				.fiscalCode("abc")
+				.build());
+
 		    Customer.CustomerBuilder customerBuilder = Customer.builder()
 				.firstname("Matteo")
 				.lastname("Manzi")
@@ -150,6 +165,7 @@ public class Main extends Application {
 		    // Services
 		    final NavigationService navService = new NavigationServiceImpl();
 			final AuthService authService = new AuthServiceImpl(userRepo, roleRepo);
+			final EmployeeService employeeService = new EmployeeService(userRepo, employeeRepo);
 
 			// Login
 			final Page login = new LoginPage();
@@ -159,7 +175,7 @@ public class Main extends Application {
 
 			// Dashboard
 			final Page dashboard = new DashboardPage();
-			final Controller dashboardCtrl = new DashboardController(authService);
+			final Controller dashboardCtrl = new DashboardController(authService, employeeRepo);
 			dashboard.setController(dashboardCtrl);
 			navService.registerPage(dashboard);
 
@@ -183,7 +199,7 @@ public class Main extends Application {
 
 			// Edit employee
 			final Page editEmployee = new EditEmployeePage();
-			final Controller editEmployeeCtrl = new EditEmployeeController(authService, employeeRepo, navService);
+			final Controller editEmployeeCtrl = new EditEmployeeController(authService, employeeService, navService);
 			editEmployee.setController(editEmployeeCtrl);
 			navService.registerPage(editEmployee);
 

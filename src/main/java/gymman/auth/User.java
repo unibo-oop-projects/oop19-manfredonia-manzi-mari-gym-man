@@ -45,6 +45,10 @@ public class User extends BaseEntity {
 			user.id = id;
 		}
 
+		if (password != null && !isValidPassword(password)) {
+			throw new IllegalArgumentException("La password deve contenere almeno 8 caratteri");
+		}
+
 		if (password != null) {
 			user.setPassword(password);
 		}
@@ -61,5 +65,10 @@ public class User extends BaseEntity {
 
 	private void setPassword(final String password) {
 		this.password = Hashing.sha256().hashString(password, Charsets.UTF_8);
+	}
+
+	public static boolean isValidPassword(String password) {
+		return password != null
+			&& password.length() >= 8;
 	}
 }

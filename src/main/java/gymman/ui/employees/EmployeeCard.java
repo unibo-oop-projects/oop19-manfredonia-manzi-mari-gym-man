@@ -2,6 +2,7 @@ package gymman.ui.employees;
 
 import java.io.IOException;
 import java.text.SimpleDateFormat;
+import java.time.format.DateTimeFormatter;
 import java.util.function.Consumer;
 
 import gymman.employees.Employee;
@@ -33,11 +34,13 @@ public class EmployeeCard extends VBox {
             throw new RuntimeException(e);
         }
 
-        final SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
-
         this.employee = employee;
         this.txtName.setText(employee.getFirstname() + " " + employee.getLastname());
-        this.txtBirthdate.setText(dateFormat.format(employee.getBirthdate()));
+
+        if (employee.getBirthdate() != null) {
+            this.txtBirthdate.setText(employee.getBirthdate().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+        }
+        
         this.txtFiscalCode.setText(employee.getFiscalCode());
         this.txtPhone.setText(employee.getPhone());
         this.txtAddress.setText(employee.getAddress());

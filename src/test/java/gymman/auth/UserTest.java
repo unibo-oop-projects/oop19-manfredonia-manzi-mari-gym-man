@@ -19,16 +19,16 @@ public class UserTest {
 
 	@Test
 	public void testCanVerifyPassword() {
-		User user = User.builder().username("pippo").password("pluto").build();
+		User user = User.builder().username("pippo").password("plutopluto").build();
 
-		assertThat(user.verifyPassword("pluto"), is(true));
+		assertThat(user.verifyPassword("plutopluto"), is(true));
 		assertThat(user.verifyPassword("paperino"), is(false));
 	}
 
 	@Test
 	public void testCanGetRoles() {
 		User user = User.builder().username("pippo")
-			.password("pluto")
+			.password("plutopluto")
 			.roles(new HashSet<>(Arrays.asList("role1")))
 			.build();
 
@@ -40,7 +40,7 @@ public class UserTest {
 		Set<String> buildRoles = new HashSet<>(Arrays.asList("role1", "role2"));
 
 		User user = User.builder().username("pippo")
-			.password("pluto")
+			.password("plutopluto")
 			.roles(buildRoles)
 			.build();
 
@@ -52,5 +52,13 @@ public class UserTest {
 		roles.add("role3");
 
 		assertThat(user.getRoles().contains("role3"), is(false));
+	}
+
+	@Test(expected=IllegalArgumentException.class)
+	public void testErrorOnInvalidPassword() {
+		User.builder()
+			.username("pippo")
+			.password("abc") // password is not long enough
+			.build();
 	}
 }

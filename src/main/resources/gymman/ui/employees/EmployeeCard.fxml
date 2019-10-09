@@ -9,15 +9,15 @@
 
 <fx:root maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="280.0" prefWidth="250.0" spacing="16.0" styleClass="card" type="VBox" xmlns="http://javafx.com/javafx/8.0.202-ea" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <Label fx:id="txtName" text="name name">
+      <Label fx:id="txtName" text="">
          <font>
             <Font size="24.0" />
          </font>
       </Label>
-      <Label fx:id="txtBirthdate" text="01/09/1990" />
-      <Label fx:id="txtFiscalCode" text="ABCDEF00A00B123C" />
-      <Label fx:id="txtPhone" text="123 456 7890" />
-      <Label fx:id="txtAddress" text="via roma 20, Roma" />
+      <Label fx:id="txtBirthdate" text="" />
+      <Label fx:id="txtFiscalCode" text="" />
+      <Label fx:id="txtPhone" text="" />
+      <Label fx:id="txtAddress" text="" />
       <HBox alignment="BOTTOM_CENTER" spacing="16.0" VBox.vgrow="ALWAYS">
          <children>
             <Button fx:id="btnEdit" mnemonicParsing="false" onMouseClicked="#btnEditClicked" text="Edit" />

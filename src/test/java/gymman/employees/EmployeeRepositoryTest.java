@@ -1,6 +1,9 @@
 package gymman.employees;
 
 import static org.junit.Assert.*;
+import static org.mockito.Mockito.doAnswer;
+
+import java.util.Optional;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -21,8 +24,18 @@ public class EmployeeRepositoryTest {
     @Test(expected = DuplicateEntityException.class)
     public void testErrorWhenAddingEntityWithSameFiscalCode()
             throws DuplicateEntityException {
-        Employee empl = Employee.builder().firstname("pippo").fiscalCode("abc").build();
-        Employee empl2 = Employee.builder().firstname("pluto").fiscalCode("abc").build();
+        Employee empl = Employee.builder().username("pippo").firstname("pippo").lastname("pippo").fiscalCode("abc").build();
+        Employee empl2 = Employee.builder().username("pluto").firstname("pluto").lastname("pluto").fiscalCode("abc").build();
+
+        this.repo.add(empl);
+        this.repo.add(empl2);
+    }
+
+    @Test(expected = DuplicateEntityException.class)
+    public void testErrorWhenAddingEntityWithSameUsername()
+            throws DuplicateEntityException {
+        Employee empl = Employee.builder().firstname("pippo").lastname("pippo").fiscalCode("ppp").username("abc").build();
+        Employee empl2 = Employee.builder().firstname("pluto").lastname("pluto").fiscalCode("plt").username("abc").build();
 
         this.repo.add(empl);
         this.repo.add(empl2);
@@ -30,8 +43,8 @@ public class EmployeeRepositoryTest {
 
     @Test
     public void testSearchByName() throws DuplicateEntityException {
-        Employee empl = Employee.builder().firstname("pippo").lastname("foo").fiscalCode("abc").build();
-        Employee empl2 = Employee.builder().firstname("pluto").lastname("bar").fiscalCode("def").build();
+        Employee empl = Employee.builder().username("pippo").firstname("pippo").lastname("foo").fiscalCode("abc").build();
+        Employee empl2 = Employee.builder().username("pluto").firstname("pluto").lastname("bar").fiscalCode("def").build();
 
         this.repo.add(empl);
         this.repo.add(empl2);
@@ -45,5 +58,23 @@ public class EmployeeRepositoryTest {
             && this.repo.searchByName("p").contains(empl2),
             is(true)
         );
+    }
+
+    @Test
+    public void testGetByUsernameReturnsEmptyOptionalWhenNotFound() {
+        Optional<Employee> employee = this.repo.getByUsername("pippo");
+        
+        assertThat(employee.isPresent(), is(false));
+    }
+
+    @Test
+    public void testCanGetEmployeeByUsername() {
+        Employee empl = Employee.builder().username("pippo").firstname("pippo").lastname("foo").fiscalCode("abc").build();
+        this.repo.add(empl);
+
+        Optional<Employee> res = this.repo.getByUsername(empl.getUsername());
+        
+        assertThat(res.isPresent(), is(true));
+        assertThat(res.get(), is(empl));
     }
 }

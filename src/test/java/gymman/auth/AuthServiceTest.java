@@ -20,13 +20,13 @@ public class AuthServiceTest {
 	public void setUp() throws Exception {
 		User user1 = User.builder().username("pippo")
 			.id("123")
-			.password("pass")
+			.password("passpass")
 			.roles(new HashSet<>(Arrays.asList("ROLE_1", "ROLE_2")))
 			.build();
 
 		User user2 = User.builder().username("pluto")
 			.id("456")
-			.password("pass")
+			.password("passpass")
 			.roles(new HashSet<>(Arrays.asList("ROLE_2")))
 			.build();
 
@@ -64,15 +64,15 @@ public class AuthServiceTest {
 	}
 
 	@Test
-	public void testCanLogin() throws NotLoggedInException, LoginException {
-		this.auth.login("pippo", "pass");
+	public void testCanLogin() {
+		this.auth.login("pippo", "passpass");
 		assertTrue(this.auth.isLoggedIn());
 		assertThat(this.auth.getLoggedInUser().getUsername(), is("pippo"));
 	}
 
 	@Test
-	public void testCanLogout() throws LoginException {
-		this.auth.login("pippo", "pass");
+	public void testCanLogout() {
+		this.auth.login("pippo", "passpass");
 		assertTrue(this.auth.isLoggedIn());
 
 		this.auth.logout();
@@ -91,30 +91,30 @@ public class AuthServiceTest {
 	}
 
 	@Test
-	public void testCanGetLoggedInUser() throws NotLoggedInException, LoginException {
-		this.auth.login("pippo", "pass");
+	public void testCanGetLoggedInUser() {
+		this.auth.login("pippo", "passpass");
 		assertTrue(this.auth.getLoggedInUser() instanceof User);
 	}
 
 	@Test(expected = NotLoggedInException.class)
-	public void testErrorWhenGettingUserWithoutLoggingIn() throws NotLoggedInException {
+	public void testErrorWhenGettingUserWithoutLoggingIn() {
 		assertFalse(this.auth.isLoggedIn());
 		this.auth.getLoggedInUser();
 	}
 
 	@Test(expected = LoginException.class)
-	public void testErrorWhenLoginWithUnknownUser() throws LoginException {
+	public void testErrorWhenLoginWithUnknownUser() {
 		this.auth.login("IDontExist", "foobar");
 	}
 
 	@Test(expected = LoginException.class)
-	public void testErrorWhenWrongPassword() throws LoginException {
+	public void testErrorWhenWrongPassword() {
 		this.auth.login("pippo", "wrongpassword");
 	}
 
 	@Test
-	public void testCanCheckForPermission() throws LoginException {
-		this.auth.login("pippo", "pass");
+	public void testCanCheckForPermission() {
+		this.auth.login("pippo", "passpass");
 		Permission perm1 = new PermissionImpl("PERM_1", "foobar");
 		Permission perm2 = new PermissionImpl("PERM_2", "foobar");
 		Permission perm3 = new PermissionImpl("PERM_3", "foobar");
@@ -130,5 +130,17 @@ public class AuthServiceTest {
 		this.auth.registerPermission(perm);
 
 		assertThat(this.auth.getRegisteredPermissions().contains(perm), is(true));
+	}
+
+	@Test
+	public void testOnLoginHandlerGetsCalledOnSuccessfulLogin() {
+
+		boolean called = false;
+
+		this.auth.addOnLoginHandler((User user) -> {
+			
+		});
+
+		assertThat(called, is(true));
 	}
 }

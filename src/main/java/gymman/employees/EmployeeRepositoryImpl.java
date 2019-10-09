@@ -12,7 +12,10 @@ public class EmployeeRepositoryImpl extends MemoryRepository<Employee> implement
     @Override
     public void add(Employee employee) throws DuplicateEntityException {
         Optional<Employee> existing = this.items.stream()
-			.filter(e -> e.getFiscalCode().equals(employee.getFiscalCode()) && !e.getId().equals(employee.getId()))
+            .filter(e -> (e.getFiscalCode().equals(employee.getFiscalCode())
+                || e.getUsername().equals(employee.getUsername()))
+                && !e.getId().equals(employee.getId())
+            )
 			.findFirst();
 
 		if (existing.isPresent()) {
@@ -27,5 +30,12 @@ public class EmployeeRepositoryImpl extends MemoryRepository<Employee> implement
         return this.items.stream()
             .filter(e -> (e.getFirstname() + " " + e.getLastname()).contains(name))
             .collect(Collectors.toList());
+    }
+
+    @Override
+    public Optional<Employee> getByUsername(String username) {
+        return this.items.stream()
+            .filter(e -> e.getUsername().equals(username))
+            .findFirst();
     }
 }

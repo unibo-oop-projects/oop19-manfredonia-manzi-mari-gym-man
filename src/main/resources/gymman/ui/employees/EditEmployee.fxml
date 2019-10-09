@@ -3,6 +3,7 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
@@ -10,14 +11,14 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="583.0" prefWidth="458.0" xmlns="http://javafx.com/javafx/8.0.202-ea" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="613.0" prefWidth="458.0" xmlns="http://javafx.com/javafx/8.0.141" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <VBox layoutX="228.0" layoutY="15.0" prefHeight="758.0" prefWidth="560.0" AnchorPane.bottomAnchor="16.0" AnchorPane.leftAnchor="16.0" AnchorPane.rightAnchor="16.0" AnchorPane.topAnchor="16.0">
          <children>
             <VBox spacing="4.0">
                <children>
-                  <Label text="ID" />
-                  <TextField fx:id="txtId" disable="true" maxWidth="300.0" />
+                  <Label text="Username" />
+                  <TextField fx:id="txtUsername" maxWidth="300.0" />
                </children>
                <padding>
                   <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
@@ -34,7 +35,7 @@
                <children>
                   <VBox spacing="4.0">
                      <children>
-                        <Label text="Firstname" />
+                        <Label text="Nome" />
                         <TextField fx:id="txtFirstname" maxWidth="300.0" />
                      </children>
                      <padding>
@@ -43,7 +44,7 @@
                   </VBox>
                   <VBox spacing="4.0" GridPane.columnIndex="1">
                      <children>
-                        <Label text="Lastname" />
+                        <Label text="Cognome" />
                         <TextField fx:id="txtLastname" maxWidth="300.0" />
                      </children>
                      <padding>
@@ -57,7 +58,7 @@
             </GridPane>
             <VBox spacing="4.0">
                <children>
-                  <Label text="Birth date" />
+                  <Label text="Data di nascita" />
                   <TextField fx:id="txtBirthdate">
                      <VBox.margin>
                         <Insets />
@@ -70,7 +71,7 @@
             </VBox>
             <VBox spacing="4.0">
                <children>
-                  <Label text="Fiscal code" />
+                  <Label text="Codice fiscale" />
                   <TextField fx:id="txtFiscalCode">
                      <VBox.margin>
                         <Insets />
@@ -83,7 +84,7 @@
             </VBox>
             <VBox spacing="4.0">
                <children>
-                  <Label text="Address" />
+                  <Label text="Indirizzo" />
                   <TextField fx:id="txtAddress">
                      <VBox.margin>
                         <Insets />
@@ -96,7 +97,7 @@
             </VBox>
             <VBox spacing="4.0">
                <children>
-                  <Label text="Phone" />
+                  <Label text="Numero di telefono" />
                   <TextField fx:id="txtPhone">
                      <VBox.margin>
                         <Insets />
@@ -107,6 +108,38 @@
                   <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
                </padding>
             </VBox>
+            <GridPane>
+               <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+               </rowConstraints>
+               <children>
+                  <VBox spacing="4.0">
+                     <children>
+                        <Label text="Password" />
+                        <PasswordField fx:id="txtPassword" />
+                     </children>
+                     <padding>
+                        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                     </padding>
+                  </VBox>
+                  <VBox spacing="4.0" GridPane.columnIndex="1">
+                     <children>
+                        <Label text="Ripeti password" />
+                        <PasswordField fx:id="txtPasswordAgain" />
+                     </children>
+                     <padding>
+                        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                     </padding>
+                  </VBox>
+               </children>
+               <padding>
+                  <Insets bottom="16.0" top="16.0" />
+               </padding>
+            </GridPane>
             <VBox alignment="CENTER_RIGHT" prefHeight="76.0" spacing="4.0">
                <padding>
                   <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
