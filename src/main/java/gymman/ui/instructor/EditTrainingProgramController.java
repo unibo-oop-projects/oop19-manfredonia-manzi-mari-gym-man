@@ -11,8 +11,8 @@ import javafx.fxml.*;
 import javafx.scene.control.*;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.cell.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
+
 
 public class EditTrainingProgramController extends AbstractModifyProgramController {
 
@@ -69,14 +69,18 @@ public class EditTrainingProgramController extends AbstractModifyProgramControll
     public void onDisplay() {
         this.deletedEx = new HashSet<>();
         updateView();
-        this.setTrainingProgram(trainingProgramRepo.getByUsername(getCustomer().getUsername()).get());
+        if(this.getCustomer()!= null) {
+            this.setTrainingProgram(trainingProgramRepo.getByUsername(getCustomer().getUsername()).get());
+        }else {
+            this.nav.navigate("instructor");
+        }
 
         fromDateP.setValue(DateUtils.convertToLocalDateViaInstant(trainingProgram.getValidFrom()));
         toDateP.setValue(DateUtils.convertToLocalDateViaInstant(trainingProgram.getValidTo()));
         durationLabel.setText(String.valueOf(DateUtils.daysBetweenDates(trainingProgram.getValidFrom(), trainingProgram.getValidTo())));
         goalCombo.setValue(trainingProgram.getGoal().toString());
 
-        if(getAllExercises().size()==0) {
+        if(this.getAllExercises().size()==0) {
             addExerciesToList(trainingProgram.getExercises());
         }
         this.exercisesTable.setItems(getExercises(getAllExercises()));
@@ -108,9 +112,12 @@ public class EditTrainingProgramController extends AbstractModifyProgramControll
             Alert alert = new Alert(AlertType.CONFIRMATION, "Confirm this training program", ButtonType.YES, ButtonType.NO);
             alert.showAndWait();
             if (alert.getResult().equals(ButtonType.YES)) {
-                TrainingProgram tp = new TrainingProgram.TrainingProgramBuilder()
+
+
+
+                final TrainingProgram tp = new TrainingProgram.TrainingProgramBuilder()
                         .customer(getCustomer())
-                        .goal(getGoal(this.goalCombo.getValue().toString()))
+                        .goal(this.getGoal(this.goalCombo.getValue().toString()))
                         .periodValidationFrom(DateUtils.convertToDateViaInstant(this.fromDateP.getValue()))
                         .periodValidationTo(DateUtils.convertToDateViaInstant(this.toDateP.getValue()))
                         .buildTrainingProgramPlan();

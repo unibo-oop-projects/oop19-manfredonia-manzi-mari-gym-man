@@ -1,8 +1,13 @@
 package gymman.fitness;
 
 import lombok.*;
-import lombok.Setter;
 
+/**
+ * Abstract class of Metric. It is the method of execution of
+ * an exercise. It can be in two types :
+ *        1- with timer
+ *        2- with repetitions
+ */
 public abstract class Metric {
 
     @Getter @Setter private int sets;
@@ -19,7 +24,8 @@ public abstract class Metric {
     }
 
     public enum MetricType {
-        METRIC_WITH_TIMER("with timer"), METRIC_WITH_REPETITIONS("with repetitions");
+        METRIC_WITH_TIMER("with timer"),
+        METRIC_WITH_REPETITIONS("with repetitions");
 
         private String type;
 
@@ -33,6 +39,5 @@ public abstract class Metric {
         }
 
     }
-
 
 }

@@ -21,14 +21,12 @@ public class ExerciseController  implements Controller{
 
     @FXML private ImageView exerciseImage;
 
-    private final static String imagePath = "";
-
     public AnchorPane loadExercises(Exercise exercise) {
         try {
             this.exerciseCard = (AnchorPane) FXMLLoader.load(
                     ExerciseController.class.getResource("exercise_container.fxml"));
         } catch (IOException e) {
-            e.printStackTrace();
+            //e.printStackTrace();
         }
 
         initialiseExercisePane(getContainerNodes(this.exerciseCard));
