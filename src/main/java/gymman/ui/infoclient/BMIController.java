@@ -191,8 +191,6 @@ public class BMIController implements Controller {
 
 }
 
-
-
 /*
  * BMI Peso * 1.3 / altezza ^ 2.5
  */

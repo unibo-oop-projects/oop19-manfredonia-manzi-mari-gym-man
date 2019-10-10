@@ -143,6 +143,7 @@ public class Main extends Application {
 				.additionalService(null).build();
 			registrationRepo.add(r);
 
+
 		    // Services
 		    final NavigationService navService = new NavigationServiceImpl();
 			final AuthService authService = new AuthServiceImpl(userRepo, roleRepo);
@@ -258,7 +259,7 @@ public class Main extends Application {
 
 			// InfoClient
 			final Page infoclient = new InfoClientPage();
-			final Controller infoclientCtrl = new InfoClientController(registrationRepo, bmirepo, navService, authService);
+			final Controller infoclientCtrl = new InfoClientController(serviceRepo, registrationRepo, bmirepo, navService, authService);
 			infoclient.setController(infoclientCtrl);
 			navService.registerPage(infoclient);
 

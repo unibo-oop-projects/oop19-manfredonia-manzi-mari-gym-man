@@ -4,6 +4,8 @@ import java.math.BigDecimal;
 import java.util.Optional;
 
 import gymman.auth.AuthService;
+import gymman.customers.AdditionalService;
+import gymman.customers.AdditionalServiceRepository;
 import gymman.customers.Customer;
 import gymman.customers.Registration;
 import gymman.customers.RegistrationRepository;
@@ -11,9 +13,14 @@ import gymman.infoclient.Bmi;
 import gymman.infoclient.BmiRepository;
 import gymman.ui.Controller;
 import gymman.ui.navigation.NavigationService;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.GridPane;
 
 public class InfoClientController implements Controller {
@@ -45,12 +52,16 @@ public class InfoClientController implements Controller {
     @FXML private Label lblBmi11;
     @FXML private Label lblBmi12;
     @FXML private Label lblNameTutor;
+    @FXML private TableView<AdditionalService> serviceTable;
+    @FXML private TableColumn<AdditionalService, String> nameCol;
+    @FXML private TableColumn<AdditionalService, String> descriptionCol;
 
     private final BmiRepository bmirepo;
-    Optional<Registration> regi = Optional.empty();
-    Optional<Bmi> bmi = Optional.empty();
-    Optional<Customer> customer = Optional.empty();
+    private Optional<Customer> customer = Optional.empty();
 
+    private ObservableList<AdditionalService> values = FXCollections.observableArrayList();
+
+    private AdditionalServiceRepository serviceRepo;
     private final RegistrationRepository regiRepo;
     private final NavigationService nav;
     private final AuthService authService;
@@ -58,10 +69,12 @@ public class InfoClientController implements Controller {
 
 
     public InfoClientController(
+            AdditionalServiceRepository serviceRepo,
             RegistrationRepository regiRepo,
             BmiRepository bmirepo,
             NavigationService nav,
             AuthService auth) {
+        this.serviceRepo=serviceRepo;
         this.regiRepo = regiRepo;
         this.bmirepo = bmirepo;
         this.nav = nav;
@@ -105,22 +118,13 @@ public class InfoClientController implements Controller {
                this.lblDataAbb.setText(regis.get().getSigningDate().plusDays(regis.get().getDuration()*30).toString());
                this.lblTipologiaAbb.setText(regis.get().getType().getName().toString());
            }
+           ObservableList<AdditionalService> values = FXCollections.observableArrayList(this.serviceRepo.getByIDClient(cust.getId()));
+           if(!values.isEmpty()) {
+               nameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
+               descriptionCol.setCellValueFactory(new PropertyValueFactory<>("description"));
+           }
         }
     }
-
-
-   @FXML
-   public void Updates() {
-       this.nav.getNavParams().set("customer", customer.get());
-       this.nav.navigate("page_BMI_Page");
-   }
-
-   @FXML
-   public void viewScheda() {
-       this.nav.getNavParams().set("customer", customer.get());
-       this.nav.navigate("page_trainingProgram");
-
-   }
 
    public void clearAll() {
        this.lblDate.setText("Data");
@@ -183,4 +187,18 @@ public class InfoClientController implements Controller {
         this.lblBmi11.setStyle("");
         this.lblBmi12.setStyle("");
     }
+
+    @FXML
+    public void Updates() {
+        this.nav.getNavParams().set("customer", customer.get());
+        this.nav.navigate("page_BMI_Page");
+    }
+
+    @FXML
+    public void viewScheda() {
+        this.nav.getNavParams().set("customer", customer.get());
+        this.nav.navigate("page_trainingProgram");
+
+    }
+
 }
