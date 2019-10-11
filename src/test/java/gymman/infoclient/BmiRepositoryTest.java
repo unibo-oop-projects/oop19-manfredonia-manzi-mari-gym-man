@@ -19,7 +19,7 @@ public class BmiRepositoryTest {
         this.repo = new BmiRepository();
     }
 
-    @Test
+    /* @Test
     public void testCanAddBmi() {
         Bmi bmi = Bmi.builder()
                 .weight(80.2)
@@ -32,7 +32,7 @@ public class BmiRepositoryTest {
             fail();
         }
         assertThat(this.repo.contains(bmi), is(true));
-    }
+    } */
 
 
     @Test(expected = DuplicateEntityException.class)
