@@ -2,6 +2,12 @@ package gymman.ui.instructor;
 
 import gymman.ui.AbstractPage;
 
+/**
+ *
+ * Class used to create the page to edit an existing {@link TrainingProgram}.
+ *
+ */
+
 public class EditTrainingProgramPage extends AbstractPage {
 
     public EditTrainingProgramPage() {

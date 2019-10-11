@@ -4,16 +4,30 @@ import gymman.customers.Customer;
 import gymman.customers.InvalidValueException;
 
 import static org.junit.Assert.*;
-
 import java.time.LocalDate;
 import org.junit.*;
 
+
+/**
+ * Class for testing {@link TrainingProgram} functionalities.
+ *
+ */
 public class TrainingProgramTest {
+    /** training program field */
+    private TrainingProgram trainingProgram;
+    /** declare customer */
+    private Customer customer;
+    /** declare first exercise */
+    private Exercise ex1;
+    /** declare second exercise */
+    private Exercise ex2;
+    /** declare third exercise */
+    private Exercise ex3;
+    /** declare fourth exercise */
+    private Exercise ex4;
+    /** declare fifth exercise */
+    private Exercise ex5;
 
-        private TrainingProgram trainingProgram;
-        private Customer customer;
-
-        private Exercise ex1, ex2, ex3, ex4, ex5;
 
         @Before
         public void setUp() throws InvalidValueException {
@@ -53,6 +67,9 @@ public class TrainingProgramTest {
 
     }
 
+    /**
+     *  Method to test adding a new exercise to the training program.
+     */
     @Test
     public void trainingProgramExercisesTest() {
 
@@ -68,7 +85,10 @@ public class TrainingProgramTest {
 
     }
 
-
+    /**
+     *  Method to test the training program validation period.
+     *  @throws {@link IllegalStateException}
+     */
     @Test(expected = IllegalStateException.class)
     public void validationPeriodErrorTest() {
         new TrainingProgram.TrainingProgramBuilder()
@@ -79,7 +99,10 @@ public class TrainingProgramTest {
                 .buildTrainingProgramPlan();
     }
 
-
+    /**
+     *  Method to test adding a the same exercise twice.
+     *  @throws {@link IllegalStateException}
+     */
     @Test(expected = IllegalStateException.class)
     public void addingSameExerciseToProgramTest() {
 

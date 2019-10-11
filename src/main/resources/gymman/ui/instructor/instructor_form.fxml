@@ -36,30 +36,15 @@
       <children>
         <TableView id="table-details" fx:id="customersTable" layoutX="14.0" layoutY="107.0" prefHeight="350.0" prefWidth="482.0000999999975">
           <effect>
-            <DropShadow blurType="GAUSSIAN" color="#81827b" radius="7.615145568847655" spread="0.09" width="16.23" />
+            <DropShadow blurType="GAUSSIAN" color="#81827b" radius="7.615072784423827" spread="0.09" width="16.23" />
           </effect>
         </TableView>
-        <TextField fx:id="searchInputTxt" layoutX="14.0" layoutY="73.0" onKeyReleased="#onSearchTextChanged" prefHeight="24.0" prefWidth="303.48779296875" promptText="Search by name or surname" />
+        <TextField fx:id="searchInputTxt" layoutX="14.0" layoutY="73.0" onKeyReleased="#onSearchTextChanged" prefHeight="24.0" prefWidth="482.0" promptText="Search by name or surname" />
         <Label layoutX="7.0" layoutY="30.0" prefHeight="25.0" prefWidth="377.0" text="Click on the single user to view their details.">
           <font>
             <Font name="System Italic" size="15.0" />
           </font>
         </Label>
-        <ImageView fitHeight="24.0" fitWidth="24.0" layoutX="369.0" layoutY="75.0" pickOnBounds="true" preserveRatio="true">
-          <image>
-            <Image url="@images/icons/icons8-copy-50.png" />
-          </image>
-        </ImageView>
-        <ImageView fitHeight="27.00000762939453" fitWidth="27.00000762939453" layoutX="412.0" layoutY="73.0" pickOnBounds="true" preserveRatio="true">
-          <image>
-            <Image url="@images/icons/icons8-pdf-80.png" />
-          </image>
-        </ImageView>
-        <ImageView fitHeight="27.0" fitWidth="27.0" layoutX="455.0" layoutY="73.0" pickOnBounds="true" preserveRatio="true">
-          <image>
-            <Image url="@images/icons/icons8-print-24.png" />
-          </image>
-        </ImageView>
       </children>
     </Pane>
     <Pane fx:id="leftPane" prefHeight="614.0" prefWidth="367.0" GridPane.columnIndex="1">

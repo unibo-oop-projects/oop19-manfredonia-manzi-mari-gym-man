@@ -6,40 +6,59 @@ import javafx.util.*; // Import Pair class
 import lombok.Getter;
 import lombok.Setter;
 
+/**
+ * Class to create a new Exercise with all necessary informations.
+ * The {@link Exercise} object will be created by {@link ExerciseBuilder}
+ *
+ */
 public class Exercise {
+    /** Exercise name **/
+    @Getter @Setter private String name;
+    /** Exercise category **/
+    @Getter @Setter private Category category;
+    /** Exercise execution metric. It can be with timer or with repetitions **/
+    @Getter @Setter private Metric executionMetric;
+    /** Set of the involved muscles from an exercise **/
+    @Getter @Setter private Set<Pair<Muscle, Integer>> involvedMuscles = new HashSet<>();
 
-
-    public static class ExerciseBuilder  {
-
+    /**
+     * Class to implement an exercise builder. Controlling if all the informations
+     * are correct, before building a new exercise.
+     *
+     */
+    public static class ExerciseBuilder implements WorkoutBuilder{
+        /** Exercise name **/
         private String name;
+        /** Exercise category **/
         private Category category;
+        /** Exercise execution metric. It can be with timer or with repetitions **/
         private Metric executionMode;
 
-        Exercise exercise = new Exercise();
-
-        public ExerciseBuilder() {
-
-        }
-
-        public ExerciseBuilder name(String name) {
+        @Override
+        public ExerciseBuilder name(final String name) {
             this.name = name;
             return this;
         }
 
-        public ExerciseBuilder category(Category category) {
+        @Override
+        public ExerciseBuilder category(final Category category) {
             this.category = category;
             return this;
         }
 
-        public ExerciseBuilder executionMetric(Metric executionMetric) {
+        @Override
+        public ExerciseBuilder executionMetric(final Metric executionMetric) {
             this.executionMode = executionMetric;
             return this;
         }
 
+        @Override
         public Exercise buildExercise() {
-            this.exercise.name = this.name;
-            this.exercise.category = this.category;
-            this.exercise.executionMetric = this.executionMode;
+            final Exercise exercise = new Exercise();
+
+            exercise.name = this.name;
+            exercise.category = this.category;
+            exercise.executionMetric = this.executionMode;
 
             if(exercise.getName() == null) {
                 throw new IllegalStateException("Missing exercise denomination");
@@ -57,75 +76,53 @@ public class Exercise {
         }
     }
 
-    @Getter @Setter private String name;
-    @Getter @Setter private Category category;
-    @Getter @Setter private Metric executionMetric;
-    @Getter @Setter private Set<Pair<Muscle, Integer>> involvedMuscles = new HashSet<>();
 
     private Exercise() {
-         //Constructor is now private.
+        /* Constructor is now private. */
     }
 
-    /*public String getName() {
-        return name;
+    private boolean isMuscleInvolved(final Muscle muscle) {
+        final Iterator<Pair<Muscle, Integer>> iterator = this.involvedMuscles.iterator();
+        boolean isInvolved = false;
+        while (iterator.hasNext()) {
+            if (iterator.next().getKey().equals(muscle)) {
+                isInvolved = true;
+            }
+        }
+        return isInvolved;
     }
 
-    public void setName(String name) {
-        this.name = name;
-    }
 
-    public Category getCategory() {
-        return category;
-    }
-
-    public void setCategory(Category category) {
-        this.category = category;
-    }
-
-    public Type getType() {
-        return this.category.getType();
-    }
-
-    public Metric getExecutionMetric() {
-        return executionMode;
-    }
-
-    public void setExecutionMetric(Metric executionMode) {
-        this.executionMode = executionMode;
-    }
-
-    public Set<Pair<Muscle, Integer>> getInvolvedMuscles() {
-        return involvedMuscles;
-    }
-
-    public void setInvolvedMuscles(Set<Pair<Muscle, Integer>> involvedMuscles) {
-        this.involvedMuscles = involvedMuscles;
-    } */
-
-    public void addInvolvedMuscle(Muscle m, int percentage) {
-        if (this.isMuscleInvolved(m)) {
+    /**
+     * Method to add a new involved muscle
+     *
+     * @param muscle: the muscle involved
+     * @param percentage: integer to show the involved percentage
+     *                    of the muscle from [0-100]%
+     *
+     */
+    public void addInvolvedMuscle(final Muscle muscle, final int percentage) {
+        if (this.isMuscleInvolved(muscle)) {
             throw new IllegalStateException("Muscle already involved");
         }
-        this.involvedMuscles.add(new Pair<>(m, percentage));
+        this.involvedMuscles.add(new Pair<>(muscle, percentage));
 
     }
 
-    public void removeInvolvedMuscle(Muscle m) {
-        if (this.isMuscleInvolved(m)) {
-            this.involvedMuscles.removeIf(muscle -> this.isMuscleInvolved(m));
+    /**
+     * Method to remove an involved muscle
+     *
+     * @param muscle: the muscle involved
+     * @throws {@link IllegalStateException} if the muscle was not found
+     *
+     */
+    public void removeInvolvedMuscle(final Muscle muscle) {
+        if (this.isMuscleInvolved(muscle)) {
+            this.involvedMuscles.removeIf(invMuscle -> this.isMuscleInvolved(muscle));
         } else {
             throw new IllegalStateException("Muscle not involved");
         }
 
     }
 
-    private boolean isMuscleInvolved(Muscle muscle) {
-        Iterator<Pair<Muscle, Integer>> it = this.involvedMuscles.iterator();
-        while (it.hasNext()) {
-            if (it.next().getKey().equals(muscle)) {
-                return true;
-            }
-        }
-        return false;
-    }
 }

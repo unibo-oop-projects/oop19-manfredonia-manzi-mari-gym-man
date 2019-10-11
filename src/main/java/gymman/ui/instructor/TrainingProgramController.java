@@ -51,9 +51,10 @@ public class TrainingProgramController implements Controller{
 
     private void uploadCustomerDataToView() {
 
-        final Object customerObj = this.nav.getNavParams().get("customer");
+        final Object customerObj = this.nav.getNavParams().getWithoutRemoving("customer");
         final Object durationObj = this.nav.getNavParams().get("duration");
         final Object typeObj = this.nav.getNavParams().get("type");
+
 
         if(Customer.class.isInstance(customerObj)) {
             final Customer customer = Customer.class.cast(customerObj);
@@ -61,15 +62,21 @@ public class TrainingProgramController implements Controller{
                 sendDataToController(customer, String.class.cast(typeObj), Integer.class.cast(durationObj));
                 askToCompileProgram();
             } else {
+                final String type = String.class.cast(typeObj);
+                final Integer duration = Integer.class.cast(durationObj);
+                final Goal goal = getTrainingProgramPlanOf(customer.getUsername()).get().getGoal();
+                final String validFrom = DateUtils.parseDateToString(getTrainingProgramPlanOf(customer.getUsername()).get().getValidFrom());
+                final String validTo = DateUtils.parseDateToString(getTrainingProgramPlanOf(customer.getUsername()).get().getValidFrom());
+
                 sendDataToController(customer, String.class.cast(typeObj), Integer.class.cast(durationObj));
                 this.customerName.setText(customer.getFirstname()+ " " +customer.getLastname());
                 this.contactLabel.setText(customer.getTelephoneNumber());
                 this.codicefiscaleLabel.setText(customer.getFiscalCode());
-                this.typeLabel.setText(String.class.cast(typeObj));
-                this.durationLabel.setText(Integer.class.cast(durationObj).toString());
-                this.goalLabel.setText(getTrainingProgramPlanOf(customer.getUsername()).get().getGoal().toString());
-                this.validFromLabel.setText(DateUtils.parseDateToString(getTrainingProgramPlanOf(customer.getUsername()).get().getValidFrom()));
-                this.validToLabel.setText(DateUtils.parseDateToString(getTrainingProgramPlanOf(customer.getUsername()).get().getValidTo()));
+                this.typeLabel.setText(type);
+                this.durationLabel.setText(duration.toString());
+                this.goalLabel.setText(goal.toString());
+                this.validFromLabel.setText(validFrom);
+                this.validToLabel.setText(validTo);
                 this.instructorNameLabel.setText("To be implemented");
             }
             if(this.exercisesContainer.getChildren().size()>0) {
