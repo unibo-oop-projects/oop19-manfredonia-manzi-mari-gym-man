@@ -1,31 +1,46 @@
 package gymman.fitness;
 
 import static org.junit.Assert.*;
-
 import java.util.*;
-
 import org.junit.*;
-
 import gymman.fitness.Category.Type;
 
+/**
+ * Test the {@link Category} Enumeration functionalities.
+ */
 public class CategoryTest {
 
+    /**
+     *  Test the type of a particular category.
+     */
+    @Test
+    public void categoryFitsTypeTest() {
+        final Category cardio = Category.CARDIO;
+        final Type endurance = Type.ENDURANCE;
+        final Type strength = Type.STRENGTH;
 
+        assertEquals("Cardio category of Endurance Type", cardio.getType(), endurance);
+        assertNotEquals("Cardio category is not of Strength Type", cardio.getType(), strength);
+    }
+
+    /**
+     *  Test the different types of different categories.
+     */
 	@Test
-	public void categoryFitsTypeTest() {
-	    assertTrue(Category.CARDIO.getType().equals(Type.ENDURANCE));
-	    assertFalse(Category.CARDIO.getType().equals(Type.STRENGTH));
-	}
+	public void typeCategoriesTest() {
+        final Category cardio = Category.CARDIO;
+        final Category core = Category.CORE;
+        final Category full_doby = Category.FULL_BODY;
+        final Type endurance = Type.ENDURANCE;
 
-	@Test
-	public void getTypeCategories() {
-	    List<Category> myCategories = new ArrayList<>();
-	    myCategories.add(Category.CARDIO);
-	    myCategories.add(Category.CORE);
-	    assertTrue(myCategories.equals(Type.ENDURANCE.getCategories()));
+        final List<Category> myCategories = new ArrayList<>();
 
-	    myCategories.add(Category.FULL_BODY);
-	    assertFalse(myCategories.equals(Type.ENDURANCE.getCategories()));
+	    myCategories.add(cardio);
+	    myCategories.add(core);
+	    assertEquals("Categories of Endurance Type", myCategories, endurance.getCategories());
+
+	    myCategories.add(full_doby);
+	    assertNotEquals("Not all the Categories are of Endurance Type", myCategories, endurance.getCategories());
 
 	}
 

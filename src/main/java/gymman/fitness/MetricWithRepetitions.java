@@ -2,6 +2,12 @@ package gymman.fitness;
 
 import lombok.*;
 
+/**
+ * Type of the execution metric of exercises.
+ * It consists in one exercise that can be executed
+ * in sets and repetitions.
+ *
+ */
 public class MetricWithRepetitions extends Metric {
 
 

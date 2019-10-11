@@ -1,5 +1,8 @@
 package gymman.fitness;
 
+/**
+ * Enumeration with the list of the involved muscles.
+ */
 public enum Muscle {
 
     ABDUCTORS("abductors"),
@@ -17,10 +20,10 @@ public enum Muscle {
     TRICEPS("triceps"),
     FEMORALS("femorals");
 
-
+    /** muscle name denomination **/
     private final String actualName;
 
-    private Muscle(final String actualName) {
+    Muscle(final String actualName) {
         this.actualName = actualName;
     }
 

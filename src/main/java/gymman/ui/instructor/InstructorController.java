@@ -103,16 +103,16 @@ public class InstructorController implements Controller {
 
 
 
-    private String signInDate(String username) {
+    private String signInDate(final String username) {
         return this.registrationRepo.getByUsername(username).get().getSigningDate().toString();
     }
 
-    private int subscriptionDuration(String username) {
+    private int subscriptionDuration(final String username) {
         return this.registrationRepo.getByUsername(username).get().getDuration();
     }
 
 
-    private String subscriptionType(String username) {
+    private String subscriptionType(final String username) {
         return this.registrationRepo.getByUsername(username).get().getType().getName();
     }
 
@@ -134,35 +134,13 @@ public class InstructorController implements Controller {
         return this.myList;
     }
 
-
     @Override
     public void onDisplay() {
         this.myList.setAll(this.customerRepo.getItems());
     }
 
-    public void callEditView() {
-    }
-
-    public void callProgramView()  {
-          this.nav.navigate("trainingProgram");
-    }
-
-    public void callMeasureView() {
-    }
-
-    public void callStatisticView() {
-    }
-
-    public void callDeleteView() {
-    }
-
-    public void copyInfo() {
-    }
-
-    public void downloadPDF() {
-    }
-
-    public void print() {
+    public void callProgramView() {
+        this.nav.navigate("trainingProgram");
     }
 
 }
