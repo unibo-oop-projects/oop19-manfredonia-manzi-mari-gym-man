@@ -307,7 +307,7 @@ public class Main extends Application {
             navService.registerPage(BMIClient);
 
 			final FXMLLoader loader = new FXMLLoader(getClass().getResource("ui/app/App.fxml"));
-			final AppController appController = new AppController(navService);
+			final AppController appController = new AppController(navService, authService);
 
 			loader.setController(appController);
 

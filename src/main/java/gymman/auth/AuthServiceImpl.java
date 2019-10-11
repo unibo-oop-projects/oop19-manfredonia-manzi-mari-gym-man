@@ -15,7 +15,7 @@ public class AuthServiceImpl implements AuthService {
 	private Optional<User> user;
 	private boolean loggedIn = false;
 	private final Set<Permission> permissions = new HashSet<>();
-	private List<Consumer<User>>
+	private List<Consumer<User>> onLoginHandlers = new ArrayList<>();
 
 	public AuthServiceImpl(final UserRepository userRepo, final RoleRepository roleRepo) {
 		this.userRepo = userRepo;
@@ -36,6 +36,10 @@ public class AuthServiceImpl implements AuthService {
 
 		this.user = user;
 		this.loggedIn = true;
+		
+		for (Consumer<User> handler : this.onLoginHandlers) {
+			handler.accept(user.get());
+		}
 	}
 
 	@Override
@@ -89,7 +93,6 @@ public class AuthServiceImpl implements AuthService {
 
 	@Override
 	public void addOnLoginHandler(Consumer<User> handler) {
-		// TODO Auto-generated method stub
-
+		this.onLoginHandlers.add(handler);
 	}
 }

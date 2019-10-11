@@ -4,7 +4,7 @@ import java.io.IOException;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-
+import gymman.auth.AuthService;
 import gymman.ui.Controller;
 import gymman.ui.Page;
 import gymman.ui.navigation.NavigationService;
@@ -16,19 +16,24 @@ public class AppController implements Controller {
     private static final Logger logger = LogManager.getLogger("gymman");
 
     private final NavigationService navService;
+    private final AuthService authService;
 
 	@FXML private Label pageTitle;
 	@FXML private VBox sideMenu;
 	@FXML private Pane content;
 
-	public AppController(final NavigationService navService) {
-	    this.navService = navService;
+	public AppController(
+        final NavigationService navService,
+        final AuthService authService
+    ) {
+        this.navService = navService;
+        this.authService = authService;
         this.navService.addOnPageChangeHandler(page -> this.display(page));
 	}
 
 	public void initialize() {
         this.navService.navigate("page_login");
-        this.populateMenu();
+        this.authService.addOnLoginHandler(user -> this.populateMenu());
 	}
 
     @Override

@@ -2,15 +2,16 @@ package gymman.auth;
 
 import static org.junit.Assert.*;
 import static org.hamcrest.CoreMatchers.*;
-import static org.mockito.Mockito.*;
 
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.Consumer;
 
 import org.junit.Before;
 import org.junit.Test;
+import org.mockito.Mockito;
 
 public class AuthServiceTest {
 
@@ -47,18 +48,18 @@ public class AuthServiceTest {
 			.permissions(permissions2)
 			.build();
 
-		UserRepository userRepo = mock(UserRepository.class);
-		when(userRepo.get("123")).thenReturn(Optional.of(user1));
-		when(userRepo.hasUsername("pippo")).thenReturn(true);
-		when(userRepo.getByUsername("pippo")).thenReturn(Optional.of(user1));
+		UserRepository userRepo = Mockito.mock(UserRepository.class);
+		Mockito.when(userRepo.get("123")).thenReturn(Optional.of(user1));
+		Mockito.when(userRepo.hasUsername("pippo")).thenReturn(true);
+		Mockito.when(userRepo.getByUsername("pippo")).thenReturn(Optional.of(user1));
 
-		when(userRepo.get("456")).thenReturn(Optional.of(user2));
-		when(userRepo.hasUsername("pluto")).thenReturn(true);
-		when(userRepo.getByUsername("pluto")).thenReturn(Optional.of(user2));
+		Mockito.when(userRepo.get("456")).thenReturn(Optional.of(user2));
+		Mockito.when(userRepo.hasUsername("pluto")).thenReturn(true);
+		Mockito.when(userRepo.getByUsername("pluto")).thenReturn(Optional.of(user2));
 
-		RoleRepository roleRepo = mock(RoleRepository.class);
-		when(roleRepo.getByName("ROLE_1")).thenReturn(Optional.of(role1));
-		when(roleRepo.getByName("ROLE_2")).thenReturn(Optional.of(role2));
+		RoleRepository roleRepo = Mockito.mock(RoleRepository.class);
+		Mockito.when(roleRepo.getByName("ROLE_1")).thenReturn(Optional.of(role1));
+		Mockito.when(roleRepo.getByName("ROLE_2")).thenReturn(Optional.of(role2));
 
 		this.auth = new AuthServiceImpl(userRepo, roleRepo);
 	}
@@ -133,14 +134,30 @@ public class AuthServiceTest {
 	}
 
 	@Test
-	public void testOnLoginHandlerGetsCalledOnSuccessfulLogin() {
+	public void testOnLoginHandlerIsCalledOnSuccessfulLogin() {
+		@SuppressWarnings("unchecked")
+		Consumer<User> handler = Mockito.mock(Consumer.class);
 
-		boolean called = false;
+		this.auth.addOnLoginHandler(handler);
 
-		this.auth.addOnLoginHandler((User user) -> {
-			
-		});
+		this.auth.login("pippo", "passpass");
 
-		assertThat(called, is(true));
+		Mockito.verify(handler, Mockito.times(1)).accept(Mockito.any(User.class));
+	}
+
+	@Test
+	public void testOnLoginHandlerIsNotCalledOnFailedLogin() {
+		@SuppressWarnings("unchecked")
+		Consumer<User> handler = Mockito.mock(Consumer.class);
+
+		this.auth.addOnLoginHandler(handler);
+
+		try {
+			this.auth.login("pippo", "wrongpass");
+		} catch (LoginException e) {
+			// noop
+		}
+
+		Mockito.verify(handler, Mockito.never()).accept(Mockito.any(User.class));
 	}
 }
