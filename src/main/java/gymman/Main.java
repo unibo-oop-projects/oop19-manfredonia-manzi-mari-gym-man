@@ -102,7 +102,8 @@ public class Main extends Application {
 		    final TrainingProgramPlanRepository trainingProgramRepo = new TrainingProgramPlanRepositoryImpl();
             final BmiRepository bmirepo = new BmiRepository();
 
-		    Customer.CustomerBuilder customerBuilder = Customer.builder()
+
+         Customer.CustomerBuilder customerBuilder = Customer.builder()
 				.firstname("Matteo")
 				.lastname("Manzi")
 				.fiscalCode("MNZMTT95E22C573O")
@@ -142,6 +143,7 @@ public class Main extends Application {
 				.discount(10)
 				.additionalService(null).build();
 			registrationRepo.add(r);
+
 
 
 		    // Services

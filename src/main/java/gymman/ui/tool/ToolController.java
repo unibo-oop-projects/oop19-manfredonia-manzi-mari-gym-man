@@ -25,10 +25,7 @@ public class ToolController implements Controller {
     @FXML private Button btnNewTool;
     @FXML private TextField txtSearch;
     @FXML private TableView<Tool> lstTools;
-    @FXML private TableColumn<Tool, String> colName;
-    @FXML private TableColumn<Tool, String> colDescription;
-    @FXML private TableColumn<Tool, String> colSerial;
-    @FXML private TableColumn<Tool, String> colMaintenance;
+    @FXML private TableColumn<Tool, String> colName, colDescription, colSerial, colMaintenance;
     @FXML private TableColumn<Tool, Void> colButtons;
 
     private final ToolRepository toolRepo;
@@ -84,9 +81,9 @@ public class ToolController implements Controller {
     @Override
     public void onDisplay() {
         this.listTool.setAll(this.toolRepo.getAll());
-        if(!this.authService.userHasPermission(createTool)) {
+       /* if(!this.authService.userHasPermission(createTool)) {
             this.btnNewTool.setDisable(true);
-            }
+            }*/
     }
 
     @FXML

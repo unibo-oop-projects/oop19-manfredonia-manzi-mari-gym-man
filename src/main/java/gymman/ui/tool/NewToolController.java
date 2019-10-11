@@ -4,6 +4,7 @@ import java.util.Optional;
 
 import gymman.auth.AuthService;
 import gymman.common.DuplicateEntityException;
+import gymman.customers.InvalidValueException;
 import gymman.tool.Tool;
 import gymman.tool.ToolRepository;
 import gymman.ui.Controller;
@@ -19,14 +20,13 @@ import javafx.scene.control.TextField;
 
 public class NewToolController implements Controller{
 
+
+    @FXML private Button btncrea;
+    @FXML private TextField txtname, txtmanutenzione, txtnumserie;
+    @FXML private TextArea txtdescrizione;
     private final ToolRepository  toolsRepositoryImpl;
     private final NavigationService nav;
     private Optional<Tool> tool = Optional.empty();
-    @FXML private Button btncrea;
-    @FXML private TextField txtname;
-    @FXML private TextArea txtdescrizione;
-    @FXML private TextField txtmanutenzione;
-    @FXML private TextField txtnumserie;
 
     public NewToolController(
              ToolRepository tools,
@@ -41,15 +41,13 @@ public class NewToolController implements Controller{
     private void initialize() {
     }
 
-    @FXML public void create()  {
-    if (!this.isFilledOut()) {
-        }else {
+    @FXML public void create() throws InvalidValueException  {
+    if (this.isFilledOut()) {
             Alert alert = new Alert(AlertType.CONFIRMATION, "Creare l'attrezzo?", ButtonType.YES,ButtonType.NO);
             alert.showAndWait();
             if(alert.getResult()==ButtonType.YES) {
-                String id = null;
                 if (this.tool.isPresent()) {
-                    id = this.tool.get().getId();
+                    //String id = this.tool.get().getId();
                 }
                 try {
                    Tool.ToolBuilder toolBuilder = Tool.builder()

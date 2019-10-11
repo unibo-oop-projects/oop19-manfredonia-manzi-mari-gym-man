@@ -59,13 +59,13 @@ public class InfoClientController implements Controller {
     private final BmiRepository bmirepo;
     private Optional<Customer> customer = Optional.empty();
 
-    private ObservableList<AdditionalService> values = FXCollections.observableArrayList();
+ // CA    private ObservableList<AdditionalService> values = FXCollections.observableArrayList();
 
     private AdditionalServiceRepository serviceRepo;
     private final RegistrationRepository regiRepo;
     private final NavigationService nav;
     private final AuthService authService;
-    private String id;
+// CA     id;
 
 
     public InfoClientController(
@@ -98,7 +98,7 @@ public class InfoClientController implements Controller {
             this.lblFiscalCode.setText(cust.getFiscalCode().toString());
             this.lblDate.setText(cust.getBirthdate().toString());
             this.lblNameSurname.setText(cust.getFirstname().toString() + " " + cust.getLastname().toString());
-            this.id = cust.getId();
+            //String id = cust.getId();
             // SECONDO SETTORE CALCOLO BMI
             Optional<Bmi> bmis = this.bmirepo.getByCustomerId(cust.getId()).stream()
                     .sorted((a,b) -> b.getDate().compareTo(a.getDate()))
