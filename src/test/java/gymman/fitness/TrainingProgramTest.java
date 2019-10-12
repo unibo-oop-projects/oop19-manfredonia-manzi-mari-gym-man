@@ -51,7 +51,15 @@ public class TrainingProgramTest {
                 .executionMetric(ExecutionMetric.withTimer(10, 10))
                 .category(Category.FULL_BODY).buildExercise();
 
-        customer = Customer.of("123", "sokol", "guri", LocalDate.of(1998, 07, 10), "grusokww043", "cokle@gmail.com", "0687245", "cokle");
+        customer = Customer.builder().firstname("Matteo")
+                    .lastname("Manzi")
+                    .username("ad")
+                    .fiscalCode("MNZMTT95E22C573O")
+                    .birthdate(LocalDate.of(1995, 05, 22))
+                    .email("ad@gmail.com")
+                    .telephoneNumber("3317426961")
+                    .build();
+
 
         trainingProgram = new TrainingProgram.TrainingProgramBuilder()
                                         .customer(customer)
@@ -107,7 +115,7 @@ public class TrainingProgramTest {
     @Test(expected = IllegalStateException.class)
     public void addingSameExerciseToProgramTest() {
 
-        Exercise newEx = new Exercise.ExerciseBuilder().name("first")
+       final Exercise newEx = new Exercise.ExerciseBuilder().name("first")
                 .executionMetric(ExecutionMetric.withTimer(10, 10))
                 .category(Category.FULL_BODY).buildExercise();
 

@@ -1,6 +1,5 @@
 package gymman.ui.instructor;
 
-import java.time.LocalDate;
 import java.util.*;
 import javafx.fxml.*;
 import javafx.scene.control.*;
@@ -72,18 +71,18 @@ public class TrainingProgramController implements Controller{
         if(Customer.class.isInstance(customerObj)) {
             final Customer customer = Customer.class.cast(customerObj);
             final String type = String.class.cast(typeObj);
-            final LocalDate sinceDate = LocalDate.class.cast(sinceDateObj);
             final Integer duration = Integer.class.cast(durationObj);
 
+            /* check if the customer has a training program
+             * upload the data or ask the istructor to compile a new one */
             if (!hasTrainingProgram(customer.getUsername())) {
-               //sendDataToController(customer, type, duration, sinceDate);
                 askToCompileProgram();
             } else {
+                 /* Customer has the training program. Going to upload all the data to the view */
                 final Goal goal = getTrainingProgramPlanOf(customer.getUsername()).get().getGoal();
                 final String validFrom = DateUtils.parseDateToString(getTrainingProgramPlanOf(customer.getUsername()).get().getValidFrom());
                 final String validTo = DateUtils.parseDateToString(getTrainingProgramPlanOf(customer.getUsername()).get().getValidTo());
 
-               // sendDataToController(customer, type, duration, sinceDate);
                 this.customerName.setText(customer.getFirstname()+ " " +customer.getLastname());
                 this.contactLabel.setText(customer.getTelephoneNumber());
                 this.cfLabel.setText(customer.getFiscalCode());
@@ -94,6 +93,8 @@ public class TrainingProgramController implements Controller{
                 this.validToLabel.setText(validTo);
                 this.instructorLabel.setText("To be implemented");
             }
+            /* Clean the exercise container if there is any exercise,
+             * and upload the new ones. */
             if(this.exContainer.getChildren().size()>0) {
                 this.exContainer.getChildren().removeAll(this.exContainer.getChildren());
             }
@@ -101,14 +102,6 @@ public class TrainingProgramController implements Controller{
         }
 
     }
-
-    /*private void sendDataToController(final Customer customer, final String type, final int duration, final LocalDate sinceDate) {
-            this.nav.getNavParams().set("customer", customer);
-            this.nav.getNavParams().set("type", type);
-            this.nav.getNavParams().set("sinceDate", sinceDate);
-            this.nav.getNavParams().set("duration", duration);
-
-    } */
 
     private void askToCompileProgram() {
         final Optional<ButtonType> result = this.noProgramAlert.showAndWait();

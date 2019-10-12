@@ -35,8 +35,15 @@
     <Pane prefHeight="400.0" prefWidth="405.0">
       <children>
         <TableView id="table-details" fx:id="customersTable" layoutX="14.0" layoutY="107.0" prefHeight="350.0" prefWidth="482.0000999999975">
+          <columns>
+            <TableColumn prefWidth="75.0" text="Cognome" fx:id="surnameCol" />
+            <TableColumn prefWidth="75.0" text="Nome" fx:id="nameCol" />
+            <TableColumn prefWidth="75.0" text="CF" fx:id="codiceFiscaleCol" />
+            <TableColumn prefWidth="75.0" text="Telefono" fx:id="telephoneCol" />
+            <TableColumn prefWidth="75.0" text="Nato il" fx:id="birthdayCol" />
+          </columns>
           <effect>
-            <DropShadow blurType="GAUSSIAN" color="#81827b" radius="7.615036392211913" spread="0.09" width="16.23" />
+            <DropShadow blurType="GAUSSIAN" color="#81827b" radius="7.61500909805298" spread="0.09" width="16.23" />
           </effect>
         </TableView>
         <TextField fx:id="searchInputTxt" layoutX="14.0" layoutY="73.0" onKeyReleased="#onSearchTextChanged" prefHeight="24.0" prefWidth="482.0" promptText="Search by name or surname" />

@@ -10,9 +10,9 @@ import org.junit.*;
  *
  */
 public class ExerciseTest {
-    /** uninitalized exercise. Will be initialized on setUp **/
+    /** Uninitialized exercise. Will be initialized on setUp **/
     private  Exercise exercise;
-    /** Exercuse builder to build {@link Exercise}**/
+    /** Exercise builder to build {@link Exercise}**/
     private final ExerciseBuilder exerciseBuilder = new Exercise.ExerciseBuilder();
 
 

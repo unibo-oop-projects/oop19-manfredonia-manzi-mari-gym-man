@@ -27,7 +27,7 @@
                 <Color blue="0.149" green="0.141" red="0.129" fx:id="x1" />
               </textFill>
             </Label>
-            <ImageView fitHeight="54.0" fitWidth="60.0" layoutX="366.0" layoutY="0.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="54.0" fitWidth="60.0" layoutX="430.0" layoutY="4.0" pickOnBounds="true" preserveRatio="true">
               <image>
                 <Image url="@images/avatar-img01.png" />
               </image>
