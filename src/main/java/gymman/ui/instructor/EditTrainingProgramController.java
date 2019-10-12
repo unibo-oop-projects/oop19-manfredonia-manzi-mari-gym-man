@@ -2,6 +2,10 @@ package gymman.ui.instructor;
 
 import java.util.*;
 
+import gymman.auth.AuthService;
+import gymman.auth.NotLoggedInException;
+import gymman.auth.Permission;
+import gymman.auth.PermissionImpl;
 import gymman.common.DuplicateEntityException;
 import gymman.fitness.*;
 import gymman.ui.*;
@@ -16,6 +20,8 @@ import lombok.*;
 
 public class EditTrainingProgramController extends AbstractModifyProgramController {
 
+    private final AuthService authService;
+
     private TableColumn<Exercise, String> nameCol;
     private TableColumn<Exercise, String> categoryCol;
     private TableColumn<Exercise, String> typeCol;
@@ -25,8 +31,20 @@ public class EditTrainingProgramController extends AbstractModifyProgramControll
     @Getter @Setter private TrainingProgram  trainingProgram;
     @Getter private Set<Exercise> deletedEx = new HashSet<>();
 
-    public EditTrainingProgramController(NavigationService nav, TrainingProgramPlanRepository trainingProgramRepo) {
+    private Permission editProgram = new PermissionImpl("edit_program", "Modifica la scheda dell'allenamento");
+    private Permission addExercise = new PermissionImpl("add_exercise", "Aggiungi un nuovo esercizio");
+    private Permission deleteExercise = new PermissionImpl("delete_exercise", "Cancelli un esercizio");
+
+    public EditTrainingProgramController(
+            final NavigationService nav,
+            final TrainingProgramPlanRepository trainingProgramRepo,
+            final AuthService auth
+    ) {
         super(nav, trainingProgramRepo);
+        this.authService = auth;
+        this.authService.registerPermission(editProgram);
+        this.authService.registerPermission(addExercise);
+        this.authService.registerPermission(deleteExercise);
     }
 
     @FXML
@@ -35,7 +53,15 @@ public class EditTrainingProgramController extends AbstractModifyProgramControll
     @FXML Button saveButton;
 
     @FXML
-    public void initialize() {
+    public void initialize() throws NotLoggedInException {
+
+        //EmployeeRepository employeeRepo = new EmployeeRepositoryImpl();
+        //User user = this.authService.getLoggedInUser();
+
+        //user.get
+        //Employee empoloyee =  employeeRepo.get(user.getUsername()).get();
+
+
         saveButton.setVisible(false);
 
         nameCol = new TableColumn<Exercise, String>("Name");
@@ -99,9 +125,7 @@ public class EditTrainingProgramController extends AbstractModifyProgramControll
     }
 
     public void saveEditedTrainingProgram() throws DuplicateEntityException {
-        System.out.println("BEFORE :"+ trainingProgramRepo.contains(trainingProgram));
         trainingProgramRepo.remove(trainingProgram);
-        System.out.println("AFTER :"+ trainingProgramRepo.contains(trainingProgram));
 
         removeExercises(deletedEx);
         saveButton.setVisible(true);
@@ -109,7 +133,7 @@ public class EditTrainingProgramController extends AbstractModifyProgramControll
         if (!areInfoFieldsSelected()) {
 
         } else {
-            Alert alert = new Alert(AlertType.CONFIRMATION, "Confirm this training program", ButtonType.YES, ButtonType.NO);
+            Alert alert = new Alert(AlertType.CONFIRMATION, "Confermi questa scheda d'allenamento ?", ButtonType.YES, ButtonType.NO);
             alert.showAndWait();
             if (alert.getResult().equals(ButtonType.YES)) {
 

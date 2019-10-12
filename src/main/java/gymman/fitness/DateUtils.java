@@ -10,7 +10,6 @@ import java.util.concurrent.*;
  * Date utility class to offer operations with dates.
  *
  */
-
 //final, because it's not supposed to be subclassed
 public final class DateUtils {
 
@@ -20,9 +19,26 @@ public final class DateUtils {
 
     private static long getDateDiff(final Date date1, final Date date2, final TimeUnit timeUnit) {
         final long diffInMillies = date2.getTime() - date1.getTime();
-        /* return timeUnit.convert(diffInMillies, timeUnit); */
-        return diffInMillies / 86400000;
+       // System.out.println("In Millies : "+ diffInMillies + " and in days : "+ timeUnit.convert(diffInMillies, TimeUnit.MILLISECONDS));
+         return timeUnit.convert(diffInMillies, TimeUnit.MILLISECONDS);
+        //return diffInMillies / 86400000;
     }
+
+    /**
+    *
+    * Method to get the difference between two local dates.
+    *
+    * @param date1 the oldest date
+    * @param date2 the newest date
+    * @return the difference value, in the provided unit
+    *
+    */
+   public static long daysBetweenLocalDates(final LocalDate date1, final LocalDate date2) {
+       Date fromDate = DateUtils.convertToDateViaInstant(date1);
+       Date toDate =  DateUtils.convertToDateViaInstant(date2);
+       return getDateDiff(fromDate, toDate, TimeUnit.DAYS);
+   }
+
 
     /**
      *
@@ -49,19 +65,6 @@ public final class DateUtils {
         return dateToConvert.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
     }
 
-    /**
-     *
-     * Method to get the difference between two local dates.
-     *
-     * @param date1 the oldest date
-     * @param date2 the newest date
-     * @return the difference value, in the provided unit
-     *
-     */
-    public static long daysBetweenLocalDates(final LocalDate date1, final LocalDate date2) {
-        return DateUtils.getDateDiff(DateUtils.convertToDateViaInstant(date1),
-                DateUtils.convertToDateViaInstant(date2), TimeUnit.DAYS);
-    }
 
     /**
      *
@@ -105,5 +108,12 @@ public final class DateUtils {
             return null;
         }
     }
+
+
+    public static LocalDate addDays(LocalDate date, long daysToAdd){
+        final LocalDate nextDate  =  date.plusDays(daysToAdd);
+        return nextDate;
+    }
+
 
 }

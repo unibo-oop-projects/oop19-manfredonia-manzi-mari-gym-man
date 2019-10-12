@@ -1,5 +1,8 @@
 package gymman.ui.instructor;
 
+import gymman.auth.AuthService;
+import gymman.auth.Permission;
+import gymman.auth.PermissionImpl;
 import gymman.common.DuplicateEntityException;
 import gymman.fitness.*;
 import gymman.ui.navigation.*;
@@ -14,13 +17,23 @@ import javafx.scene.control.Alert.AlertType;
  */
 public class CompileTrainingProgramController extends AbstractModifyProgramController{
 
+    private final AuthService authService;
+
+    private Permission compileProgram = new PermissionImpl("compile_program", "Compila una nuova scheda d'allenamento");
+
     /**
      * Constructor of {@link CompileTrainingProgramController}.
      * @param nav: the navigation service, used to controllers communication
      * @param tProgramRepo: all training programs repository
      */
-    public CompileTrainingProgramController(final NavigationService nav, final TrainingProgramPlanRepository tProgramRepo) {
+    public CompileTrainingProgramController(
+            final NavigationService nav,
+            final TrainingProgramPlanRepository tProgramRepo,
+            final AuthService auth
+    ) {
         super(nav, tProgramRepo);
+        this.authService = auth;
+        this.authService.registerPermission(compileProgram);
     }
 
     /**
@@ -47,10 +60,10 @@ public class CompileTrainingProgramController extends AbstractModifyProgramContr
              * one exercise.
              */
             if(getAllExercises().size() == 0) {
-                final Alert alert = new Alert(AlertType.WARNING, "Training Program should have at least one exercise", ButtonType.OK);
+                final Alert alert = new Alert(AlertType.WARNING, "Scheda dell'allenamento deve contenere almeno un esercizio", ButtonType.OK);
                 alert.showAndWait();
             }else {
-                    final Alert alert = new Alert(AlertType.CONFIRMATION,  "Confirm this training program", ButtonType.YES, ButtonType.NO);
+                    final Alert alert = new Alert(AlertType.CONFIRMATION,  "Confermi questa scheda d'allenamento ?", ButtonType.YES, ButtonType.NO);
                     alert.showAndWait();
                     if(alert.getResult().equals(ButtonType.YES)) {
                         final TrainingProgram trainingPrg = new TrainingProgram.TrainingProgramBuilder()
@@ -64,7 +77,7 @@ public class CompileTrainingProgramController extends AbstractModifyProgramContr
                     this.trainingProgramRepo.add(trainingPrg);
                    }else if(alert.getResult().equals(ButtonType.NO)) {
                        resetExerciseFields();
-                       this.nav.navigate("instructor");
+                      this.nav.navigate("instructor");
                    }
             }
         }

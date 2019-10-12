@@ -11,7 +11,8 @@ import lombok.*;
  */
 public class MetricWithTimer extends Metric{
 
-    @Getter @Setter private int seconds;       /** time of the set execution */
+    /** time of the set execution */
+    @Getter @Setter private int seconds;
 
     public MetricWithTimer(int nrSets, int sec) {
         super(nrSets);

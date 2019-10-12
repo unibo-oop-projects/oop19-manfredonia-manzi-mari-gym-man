@@ -1,5 +1,6 @@
 package gymman.ui.instructor;
 
+import java.time.LocalDate;
 import java.util.*;
 import javafx.fxml.*;
 import javafx.scene.control.*;
@@ -32,7 +33,8 @@ public class TrainingProgramController implements Controller{
 
     /** alert window */
     private final Alert noProgramAlert  = new Alert(AlertType.WARNING,
-                                                           "This customer hasn't any training program. Do you want to compile his Training Program ?!",
+                                                           "Questo cliente non ha una scheda d'allenamento.\n"
+                                                           +"Vorresti compilare una nuova ?!",
                                                             ButtonType.YES, ButtonType.NO);
     /**
      * Constructor to create the TrainingProgram Controller
@@ -44,7 +46,6 @@ public class TrainingProgramController implements Controller{
         this.nav = nav;
         this.programsRepo = programsRepo;
     }
-
 
 
     @Override
@@ -63,28 +64,31 @@ public class TrainingProgramController implements Controller{
     private void uploadCustomerDataToView() {
 
         final Object customerObj = this.nav.getNavParams().getWithoutRemoving("customer");
-        final Object durationObj = this.nav.getNavParams().get("duration");
-        final Object typeObj = this.nav.getNavParams().get("type");
+        final Object durationObj = this.nav.getNavParams().getWithoutRemoving("duration");
+        final Object sinceDateObj = this.nav.getNavParams().getWithoutRemoving("sinceDate");
+        final Object typeObj = this.nav.getNavParams().getWithoutRemoving("type");
 
 
         if(Customer.class.isInstance(customerObj)) {
             final Customer customer = Customer.class.cast(customerObj);
+            final String type = String.class.cast(typeObj);
+            final LocalDate sinceDate = LocalDate.class.cast(sinceDateObj);
+            final Integer duration = Integer.class.cast(durationObj);
+
             if (!hasTrainingProgram(customer.getUsername())) {
-                sendDataToController(customer, String.class.cast(typeObj), Integer.class.cast(durationObj));
+               //sendDataToController(customer, type, duration, sinceDate);
                 askToCompileProgram();
             } else {
-                final String type = String.class.cast(typeObj);
-                final Integer duration = Integer.class.cast(durationObj);
                 final Goal goal = getTrainingProgramPlanOf(customer.getUsername()).get().getGoal();
                 final String validFrom = DateUtils.parseDateToString(getTrainingProgramPlanOf(customer.getUsername()).get().getValidFrom());
-                final String validTo = DateUtils.parseDateToString(getTrainingProgramPlanOf(customer.getUsername()).get().getValidFrom());
+                final String validTo = DateUtils.parseDateToString(getTrainingProgramPlanOf(customer.getUsername()).get().getValidTo());
 
-                sendDataToController(customer, String.class.cast(typeObj), Integer.class.cast(durationObj));
+               // sendDataToController(customer, type, duration, sinceDate);
                 this.customerName.setText(customer.getFirstname()+ " " +customer.getLastname());
                 this.contactLabel.setText(customer.getTelephoneNumber());
                 this.cfLabel.setText(customer.getFiscalCode());
                 this.typeLabel.setText(type);
-                this.durationLabel.setText(duration.toString());
+                this.durationLabel.setText(duration.toString() + " giorni");
                 this.goalLabel.setText(goal.toString());
                 this.validFromLabel.setText(validFrom);
                 this.validToLabel.setText(validTo);
@@ -98,21 +102,23 @@ public class TrainingProgramController implements Controller{
 
     }
 
-    private void sendDataToController(final Customer customer, final String type, final int duration) {
+    /*private void sendDataToController(final Customer customer, final String type, final int duration, final LocalDate sinceDate) {
             this.nav.getNavParams().set("customer", customer);
             this.nav.getNavParams().set("type", type);
+            this.nav.getNavParams().set("sinceDate", sinceDate);
             this.nav.getNavParams().set("duration", duration);
 
-    }
+    } */
 
     private void askToCompileProgram() {
         final Optional<ButtonType> result = this.noProgramAlert.showAndWait();
         if (result.get() == ButtonType.YES) {
             compileTrainingProgram();
         } else {
-            this.nav.getNavParams().get("customer");
-            this.nav.getNavParams().get("type");
-            this.nav.getNavParams().get("duration");
+            this.nav.getNavParams().getWithoutRemoving("customer");
+            this.nav.getNavParams().getWithoutRemoving("type");
+            this.nav.getNavParams().getWithoutRemoving("sinceDate");
+            this.nav.getNavParams().getWithoutRemoving("duration");
             this.nav.back();
         }
     }

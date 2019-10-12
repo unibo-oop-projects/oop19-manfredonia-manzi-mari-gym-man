@@ -1,8 +1,5 @@
 package gymman.fitness;
 
-import java.util.*;
-
-import javafx.util.*; // Import Pair class
 import lombok.Getter;
 import lombok.Setter;
 
@@ -18,8 +15,6 @@ public class Exercise {
     @Getter @Setter private Category category;
     /** Exercise execution metric. It can be with timer or with repetitions **/
     @Getter @Setter private Metric executionMetric;
-    /** Set of the involved muscles from an exercise **/
-    @Getter @Setter private Set<Pair<Muscle, Integer>> involvedMuscles = new HashSet<>();
 
     /**
      * Class to implement an exercise builder. Controlling if all the informations
@@ -76,53 +71,7 @@ public class Exercise {
         }
     }
 
-
     private Exercise() {
         /* Constructor is now private. */
     }
-
-    private boolean isMuscleInvolved(final Muscle muscle) {
-        final Iterator<Pair<Muscle, Integer>> iterator = this.involvedMuscles.iterator();
-        boolean isInvolved = false;
-        while (iterator.hasNext()) {
-            if (iterator.next().getKey().equals(muscle)) {
-                isInvolved = true;
-            }
-        }
-        return isInvolved;
-    }
-
-
-    /**
-     * Method to add a new involved muscle
-     *
-     * @param muscle: the muscle involved
-     * @param percentage: integer to show the involved percentage
-     *                    of the muscle from [0-100]%
-     *
-     */
-    public void addInvolvedMuscle(final Muscle muscle, final int percentage) {
-        if (this.isMuscleInvolved(muscle)) {
-            throw new IllegalStateException("Muscle already involved");
-        }
-        this.involvedMuscles.add(new Pair<>(muscle, percentage));
-
-    }
-
-    /**
-     * Method to remove an involved muscle
-     *
-     * @param muscle: the muscle involved
-     * @throws {@link IllegalStateException} if the muscle was not found
-     *
-     */
-    public void removeInvolvedMuscle(final Muscle muscle) {
-        if (this.isMuscleInvolved(muscle)) {
-            this.involvedMuscles.removeIf(invMuscle -> this.isMuscleInvolved(muscle));
-        } else {
-            throw new IllegalStateException("Muscle not involved");
-        }
-
-    }
-
 }

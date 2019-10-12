@@ -1,8 +1,12 @@
 package gymman.ui.instructor;
 
+import java.time.LocalDate;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import gymman.auth.AuthService;
+import gymman.auth.Permission;
+import gymman.auth.PermissionImpl;
 import gymman.customers.*;
 import gymman.ui.*;
 import gymman.ui.navigation.*;
@@ -18,20 +22,27 @@ public class InstructorController implements Controller {
 
     private final CustomerRepository customerRepo;
     private final RegistrationRepository registrationRepo;
-
+    private final AuthService authService;
     private final NavigationService nav;
 
+    private Permission seeCustomers = new PermissionImpl("view_customers", "Vedi l'elenco dei clienti");
+
+
     private ObservableList<Customer> myList = FXCollections.observableArrayList();
+
 
 
     public InstructorController(
             NavigationService nav,
             CustomerRepository customerRepo,
-            RegistrationRepository registrationRepo
-            ) {
+            RegistrationRepository registrationRepo,
+            AuthService auth
+     ) {
         this.nav = nav;
         this.customerRepo = customerRepo;
         this.registrationRepo = registrationRepo;
+        this.authService = auth;
+        this.authService.registerPermission(seeCustomers);
     }
 
     @FXML private Pane leftPane;
@@ -53,11 +64,11 @@ public class InstructorController implements Controller {
 
     @FXML
     public void initialize() {
-        TableColumn<Customer, String> surnameCol = new TableColumn<Customer, String>("Surname");
-        TableColumn<Customer, String> nameCol = new TableColumn<Customer, String>("Name");
+        TableColumn<Customer, String> surnameCol = new TableColumn<Customer, String>("Cognome");
+        TableColumn<Customer, String> nameCol = new TableColumn<Customer, String>("Nome");
         TableColumn<Customer, String> codiceFiscaleCol = new TableColumn<Customer, String>("CF");
-        TableColumn<Customer, String> telephoneCol = new TableColumn<Customer, String>("Contact");
-        TableColumn<Customer, String> birthdayCol = new TableColumn<Customer, String>("Birthday");
+        TableColumn<Customer, String> telephoneCol = new TableColumn<Customer, String>("Telefono");
+        TableColumn<Customer, String> birthdayCol = new TableColumn<Customer, String>("Nato il");
 
         surnameCol.setCellValueFactory(new PropertyValueFactory<Customer, String>("lastname"));
         nameCol.setCellValueFactory(new PropertyValueFactory<Customer, String>("firstname"));
@@ -85,20 +96,33 @@ public class InstructorController implements Controller {
 
     }
 
+
+    /*
+     * Method to upload the customer card. If the customer has no
+     * registration saved, throw NullPointerException.
+     */
     private void showCustomerCard(Customer customer) {
-        this.cardNameLabel.setText(customer.getFirstname()+ " " + customer.getLastname());
-        this.birthdayLabel.setText(customer.getBirthdate().toString());
-        this.durationLabel.setText(String.valueOf(subscriptionDuration(customer.getUsername())+" days"));
-        this.typeLabel.setText(subscriptionType(customer.getUsername()));
-        this.signInLabel.setText(signInDate(customer.getUsername()));
-        this.emailLabel.setText(customer.getEmail());
-        this.leftPane.setVisible(true);
+       if(customer != null) {
+            this.cardNameLabel.setText(customer.getFirstname()+ " " + customer.getLastname());
+            this.birthdayLabel.setText(customer.getBirthdate().toString());
+            this.durationLabel.setText(String.valueOf(subscriptionDuration(customer.getUsername())+" days"));
+            this.typeLabel.setText(subscriptionType(customer.getUsername()));
+            this.signInLabel.setText(signInDate(customer.getUsername()));
+            this.emailLabel.setText(customer.getEmail());
+            this.leftPane.setVisible(true);
+        } else {
+            throw new NullPointerException("Customer has not membership saved.");
+        }
+
     }
+
 
     private void passDataToController(NavigationService nav, Customer customer) {
         nav.getNavParams().set("customer", customer);
         nav.getNavParams().set("type", subscriptionType(customer.getUsername()));
+        nav.getNavParams().set("sinceDate", subscriptionSince(customer.getUsername()));
         nav.getNavParams().set("duration", subscriptionDuration(customer.getUsername()));
+
     }
 
 
@@ -111,6 +135,9 @@ public class InstructorController implements Controller {
         return this.registrationRepo.getByUsername(username).get().getDuration();
     }
 
+    private LocalDate subscriptionSince(final String username) {
+        return this.registrationRepo.getByUsername(username).get().getSigningDate();
+    }
 
     private String subscriptionType(final String username) {
         return this.registrationRepo.getByUsername(username).get().getType().getName();
@@ -139,8 +166,12 @@ public class InstructorController implements Controller {
         this.myList.setAll(this.customerRepo.getItems());
     }
 
+    /**
+     * Method to be called when the user has clicked to see the customer
+     * training program.
+     */
     public void callProgramView() {
-        this.nav.navigate("trainingProgram");
+        this.nav.navigate("page_trainingProgram");
     }
 
 }

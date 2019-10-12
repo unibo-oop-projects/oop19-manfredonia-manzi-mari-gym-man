@@ -29,8 +29,8 @@ public class TrainingProgramTest {
     private Exercise ex5;
 
 
-        @Before
-        public void setUp() throws InvalidValueException {
+     @Before
+     public void setUp() throws InvalidValueException {
         ex1 = new Exercise.ExerciseBuilder().name("first")
                 .executionMetric(ExecutionMetric.withTimer(10, 10))
                 .category(Category.FULL_BODY).buildExercise();
@@ -59,6 +59,7 @@ public class TrainingProgramTest {
                                         .periodValidationFrom(DateUtils.parseDateFromString("2019-04-04"))
                                         .periodValidationTo(DateUtils.parseDateFromString("2019-05-05"))
                                         .buildTrainingProgramPlan();
+
         trainingProgram.addNewExercise(ex1);
         trainingProgram.addNewExercise(ex2);
         trainingProgram.addNewExercise(ex3);

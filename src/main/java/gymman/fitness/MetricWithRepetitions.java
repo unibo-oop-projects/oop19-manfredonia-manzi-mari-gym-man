@@ -10,7 +10,7 @@ import lombok.*;
  */
 public class MetricWithRepetitions extends Metric {
 
-
+    /** repetitions: how many repetitions a set will have*/
     @Getter @Setter private int repetitions;
 
     public MetricWithRepetitions(int nrSets, int nrRepetitions) {

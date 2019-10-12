@@ -1,5 +1,6 @@
 package gymman.ui.instructor;
 
+import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.*;
 
@@ -21,12 +22,13 @@ public abstract class AbstractModifyProgramController implements Controller {
     private final static int MIN_VALIDATION_DAYS = 1;
     private static int subscriptionDuration = 0;
 
+    @Getter @Setter private LocalDate sinceDate;
     @Getter @Setter private Customer customer;
     @Getter private List<Exercise> allExercises = new ArrayList<>();
 
-    private ObservableList<String> seconds = FXCollections.observableArrayList(Arrays.asList("30","60", "90", "120", "150", "180", "210"));
-    private ObservableList<String> sets = FXCollections.observableArrayList(Arrays.asList("1", "2", "3", "4", "5", "6", "7", "8", "9", "10"));
-    private ObservableList<String> repetitions =  FXCollections.observableArrayList(Arrays.asList( "3", "5", "8", "10", "12", "15"));
+    private static ObservableList<String> seconds = FXCollections.observableArrayList(Arrays.asList("30","60", "90", "120", "150", "180", "210"));
+    private static ObservableList<String> sets = FXCollections.observableArrayList(Arrays.asList("1", "2", "3", "4", "5", "6", "7", "8", "9", "10"));
+    private static ObservableList<String> repetitions =  FXCollections.observableArrayList(Arrays.asList( "3", "5", "8", "10", "12", "15"));
 
     @FXML protected ComboBox<String> goalCombo, categoryCombo, typeCombo, metricCombo, secondsCombo, setCombo, repetitionCombo;
     @FXML protected Label nameLabel, contactLabel, typeLabel, instructorLabel, durationLabel, secondsLabel, repetitionLabel, exSizeLabel;
@@ -46,11 +48,15 @@ public abstract class AbstractModifyProgramController implements Controller {
 
 
     protected void updateView() {
-        this.setCustomer(Customer.class.cast(this.nav.getNavParams().get("customer")));
-        String type = String.class.cast(this.nav.getNavParams().get("type"));
-        subscriptionDuration = Integer.class.cast(this.nav.getNavParams().get("duration"));
+        this.setCustomer(Customer.class.cast(this.nav.getNavParams().getWithoutRemoving("customer")));
 
-        sendDataToControllers(this.getCustomer(), type, subscriptionDuration);
+        sinceDate = LocalDate.class.cast(this.nav.getNavParams().getWithoutRemoving("sinceDate"));
+        subscriptionDuration = Integer.class.cast(this.nav.getNavParams().getWithoutRemoving("duration"));
+
+        String type = String.class.cast(this.nav.getNavParams().getWithoutRemoving("type"));
+        LocalDate toDate = DateUtils.addDays(sinceDate, subscriptionDuration);
+
+        //sendDataToControllers(this.getCustomer(), type, subscriptionDuration, sinceDate);
 
         this.nameLabel.setText(customer.getFirstname() + " " + customer.getLastname());
         this.contactLabel.setText(customer.getTelephoneNumber());
@@ -68,6 +74,8 @@ public abstract class AbstractModifyProgramController implements Controller {
 
         this.metricCombo.setItems(FXCollections.observableArrayList(Arrays.asList(Metric.MetricType.values())
                       .stream().map(Metric.MetricType::toString).collect(Collectors.toList())));
+
+        this.fromDateP.setValue(sinceDate);
 
         this.secondsCombo.setItems(seconds);
 
@@ -114,14 +122,17 @@ public abstract class AbstractModifyProgramController implements Controller {
 
     @FXML
     public void isPeriodValidationCorrect() {
-       if (DateUtils.daysBetweenLocalDates(this.fromDateP.getValue(), this.toDateP.getValue())< MIN_VALIDATION_DAYS ||
-               DateUtils.daysBetweenLocalDates(this.fromDateP.getValue(), this.toDateP.getValue())> Long.valueOf(subscriptionDuration)) {
-            this.highlight(this.fromDateP);
+       if (this.fromDateP.getValue()==null || this.toDateP.getValue()==null ||                                                       /* no dates selected */
+            DateUtils.daysBetweenLocalDates(getSinceDate(), this.fromDateP.getValue())<0 ||                                          /* training program starts before membership */
+            DateUtils.daysBetweenLocalDates(this.fromDateP.getValue(), this.toDateP.getValue())< MIN_VALIDATION_DAYS ||              /* program validation period lower than minimum */
+            DateUtils.daysBetweenLocalDates(this.fromDateP.getValue(), this.toDateP.getValue())> Long.valueOf(subscriptionDuration)) /* program validation period longer than membership */
+       {
+           this.highlight(this.fromDateP);
             this.highlight(this.toDateP);
-            Alert alert = new Alert(AlertType.WARNING, "Training Program Validation period is not correct or exceeded the membership", ButtonType.OK);
+            Alert alert = new Alert(AlertType.WARNING, "Il periodo di validità della scheda non specificato o specificato non corretamente.", ButtonType.OK);
             alert.showAndWait();
         }else {
-            this.durationLabel.setText(DateUtils.daysBetweenLocalDates(this.fromDateP.getValue(), this.toDateP.getValue()) + " days");
+            this.durationLabel.setText(DateUtils.daysBetweenLocalDates(this.fromDateP.getValue(), this.toDateP.getValue()) + " giorni");
         }
     }
 
@@ -145,10 +156,7 @@ public abstract class AbstractModifyProgramController implements Controller {
     }
 
     protected void removeExercises(Set<Exercise> exList) {
-        System.out.println("Before deleting: " + this.allExercises);
         this.allExercises.removeAll(exList);
-        System.out.println("After deleting: " + this.allExercises);
-
     }
 
     protected String getSelectedMetric() {
@@ -165,21 +173,21 @@ public abstract class AbstractModifyProgramController implements Controller {
 
     public boolean areInfoFieldsSelected() {
         boolean tmp = true;
-        String error = "Some fields where not completed\n";
+        String error = "Alcuni campi non compilati : \n";
 
         if (this.fromDateP.getValue() == null) {
             this.highlight(this.fromDateP);
-            error += " from date \n";
+            error += "- data inizio \n";
             tmp = false;
         }
         if (this.toDateP.getValue() == null) {
             this.highlight(this.toDateP);
-            error += " to date \n";
+            error += "- data fine \n";
             tmp = false;
         }
         if (this.goalCombo.getValue() == null) {
             this.highlight(this.goalCombo);
-            error += " goal \n";
+            error += "- goal \n";
             tmp = false;
         }
         if (!tmp) {
@@ -194,41 +202,41 @@ public abstract class AbstractModifyProgramController implements Controller {
 
     public boolean areExerciseFieldsSelected() {
         boolean tmp = true;
-        String error = "Some fields where not completed or already existed\n";
+        String error = "Alcuni campi non compilati corretamente : \n";
 
         if (this.exerciseTextField.getText().equals("") || thereIsExercise(getAllExercises(), this.exerciseTextField.getText())) {
             this.highlight(this.exerciseTextField);
-            error += " name \n";
+            error += " denominazione dell'esercizio \n";
             tmp = false;
         }
         if (this.categoryCombo.getValue() == null) {
             this.highlight(this.categoryCombo);
-            error += " category \n";
+            error += " categoria \n";
             tmp = false;
         }
         if (this.typeCombo.getValue() == null) {
             this.highlight(this.typeCombo);
-            error += " type \n";
+            error += " tipo \n";
             tmp = false;
         }
         if (this.metricCombo.getValue() == null) {
             this.highlight(this.metricCombo);
-            error += " metric \n";
+            error += " metrica dell'esecuzione \n";
             tmp = false;
         }
         if ( getSelectedMetric().equals("with timer") && this.secondsCombo.getValue() == null) {
             this.highlight(this.secondsCombo);
-            error += " minute \n";
+            error += " timer \n";
             tmp = false;
         }
         if (this.setCombo.getValue() == null) {
             this.highlight(this.setCombo);
-            error += " sets \n";
+            error += " set \n";
             tmp = false;
         }
         if (getSelectedMetric().equals("with repetitions") && this.repetitionCombo.getValue() == null) {
             this.highlight(this.repetitionCombo);
-            error += " repetitions \n";
+            error += " repitizioni \n";
             tmp = false;
         }
         if (!tmp) {
@@ -253,12 +261,13 @@ public abstract class AbstractModifyProgramController implements Controller {
         return Arrays.asList(Goal.values()).stream().filter((g)-> g.toString().equals(goal)).findFirst().get();
     }
 
-    private void sendDataToControllers(Customer c, String type, Integer duration) {
-        this.nav.getNavParams().set("customer", c);
+   /* private void sendDataToControllers(Customer customer, String type, Integer duration, LocalDate sinceDate) {
+        this.nav.getNavParams().set("customer", customer);
         this.nav.getNavParams().set("type", type);
+        this.nav.getNavParams().set("sinceDate", sinceDate);
         this.nav.getNavParams().set("duration", duration);
 
-    }
+    } */
 
     private void setDefaultStyle() {
         this.categoryCombo.setStyle("");
