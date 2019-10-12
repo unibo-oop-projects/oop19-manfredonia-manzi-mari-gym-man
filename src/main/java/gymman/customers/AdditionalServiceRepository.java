@@ -13,6 +13,8 @@ public interface AdditionalServiceRepository extends Repository<AdditionalServic
 
     boolean hasName(String name);
 
+    List<AdditionalService> getByIDClient(String IDclient);
+
     List<AdditionalService> searchByName(String name);
 
 }

@@ -44,7 +44,7 @@
                         <Label text="Sconto" />
                         <HBox>
                            <children>
-                              <TextField fx:id="txfDiscount" prefHeight="26.0" prefWidth="174.0" text="0" />
+                              <TextField fx:id="txfDiscount" prefHeight="26.0" prefWidth="174.0" />
                               <Label text="\%" />
                            </children>
                         </HBox>

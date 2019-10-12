@@ -1,10 +1,17 @@
 package gymman.infoclient;
 
 import java.util.List;
-import gymman.common.Repository;
+import java.util.stream.Collectors;
 
+import gymman.common.MemoryRepository;
 
-public interface BmiRepository  extends Repository<Bmi> {
-    List<Bmi> getByCustomerId(String name);
+public class BmiRepository extends MemoryRepository<Bmi>{
+
+    public List<Bmi> getByCustomerId(String customerID) {
+        return this.items.stream()
+                .filter(e -> e.getCustomerid().equals(customerID))
+                .collect(Collectors.toList());
+
+    }
 
 }

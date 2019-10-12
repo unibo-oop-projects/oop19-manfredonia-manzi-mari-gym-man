@@ -13,6 +13,8 @@ public class AdditionalService extends BaseEntity {
 
     @Getter @Setter private String name;
 
+    @Getter @Setter private String IDClient;
+
     @Getter @Setter private String description;
 
     @Getter @Setter private double price;
@@ -43,4 +45,5 @@ public class AdditionalService extends BaseEntity {
     public String toString() {
         return String.format("%s %s %s", this.name, this.description,String.valueOf(this.price));
     }
+
 }

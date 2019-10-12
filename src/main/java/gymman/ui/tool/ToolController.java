@@ -1,8 +1,10 @@
-package gymman.ui.tools;
+package gymman.ui.tool;
 
 import gymman.auth.AuthService;
-import gymman.tools.ToolRepository;
-import gymman.tools.Tools;
+import gymman.auth.Permission;
+import gymman.auth.PermissionImpl;
+import gymman.tool.Tool;
+import gymman.tool.ToolRepository;
 import gymman.ui.ButtonsCellFactory;
 import gymman.ui.Controller;
 import gymman.ui.navigation.NavigationService;
@@ -22,22 +24,27 @@ public class ToolController implements Controller {
 
     @FXML private Button btnNewTool;
     @FXML private TextField txtSearch;
-    @FXML private TableView<Tools> lstTools;
-    @FXML private TableColumn<Tools, String> colName;
-    @FXML private TableColumn<Tools, String> colDescription;
-    @FXML private TableColumn<Tools, String> colSerial;
-    @FXML private TableColumn<Tools, String> colMaintenance;
-    @FXML private TableColumn<Tools, Void> colButtons;
+    @FXML private TableView<Tool> lstTools;
+    @FXML private TableColumn<Tool, String> colName, colDescription, colSerial, colMaintenance;
+    @FXML private TableColumn<Tool, Void> colButtons;
 
     private final ToolRepository toolRepo;
     private final NavigationService nav;
+    private AuthService authService;
+    private Permission createTool = new PermissionImpl("create_tool", "Creazione Attrezzo");
+    private Permission editTool = new PermissionImpl("edit_tool", "Edit Attrezzo");
+    private Permission deleteTool = new PermissionImpl("delete_tool", "Delete Attrezzo");
 
-    private ObservableList<Tools> listTool = FXCollections.observableArrayList();
+    private ObservableList<Tool> listTool = FXCollections.observableArrayList();
 
     public ToolController(ToolRepository toolRepo, NavigationService nav,
             AuthService authService) {
         this.toolRepo = toolRepo;
         this.nav = nav;
+        this.authService = authService;
+        this.authService.registerPermission(createTool);
+        this.authService.registerPermission(editTool);
+        this.authService.registerPermission(deleteTool);
 
     }
 
@@ -47,16 +54,18 @@ public class ToolController implements Controller {
         this.colDescription.setCellValueFactory(
                 cellTool -> new ReadOnlyStringWrapper(cellTool.getValue().getDesc()));
         this.colSerial.setCellValueFactory(cellTool -> new ReadOnlyStringWrapper(
-                cellTool.getValue().getNumSerial()));
+                cellTool.getValue().getNumseriale()));
         this.colMaintenance.setCellValueFactory(cellTool -> new ReadOnlyStringWrapper(
                 cellTool.getValue().getMaintenance().toString()));
 
-        final ButtonsCellFactory<Tools> factory = new ButtonsCellFactory<>(4, 4);
-        factory.addButton("Modifica", (tool) -> {
+        final ButtonsCellFactory<Tool> factory = new ButtonsCellFactory<>(0,0);
+        factory.addButton("Modifica", this.authService.userHasPermission(editTool),
+                tool -> {
             this.nav.getNavParams().set("tool", tool);
             this.nav.navigate("page_Tool_Page");
         });
-        factory.addButton("Elimina", (tool) -> {
+        factory.addButton("Elimina", this.authService.userHasPermission(deleteTool),
+                tool -> {
             Alert alert = new Alert(AlertType.CONFIRMATION, "Sicuro di Cancellare?", ButtonType.YES,ButtonType.NO);
             alert.showAndWait();
             if(alert.getResult()==ButtonType.YES) {
@@ -72,17 +81,19 @@ public class ToolController implements Controller {
     @Override
     public void onDisplay() {
         this.listTool.setAll(this.toolRepo.getAll());
-       // System.out.println(listTool.listIterator());
+       /* if(!this.authService.userHasPermission(createTool)) {
+            this.btnNewTool.setDisable(true);
+            }*/
     }
 
     @FXML
     public void onSearchTextChanged() {
-        final String text = this.txtSearch.getText();
+        final String text = this.txtSearch.getText().toLowerCase();
         if (text.trim().isEmpty()) {
             this.listTool.setAll(this.toolRepo.getAll());
             return;
         }
-        this.listTool.setAll(this.toolRepo.searchByName(text));
+        this.listTool.setAll(this.toolRepo.searchByName(text.toLowerCase()));
     }
 
     @FXML

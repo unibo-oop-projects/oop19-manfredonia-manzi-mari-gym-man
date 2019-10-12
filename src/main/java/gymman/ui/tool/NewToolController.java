@@ -1,15 +1,12 @@
-package gymman.ui.tools;
+package gymman.ui.tool;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Optional;
 
 import gymman.auth.AuthService;
 import gymman.common.DuplicateEntityException;
-import gymman.tools.ToolRepository;
-import gymman.tools.Tools;
-import gymman.tools.ToolsImpl;
-import gymman.tools.Type;
+import gymman.customers.InvalidValueException;
+import gymman.tool.Tool;
+import gymman.tool.ToolRepository;
 import gymman.ui.Controller;
 import gymman.ui.navigation.NavigationService;
 import javafx.fxml.FXML;
@@ -21,26 +18,17 @@ import javafx.scene.control.Control;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
-public class NewToolsController implements Controller{
+public class NewToolController implements Controller{
 
-    private final ToolRepository  toolsRepositoryImpl;
-    private final NavigationService nav;
 
     @FXML private Button btncrea;
-
-    @FXML private TextField txtname;
-
+    @FXML private TextField txtname, txtmanutenzione, txtnumserie;
     @FXML private TextArea txtdescrizione;
+    private final ToolRepository  toolsRepositoryImpl;
+    private final NavigationService nav;
+    private Optional<Tool> tool = Optional.empty();
 
-    @FXML private TextField txtmanutenzione;
-
-    @FXML private TextField txtnumserie;
-
-    List<Type> type = new ArrayList<Type>();
-
-    private Optional<Tools> tool = Optional.empty();
-
-    public NewToolsController(
+    public NewToolController(
              ToolRepository tools,
              NavigationService nav,
              AuthService auth
@@ -53,58 +41,26 @@ public class NewToolsController implements Controller{
     private void initialize() {
     }
 
-    @Override
-    public void onDisplay() {
-        this.tool = Optional.empty();
-
-        final Object toolObj = this.nav.getNavParams().get("tool");
-        if (toolObj != null && Tools.class.isInstance(toolObj)) {
-            final Tools tool = Tools.class.cast(toolObj);
-            this.tool = Optional.of(tool);
-            this.txtname.setText(tool.getName());
-            this.txtdescrizione.setText(tool.getDesc());
-            this.txtmanutenzione.setText(tool.getMaintenance().toString());
-            this.txtnumserie.setText(tool.getNumSerial());
-        }
-    }
-
-    public String getName() {
-        return this.txtname.getText();
-    }
-
-    public String getDescription() {
-        return this.txtdescrizione.getText();
-    }
-
-    public String getManutenzione() {
-        return this.txtmanutenzione.getText();
-    }
-
-    public String getNumSerie() {
-        return this.txtnumserie.getText();
-    }
-
-
-    @FXML public void create()  {
-    if (!this.isFilledOut()) {
-        }else {
+    @FXML public void create() throws InvalidValueException  {
+    if (this.isFilledOut()) {
             Alert alert = new Alert(AlertType.CONFIRMATION, "Creare l'attrezzo?", ButtonType.YES,ButtonType.NO);
             alert.showAndWait();
             if(alert.getResult()==ButtonType.YES) {
-                String id = null;
                 if (this.tool.isPresent()) {
-                    id = this.tool.get().getId();
+                    //String id = this.tool.get().getId();
                 }
                 try {
-                Tools tools = new ToolsImpl(id,
-                                            getName().toLowerCase().trim(),
-                                            getDescription(),
-                                            getNumSerie().toUpperCase().trim(),
-                                            Integer.valueOf(getManutenzione()));
-                    this.toolsRepositoryImpl.add(tools);
+                   Tool.ToolBuilder toolBuilder = Tool.builder()
+                           .name(this.txtname.getText().toLowerCase().trim())
+                           .desc(this.txtdescrizione.getText().trim())
+                           .numseriale(this.txtnumserie.getText().toUpperCase().trim())
+                           .maintenance(Integer.valueOf(this.txtmanutenzione.getText()));
+                   if(this.tool.isPresent()) {
+                       toolBuilder.id(tool.get().getId());
+                   }
+                    this.toolsRepositoryImpl.add(toolBuilder.build());
                     this.nav.backOr("page_SearchTool_Page");
                     clearAll();
-
                 } catch (DuplicateEntityException e) {
                     alert=new Alert(AlertType.WARNING,"Esiste già un Attrezzo con questo Nome - Seriale",ButtonType.OK);
                     alert.showAndWait();
@@ -163,4 +119,20 @@ public class NewToolsController implements Controller{
     private void highlight(Control cont) {
         cont.setStyle("-fx-border-color: red");
     }
+
+    @Override
+    public void onDisplay() {
+        this.tool = Optional.empty();
+
+        final Object toolObj = this.nav.getNavParams().get("tool");
+        if (toolObj != null && Tool.class.isInstance(toolObj)) {
+            final Tool tool = Tool.class.cast(toolObj);
+            this.tool = Optional.of(tool);
+            this.txtname.setText(tool.getName());
+            this.txtdescrizione.setText(tool.getDesc());
+            this.txtmanutenzione.setText(tool.getMaintenance().toString());
+            this.txtnumserie.setText(tool.getNumseriale());
+        }
+    }
+
 }

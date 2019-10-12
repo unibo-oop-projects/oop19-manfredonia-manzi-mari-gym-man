@@ -1,5 +1,8 @@
 package gymman.ui.customers;
 
+import gymman.auth.AuthService;
+import gymman.auth.Permission;
+import gymman.auth.PermissionImpl;
 import gymman.customers.AdditionalService;
 import gymman.customers.AdditionalServiceRepository;
 import gymman.ui.ButtonsCellFactory;
@@ -8,10 +11,13 @@ import gymman.ui.navigation.NavigationService;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 public class ServiceController implements Controller {
@@ -24,9 +30,6 @@ public class ServiceController implements Controller {
 
     @FXML
     private Button btnCreate;
-
-    @FXML
-    private Button btnDelete;
 
     @FXML
     private TableColumn<AdditionalService, String> nameCol;
@@ -42,14 +45,21 @@ public class ServiceController implements Controller {
 
     private AdditionalServiceRepository serviceRepo;
     private NavigationService navService;
+    private AuthService authService;
+    private Permission createService = new PermissionImpl("create_service", "Creazione servizio aggiuntivo");
+    private Permission deleteService = new PermissionImpl("delete_service", "Cancellazione servizio aggiuntivo");
 
     private ObservableList<AdditionalService> values = FXCollections.observableArrayList();
 
     public ServiceController(AdditionalServiceRepository serviceRepo,
-                              NavigationService navService
+                              NavigationService navService,
+                              AuthService authService
             ) {
         this.serviceRepo=serviceRepo;
         this.navService=navService;
+        this.authService = authService;
+        this.authService.registerPermission(createService);
+        this.authService.registerPermission(deleteService);
 
     }
 
@@ -63,14 +73,22 @@ public class ServiceController implements Controller {
 
         final ButtonsCellFactory<AdditionalService> buttonsFactory = new ButtonsCellFactory<>(0, 0);
 
-        buttonsFactory.addButton("Modifica", addService -> {
+        buttonsFactory.addButton("Modifica",
+                this.authService.userHasPermission(createService),
+                addService -> {
             this.navService.getNavParams().set("AdditionalService_creation", addService);
             this.navService.navigate("AdditionalService_creation");
         });
 
-        buttonsFactory.addButton("Elimina", service -> {
-            serviceRepo.remove(service);
-            serviceTable.getItems().remove(service);
+        buttonsFactory.addButton("Elimina",
+                this.authService.userHasPermission(deleteService),
+                service -> {
+                    Alert del = new Alert(AlertType.CONFIRMATION, "Sicuro di voler eliminare questo servizio?", ButtonType.YES,ButtonType.NO);
+                    del.showAndWait();
+                    if(del.getResult().equals(ButtonType.YES)) {
+                        serviceRepo.remove(service);
+                        serviceTable.getItems().remove(service);
+                    }
         });
 
         buttonsCol.setCellFactory(buttonsFactory.getFactory());
@@ -96,6 +114,9 @@ public class ServiceController implements Controller {
 
     @Override
     public void onDisplay() {
+        if(!this.authService.userHasPermission(createService)) {
+            this.btnCreate.setDisable(true);
+        }
         this.values.setAll(this.serviceRepo.getList());
     }
 

@@ -62,7 +62,7 @@ public class TrainingProgramController implements Controller{
 
     private void uploadCustomerDataToView() {
 
-        final Object customerObj = this.nav.getNavParams().get("customer");
+        final Object customerObj = this.nav.getNavParams().getWithoutRemoving("customer");
         final Object durationObj = this.nav.getNavParams().get("duration");
         final Object typeObj = this.nav.getNavParams().get("type");
 

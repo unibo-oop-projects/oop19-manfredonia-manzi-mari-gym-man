@@ -27,6 +27,7 @@
                         <Label prefHeight="18.0" prefWidth="122.0" text="Durata" />
                         <Label prefHeight="18.0" prefWidth="133.0" text="Prezzo mensile" />
                         <Label prefHeight="18.0" prefWidth="127.0" text="Sconto" />
+                        <Label text="Servizi aggiuntivi" />
                      </children>
                   </VBox>
                   <VBox prefHeight="98.0" prefWidth="121.0" spacing="16.0">
@@ -34,6 +35,7 @@
                         <Label fx:id="lbDuration" prefHeight="18.0" prefWidth="128.0" />
                         <Label fx:id="lbPrice" prefHeight="18.0" prefWidth="115.0" />
                         <Label fx:id="lbDiscount" prefHeight="18.0" prefWidth="121.0" />
+                        <VBox fx:id="vboxService" prefHeight="200.0" prefWidth="100.0" spacing="16.0" />
                      </children>
                   </VBox>
                </children>

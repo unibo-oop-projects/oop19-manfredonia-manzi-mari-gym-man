@@ -1,6 +1,6 @@
 package gymman.ui.customers;
 
-import java.time.LocalDate;
+import java.math.BigDecimal;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -9,6 +9,7 @@ import gymman.customers.AdditionalService;
 import gymman.customers.AdditionalServiceRepository;
 import gymman.customers.Customer;
 import gymman.customers.CustomerRepository;
+import gymman.customers.InvalidValueException;
 import gymman.customers.Registration;
 import gymman.customers.RegistrationRepository;
 import gymman.customers.SubscriptionType;
@@ -74,6 +75,23 @@ public class CreateRegistrationController implements Controller {
     private SelectableList<AdditionalService> lstAdditionalService;
 
     public void initialize() {
+        this.txfDuration.setTextFormatter(new TextFormatter<String>((TextFormatter.Change change)-> {
+            String newText = change.getControlNewText();
+            if(!newText.matches("[0-9]*") || newText.length()>2) {
+                return null;
+            } else {
+                return change;
+            }
+        }));
+
+        this.txfDiscount.setTextFormatter(new TextFormatter<String>((TextFormatter.Change change)-> {
+            String newText = change.getControlNewText();
+            if(!newText.matches("^\\d{0,2}+[\\.]{0,1}\\d{0,2}$")) {
+                return null;
+            } else {
+                return change;
+            }
+        }));
     }
 
     public void highlight(Control cont) {
@@ -86,55 +104,50 @@ public class CreateRegistrationController implements Controller {
         this.dtpStartDay.setStyle("");
         if (!this.isFilledOut()) {
 
-        }else if(!this.checkDuration(this.txfDuration.getText())) {
-            this.highlight(this.txfDuration);
-            Alert alert = new Alert(AlertType.WARNING, "Inserito valore non valido nel campo durata", ButtonType.OK);
-            alert.showAndWait();
-        }else if(!this.checkDiscount(this.txfDiscount.getText())) {
-            this.highlight(this.txfDiscount);
-            Alert alert = new Alert(AlertType.WARNING, "Inserito valore non valido nel campo sconto", ButtonType.OK);
-            alert.showAndWait();
-        }else if(this.dtpStartDay.getValue().isBefore(LocalDate.now())) {
-            this.highlight(this.dtpStartDay);
-            Alert alert = new Alert(AlertType.WARNING, "Inserito valore non valido nel campo giorno di inizio", ButtonType.OK);
-            alert.showAndWait();
         }else {
             Alert alert = new Alert(AlertType.CONFIRMATION, "confermare iscrizione", ButtonType.YES,ButtonType.NO);
             alert.showAndWait();
             if(alert.getResult().equals(ButtonType.YES)) {
-                Registration.RegistrationBuilder registrationBuilder=Registration.builder()
-                        .username(customer.get().getUsername())
-                        .type(subscriptionRepo.getByName(this.cmbSubscription.getValue()).get())
-                        .IDClient(customer.get().getId())
-                        .signingDate(this.dtpStartDay.getValue())
-                        .discount(Double.valueOf(this.txfDiscount.getText()))
-                        .duration(Integer.valueOf(this.txfDuration.getText()))
-                        .additionalService(this.lstAdditionalService.getSelectedItems());
-                if (this.registration.isPresent()) {
-                    registrationBuilder.id(this.registration.get().getId());
-                }
-
-                Alert confirmPrice = new Alert(AlertType.INFORMATION, "Costo abbonamento"+" "+String.valueOf(registrationBuilder.build().getPrice())+"€"+"\nConfermare?", ButtonType.YES,ButtonType.NO);
-                confirmPrice.showAndWait();
-                if(confirmPrice.getResult().equals(ButtonType.YES)) {
-                    try {
-                        this.registrationRepo.add(registrationBuilder.build());
-                    } catch (DuplicateEntityException e) {
+                try {
+                    Registration.RegistrationBuilder registrationBuilder=Registration.builder()
+                            .username(customer.get().getUsername())
+                            .type(subscriptionRepo.getByName(this.cmbSubscription.getValue()).get())
+                            .IDClient(customer.get().getId())
+                            .signingDate(this.dtpStartDay.getValue())
+                            .discount(Double.valueOf(this.txfDiscount.getText()))
+                            .duration(Integer.valueOf(this.txfDuration.getText()))
+                            .additionalService(this.lstAdditionalService.getSelectedItems());
+                    if (this.registration.isPresent()) {
+                        registrationBuilder.id(this.registration.get().getId());
+                    }
+                    Registration r=registrationBuilder.build();
+                    Alert confirmPrice = new Alert(AlertType.INFORMATION, "Costo abbonamento"+" "+String.valueOf(new BigDecimal(r.getPrice()).setScale(2 , BigDecimal.ROUND_UP).doubleValue())+"€"+"\nConfermare?", ButtonType.YES,ButtonType.NO);
+                    confirmPrice.showAndWait();
+                    if(confirmPrice.getResult().equals(ButtonType.YES)) {
+                        this.registrationRepo.add(r);
+                    }
+                    clearAll();
+                }catch(DuplicateEntityException e) {
                         Alert al = new Alert(AlertType.WARNING, "Registrazione già eseguita", ButtonType.OK);
                         al.showAndWait();
-
+                    }catch (InvalidValueException e) {
+                        Alert alertValue = new Alert(AlertType.ERROR,e.getMessage(),ButtonType.OK);
+                        alertValue.showAndWait();
                     }
-                }
-                clearAll();
             }
         }
     }
 
     private void clearAll() {
-        this.txfDiscount.setText("0");
+        this.txfDiscount.setText("");
         this.txfDuration.clear();
         this.dtpStartDay.setValue(null);
         this.cmbSubscription.setValue(null);
+        this.lstAdditionalService.clear();
+        this.lstAdditionalService.setItems(this.serviceRepo.getAll());
+        this.cmbSubscription.setStyle("");
+        this.txfDuration.setStyle("");
+        this.dtpStartDay.setStyle("");
    }
 
     public boolean isFilledOut() {
@@ -156,7 +169,7 @@ public class CreateRegistrationController implements Controller {
             tmp=true;
         }
         if(tmp) {
-            Alert alert=new Alert(AlertType.WARNING,error,ButtonType.OK);
+            Alert alert=new Alert(AlertType.ERROR,error,ButtonType.OK);
             alert.showAndWait();
             return false;
         }else {
@@ -164,14 +177,6 @@ public class CreateRegistrationController implements Controller {
         }
 
     }
-
-    public boolean checkDiscount(String text) {
-         return text.trim().matches("^\\d+[\\.,]{0,1}\\d{0,2}$");
-    }
-
-    public boolean checkDuration(String text) {
-        return text.trim().matches("[1-9][0-9]*");
-   }
 
     @Override
     public void onDisplay() {
@@ -199,6 +204,8 @@ public class CreateRegistrationController implements Controller {
             this.txfDiscount.setText(String.valueOf(registration.getDiscount()));
             this.cmbSubscription.setValue(registration.getType().getName());
             this.dtpStartDay.setValue(registration.getSigningDate());
+            this.lstAdditionalService.setItems(this.serviceRepo.getAll());
+            this.lstAdditionalService.setSelected(registration.getAdditionalService());
         }
         this.navService.getNavParams().set("customer", customer.get());
     }

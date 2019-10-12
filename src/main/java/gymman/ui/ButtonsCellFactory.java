@@ -28,7 +28,11 @@ public class ButtonsCellFactory<T> {
     }
 
     public void addButton(String label, Consumer<T> onClick) {
-        this.buttonFactories.add(new ButtonFactory(label, onClick));
+        this.addButton(label, true, onClick);
+    }
+
+    public void addButton(String label, boolean enabled, Consumer<T> onClick) {
+        this.buttonFactories.add(new ButtonFactory(label, enabled, onClick));
     }
 
     public Callback<TableColumn<T,Void>, TableCell<T, Void>> getFactory() {
@@ -61,15 +65,18 @@ public class ButtonsCellFactory<T> {
 
     private class ButtonFactory {
         private String label;
+        private boolean enabled;
         private Consumer<T> onClick;
 
-        public ButtonFactory(String label, Consumer<T> onClick) {
+        public ButtonFactory(String label, boolean enabled, Consumer<T> onClick) {
             this.label = label;
+            this.enabled = enabled;
             this.onClick = onClick;
         }
 
         public Button getButtonForItem(T item) {
             final Button btn = new Button(this.label);
+            btn.setDisable(!enabled);
             btn.setOnMouseClicked(event -> this.onClick.accept(item));
             return btn;
         }
