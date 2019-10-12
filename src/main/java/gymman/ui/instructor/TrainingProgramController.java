@@ -1,49 +1,60 @@
 package gymman.ui.instructor;
 
-import java.util.HashSet;
-import java.util.Optional;
-import java.util.Set;
+import java.util.*;
+import javafx.fxml.*;
+import javafx.scene.control.*;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.layout.*;
 
 import gymman.customers.*;
 import gymman.fitness.*;
 import gymman.ui.Controller;
 import gymman.ui.navigation.*;
-import javafx.fxml.*;
-import javafx.scene.control.*;
-import javafx.scene.control.Alert.AlertType;
-import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.FlowPane;
 
+/**
+ * Class to create the training program interface controller.
+ * It will get the data from the instructor interface and will
+ * upload them in the view.
+ *
+ */
 public class TrainingProgramController implements Controller{
-
+    /** navigation service */
     private final NavigationService nav;
-    private final TrainingProgramPlanRepository trainingProgramRepo;
-    private final Alert noTrainingProgramAlert  = new Alert(AlertType.WARNING,
+    /** repository of all the training programs */
+    private final TrainingProgramPlanRepository programsRepo;
+
+    /** View Labels **/
+    @FXML private Label customerName, contactLabel, cfLabel, typeLabel, durationLabel, goalLabel, validFromLabel, validToLabel, instructorLabel;
+    /** training program container **/
+    @FXML private AnchorPane programAnchorPane;
+    /** exercise container **/
+    @FXML private FlowPane exContainer;
+
+    /** alert window */
+    private final Alert noProgramAlert  = new Alert(AlertType.WARNING,
                                                            "This customer hasn't any training program. Do you want to compile his Training Program ?!",
                                                             ButtonType.YES, ButtonType.NO);
-
-    public TrainingProgramController(NavigationService nav, TrainingProgramPlanRepository trainingProgramRepo) {
+    /**
+     * Constructor to create the TrainingProgram Controller
+     * @param nav: the navigation service passed to all controllers
+     * @param trainingProgramRepo: the repository of all training programs
+     *
+     */
+    public TrainingProgramController(final NavigationService nav, final TrainingProgramPlanRepository programsRepo) {
         this.nav = nav;
-        this.trainingProgramRepo = trainingProgramRepo;
+        this.programsRepo = programsRepo;
     }
 
 
-    @FXML private Label customerName, contactLabel, codicefiscaleLabel, typeLabel, durationLabel, goalLabel, validFromLabel, validToLabel, instructorNameLabel;
-
-    @FXML private AnchorPane trainingProgramAnchorPane;
-
-    @FXML private FlowPane exercisesContainer;
-
-
-    @FXML
-    public void initialize() {
-    }
 
     @Override
     public void onDisplay() {
         uploadCustomerDataToView();
     }
 
+    /**
+     *  Method to pass to the editing interface page.
+     */
     @FXML
     public void editTrainingProgram() {
         this.nav.navigate("editTrainingProgram");
@@ -71,31 +82,31 @@ public class TrainingProgramController implements Controller{
                 sendDataToController(customer, String.class.cast(typeObj), Integer.class.cast(durationObj));
                 this.customerName.setText(customer.getFirstname()+ " " +customer.getLastname());
                 this.contactLabel.setText(customer.getTelephoneNumber());
-                this.codicefiscaleLabel.setText(customer.getFiscalCode());
+                this.cfLabel.setText(customer.getFiscalCode());
                 this.typeLabel.setText(type);
                 this.durationLabel.setText(duration.toString());
                 this.goalLabel.setText(goal.toString());
                 this.validFromLabel.setText(validFrom);
                 this.validToLabel.setText(validTo);
-                this.instructorNameLabel.setText("To be implemented");
+                this.instructorLabel.setText("To be implemented");
             }
-            if(this.exercisesContainer.getChildren().size()>0) {
-                this.exercisesContainer.getChildren().removeAll(this.exercisesContainer.getChildren());
+            if(this.exContainer.getChildren().size()>0) {
+                this.exContainer.getChildren().removeAll(this.exContainer.getChildren());
             }
             getExercisesOf(customer.getUsername()).stream().forEach(exercise -> uploadExercise(exercise));
         }
 
     }
 
-    private void sendDataToController(Customer c, String type, int duration) {
-            this.nav.getNavParams().set("customer", c);
+    private void sendDataToController(final Customer customer, final String type, final int duration) {
+            this.nav.getNavParams().set("customer", customer);
             this.nav.getNavParams().set("type", type);
             this.nav.getNavParams().set("duration", duration);
 
     }
 
     private void askToCompileProgram() {
-        Optional<ButtonType> result = this.noTrainingProgramAlert.showAndWait();
+        final Optional<ButtonType> result = this.noProgramAlert.showAndWait();
         if (result.get() == ButtonType.YES) {
             compileTrainingProgram();
         } else {
@@ -110,22 +121,22 @@ public class TrainingProgramController implements Controller{
         this.nav.navigate("page_compileTrainingProgram");
     }
 
-    private void uploadExercise(Exercise ex) {
-        ExerciseController exercise = new ExerciseController();
-        this.exercisesContainer.getChildren().add(exercise.loadExercises(ex));
+    private void uploadExercise(final Exercise exercise) {
+        final ExerciseController exerciseCtrl = new ExerciseController();
+        this.exContainer.getChildren().add(exerciseCtrl.loadExercises(exercise));
     }
 
-    private boolean hasTrainingProgram(String username) {
-        return this.trainingProgramRepo.getByUsername(username).isPresent();
+    private boolean hasTrainingProgram(final String username) {
+        return this.programsRepo.getByUsername(username).isPresent();
     }
 
-    private Optional<TrainingProgram> getTrainingProgramPlanOf(String username) {
-        return this.trainingProgramRepo.getByUsername(username);
+    private Optional<TrainingProgram> getTrainingProgramPlanOf(final String username) {
+        return this.programsRepo.getByUsername(username);
     }
 
-    private Set<Exercise> getExercisesOf(String username){
+    private Set<Exercise> getExercisesOf(final String username){
          if(hasTrainingProgram(username)) {
-             return this.trainingProgramRepo.getByUsername(username).get().getExercises();
+             return this.programsRepo.getByUsername(username).get().getExercises();
         } else {
             return new HashSet<>();
         }

@@ -46,7 +46,7 @@ public enum Category {
 		BALANCE("Balance"),
 		FLEXIBILITY("Flwxibility");
 
-	    /** Type denomination **/
+	    /** Type denomination. **/
 	    private final String type;
 
         Type(final String typeName) {

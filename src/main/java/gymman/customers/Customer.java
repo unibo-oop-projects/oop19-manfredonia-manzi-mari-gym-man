@@ -49,4 +49,5 @@ public class Customer extends BaseEntity {
 
         return customer;
     }
+
 }

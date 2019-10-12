@@ -7,9 +7,12 @@ import gymman.ui.AbstractPage;
  * Class used to create the page to edit an existing {@link TrainingProgram}.
  *
  */
-
 public class EditTrainingProgramPage extends AbstractPage {
 
+    /**
+     * Constructor to create the Editing Training Program interface.
+     * Get resources from the FXML file.
+     */
     public EditTrainingProgramPage() {
         super(EditTrainingProgramPage.class.getResource("editTrainingProgram.fxml"));
     }

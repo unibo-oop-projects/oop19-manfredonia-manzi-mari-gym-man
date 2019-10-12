@@ -13,15 +13,36 @@ import javafx.scene.image.*;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
 
+/**
+ * Class to create the {@link Exercise} controller. It will upload the exercises
+ * to the training program interface. Offers methods to be called by
+ * {@link TrainingProgramContoller} for uploading all the exercises to the view.
+ *
+ */
 public class ExerciseController  implements Controller{
-
+    /** exercise container **/
     @FXML private AnchorPane exerciseCard;
-
-    @FXML private Label nameLabel, categoryLabel, typeLabel, metricLabel;
-
+    /** exercise denomination label **/
+    @FXML private Label nameLabel;
+    /** exercise category label **/
+    @FXML private Label categoryLabel;
+    /** exercise type label **/
+    @FXML private Label typeLabel;
+    /** exercise execution metric label **/
+    @FXML private Label metricLabel;
+    /** exercise demo image  **/
     @FXML private ImageView exerciseImage;
 
-    public AnchorPane loadExercises(Exercise exercise) {
+
+    /**
+     * Method to be called by {@link TrainingProgramController}.
+     * It is used to upload the {@link Exercise} info into the container.
+     * The container will be loaded by reading an FXML file.
+     *
+     * @param exercise: exercise that have to be uploaded to the view
+     * @return {@link AnchorPane} that is the container of the exercise.
+     */
+    public AnchorPane loadExercises(final Exercise exercise) {
         try {
             this.exerciseCard = (AnchorPane) FXMLLoader.load(
                     ExerciseController.class.getResource("exercise_container.fxml"));
@@ -35,11 +56,8 @@ public class ExerciseController  implements Controller{
         return exerciseCard;
     }
 
-    @Override
-    public void onDisplay() {
-    }
 
-    private void initialiseExercisePane(Map<String, Node> nodesMap) {
+    private void initialiseExercisePane(final Map<String, Node> nodesMap) {
         this.exerciseImage = (ImageView) nodesMap.entrySet().stream().filter(node -> node.getKey().equals("exerciseImage")).map(Map.Entry::getValue).findFirst().orElse(null);
         this.nameLabel = (Label) nodesMap.entrySet().stream().filter(node -> node.getKey().equals("nameLabel")).map(Map.Entry::getValue).findFirst().orElse(null);
         this.categoryLabel = (Label) nodesMap.entrySet().stream().filter(node -> node.getKey().equals("categoryLabel")).map(Map.Entry::getValue).findFirst().orElse(null);
@@ -48,8 +66,8 @@ public class ExerciseController  implements Controller{
     }
 
 
-    private Map<String, Node> getContainerNodes(Pane container) {
-        Map<String, Node> components = new HashMap<>();
+    private Map<String, Node> getContainerNodes(final Pane container) {
+        final Map<String, Node> components = new HashMap<>();
 
         container.getChildren().forEach((component) -> {
             if (component.getId() != null) {
@@ -59,11 +77,17 @@ public class ExerciseController  implements Controller{
         return components;
     }
 
-    private void uploadDataToExercisePane(Exercise ex) {
-        this.nameLabel.setText(ex.getName());
-        this.categoryLabel.setText(ex.getCategory().toString());
-        this.typeLabel.setText(ex.getCategory().getType().toString());
-        this.metricLabel.setText(ex.getExecutionMetric().getMetricType().toString());
+    private void uploadDataToExercisePane(final Exercise exercise) {
+        this.nameLabel.setText(exercise.getName());
+        this.categoryLabel.setText(exercise.getCategory().toString());
+        this.typeLabel.setText(exercise.getCategory().getType().toString());
+        this.metricLabel.setText(exercise.getExecutionMetric().getMetricType().toString());
+    }
+
+
+    @Override
+    public void onDisplay() {
+
     }
 
 }
