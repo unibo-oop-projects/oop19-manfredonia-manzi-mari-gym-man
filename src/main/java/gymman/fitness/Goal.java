@@ -13,7 +13,7 @@ public enum Goal {
     SLIMMING("slimming"),
     BUILD_MUSCLE("build_muscle");
 
-    /** goal denomination */
+    /** goal denomination. */
     private final String goal;
 
     Goal(final String goal) {
@@ -21,7 +21,7 @@ public enum Goal {
     }
 
     @Override
-    public String toString(){
+    public String toString() {
         return this.goal;
     }
 

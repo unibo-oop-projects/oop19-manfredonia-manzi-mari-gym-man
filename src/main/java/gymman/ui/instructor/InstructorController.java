@@ -25,41 +25,48 @@ import javafx.scene.layout.*;
  *
  */
 public class InstructorController implements Controller {
-    /** repository of all customers */
+    /** repository of all customers. */
     private final CustomerRepository customerRepo;
-    /** repository of all registrations */
+    /** repository of all registrations. */
     private final RegistrationRepository registrationRepo;
-    /** service of authentication */
+    /** service of authentication. */
     private final AuthService authService;
-    /** service of navigation */
+    /** service of navigation. */
     private final NavigationService nav;
-    /** customers list to fulfill the table */
+    /** customers list to fulfill the table. */
     private final ObservableList<Customer> myCustomerList = FXCollections.observableArrayList();
 
 
     /** pane of the customer card. To be hidden if no row has been selected */
     @FXML private Pane leftPane;
-    /** interface labels */
+    /** interface labels. */
     @FXML private Label emailLabel, birthdayLabel, durationLabel, signInLabel, typeLabel, cardNameLabel;
     /** Customer table. Each row represents a customer */
     @FXML private TableView<Customer> customersTable;
-    /** search field to filter the list customers rows */
+    /** search field to filter the list customers rows. */
     @FXML private TextField searchInputTxt;
-    /** Surname interface column */
+    /** Surname interface column. */
     @FXML private  TableColumn<Customer, String> surnameCol = new TableColumn<>("Cognome");
-    /** Name interface column */
+    /** Name interface column. */
     @FXML private  TableColumn<Customer, String> nameCol = new TableColumn<>("Nome");
-    /** CoficeFiscale interface column */
+    /** CoficeFiscale interface column. */
     @FXML private  TableColumn<Customer, String> codiceFiscaleCol = new TableColumn<>("CF");
-    /** Contact interface column */
+    /** Contact interface column. */
     @FXML private  TableColumn<Customer, String> telephoneCol = new TableColumn<>("Telefono");
-    /** Birthday interface column */
+    /** Birthday interface column. */
     @FXML private  TableColumn<Customer, String> birthdayCol = new TableColumn<>("Nato il");
 
-    /** permission to view all the customers list **/
+    /** permission to view all the customers list. **/
     private final Permission viewCustomers = new PermissionImpl("view_customers", "Vedi l'elenco dei clienti");
 
-
+    /**
+     * Constructor of the instructor interface controller.
+     * Uploads the table of the customers and their card
+     * @param nav : navigation service
+     * @param customerRepo : all customers repository
+     * @param registrationRepo : customers registrations repository
+     * @param auth : authentication service to control users permissions
+     */
     public InstructorController(
             final NavigationService nav,
             final CustomerRepository customerRepo,
@@ -101,10 +108,10 @@ public class InstructorController implements Controller {
 
 
     private void attachListenerToRows() {
-        this.customersTable.setRowFactory(t-> {
+        this.customersTable.setRowFactory(t -> {
             final TableRow<Customer> row = new TableRow<>();
-            row.setOnMouseClicked( (event) -> {
-                if(!row.isEmpty() && event.getButton()== MouseButton.PRIMARY) {
+            row.setOnMouseClicked((event) -> {
+                if (!row.isEmpty() && event.getButton() == MouseButton.PRIMARY) {
                     passDataToController(row.getItem());
                     showCustomerCard(row.getItem());
                 }
@@ -119,9 +126,9 @@ public class InstructorController implements Controller {
      * registration saved, throw NullPointerException.
      */
     private void showCustomerCard(final Customer customer) {
-       if(customer != null) {
+       if (customer != null) {
 
-           if(this.registrationRepo.getByUsername(customer.getUsername()).isPresent()) {
+           if (this.registrationRepo.getByUsername(customer.getUsername()).isPresent()) {
                 final Registration customerReg = this.registrationRepo.getByUsername(customer.getUsername()).get();
 
                 this.cardNameLabel .setText(customer.getFirstname() + " " + customer.getLastname());
@@ -140,8 +147,8 @@ public class InstructorController implements Controller {
 
     private void passDataToController(final Customer customer) {
 
-        if(customer !=null) {
-            if(this.registrationRepo.getByUsername(customer.getUsername()).isPresent()) {
+        if (customer != null) {
+            if (this.registrationRepo.getByUsername(customer.getUsername()).isPresent()) {
                 final Registration customerReg = this.registrationRepo.getByUsername(customer.getUsername()).get();
 
                 this.nav.getNavParams().set("customer", customer);
@@ -149,7 +156,7 @@ public class InstructorController implements Controller {
                 this.nav.getNavParams().set("sinceDate", customerReg.getSigningDate());
                 this.nav.getNavParams().set("duration", customerReg.getDuration());
             }
-        }else {
+        } else {
             throw new IllegalArgumentException();
         }
     }
@@ -170,7 +177,7 @@ public class InstructorController implements Controller {
 
         this.myCustomerList.setAll(Stream.of(this.customerRepo.searchByUserName(text).stream(),
                 this.customerRepo.searchByFirstName(text).stream(),
-                this.customerRepo.searchByLastName(text).stream()).flatMap(e->e).distinct().collect(Collectors.toList()));
+                this.customerRepo.searchByLastName(text).stream()).flatMap(e -> e).distinct().collect(Collectors.toList()));
     }
 
     /**
@@ -184,8 +191,8 @@ public class InstructorController implements Controller {
 
     private static String controlledInput(final String txt) {
         String text = "";
-        if(!txt.isEmpty()) {
-            text = text + txt.substring(0,1).toUpperCase() + txt.substring(1).toLowerCase();
+        if (!txt.isEmpty()) {
+            text = text + txt.substring(0, 1).toUpperCase() + txt.substring(1).toLowerCase();
         }
         return text;
     }

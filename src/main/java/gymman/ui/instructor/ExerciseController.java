@@ -6,31 +6,32 @@ import java.util.Map;
 
 import gymman.fitness.Exercise;
 import gymman.ui.Controller;
-import javafx.fxml.*;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
-import javafx.scene.control.*;
-import javafx.scene.image.*;
+import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
 
 /**
- * Class to create the {@link Exercise} controller. It will upload the exercises
+ * Class to create the {@link Exercise} controller. It will upload the exercises.
  * to the training program interface. Offers methods to be called by
  * {@link TrainingProgramContoller} for uploading all the exercises to the view.
  *
  */
-public class ExerciseController  implements Controller{
-    /** exercise container **/
+public class ExerciseController implements Controller {
+    /** exercise container. **/
     @FXML private AnchorPane exerciseCard;
-    /** exercise denomination label **/
+    /** exercise denomination label. **/
     @FXML private Label nameLabel;
-    /** exercise category label **/
+    /** exercise category label. **/
     @FXML private Label categoryLabel;
-    /** exercise type label **/
+    /** exercise type label. **/
     @FXML private Label typeLabel;
-    /** exercise execution metric label **/
+    /** exercise execution metric label. **/
     @FXML private Label metricLabel;
-    /** exercise demo image  **/
+    /** exercise demo image.  **/
     @FXML private ImageView exerciseImage;
 
 
@@ -39,7 +40,7 @@ public class ExerciseController  implements Controller{
      * It is used to upload the {@link Exercise} info into the container.
      * The container will be loaded by reading an FXML file.
      *
-     * @param exercise: exercise that have to be uploaded to the view
+     * @param exercise : exercise that have to be uploaded to the view
      * @return {@link AnchorPane} that is the container of the exercise.
      */
     public AnchorPane loadExercises(final Exercise exercise) {
@@ -83,7 +84,6 @@ public class ExerciseController  implements Controller{
         this.typeLabel.setText(exercise.getCategory().getType().toString());
         this.metricLabel.setText(exercise.getExecutionMetric().getMetricType().toString());
     }
-
 
     @Override
     public void onDisplay() {

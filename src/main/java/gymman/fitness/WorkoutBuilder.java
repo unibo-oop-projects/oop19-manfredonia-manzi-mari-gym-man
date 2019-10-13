@@ -13,23 +13,22 @@ public interface WorkoutBuilder {
      * @param name is the exercise denomination
      * @return the builder
      */
-     WorkoutBuilder name(final String name);
-
+     WorkoutBuilder name(String name);
 
     /**
      * Method to set the category of the new exercise.
      * @param category is the exercise category
      * @return the builder
      */
-     WorkoutBuilder category(final Category category);
+     WorkoutBuilder category(Category category);
 
 
     /**
      * Method to set the execution metric of the new exercise.
-     * @param metric is the exercise metric. It can be with timer or with repetitions.
+     * @param executionMetric is the exercise metric. It can be with timer or with repetitions.
      * @return the builder
      */
-     WorkoutBuilder executionMetric(final Metric executionMetric);
+     WorkoutBuilder executionMetric(Metric executionMetric);
 
     /**
      * Method to build the new Exercise after verifying all the information.

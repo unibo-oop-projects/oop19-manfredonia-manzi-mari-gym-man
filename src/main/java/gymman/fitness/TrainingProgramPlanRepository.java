@@ -1,6 +1,7 @@
 package gymman.fitness;
 
-import java.util.*;
+import java.util.Optional;
+
 import gymman.common.Repository;
 
 /**
@@ -13,7 +14,7 @@ public interface TrainingProgramPlanRepository extends Repository<TrainingProgra
     /**
      * Search a training program by the key.
      *
-     * @param key the key
+     * @param username :  the key
      * @return the by training Program
      */
     Optional<TrainingProgram> getByUsername(String username);
@@ -22,7 +23,7 @@ public interface TrainingProgramPlanRepository extends Repository<TrainingProgra
      * Search in {@link TrainingProgramPlanReposity} if the
      * {@link TrainingProgram}'s key exists.
      *
-     * @param key: the key
+     * @param username : the key
      * @return true, if key exists
      */
     boolean thereIsKey(String username);

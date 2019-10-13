@@ -1,9 +1,11 @@
 package gymman.fitness;
 
-import java.text.*;
-import java.time.*;
-import java.util.*;
-import java.util.concurrent.*;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.Date;
+import java.util.concurrent.TimeUnit;
 
 /**
  *
@@ -19,9 +21,7 @@ public final class DateUtils {
 
     private static long getDateDiff(final Date date1, final Date date2, final TimeUnit timeUnit) {
         final long diffInMillies = date2.getTime() - date1.getTime();
-       // System.out.println("In Millies : "+ diffInMillies + " and in days : "+ timeUnit.convert(diffInMillies, TimeUnit.MILLISECONDS));
          return timeUnit.convert(diffInMillies, TimeUnit.MILLISECONDS);
-        //return diffInMillies / 86400000;
     }
 
     /**
@@ -34,8 +34,8 @@ public final class DateUtils {
     *
     */
    public static long daysBetweenLocalDates(final LocalDate date1, final LocalDate date2) {
-       Date fromDate = DateUtils.convertToDateViaInstant(date1);
-       Date toDate =  DateUtils.convertToDateViaInstant(date2);
+       final Date fromDate = DateUtils.convertToDateViaInstant(date1);
+       final Date toDate =  DateUtils.convertToDateViaInstant(date2);
        return getDateDiff(fromDate, toDate, TimeUnit.DAYS);
    }
 
@@ -44,9 +44,8 @@ public final class DateUtils {
      *
      * Method to convert LocalDate to Date.
      *
-     * @param dateToConvert: local date to be converted
+     * @param dateToConvert {@link LocalDate} : local date to be converted
      * @return date
-     *
      */
     public static Date convertToDateViaInstant(final LocalDate dateToConvert) {
         return java.util.Date.from(
@@ -57,7 +56,7 @@ public final class DateUtils {
      *
      * Method to convert Date to LocalDate.
      *
-     * @param dateToConvert: date to be converted
+     * @param dateToConvert : date to be converted
      * @return localDate
      *
      */
@@ -83,7 +82,7 @@ public final class DateUtils {
      *
      * Method to convert a date in a string format.
      *
-     * @param date: date to be converted
+     * @param date : date to be converted
      * @return date in the string format
      *
      */
@@ -93,10 +92,10 @@ public final class DateUtils {
 
     /**
      *
-     * Method to convert a string in a date format
+     * Method to convert a string in a date format.
      *
-     * @param string: date in the string format
-     * @return date
+     * @param date : date in the string format
+     * @return Date
      *
      * @throws ParseException
      *
@@ -109,8 +108,14 @@ public final class DateUtils {
         }
     }
 
-
-    public static LocalDate addDays(LocalDate date, long daysToAdd){
+    /**
+     * Method to return a Local date from another LocalDate,
+     * adding a number of days to the current day.
+     * @param date : current LocalDate
+     * @param daysToAdd : number of the days to be added to current date
+     * @return LocalDate : the new date
+     */
+    public static LocalDate addDays(final LocalDate date, final long daysToAdd) {
         final LocalDate nextDate  =  date.plusDays(daysToAdd);
         return nextDate;
     }

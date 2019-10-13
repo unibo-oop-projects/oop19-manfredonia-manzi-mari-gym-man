@@ -18,17 +18,17 @@ public class EditTrainingProgramPage extends AbstractPage {
     }
 
     @Override
-    public String getId() {
+    public final String getId() {
         return "editTrainingProgram";
     }
 
     @Override
-    public String getTitle() {
+    public final String getTitle() {
         return "Edit Training Program";
     }
 
     @Override
-    public boolean hasMenuEntry() {
+    public final boolean hasMenuEntry() {
         return false;
     }
 }

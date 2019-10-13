@@ -1,7 +1,9 @@
 package gymman.fitness;
 
-import java.util.*;
-import gymman.common.*;
+import java.util.Optional;
+
+import gymman.common.DuplicateEntityException;
+import gymman.common.MemoryRepository;
 
 /**
  * Class to create a {@link TrainingProgram} repository.
@@ -13,14 +15,14 @@ import gymman.common.*;
 public class TrainingProgramPlanRepositoryImpl extends MemoryRepository<TrainingProgram> implements TrainingProgramPlanRepository {
 
    @Override
-   public Optional<TrainingProgram> getByUsername(final String username) {
+   public final Optional<TrainingProgram> getByUsername(final String username) {
         return  this.items.stream()
                     .filter(e -> e.getCustomer().getUsername().equals(username))
                     .findFirst();
        }
 
     @Override
-    public boolean thereIsKey(final String key) {
+    public final boolean thereIsKey(final String key) {
         return this.items.stream()
                 .filter(e -> e.getKey().equals(key))
                 .findFirst().isPresent();

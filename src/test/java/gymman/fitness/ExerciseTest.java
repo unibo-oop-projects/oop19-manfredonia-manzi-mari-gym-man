@@ -12,12 +12,12 @@ import org.junit.*;
 public class ExerciseTest {
     /** Uninitialized exercise. Will be initialized on setUp **/
     private  Exercise exercise;
-    /** Exercise builder to build {@link Exercise}**/
+    /** Exercise builder to build {@link Exercise}.**/
     private final ExerciseBuilder exerciseBuilder = new Exercise.ExerciseBuilder();
 
 
     /**
-     * Method to set a  new {@link Exercise} before executing the tests
+     * Method to set a  new {@link Exercise} before executing the tests.
      */
     @Before
     public void setUp() {
@@ -42,19 +42,18 @@ public class ExerciseTest {
     }
 
     /**
-     * Method to test building a new {@link Exercise}
+     * Method to test building a new {@link Exercise}.
      */
     @Test
     public void successfullyBuildingNewExerciseTest() {
         assertNotNull("Exercise initalized", exercise);
-        assertEquals("Exercise category is cardio",exercise.getCategory(), Category.CARDIO);
-        assertEquals("Exercise name is HelloExercise",exercise.getName(), "HelloExercise");
+        assertEquals("Exercise category is cardio", exercise.getCategory(), Category.CARDIO);
+        assertEquals("Exercise name is HelloExercise", exercise.getName(), "HelloExercise");
 
         exercise.setName("abs2");
         assertEquals("Exercise name is abs2 now", exercise.getName(), "abs2");
 
         exercise.setCategory(Category.CORE);
-        assertEquals("Exercise category is core now",exercise.getCategory(), Category.CORE);
     }
 
 }

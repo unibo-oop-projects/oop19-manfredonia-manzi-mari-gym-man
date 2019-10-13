@@ -18,15 +18,15 @@ import gymman.customers.InvalidValueException;
  *
  */
 public class TrainingProgramRepositoryTest {
-    /** All training program repository */
+    /** All training program repository. */
     TrainingProgramPlanRepository programsRepo = new TrainingProgramPlanRepositoryImpl();
-    /** Training programs */
+    /** Training programs. */
     TrainingProgram manziPlan, ricardoPlan;
 
     /**
-     * Set up the necessary variables that have to be tested
-     * @throws InvalidValueException
-     * @throws DuplicateEntityException
+     * Set up the necessary variables that have to be tested.
+     * @throws InvalidValueException invalid parameters
+     * @throws DuplicateEntityException duplicate entity
      */
     @Before
     public void setUp() throws InvalidValueException, DuplicateEntityException {
@@ -85,12 +85,12 @@ public class TrainingProgramRepositoryTest {
        assertNotNull(ricardoDemo);
 
        assertThat("username is manzi", manziDemo.getCustomer().getUsername(), is("manzi"));
-       assertThat("first name is Matteo",manziDemo.getCustomer().getFirstname(), is("Matteo"));
+       assertThat("first name is Matteo", manziDemo.getCustomer().getFirstname(), is("Matteo"));
        assertThat("last name is Manzi", manziDemo.getCustomer().getLastname(), is("Manzi"));
 
-       assertThat("username is rica",ricardoDemo.getCustomer().getUsername(), is("rica"));
-       assertThat("first name is Ricardo",ricardoDemo.getCustomer().getFirstname(), is("Ricardo"));
-       assertThat("last name is Manzi",ricardoDemo.getCustomer().getLastname(), is("Manzi"));
+       assertThat("username is rica", ricardoDemo.getCustomer().getUsername(), is("rica"));
+       assertThat("first name is Ricardo", ricardoDemo.getCustomer().getFirstname(), is("Ricardo"));
+       assertThat("last name is Manzi", ricardoDemo.getCustomer().getLastname(), is("Manzi"));
 
     }
 
@@ -159,7 +159,8 @@ public class TrainingProgramRepositoryTest {
 
     /**
      * Test adding two training programs for the same customer.
-     * @throws DuplicateEntityException
+     * @throws DuplicateEntityException duplicate entity
+     * @throws InvalidValueException invalid parameters
      */
     @Test(expected = DuplicateEntityException.class)
     public void addTwoProgramsForSameCustomerTest() throws InvalidValueException, DuplicateEntityException{
@@ -179,6 +180,7 @@ public class TrainingProgramRepositoryTest {
     /**
      * Test to delete a training program. Test also adding a new one to the
      * repository.
+     * @throws DuplicateEntityException duplicate entity
      */
     @Test
     public void removeAndAddTrainingProgramTest() throws DuplicateEntityException {

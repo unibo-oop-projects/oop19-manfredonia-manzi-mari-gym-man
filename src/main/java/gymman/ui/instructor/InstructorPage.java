@@ -17,17 +17,17 @@ public class InstructorPage extends AbstractPage {
     }
 
     @Override
-    public String getId() {
+    public final String getId() {
         return "instructor";
     }
 
     @Override
-    public String getTitle() {
+    public final String getTitle() {
         return "Instructor";
     }
 
     @Override
-    public boolean hasMenuEntry() {
+    public final boolean hasMenuEntry() {
         return true;
     }
 }

@@ -17,18 +17,18 @@ public class CompileTrainingProgramPage extends AbstractPage {
     }
 
     @Override
-    public String getId() {
+    public final String getId() {
         return "page_compileTrainingProgram";
 
     }
 
     @Override
-    public String getTitle() {
+    public final String getTitle() {
         return "Compile new training program";
     }
 
     @Override
-    public boolean hasMenuEntry() {
+    public final boolean hasMenuEntry() {
         return false;
     }
 }

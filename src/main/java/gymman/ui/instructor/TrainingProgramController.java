@@ -1,15 +1,24 @@
 package gymman.ui.instructor;
 
-import java.util.*;
-import javafx.fxml.*;
-import javafx.scene.control.*;
-import javafx.scene.control.Alert.AlertType;
-import javafx.scene.layout.*;
+import java.util.HashSet;
+import java.util.Optional;
+import java.util.Set;
 
-import gymman.customers.*;
-import gymman.fitness.*;
+import gymman.customers.Customer;
+import gymman.fitness.DateUtils;
+import gymman.fitness.Exercise;
+import gymman.fitness.Goal;
+import gymman.fitness.TrainingProgram;
+import gymman.fitness.TrainingProgramPlanRepository;
 import gymman.ui.Controller;
-import gymman.ui.navigation.*;
+import gymman.ui.navigation.NavigationService;
+import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.Label;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.FlowPane;
 
 /**
  * Class to create the training program interface controller.
@@ -17,28 +26,28 @@ import gymman.ui.navigation.*;
  * upload them in the view.
  *
  */
-public class TrainingProgramController implements Controller{
-    /** navigation service */
+public class TrainingProgramController implements Controller {
+    /** navigation service. */
     private final NavigationService nav;
-    /** repository of all the training programs */
+    /** repository of all the training programs. */
     private final TrainingProgramPlanRepository programsRepo;
 
-    /** View Labels **/
+    /** View Labels. **/
     @FXML private Label customerName, contactLabel, cfLabel, typeLabel, durationLabel, goalLabel, validFromLabel, validToLabel, instructorLabel;
-    /** training program container **/
+    /** training program container. **/
     @FXML private AnchorPane programAnchorPane;
-    /** exercise container **/
+    /** exercise container. **/
     @FXML private FlowPane exContainer;
 
-    /** alert window */
+    /** alert window. */
     private final Alert noProgramAlert  = new Alert(AlertType.WARNING,
-                                                           "Questo cliente non ha una scheda d'allenamento.\n"
-                                                           +"Vorresti compilare una nuova ?!",
+                                                             "Questo cliente non ha una scheda d'allenamento.\n"
+                                                           + "Vorresti compilare una nuova ?!",
                                                             ButtonType.YES, ButtonType.NO);
     /**
-     * Constructor to create the TrainingProgram Controller
-     * @param nav: the navigation service passed to all controllers
-     * @param trainingProgramRepo: the repository of all training programs
+     * Constructor to create the TrainingProgram Controller.
+     * @param nav : the navigation service passed to all controllers
+     * @param programsRepo : the repository of all training programs
      *
      */
     public TrainingProgramController(final NavigationService nav, final TrainingProgramPlanRepository programsRepo) {
@@ -48,7 +57,7 @@ public class TrainingProgramController implements Controller{
 
 
     @Override
-    public void onDisplay() {
+    public final void onDisplay() {
         uploadCustomerDataToView();
     }
 
@@ -68,7 +77,7 @@ public class TrainingProgramController implements Controller{
         final Object typeObj = this.nav.getNavParams().getWithoutRemoving("type");
 
 
-        if(Customer.class.isInstance(customerObj)) {
+        if (Customer.class.isInstance(customerObj)) {
             final Customer customer = Customer.class.cast(customerObj);
             final String type = String.class.cast(typeObj);
             final Integer duration = Integer.class.cast(durationObj);
@@ -83,7 +92,7 @@ public class TrainingProgramController implements Controller{
                 final String validFrom = DateUtils.parseDateToString(getTrainingProgramPlanOf(customer.getUsername()).get().getValidFrom());
                 final String validTo = DateUtils.parseDateToString(getTrainingProgramPlanOf(customer.getUsername()).get().getValidTo());
 
-                this.customerName.setText(customer.getFirstname()+ " " +customer.getLastname());
+                this.customerName.setText(customer.getFirstname() + " " + customer.getLastname());
                 this.contactLabel.setText(customer.getTelephoneNumber());
                 this.cfLabel.setText(customer.getFiscalCode());
                 this.typeLabel.setText(type);
@@ -95,7 +104,7 @@ public class TrainingProgramController implements Controller{
             }
             /* Clean the exercise container if there is any exercise,
              * and upload the new ones. */
-            if(this.exContainer.getChildren().size()>0) {
+            if (this.exContainer.getChildren().size() > 0) {
                 this.exContainer.getChildren().removeAll(this.exContainer.getChildren());
             }
             getExercisesOf(customer.getUsername()).stream().forEach(exercise -> uploadExercise(exercise));
@@ -133,8 +142,8 @@ public class TrainingProgramController implements Controller{
         return this.programsRepo.getByUsername(username);
     }
 
-    private Set<Exercise> getExercisesOf(final String username){
-         if(hasTrainingProgram(username)) {
+    private Set<Exercise> getExercisesOf(final String username) {
+         if (hasTrainingProgram(username)) {
              return this.programsRepo.getByUsername(username).get().getExercises();
         } else {
             return new HashSet<>();

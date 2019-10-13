@@ -13,19 +13,19 @@ import org.junit.*;
  *
  */
 public class TrainingProgramTest {
-    /** training program field */
+    /** training program field. */
     private TrainingProgram trainingProgram;
-    /** declare customer */
+    /** declare customer. */
     private Customer customer;
-    /** declare first exercise */
+    /** declare first exercise. */
     private Exercise ex1;
-    /** declare second exercise */
+    /** declare second exercise. */
     private Exercise ex2;
-    /** declare third exercise */
+    /** declare third exercise. */
     private Exercise ex3;
-    /** declare fourth exercise */
+    /** declare fourth exercise. */
     private Exercise ex4;
-    /** declare fifth exercise */
+    /** declare fifth exercise. */
     private Exercise ex5;
 
 

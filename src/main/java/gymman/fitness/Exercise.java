@@ -5,13 +5,13 @@ import lombok.Setter;
 
 /**
  * Class to create a new Exercise with all necessary informations.
- * The {@link Exercise} object will be created by {@link ExerciseBuilder}
+ * The {@link Exercise} object will be created by {@link ExerciseBuilder}.
  *
  */
-public class Exercise {
-    /** Exercise name **/
+public final class Exercise {
+    /** Exercise name. **/
     @Getter @Setter private String name;
-    /** Exercise category **/
+    /** Exercise category. **/
     @Getter @Setter private Category category;
     /** Exercise execution metric. It can be with timer or with repetitions **/
     @Getter @Setter private Metric executionMetric;
@@ -21,10 +21,10 @@ public class Exercise {
      * are correct, before building a new exercise.
      *
      */
-    public static class ExerciseBuilder implements WorkoutBuilder{
-        /** Exercise name **/
+    public static final class ExerciseBuilder implements WorkoutBuilder {
+        /** Exercise name. **/
         private String name;
-        /** Exercise category **/
+        /** Exercise category. **/
         private Category category;
         /** Exercise execution metric. It can be with timer or with repetitions **/
         private Metric executionMode;
@@ -55,15 +55,15 @@ public class Exercise {
             exercise.category = this.category;
             exercise.executionMetric = this.executionMode;
 
-            if(exercise.getName() == null) {
+            if (exercise.getName() == null) {
                 throw new IllegalStateException("Missing exercise denomination");
-            }else {
-                if(exercise.getCategory() == null) {
+            } else {
+                if (exercise.getCategory() == null) {
                     throw new IllegalStateException("Missing exercise category");
-                }else {
-                    if(exercise.getExecutionMetric() == null) {
+                } else {
+                    if (exercise.getExecutionMetric() == null) {
                         throw new IllegalStateException("Missing exercise execution metric");
-                    }else {
+                    } else {
                         return exercise;
                     }
                 }
