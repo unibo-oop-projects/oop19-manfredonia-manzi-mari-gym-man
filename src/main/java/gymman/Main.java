@@ -118,7 +118,10 @@ public class Main extends Application {
 				.firstname("Admin")
 				.lastname("Admin")
 				.username("superadmin")
-				.fiscalCode("abc")
+				.fiscalCode("ABCDEF99A67E123K")
+				.birthdate(LocalDate.of(1990, 1, 1))
+				.address("abc")
+				.phone("+39 123 456 7890")
 				.build());
 
 		    Customer.CustomerBuilder customerBuilder = Customer.builder()

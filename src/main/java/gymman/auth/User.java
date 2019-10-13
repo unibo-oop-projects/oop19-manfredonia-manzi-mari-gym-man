@@ -73,6 +73,7 @@ public class User extends BaseEntity {
 
 	public static boolean isValidPassword(String password) {
 		return password != null
+			&& password.trim().length() > 0
 			&& password.length() >= 8;
 	}
 

@@ -1,7 +1,7 @@
 package gymman.employees;
 
 import java.time.LocalDate;
-
+import java.util.Locale;
 import gymman.common.BaseEntity;
 import lombok.Builder;
 import lombok.Getter;
@@ -33,11 +33,11 @@ public class Employee extends BaseEntity {
         if (id != null) {
             employee.id = id;
         }
-        
+
         if (!isValidUsername(username)) {
             throw new IllegalArgumentException("username");
         }
-        
+
         if (!isValidName(firstname)) {
             throw new IllegalArgumentException("firstname");
         }
@@ -78,11 +78,11 @@ public class Employee extends BaseEntity {
 
     public static boolean isValidPhone(String phone) {
         return phone != null
-            && phone.matches("^(\\+){0,1}[0-9]+$");
+            && phone.matches("^\\+{0,1}([0-9]+ *)+$");
     }
 
     public static boolean isValidFiscalCode(String code) {
         return code != null
-            && code.matches("^[0-9a-zA-Z]+$");
+            && code.toUpperCase(Locale.ITALIAN).matches("^[A-Z]{6}\\d{2}[A-Z]\\d{2}[A-Z]\\d{3}[A-Z]$");
     }
 }

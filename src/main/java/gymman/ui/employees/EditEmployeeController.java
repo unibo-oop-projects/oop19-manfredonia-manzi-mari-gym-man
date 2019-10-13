@@ -17,6 +17,7 @@ import gymman.ui.Controller;
 import gymman.ui.navigation.NavigationService;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.TextField;
 
@@ -26,29 +27,21 @@ public class EditEmployeeController implements Controller {
     private final NavigationService nav;
     private Optional<Employee> employee = Optional.empty();
 
-    @FXML
-    private TextField txtUsername;
-    @FXML
-    private TextField txtFirstname;
-    @FXML
-    private TextField txtLastname;
-    @FXML
-    private TextField txtBirthdate;
-    @FXML
-    private TextField txtFiscalCode;
-    @FXML
-    private TextField txtAddress;
-    @FXML
-    private TextField txtPhone;
+    @FXML private TextField txtUsername;
+    @FXML private TextField txtFirstname;
+    @FXML private TextField txtLastname;
+    @FXML private TextField txtBirthdate;
+    @FXML private TextField txtFiscalCode;
+    @FXML private TextField txtAddress;
+    @FXML private TextField txtPhone;
     @FXML private TextField txtPassword;
     @FXML private TextField txtPasswordAgain;
+    @FXML private Button btnSave;
 
     private final DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
-    private Alert alertMissingName = new Alert(AlertType.WARNING,
-            "Firstname and lastname need to be filled out.");
-    private Alert alertDuplicateRole = new Alert(AlertType.WARNING,
-            "A role with the same name already exists.");
+    private Alert alertDuplicateEmployee = new Alert(AlertType.WARNING,
+            "Un impiegato con lo stesso username esiste già");
 
     public EditEmployeeController(AuthService auth, EmployeeService employeeService,
             NavigationService nav) {
@@ -60,6 +53,7 @@ public class EditEmployeeController implements Controller {
     @Override
     public void onDisplay() {
         this.clearForm();
+        this.btnSave.setDisable(true);
 
         final Object employeeObj = this.nav.getNavParams().get("employee");
         if (employeeObj != null && Employee.class.isInstance(employeeObj)) {
@@ -81,17 +75,10 @@ public class EditEmployeeController implements Controller {
 
     @FXML
     public void onSaveClicked() {
-        if (this.txtFirstname.getText().trim().isEmpty()
-            || this.txtLastname.getText().trim().isEmpty()
-        ) {
-            this.alertMissingName.show();
+        if (!this.txtPassword.getText().isEmpty()
+                && !this.txtPassword.getText().equals(this.txtPasswordAgain.getText())) {
+            new Alert(AlertType.WARNING, "Le password non coincidono").showAndWait();
             return;
-        }
-
-        if (this.txtPassword.getText().isEmpty()
-            || this.txtPassword.getText().length() < 8
-        ) {
-
         }
 
         Employee.EmployeeBuilder employeeBuilder;
@@ -122,8 +109,20 @@ public class EditEmployeeController implements Controller {
             this.clearForm();
             this.nav.backOr("page_employee_list");
         } catch (DuplicateEntityException e) {
-            this.alertDuplicateRole.showAndWait();
+            this.alertDuplicateEmployee.showAndWait();
         }
+    }
+
+    public void onFormTextChange() {
+        boolean filledOut = !isEmpty(this.txtUsername)
+            && !isEmpty(this.txtFirstname)
+            && !isEmpty(this.txtLastname)
+            && !isEmpty(this.txtBirthdate)
+            && !isEmpty(this.txtFiscalCode)
+            && !isEmpty(this.txtAddress)
+            && !isEmpty(this.txtPhone);
+
+        this.btnSave.setDisable(!filledOut);
     }
 
     private void clearForm() {
@@ -136,5 +135,9 @@ public class EditEmployeeController implements Controller {
         this.txtPhone.clear();
         this.txtPassword.clear();
         this.txtPasswordAgain.clear();
+    }
+
+    private static boolean isEmpty(TextField field) {
+        return field.getText().trim().isEmpty();
     }
 }
