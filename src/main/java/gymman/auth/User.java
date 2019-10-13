@@ -20,7 +20,7 @@ public class User extends BaseEntity {
 	private User() { }
 
 	public boolean verifyPassword(final String password) {
-		return Hashing.sha256().hashString(password, Charsets.UTF_8).equals(this.password);
+		return getHash(password).equals(this.password);
 	}
 
 	public Set<String> getRoles() {
@@ -37,6 +37,7 @@ public class User extends BaseEntity {
 		String id,
 		String username,
 		String password,
+		HashCode passwordHash,
 		Set<String> roles
 	) {
 		final User user = new User();
@@ -45,12 +46,15 @@ public class User extends BaseEntity {
 			user.id = id;
 		}
 
-		if (password != null && !isValidPassword(password)) {
-			throw new IllegalArgumentException("La password deve contenere almeno 8 caratteri");
+		if (password != null) {
+			if (!isValidPassword(password)) {
+				throw new IllegalArgumentException("La password deve contenere almeno 8 caratteri");
+			}
+			user.setPassword(password);
 		}
 
-		if (password != null) {
-			user.setPassword(password);
+		if (passwordHash != null) {
+			user.password = HashCode.fromBytes(passwordHash.asBytes());
 		}
 
 		user.username = username;
@@ -64,11 +68,15 @@ public class User extends BaseEntity {
 	}
 
 	private void setPassword(final String password) {
-		this.password = Hashing.sha256().hashString(password, Charsets.UTF_8);
+		this.password = getHash(password);
 	}
 
 	public static boolean isValidPassword(String password) {
 		return password != null
 			&& password.length() >= 8;
+	}
+
+	public static HashCode getHash(String password) {
+		return Hashing.sha256().hashString(password, Charsets.UTF_8);
 	}
 }

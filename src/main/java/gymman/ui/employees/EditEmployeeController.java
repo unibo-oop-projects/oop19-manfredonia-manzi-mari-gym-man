@@ -27,8 +27,6 @@ public class EditEmployeeController implements Controller {
     private Optional<Employee> employee = Optional.empty();
 
     @FXML
-    private TextField txtId;
-    @FXML
     private TextField txtUsername;
     @FXML
     private TextField txtFirstname;
@@ -67,7 +65,7 @@ public class EditEmployeeController implements Controller {
         if (employeeObj != null && Employee.class.isInstance(employeeObj)) {
             final Employee employee = Employee.class.cast(employeeObj);
             this.employee = Optional.of(employee);
-            this.txtId.setText(employee.getId());
+            this.txtUsername.setText(employee.getUsername());
             this.txtFirstname.setText(employee.getFirstname());
             this.txtLastname.setText(employee.getLastname());
             this.txtBirthdate.setText(this.dateFormatter.format(employee.getBirthdate()));
@@ -119,12 +117,8 @@ public class EditEmployeeController implements Controller {
         }
 
         try {
-            if (this.employee.isPresent()) {
-                this.employeeService.updateEmployee(employeeBuilder.build(), this.txtPassword.getText());
-            } else {
-                this.employeeService.addEmployee(employeeBuilder.build(), this.txtPassword.getText());
-            }
-            
+            this.employeeService.addEmployee(employeeBuilder.build(), this.txtPassword.getText());
+
             this.clearForm();
             this.nav.backOr("page_employee_list");
         } catch (DuplicateEntityException e) {
@@ -133,12 +127,14 @@ public class EditEmployeeController implements Controller {
     }
 
     private void clearForm() {
-        this.txtId.clear();
+        this.txtUsername.clear();
         this.txtFirstname.clear();
         this.txtLastname.clear();
         this.txtBirthdate.clear();
         this.txtFiscalCode.clear();
         this.txtAddress.clear();
         this.txtPhone.clear();
+        this.txtPassword.clear();
+        this.txtPasswordAgain.clear();
     }
 }
