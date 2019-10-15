@@ -24,8 +24,8 @@ public class EmployeeRepositoryTest {
     @Test(expected = DuplicateEntityException.class)
     public void testErrorWhenAddingEntityWithSameFiscalCode()
             throws DuplicateEntityException {
-        Employee empl = Employee.builder().username("pippo").firstname("pippo").lastname("pippo").fiscalCode("abc").build();
-        Employee empl2 = Employee.builder().username("pluto").firstname("pluto").lastname("pluto").fiscalCode("abc").build();
+        Employee empl = Employee.builder().username("pippo").firstname("pippo").lastname("pippo").fiscalCode("abcppp00a00a000a").build();
+        Employee empl2 = Employee.builder().username("pluto").firstname("pluto").lastname("pluto").fiscalCode("abcppp00a00a000a").build();
 
         this.repo.add(empl);
         this.repo.add(empl2);
@@ -34,8 +34,8 @@ public class EmployeeRepositoryTest {
     @Test(expected = DuplicateEntityException.class)
     public void testErrorWhenAddingEntityWithSameUsername()
             throws DuplicateEntityException {
-        Employee empl = Employee.builder().firstname("pippo").lastname("pippo").fiscalCode("ppp").username("abc").build();
-        Employee empl2 = Employee.builder().firstname("pluto").lastname("pluto").fiscalCode("plt").username("abc").build();
+        Employee empl = Employee.builder().firstname("pippo").lastname("pippo").fiscalCode("pppppp00a00a000a").username("abc").build();
+        Employee empl2 = Employee.builder().firstname("pluto").lastname("pluto").fiscalCode("pltppp00a00a000a").username("abc").build();
 
         this.repo.add(empl);
         this.repo.add(empl2);
@@ -43,8 +43,8 @@ public class EmployeeRepositoryTest {
 
     @Test
     public void testSearchByName() throws DuplicateEntityException {
-        Employee empl = Employee.builder().username("pippo").firstname("pippo").lastname("foo").fiscalCode("abc").build();
-        Employee empl2 = Employee.builder().username("pluto").firstname("pluto").lastname("bar").fiscalCode("def").build();
+        Employee empl = Employee.builder().username("pippo").firstname("pippo").lastname("foo").fiscalCode("abcppp00a00a000a").build();
+        Employee empl2 = Employee.builder().username("pluto").firstname("pluto").lastname("bar").fiscalCode("defppp00a00a000a").build();
 
         this.repo.add(empl);
         this.repo.add(empl2);
@@ -69,7 +69,7 @@ public class EmployeeRepositoryTest {
 
     @Test
     public void testCanGetEmployeeByUsername() {
-        Employee empl = Employee.builder().username("pippo").firstname("pippo").lastname("foo").fiscalCode("abc").build();
+        Employee empl = Employee.builder().username("pippo").firstname("pippo").lastname("foo").fiscalCode("abcppp00a00a000a").build();
         this.repo.add(empl);
 
         Optional<Employee> res = this.repo.getByUsername(empl.getUsername());

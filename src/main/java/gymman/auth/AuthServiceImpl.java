@@ -67,9 +67,14 @@ public class AuthServiceImpl implements AuthService {
 			return new HashSet<>();
 		}
 
-		return this.user.get().getRoles().stream().map(e -> this.roleRepo.getByName(e))
-				.filter(e -> e.isPresent()).map(e -> e.get())
-				.flatMap(e -> e.getPermissions().stream()).collect(Collectors.toSet());
+		Optional<Role> role = this.roleRepo.getByName(this.user.get().getRole());
+
+		if (!role.isPresent()) {
+			return new HashSet<>();
+		}
+
+		return role.get().getPermissions();
+
 	}
 
 	@Override

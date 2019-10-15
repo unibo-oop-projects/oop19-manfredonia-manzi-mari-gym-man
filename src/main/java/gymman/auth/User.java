@@ -10,21 +10,16 @@ import com.google.common.hash.Hashing;
 import gymman.common.BaseEntity;
 import lombok.Builder;
 import lombok.Getter;
-import lombok.Singular;
 
 public class User extends BaseEntity {
 	@Getter private String username;
 	@Getter private HashCode password;
-	@Singular private Set<String> roles;
+	@Getter private String role;
 
 	private User() { }
 
 	public boolean verifyPassword(final String password) {
 		return getHash(password).equals(this.password);
-	}
-
-	public Set<String> getRoles() {
-		return new HashSet<String>(this.roles);
 	}
 
 	@Override
@@ -38,7 +33,7 @@ public class User extends BaseEntity {
 		String username,
 		String password,
 		HashCode passwordHash,
-		Set<String> roles
+		String role
 	) {
 		final User user = new User();
 
@@ -58,11 +53,7 @@ public class User extends BaseEntity {
 		}
 
 		user.username = username;
-		user.roles = new HashSet<>();
-
-		if (roles != null) {
-			user.roles.addAll(roles);
-		}
+		user.role = role;
 
 		return user;
 	}

@@ -22,13 +22,13 @@ public class AuthServiceTest {
 		User user1 = User.builder().username("pippo")
 			.id("123")
 			.password("passpass")
-			.roles(new HashSet<>(Arrays.asList("ROLE_1", "ROLE_2")))
+			.role("ROLE_1")
 			.build();
 
 		User user2 = User.builder().username("pluto")
 			.id("456")
 			.password("passpass")
-			.roles(new HashSet<>(Arrays.asList("ROLE_2")))
+			.role("ROLE_2")
 			.build();
 
 		Set<Permission> permissions1 = new HashSet<>(Arrays.asList(

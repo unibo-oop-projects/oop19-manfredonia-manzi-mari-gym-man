@@ -9,15 +9,21 @@ import java.util.List;
 import java.util.Optional;
 
 import gymman.auth.AuthService;
+import gymman.auth.Role;
+import gymman.auth.RoleRepository;
+import gymman.auth.UserRepository;
 import gymman.common.DuplicateEntityException;
 import gymman.employees.Employee;
 import gymman.employees.EmployeeRepository;
 import gymman.employees.EmployeeService;
 import gymman.ui.Controller;
 import gymman.ui.navigation.NavigationService;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.TextField;
 
@@ -25,6 +31,7 @@ public class EditEmployeeController implements Controller {
     private final AuthService authService;
     private final EmployeeService employeeService;
     private final NavigationService nav;
+    private final RoleRepository roleRepo;
     private Optional<Employee> employee = Optional.empty();
 
     @FXML private TextField txtUsername;
@@ -36,6 +43,7 @@ public class EditEmployeeController implements Controller {
     @FXML private TextField txtPhone;
     @FXML private TextField txtPassword;
     @FXML private TextField txtPasswordAgain;
+    @FXML private ComboBox<Role> cmbRole;
     @FXML private Button btnSave;
 
     private final DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
@@ -44,10 +52,11 @@ public class EditEmployeeController implements Controller {
             "Un impiegato con lo stesso username esiste già");
 
     public EditEmployeeController(AuthService auth, EmployeeService employeeService,
-            NavigationService nav) {
+            NavigationService nav, RoleRepository roleRepo) {
         this.authService = auth;
         this.employeeService = employeeService;
         this.nav = nav;
+        this.roleRepo = roleRepo;
     }
 
     @Override
@@ -55,9 +64,13 @@ public class EditEmployeeController implements Controller {
         this.clearForm();
         this.btnSave.setDisable(true);
 
+        this.cmbRole.setItems(FXCollections.observableArrayList(this.roleRepo.getAll()));
+
         final Object employeeObj = this.nav.getNavParams().get("employee");
         if (employeeObj != null && Employee.class.isInstance(employeeObj)) {
             final Employee employee = Employee.class.cast(employeeObj);
+            final Role role = this.employeeService.getRoleByEmployee(employee);
+
             this.employee = Optional.of(employee);
             this.txtUsername.setText(employee.getUsername());
             this.txtFirstname.setText(employee.getFirstname());
@@ -66,6 +79,7 @@ public class EditEmployeeController implements Controller {
             this.txtFiscalCode.setText(employee.getFiscalCode());
             this.txtAddress.setText(employee.getAddress());
             this.txtPhone.setText(employee.getPhone());
+            this.cmbRole.setValue(role);
         }
     }
 
@@ -104,7 +118,7 @@ public class EditEmployeeController implements Controller {
         }
 
         try {
-            this.employeeService.addEmployee(employeeBuilder.build(), this.txtPassword.getText());
+            this.employeeService.addEmployee(employeeBuilder.build(), this.txtPassword.getText(), this.cmbRole.getValue());
 
             this.clearForm();
             this.nav.backOr("page_employee_list");

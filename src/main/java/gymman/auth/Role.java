@@ -37,7 +37,7 @@ public class Role extends BaseEntity {
 
 	@Override
 	public String toString() {
-		return String.format("<Role name=%s>", this.name);
+		return String.format("%s: %s", this.name, this.description);
 	}
 
 	@Builder

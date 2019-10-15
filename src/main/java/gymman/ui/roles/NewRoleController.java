@@ -24,7 +24,6 @@ public class NewRoleController implements Controller {
     private final NavigationService nav;
     private Optional<Role> role = Optional.empty();
 
-    @FXML private TextField txtId;
     @FXML private TextField txtName;
     @FXML private TextArea txtDescription;
     @FXML private SelectableList<Permission> lstPermissions;
@@ -51,7 +50,6 @@ public class NewRoleController implements Controller {
         if (roleObj != null && Role.class.isInstance(roleObj)) {
             final Role role = Role.class.cast(roleObj);
             this.role = Optional.of(role);
-            this.txtId.setText(role.getId());
             this.txtName.setText(role.getName());
             this.txtDescription.setText(role.getDescription());
             this.lstPermissions.setSelected(new ArrayList<>(role.getPermissions()));
@@ -87,7 +85,6 @@ public class NewRoleController implements Controller {
     }
 
     private void clearForm() {
-        this.txtId.clear();
         this.txtName.clear();
         this.txtDescription.clear();
         this.lstPermissions.clear();

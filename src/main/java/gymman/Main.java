@@ -170,7 +170,7 @@ public class Main extends Application {
 		    // Services
 		    final NavigationService navService = new NavigationServiceImpl();
 			final AuthService authService = new AuthServiceImpl(userRepo, roleRepo);
-			final EmployeeService employeeService = new EmployeeService(userRepo, employeeRepo);
+			final EmployeeService employeeService = new EmployeeService(userRepo, employeeRepo, roleRepo);
 
 			// Login
 			final Page login = new LoginPage();
@@ -204,7 +204,7 @@ public class Main extends Application {
 
 			// Edit employee
 			final Page editEmployee = new EditEmployeePage();
-			final Controller editEmployeeCtrl = new EditEmployeeController(authService, employeeService, navService);
+			final Controller editEmployeeCtrl = new EditEmployeeController(authService, employeeService, navService, roleRepo);
 			editEmployee.setController(editEmployeeCtrl);
 			navService.registerPage(editEmployee);
 
