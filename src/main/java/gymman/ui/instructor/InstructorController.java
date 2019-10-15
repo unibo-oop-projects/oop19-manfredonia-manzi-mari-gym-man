@@ -51,6 +51,7 @@ public class InstructorController implements Controller {
     @FXML private  TableColumn<Customer, String> nameCol = new TableColumn<>("Nome");
     /** CoficeFiscale interface column. */
     @FXML private  TableColumn<Customer, String> codiceFiscaleCol = new TableColumn<>("CF");
+
     /** Contact interface column. */
     @FXML private  TableColumn<Customer, String> telephoneCol = new TableColumn<>("Telefono");
     /** Birthday interface column. */
@@ -103,6 +104,9 @@ public class InstructorController implements Controller {
      */
     @Override
     public void onDisplay() {
+
+        //
+
         this.myCustomerList.setAll(this.customerRepo.getItems());
     }
 
@@ -185,6 +189,7 @@ public class InstructorController implements Controller {
      * training program.
      */
     public void callProgramView() {
+
         this.nav.navigate("page_trainingProgram");
     }
 

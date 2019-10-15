@@ -9,17 +9,17 @@ package gymman.fitness;
 public final class ExecutionMetric {
 
     /** maximum seconds allowed for a set. **/
-    private static final double MAX_SEC_ALLOWED = 300;
+    private static final int MAX_SEC_ALLOWED = 300;
     /** minimum seconds allowed for a set. **/
-    private static final double MIN_SEC_ALLOWED = 5;
+    private static final int MIN_SEC_ALLOWED = 3;
     /** minimum sets for an exercise. **/
     private static final int MIN_SETS = 1;
     /** maximum sets for an exercise. **/
     private static final int MAX_SETS = 50;
     /** maximum repetitions allowed for an exercise. **/
-    private static final int MAX_REPETITIONS = 15;
+    private static final int MAX_REPETITIONS = 50;
     /** minimum repetitions allowed for an exercise. **/
-    private static final int MIN_REPETITIONS = 0;
+    private static final int MIN_REPETITIONS = 1;
 
     private ExecutionMetric() {
     }

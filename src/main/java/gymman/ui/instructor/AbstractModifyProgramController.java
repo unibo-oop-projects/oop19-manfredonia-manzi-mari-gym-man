@@ -27,22 +27,29 @@ public abstract class AbstractModifyProgramController implements Controller {
     @Getter @Setter private TrainingProgramPlanRepository trainingProgramRepo;
 
     private static final int MIN_VALIDATION_DAYS = 1;
+    private static final int MAX_SEC_ALLOWED = 300;
+    private static final int MIN_SEC_ALLOWED = 3;
+    private static final int MIN_SETS = 1;
+    private static final int MAX_SETS = 50;
+    private static final int MAX_REPETITIONS = 50;
+    private static final int MIN_REPETITIONS = 1;
+    private static final String EMPTY_STRING = "";
     private static int subscriptionDuration = 0;
 
     @Getter @Setter private LocalDate sinceDate;
     @Getter @Setter private Customer customer;
     @Getter private List<Exercise> allExercises = new ArrayList<>();
 
-    private static ObservableList<String> seconds = FXCollections.observableArrayList(Arrays.asList("30", "60", "90", "120", "150", "180", "210"));
-    private static ObservableList<String> sets = FXCollections.observableArrayList(Arrays.asList("1", "2", "3", "4", "5", "6", "7", "8", "9", "10"));
-    private static ObservableList<String> repetitions =  FXCollections.observableArrayList(Arrays.asList("3", "5", "8", "10", "12", "15"));
+    //private static ObservableList<String> seconds = FXCollections.observableArrayList(Arrays.asList("30", "60", "90", "120", "150", "180", "210"));
+    //private static ObservableList<String> sets = FXCollections.observableArrayList(Arrays.asList("1", "2", "3", "4", "5", "6", "7", "8", "9", "10"));
+    //private static ObservableList<String> repetitions =  FXCollections.observableArrayList(Arrays.asList("3", "5", "8", "10", "12", "15"));
 
     /** view Combo boxes. */
-    @FXML protected ComboBox<String> goalCombo, categoryCombo, typeCombo, metricCombo, secondsCombo, setCombo, repetitionCombo;
+    @FXML protected ComboBox<String> goalCombo, categoryCombo, typeCombo, metricCombo;
     /** view labels. */
     @FXML protected Label nameLabel, contactLabel, typeLabel, instructorLabel, durationLabel, secondsLabel, repetitionLabel, exSizeLabel;
     /** view text fields. */
-    @FXML protected TextField exerciseTextField;
+    @FXML protected TextField exerciseTextField, secondsField, repetitionsField, setsField;
     /** view date pickers. */
     @FXML protected DatePicker fromDateP, toDateP;
 
@@ -94,13 +101,13 @@ public abstract class AbstractModifyProgramController implements Controller {
 
         this.fromDateP.setValue(sinceDate);
 
-        this.secondsCombo.setItems(seconds);
+        this.secondsField.setText(EMPTY_STRING);
 
-        this.setCombo.setItems(sets);
+        this.repetitionsField.setText(EMPTY_STRING);
 
-        this.repetitionCombo.setItems(repetitions);
+        this.setsField.setText(EMPTY_STRING);
 
-        this.durationLabel.setText(" - ");
+        this.durationLabel.setText(EMPTY_STRING);
         this.exSizeLabel.setText("0");
     }
 
@@ -114,19 +121,17 @@ public abstract class AbstractModifyProgramController implements Controller {
     public void addExercise() {
         setDefaultStyle();
         if (!areExerciseFieldsSelected()) {
-            String errorOnFields = "I campi non compilati correttamente.";
-            Alert alert = new Alert(AlertType.WARNING, errorOnFields, ButtonType.OK);
-            alert.showAndWait();
+            /* Show alert. View fields not completed correctly */
         } else {
             final Metric exerciseMetric;
             if (getSelectedMetric().equals("with timer")) {
                 exerciseMetric = ExecutionMetric.withTimer(
-                        Integer.valueOf(this.setCombo.getValue()),
-                        Integer.valueOf(this.secondsCombo.getValue()));
+                        Integer.valueOf(this.setsField.getText()),
+                        Integer.valueOf(this.secondsField.getText()));
             } else {
                 exerciseMetric = ExecutionMetric.withRepetitions(
-                        Integer.valueOf(this.setCombo.getValue()),
-                        Integer.valueOf(this.repetitionCombo.getValue()));
+                        Integer.valueOf(this.setsField.getText()),
+                        Integer.valueOf(this.repetitionsField.getText()));
             }
             final Exercise ex = new Exercise.ExerciseBuilder()
                     .name(this.exerciseTextField.getText())
@@ -167,6 +172,8 @@ public abstract class AbstractModifyProgramController implements Controller {
             Alert alert = new Alert(AlertType.WARNING, "Il periodo di validità della scheda non specificato o specificato non corretamente.", ButtonType.OK);
             alert.showAndWait();
         } else {
+            this.fromDateP.setStyle(EMPTY_STRING);
+            this.toDateP.setStyle(EMPTY_STRING);
             this.durationLabel.setText(DateUtils.daysBetweenLocalDates(this.fromDateP.getValue(), this.toDateP.getValue()) + " giorni");
         }
     }
@@ -180,14 +187,14 @@ public abstract class AbstractModifyProgramController implements Controller {
     public void hideOnSelectedMetric() {
         if (this.metricCombo.getValue() != null && this.metricCombo.getValue() == "with timer") {
             this.secondsLabel.setVisible(true);
-            this.secondsCombo.setDisable(false);
+            this.secondsField.setDisable(false);
             this.repetitionLabel.setVisible(false);
-            this.repetitionCombo.setDisable(true);
+            this.repetitionsField.setDisable(true);
         } else {
             this.secondsLabel.setVisible(false);
-            this.secondsCombo.setDisable(true);
+            this.secondsField.setDisable(true);
             this.repetitionLabel.setVisible(true);
-            this.repetitionCombo.setDisable(false);
+            this.repetitionsField.setDisable(false);
         }
     }
 
@@ -272,7 +279,7 @@ public abstract class AbstractModifyProgramController implements Controller {
         boolean tmp = true;
         String error = "Alcuni campi non compilati corretamente : \n";
 
-        if (this.exerciseTextField.getText().equals("") || thereIsExercise(getAllExercises(), this.exerciseTextField.getText())) {
+        if (this.exerciseTextField.getText().equals(EMPTY_STRING) || thereIsExercise(getAllExercises(), this.exerciseTextField.getText())) {
             this.highlight(this.exerciseTextField);
             error += " denominazione dell'esercizio \n";
             tmp = false;
@@ -292,21 +299,46 @@ public abstract class AbstractModifyProgramController implements Controller {
             error += " metrica dell'esecuzione \n";
             tmp = false;
         }
-        if (getSelectedMetric().equals("with timer") && this.secondsCombo.getValue() == null) {
-            this.highlight(this.secondsCombo);
+
+        if (getSelectedMetric().equals("with timer") && !isNumeric(this.secondsField.getText())) {
+            this.highlight(this.secondsField);
             error += " timer \n";
             tmp = false;
+        }else {
+            if(getSelectedMetric().equals("with timer") && (Integer.valueOf(this.secondsField.getText()) < MIN_SEC_ALLOWED ||
+                Integer.valueOf(this.secondsField.getText()) > MAX_SEC_ALLOWED)) {
+                this.highlight(this.secondsField);
+                error += " secondi non corretti \n";
+                tmp = false;
+            }
         }
-        if (this.setCombo.getValue() == null) {
-            this.highlight(this.setCombo);
+
+        if (!isNumeric(this.setsField.getText())) {
+            this.highlight(this.setsField);
             error += " set \n";
             tmp = false;
+        }else {
+            if(Integer.valueOf(this.setsField.getText()) < MIN_SETS ||
+                    Integer.valueOf(this.setsField.getText()) > MAX_SETS) {
+                this.highlight(this.setsField);
+                error += " sets non corretti \n";
+                tmp = false;
+            }
         }
-        if (getSelectedMetric().equals("with repetitions") && this.repetitionCombo.getValue() == null) {
-            this.highlight(this.repetitionCombo);
+
+        if (getSelectedMetric().equals("with repetitions") && !isNumeric(this.repetitionsField.getText())) {
+            this.highlight(this.repetitionsField);
             error += " repitizioni \n";
             tmp = false;
+        }else {
+            if(getSelectedMetric().equals("with repetitions") && (Integer.valueOf(this.repetitionsField.getText()) < MIN_REPETITIONS ||
+                    Integer.valueOf(this.repetitionsField.getText()) > MAX_REPETITIONS)) {
+                this.highlight(this.repetitionsField);
+                error += " repitizioni non corretti \n";
+                tmp = false;
+            }
         }
+
         if (!tmp) {
             Alert alert = new Alert(AlertType.WARNING, error, ButtonType.OK);
             alert.showAndWait();
@@ -342,12 +374,15 @@ public abstract class AbstractModifyProgramController implements Controller {
     }
 
     private void setDefaultStyle() {
-        this.categoryCombo.setStyle("");
-        this.typeCombo.setStyle("");
-        this.metricCombo.setStyle("");
-        this.secondsCombo.setStyle("");
-        this.setCombo.setStyle("");
-        this.repetitionCombo.setStyle("");
+        this.fromDateP.setStyle(EMPTY_STRING);
+        this.toDateP.setStyle(EMPTY_STRING);
+        this.goalCombo.setStyle(EMPTY_STRING);
+        this.categoryCombo.setStyle(EMPTY_STRING);
+        this.typeCombo.setStyle(EMPTY_STRING);
+        this.metricCombo.setStyle(EMPTY_STRING);
+        this.secondsField.setStyle(EMPTY_STRING);
+        this.setsField.setStyle(EMPTY_STRING);
+        this.repetitionsField.setStyle(EMPTY_STRING);
     }
 
     private void resetAllFields() {
@@ -363,19 +398,23 @@ public abstract class AbstractModifyProgramController implements Controller {
      */
     protected void resetExerciseFields() {
         /* Exercise fields */
-        this.exerciseTextField.setText("");
+        this.exerciseTextField.setText(EMPTY_STRING);
         this.categoryCombo.setValue(null);
         this.metricCombo.setValue(null);
         this.typeCombo.setValue(null);
-        this.setCombo.setValue(null);
+        this.setsField.setText(EMPTY_STRING);
 
-        this.secondsCombo.setValue(null);
-        this.secondsCombo.setDisable(false);
+        this.secondsField.setText(EMPTY_STRING);
+        this.secondsField.setDisable(false);
         this.secondsLabel.setVisible(true);
 
-        this.repetitionCombo.setValue(null);
-        this.repetitionCombo.setDisable(false);
+        this.repetitionsField.setText(EMPTY_STRING);
+        this.repetitionsField.setDisable(false);
         this.repetitionLabel.setVisible(true);
+    }
+
+    private static boolean isNumeric(String strNum) {
+        return strNum.matches("-?\\d+(\\.\\d+)?");
     }
 
 }
