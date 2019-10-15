@@ -1,6 +1,7 @@
 package gymman.fitness;
 
-import lombok.*;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
  * Type of the execution metric of exercises.
@@ -10,12 +11,19 @@ import lombok.*;
  */
 public class MetricWithRepetitions extends Metric {
 
-
+    /** repetitions: how many repetitions a set will have. */
     @Getter @Setter private int repetitions;
 
-    public MetricWithRepetitions(int nrSets, int nrRepetitions) {
+    /**
+     * Constructor to create the Metric with repetitions.
+     * Setting the number of sets and the repetitions for
+     * each set.
+     * @param nrSets : number of sets
+     * @param nrRepetitions : number of repetitions
+     */
+    public MetricWithRepetitions(final int nrSets, final int nrRepetitions) {
         super(nrSets);
-        this.metricType = MetricType.METRIC_WITH_REPETITIONS;
+        this.setMetricType(MetricType.METRIC_WITH_REPETITIONS);
         this.repetitions = nrRepetitions;
     }
 

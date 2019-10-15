@@ -121,35 +121,11 @@
                 </FXCollections>
               </items>
             </ComboBox>
-            <ComboBox id="minutesCombo" fx:id="secondsCombo" layoutX="299.0" layoutY="83.0">
-              <items>
-                <FXCollections fx:factory="observableArrayList">
-                  <String fx:value="Item 1" />
-                  <String fx:value="Item 2" />
-                  <String fx:value="Item 3" />
-                </FXCollections>
-              </items>
-            </ComboBox>
-            <ComboBox fx:id="setCombo" layoutX="64.0" layoutY="132.0">
-              <items>
-                <FXCollections fx:factory="observableArrayList">
-                  <String fx:value="Item 1" />
-                  <String fx:value="Item 2" />
-                  <String fx:value="Item 3" />
-                </FXCollections>
-              </items>
-            </ComboBox>
-            <ComboBox id="repetitionsCombo" fx:id="repetitionCombo" layoutX="322.0" layoutY="50.0">
-              <items>
-                <FXCollections fx:factory="observableArrayList">
-                  <String fx:value="Item 1" />
-                  <String fx:value="Item 2" />
-                  <String fx:value="Item 3" />
-                </FXCollections>
-              </items>
-            </ComboBox>
             <Label layoutX="19.0" layoutY="166.0" text="Exercises to the list: " />
             <Label fx:id="exSizeLabel" layoutX="142.0" layoutY="166.0" text="10" />
+            <TextField fx:id="secondsField" layoutX="302.0" layoutY="87.0" prefWidth="86.0" />
+            <TextField id="secondsField" fx:id="repetitionsField" layoutX="319.0" layoutY="51.0" prefWidth="86.0" />
+            <TextField id="secondsField" fx:id="setsField" layoutX="61.0" layoutY="134.0" prefWidth="86.0" />
           </children>
         </AnchorPane>
       </children>

@@ -72,7 +72,7 @@ public class ExecutionMetricTest {
 
 
     /**
-     * Test timer  metric with illegal parameters
+     * Test timer  metric with illegal parameters.
      */
     @Test(expected = IllegalArgumentException.class)
     public void illegalTimerMetricParametersTest() {
@@ -81,7 +81,7 @@ public class ExecutionMetricTest {
     }
 
     /**
-     * Test repetitions metric with illegal parameters
+     * Test repetitions metric with illegal parameters.
      */
     @Test(expected = IllegalArgumentException.class)
     public void illegalRepetitionsMetricParametersTest() {

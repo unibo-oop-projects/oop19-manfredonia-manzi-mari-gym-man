@@ -67,6 +67,7 @@ public class Customer extends BaseEntity {
         return customer;
     }
 
+
     private static boolean isNameValueValid(String name) {
         return name.trim().matches("[a-zA-Z]*");
     }
