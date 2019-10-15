@@ -2,30 +2,33 @@ package gymman.ui.instructor;
 
 import gymman.ui.AbstractPage;
 
-/*
+/**
  * Class used to create the page to upload an existing {@link TrainingProgram}.
  *
  */
+public class TrainingProgramPage extends AbstractPage {
 
-public class TrainingProgramPage extends AbstractPage{
-
+    /**
+     * Constructor to create the  Training Program interface.
+     * Get resources from the FXML file.
+     */
     public TrainingProgramPage() {
         super(TrainingProgramPage.class.getResource("trainingProgram_form.fxml"));
     }
 
     @Override
-    public String getId() {
+    public final String getId() {
         return "page_trainingProgram";
 
     }
 
     @Override
-    public String getTitle() {
+    public final String getTitle() {
         return "Training Program";
     }
 
     @Override
-    public boolean hasMenuEntry() {
+    public final boolean hasMenuEntry() {
         return false;
     }
 

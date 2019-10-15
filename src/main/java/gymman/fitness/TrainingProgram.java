@@ -1,6 +1,11 @@
 package gymman.fitness;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
 import gymman.common.BaseEntity;
 import gymman.customers.Customer;
 import lombok.Getter;
@@ -11,18 +16,18 @@ import lombok.Setter;
  * Offering the possibility to add and remove exercises from the training program.
  *
  */
-public class TrainingProgram extends BaseEntity implements EditableTrainingProgram {
-    /** Minimum validation days to consider a program as valid */
-    private final static int MIN_VALID_DAYS = 1;
-    /** Key of training program is equal as customer's user name **/
+public final class TrainingProgram extends BaseEntity implements EditableTrainingProgram {
+    /** Minimum validation days to consider a program as valid. */
+    private static final int MIN_VALID_DAYS = 1;
+    /** Key of training program is equal as customer's user name. **/
     @Getter @Setter private String key;
-    /** Training program headed to this customer **/
+    /** Training program headed to this customer. **/
     @Getter @Setter private Customer customer;
-    /** Program start date **/
+    /** Program start date. **/
     @Getter @Setter private Date validFrom;
-    /** Program expire date **/
+    /** Program expire date. **/
     @Getter @Setter private Date validTo;
-    /** Goal of training programs **/
+    /** Goal of training programs. **/
     @Getter @Setter private Goal goal;
     /** Set of all the exercises of training program. Firstly is empty **/
     @Getter @Setter private Set<Exercise> exercises;
@@ -33,16 +38,16 @@ public class TrainingProgram extends BaseEntity implements EditableTrainingProgr
      * have been full-filled.
      *
      */
-    public static class TrainingProgramBuilder implements ProgramBuilder {
-        /** Key of training program is equal as customer's user name **/
+    public static  class TrainingProgramBuilder implements ProgramBuilder {
+        /** Key of training program is equal as customer's user name. **/
         private String key;
-        /** Training program headed to this customer **/
+        /** Training program headed to this customer. **/
         private Customer customer;
-        /** Program start date **/
+        /** Program start date. **/
         private Date validFrom;
-        /** Program expire date **/
+        /** Program expire date. **/
         private Date validTo;
-        /** Goal of training programs **/
+        /** Goal of training programs. **/
         private Goal programGoal;
         /** Set of all the exercises of training program. Firstly is empty **/
         private final Set<Exercise> exercises = new HashSet<>();
@@ -59,13 +64,13 @@ public class TrainingProgram extends BaseEntity implements EditableTrainingProgr
         }
 
         @Override
-        public TrainingProgramBuilder periodValidationFrom(final Date dateFrom) {
+        public final TrainingProgramBuilder periodValidationFrom(final Date dateFrom) {
             this.validFrom = dateFrom;
             return this;
         }
 
         @Override
-        public TrainingProgramBuilder periodValidationTo(final Date dateTo) {
+        public final TrainingProgramBuilder periodValidationTo(final Date dateTo) {
             if (DateUtils.daysBetweenDates(this.validFrom, dateTo
                     ) < MIN_VALID_DAYS) {
                 throw new IllegalStateException("Validation Date not correct");
@@ -76,13 +81,13 @@ public class TrainingProgram extends BaseEntity implements EditableTrainingProgr
         }
 
         @Override
-        public TrainingProgramBuilder goal(final Goal exGoal) {
+        public final TrainingProgramBuilder goal(final Goal exGoal) {
             this.programGoal = exGoal;
             return this;
         }
 
         @Override
-        public TrainingProgramBuilder addNewExercise(final Exercise newExercise) {
+        public final TrainingProgramBuilder addNewExercise(final Exercise newExercise) {
             if (this.exercises.contains(newExercise)) {
                 throw new IllegalStateException("Exercise already added");
             } else {
@@ -92,7 +97,7 @@ public class TrainingProgram extends BaseEntity implements EditableTrainingProgr
         }
 
         @Override
-        public TrainingProgram buildTrainingProgramPlan() {
+        public final TrainingProgram buildTrainingProgramPlan() {
             final TrainingProgram trainingProgram = new TrainingProgram();
 
             trainingProgram.key = this.key;
@@ -100,7 +105,7 @@ public class TrainingProgram extends BaseEntity implements EditableTrainingProgr
             trainingProgram.validFrom = this.validFrom;
             trainingProgram.validTo = this.validTo;
             trainingProgram.goal = this.programGoal;
-            trainingProgram.exercises =this.exercises;
+            trainingProgram.exercises = this.exercises;
 
             if (trainingProgram.getCustomer() == null) {
                 throw new IllegalStateException("Training Program not assing to any customer");
@@ -129,18 +134,17 @@ public class TrainingProgram extends BaseEntity implements EditableTrainingProgr
     /**
      * Method to set the validation expire date  of the {@link TrainingProgram}.
      *
-     * @param {@link Date} validTo: expire date
+     * @param validTo {@link Date} : expire date
      * @throws IllegalStateException validation period is not correct.
      *
      */
     public void setValidTo(final Date validTo) {
-        if(this.validFrom == null) {
+        if (this.validFrom == null) {
             throw new IllegalStateException("Validation From Date not corrct");
-        }
-        else {
-            if(DateUtils.daysBetweenDates(this.getValidFrom(), validTo) < MIN_VALID_DAYS) {
+        } else {
+            if (DateUtils.daysBetweenDates(this.getValidFrom(), validTo) < MIN_VALID_DAYS) {
                 throw new IllegalStateException("Validation To Date not corrct");
-            }else {
+            } else {
                 this.validTo = validTo;
             }
         }
@@ -162,14 +166,14 @@ public class TrainingProgram extends BaseEntity implements EditableTrainingProgr
         this.exercises.removeIf((ex) -> ex.getName().equals(name));
     }
 
-    private List<String> getExercisesNames(){
+    private List<String> getExercisesNames() {
         final List<String> exNames  = new ArrayList<>();
-        this.exercises.forEach((ex)-> exNames.add(ex.getName()));
+        this.exercises.forEach(ex -> exNames.add(ex.getName()));
         return exNames;
     }
 
     private boolean containsExercise(final String name) {
-        return this.getExercisesNames().stream().filter((ex)-> ex.equals(name)).findAny().isPresent();
+        return this.getExercisesNames().stream().filter(ex -> ex.equals(name)).findAny().isPresent();
     }
 
 }

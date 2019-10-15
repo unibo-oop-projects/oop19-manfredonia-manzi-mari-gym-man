@@ -14,7 +14,7 @@ public interface ProgramBuilder {
     /**
      * Method to set the customer of the training program.
      *
-     * @param customer: the person who will use this training program
+     * @param customer : the person who will use this training program
      * @return the builder
      */
      ProgramBuilder customer(Customer customer);
@@ -23,7 +23,7 @@ public interface ProgramBuilder {
     /**
      * Method to set the training program start date.
      *
-     * @param dateFrom: program start day
+     * @param dateFrom : program start day
      * @return the builder
      */
      ProgramBuilder periodValidationFrom(Date dateFrom);
@@ -32,7 +32,7 @@ public interface ProgramBuilder {
     /**
      * Method to set the training program expire date.
      *
-     * @param dateTo: program expire date
+     * @param dateTo : program expire date
      * @return the builder
      */
      ProgramBuilder periodValidationTo(Date dateTo);
@@ -41,7 +41,7 @@ public interface ProgramBuilder {
     /**
      * Method to set the customer goal.
      *
-     * @param goal: customer goal to be added to training program
+     * @param exGoal : customer goal to be added to training program
      * @return the builder
      */
      ProgramBuilder goal(Goal exGoal);
@@ -50,11 +50,11 @@ public interface ProgramBuilder {
     /**
      * Method to add a new exercise to the training program.
      *
-     * @param exercise: exercise to be added
+     * @param newExercise : exercise to be added
      * @return the builder
      * @throws {@link IllegalStateException} if exercise name already existed
      */
-     ProgramBuilder addNewExercise(final Exercise newExercise);
+     ProgramBuilder addNewExercise(Exercise newExercise);
 
 
     /**

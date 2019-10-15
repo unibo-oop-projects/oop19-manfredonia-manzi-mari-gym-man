@@ -224,7 +224,7 @@ public class Main extends Application {
 
 		    // Instructor form
 		    final Page instructor = new InstructorPage();
-		    final Controller instructorCtrl = new InstructorController(navService, customerRepo, registrationRepo);
+		    final Controller instructorCtrl = new InstructorController(navService, customerRepo, registrationRepo, authService);
 		    instructor.setController(instructorCtrl);
 			navService.registerPage(instructor);
 
@@ -242,13 +242,13 @@ public class Main extends Application {
 
 			// Compile TrainingProgram form
 			final Page compileTrainingProgram = new CompileTrainingProgramPage();
-			final Controller compileTrainingCtrl = new CompileTrainingProgramController(navService, trainingProgramRepo);
+			final Controller compileTrainingCtrl = new CompileTrainingProgramController(navService, trainingProgramRepo, authService);
 			compileTrainingProgram.setController(compileTrainingCtrl);
 			navService.registerPage(compileTrainingProgram);
 
 			// Edit TrainingProgram form
 			final Page editTrainingProgram = new EditTrainingProgramPage();
-			final Controller editTrainingCtrl = new EditTrainingProgramController(navService, trainingProgramRepo);
+			final Controller editTrainingCtrl = new EditTrainingProgramController(navService, trainingProgramRepo, authService);
 			editTrainingProgram.setController(editTrainingCtrl);
 			navService.registerPage(editTrainingProgram);
 

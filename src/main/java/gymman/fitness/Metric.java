@@ -1,6 +1,7 @@
 package gymman.fitness;
 
-import lombok.*;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
  * Abstract class of Metric. It is the method of execution of
@@ -10,19 +11,29 @@ import lombok.*;
  */
 public abstract class Metric {
 
+    /** metric sets. */
     @Getter @Setter private int sets;
-    @Getter  protected MetricType metricType;
+    /** metric type. */
+    @Getter @Setter private MetricType metricType;
 
-
-    public Metric(int nrSets) {
+    /**
+     * Constructor creating a Metric and
+     * setting the number of sets.
+     * @param nrSets : number of sets of the metric
+     */
+    public Metric(final int nrSets) {
         this.sets = nrSets;
     }
 
     @Override
-    public String toString() {
+    public final String toString() {
         return this.metricType.toString();
     }
 
+    /**
+     * Enumeration of all Metric Types.
+     *
+     */
     public enum MetricType {
         METRIC_WITH_TIMER("with timer"),
         METRIC_WITH_REPETITIONS("with repetitions");
@@ -34,7 +45,7 @@ public abstract class Metric {
         }
 
         @Override
-        public String toString() {
+        public final String toString() {
             return this.type;
         }
 

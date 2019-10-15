@@ -35,12 +35,19 @@
     <Pane prefHeight="400.0" prefWidth="405.0">
       <children>
         <TableView id="table-details" fx:id="customersTable" layoutX="14.0" layoutY="107.0" prefHeight="350.0" prefWidth="482.0000999999975">
+          <columns>
+            <TableColumn prefWidth="75.0" text="Cognome" fx:id="surnameCol" />
+            <TableColumn prefWidth="75.0" text="Nome" fx:id="nameCol" />
+            <TableColumn prefWidth="75.0" text="CF" fx:id="codiceFiscaleCol" />
+            <TableColumn prefWidth="75.0" text="Telefono" fx:id="telephoneCol" />
+            <TableColumn prefWidth="75.0" text="Nato il" fx:id="birthdayCol" />
+          </columns>
           <effect>
-            <DropShadow blurType="GAUSSIAN" color="#81827b" radius="7.615072784423827" spread="0.09" width="16.23" />
+            <DropShadow blurType="GAUSSIAN" color="#81827b" radius="7.61500909805298" spread="0.09" width="16.23" />
           </effect>
         </TableView>
         <TextField fx:id="searchInputTxt" layoutX="14.0" layoutY="73.0" onKeyReleased="#onSearchTextChanged" prefHeight="24.0" prefWidth="482.0" promptText="Search by name or surname" />
-        <Label layoutX="7.0" layoutY="30.0" prefHeight="25.0" prefWidth="377.0" text="Click on the single user to view their details.">
+        <Label layoutX="7.0" layoutY="30.0" prefHeight="25.0" prefWidth="377.0" text="Seleziona uno dei clienti per vedere la sua scheda.">
           <font>
             <Font name="System Italic" size="15.0" />
           </font>
@@ -59,21 +66,21 @@
                 <Color blue="0.149" green="0.141" red="0.129" fx:id="x1" />
               </textFill>
             </Label>
-            <Text fill="$x1" layoutX="25.0" layoutY="120.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Date of Birth : " />
-            <Label fx:id="birthdayLabel" layoutX="105.0" layoutY="105.0" prefHeight="20.0" prefWidth="122.70263671875" text="27/08/1998" textFill="$x1" />
+            <Text fill="$x1" layoutX="25.0" layoutY="120.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Nato il :" />
+            <Label fx:id="birthdayLabel" layoutX="79.0" layoutY="105.0" prefHeight="20.0" prefWidth="122.70263671875" text="27/08/1998" textFill="$x1" />
             <Text id="genderText" fill="$x1" layoutX="25.0" layoutY="200.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Email :" wrappingWidth="45.0" />
             <Label fx:id="emailLabel" layoutX="68.0" layoutY="184.0" prefHeight="21.0" prefWidth="173.0" text="sokol@gmail.com" textFill="$x1" />
-            <Text fill="$x1" layoutX="26.0" layoutY="140.0" scaleX="1.0546069125724689" scaleY="1.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Duration :" />
-            <Label fx:id="durationLabel" layoutX="93.0" layoutY="124.0" prefHeight="21.0" prefWidth="133.0" text="35 days" textFill="$x1" />
-            <Text fill="$x1" layoutX="25.0" layoutY="180.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Subscription type :" />
-            <Label id="statusLabel" fx:id="typeLabel" layoutX="132.0" layoutY="165.0" prefHeight="20.0" prefWidth="95.26611328125" text="Crossfit" textFill="$x1" />
+            <Text fill="$x1" layoutX="28.0" layoutY="138.0" scaleX="1.0546069125724689" scaleY="1.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Durata abbonamento :" />
+            <Label fx:id="durationLabel" layoutX="155.0" layoutY="122.0" prefHeight="21.0" prefWidth="71.91943359375" text="35 days" textFill="$x1" />
+            <Text fill="$x1" layoutX="25.0" layoutY="180.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Tipo abbonamento :" />
+            <Label id="statusLabel" fx:id="typeLabel" layoutX="142.0" layoutY="165.0" prefHeight="20.0" prefWidth="95.26611328125" text="Crossfit" textFill="$x1" />
             <ImageView fitHeight="43.999977111816406" fitWidth="43.999977111816406" layoutX="98.0" layoutY="278.0" onMouseClicked="#callProgramView" pickOnBounds="true" preserveRatio="true">
               <image>
                 <Image url="@images/icons/icons8-statistics-64.png" />
               </image>
             </ImageView>
-            <Text fill="$x1" layoutX="30.0" layoutY="160.0" scaleX="1.16310471251006" scaleY="1.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Signin date :" />
-            <Label id="statusLabel" fx:id="signInLabel" layoutX="101.0" layoutY="144.0" prefHeight="20.0" prefWidth="133.0" text="20/20/2000" textFill="$x1" />
+            <Label id="statusLabel" fx:id="signInLabel" layoutX="101.0" layoutY="145.0" prefHeight="20.0" prefWidth="133.0" text="20/20/2000" textFill="$x1" />
+            <Text fill="#212426" layoutX="25.0" layoutY="160.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Data inizo :" />
           </children>
         </AnchorPane>
       </children>

@@ -10,19 +10,19 @@ public interface EditableTrainingProgram {
     /**
      * Method to add a new {@link Exercise} to the set.
      *
-     * @param newExercise: exercise
+     * @param newExercise : exercise
      * @throws {@link IllegalStateException} if the exercise name already exists
      *
      */
-     void addNewExercise(final Exercise newExercise);
+     void addNewExercise(Exercise newExercise);
 
 
     /**
      * Method to remove by the exercise name an {@link Exercise} from the set.
      *
-     * @param name: exercise name
+     * @param name : exercise name
      *
      */
-     void removeExercise(final String name);
+     void removeExercise(String name);
 
 }

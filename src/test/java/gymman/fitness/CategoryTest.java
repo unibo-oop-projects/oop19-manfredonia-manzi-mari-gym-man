@@ -1,8 +1,13 @@
 package gymman.fitness;
 
-import static org.junit.Assert.*;
-import java.util.*;
-import org.junit.*;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotEquals;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.junit.Test;
+
 import gymman.fitness.Category.Type;
 
 /**
@@ -26,22 +31,22 @@ public class CategoryTest {
     /**
      *  Test the different types of different categories.
      */
-	@Test
-	public void typeCategoriesTest() {
+    @Test
+    public void typeCategoriesTest() {
         final Category cardio = Category.CARDIO;
         final Category core = Category.CORE;
-        final Category full_doby = Category.FULL_BODY;
+        final Category fullBody = Category.FULL_BODY;
         final Type endurance = Type.ENDURANCE;
 
         final List<Category> myCategories = new ArrayList<>();
 
-	    myCategories.add(cardio);
-	    myCategories.add(core);
-	    assertEquals("Categories of Endurance Type", myCategories, endurance.getCategories());
+        myCategories.add(cardio);
+        myCategories.add(core);
+        assertEquals("Categories of Endurance Type", myCategories, endurance.getCategories());
 
-	    myCategories.add(full_doby);
-	    assertNotEquals("Not all the Categories are of Endurance Type", myCategories, endurance.getCategories());
+        myCategories.add(fullBody);
+        assertNotEquals("Not all the Categories are of Endurance Type", myCategories, endurance.getCategories());
 
-	}
+    }
 
 }
