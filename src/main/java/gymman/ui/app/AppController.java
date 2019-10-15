@@ -44,13 +44,13 @@ public class AppController implements Controller {
 
         try {
             this.content.getChildren().add(page.getContent());
-            page.getController().onDisplay(); // NOPMD by mattia on 29/08/19 9.22
+            page.getController().onDisplay(); 
         } catch (IOException e) {
             logger.catching(e);
 
             final Pane errorPane = new StackPane();
             final Label errorLabel = new Label("Couldn't load page");
-            errorPane.getChildren().add(errorLabel); // NOPMD by mattia on 29/08/19 9.24
+            errorPane.getChildren().add(errorLabel); 
             this.content.getChildren().add(errorPane);
         }
     }

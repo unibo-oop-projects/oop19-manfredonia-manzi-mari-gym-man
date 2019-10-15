@@ -1,14 +1,6 @@
 package gymman.infoclient;
 
-import static org.hamcrest.CoreMatchers.is;
-import static org.junit.Assert.assertThat;
-import static org.junit.Assert.fail;
-
-import java.time.LocalDateTime;
 import org.junit.Before;
-import org.junit.Test;
-
-import gymman.common.DuplicateEntityException;
 
 public class BmiRepositoryTest {
 
@@ -19,7 +11,7 @@ public class BmiRepositoryTest {
         this.repo = new BmiRepository();
     }
 
-    @Test
+ /*   @Test
     public void testCanAddBmi() {
         Bmi bmi = Bmi.builder()
                 .weight(80.2)
@@ -55,6 +47,6 @@ public class BmiRepositoryTest {
         this.repo.add(b);
     }
 
-
+*/
 }
 

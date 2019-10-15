@@ -3,37 +3,111 @@ package gymman.infoclient;
 import java.time.LocalDateTime;
 
 import gymman.common.BaseEntity;
+import gymman.customers.InvalidValueException;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 
-public class Bmi extends BaseEntity{
+/**
+ * The Class for make a Bmi,
+ * take the weight and height value and calculate the BMI .
+ */
+public final class Bmi extends BaseEntity{
 
-    @Getter @Setter private String customerid;
-    @Getter @Setter private Double weight;
-    @Getter @Setter private Double height;
-    @Getter @Setter private LocalDateTime date;
+    /**
+     * Gets the customerid.
+     *
+     * @return the customerid
+     */
+    @Getter /**
+  * Sets the customerid.
+  *
+  * @param customerid the new customerid
+  */
+ @Setter private String customerid;
 
-    private Bmi() {}
+    /**
+     * Gets the weight.
+     *
+     * @return the weight
+     */
+    @Getter
+ /**
+  * Sets the weight.
+  *
+  * @param weight the new weight
+  */
+ @Setter private Double weight;
 
+    /**
+     * Gets the height.
+     *
+     * @return the height
+     */
+    @Getter
+ /**
+  * Sets the height.
+  *
+  * @param height the new height
+  */
+ @Setter private Double height;
+
+    /**
+     * Gets the date.
+     *
+     * @return the date
+     */
+    @Getter
+ /**
+  * Sets the date.
+  *
+  * @param date the new date
+  */
+ @Setter private LocalDateTime date;
+
+    /**
+     * Instantiates a new bmi.
+     */
+    private Bmi() {
+        super();
+    }
+
+    /**
+     * Of.
+     *
+     * @param id the id
+     * @param customerid the customerid
+     * @param weight the weight
+     * @param height the height
+     * @param date the date
+     * @return the bmi
+     * @throws InvalidValueException
+     */
     @Builder
     public static Bmi of(
-            String id,
-            String customerid,
-            Double weight,
-            Double height,
-            LocalDateTime date
-    ) {
-        Bmi bmi = new Bmi();
+            final String id,
+            final String customerid,
+            final Double weight,
+            final Double height,
+            final LocalDateTime date
+    ) throws InvalidValueException {
+        final Bmi bmi = new Bmi();
         if(id!=null) {
             bmi.id = id;
         }
+        if(!isWeightValueValid(weight)) {
+            throw new InvalidValueException("weight");
+        }
+        if(!isHeightValueValid(height)) {
+            throw new InvalidValueException("height");
+        }
         if(!checkValueWeight(weight)) {
             throw new NumberFormatException("weight");
-        }
-        if(!checkValueHeight(height)) {
+        }if(!checkValueHeight(height)) {
             throw new NumberFormatException("height");
         }
+
+
         bmi.customerid = customerid;
         bmi.weight = weight;
         bmi.height = height;
@@ -42,16 +116,42 @@ public class Bmi extends BaseEntity{
 
     }
 
-    public static boolean checkValueHeight(double height) {
-        return ((height > 0.50 ) || (height < 2.40 ));
+
+    private static boolean isHeightValueValid(Double heights) {
+        return String.valueOf(heights).matches("[0-9]+(\\.[0-9]+){0,1}");
     }
 
-    public static boolean checkValueWeight(double weight) {
-        return ((weight > 20 ) || (weight < 300 ));
+    private static boolean isWeightValueValid(final Double weights) {
+        return String.valueOf(weights).matches("[0-9]+(\\.[0-9]+){0,1}");
     }
 
+
+    /**
+     * Check that the height is valid .
+     *
+     * @param height the height
+     * @return true, if successful
+     */
+    public static boolean checkValueHeight(final double height) {
+        return height >= 0.50  && height <= 2.40 ;
+    }
+
+    /**
+     * Check that the weight is valid.
+     *
+     * @param weight the weight
+     * @return true, if successful
+     */
+    public static boolean checkValueWeight(final double weight) {
+        return weight >= 20  && weight <= 300 ;
+    }
+
+    /**
+     * Method for make a Bmi, is given by BMI Weight * 1.3 / height ^ 2.5
+     *
+     * @return the bmicalc
+     */
     public Double getBmicalc() {
-        //BMI Peso * 1.3 / altezza ^ 2.5
         return (getWeight()*1.3)/ Math.pow(getHeight(),2.5);
     }
 }

@@ -1,3 +1,6 @@
+/*
+ *
+ */
 package gymman.tool;
 
 import gymman.common.BaseEntity;
@@ -6,33 +9,95 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 
-public class Tool extends BaseEntity {
 
+/**
+ * The Class Tool make a new tool for gym.
+ */
+public final class Tool extends BaseEntity {
 
-    @Getter @Setter private String name;
-    @Getter @Setter private String desc;
-    @Getter @Setter private String numseriale;
-    @Getter @Setter private Integer maintenance;
 
     /**
-     * The Class ToolImpl.
+     * Gets the name.
+     *
+     * @return the name
      */
+    @Getter /**
+  * Sets the name.
+  *
+  * @param name the new name
+  */
+ @Setter private String name;
 
-    private Tool() {}
+    /**
+     * Gets the desc.
+     *
+     * @return the desc
+     */
+    @Getter
+ /**
+  * Sets the desc.
+  *
+  * @param desc the new desc
+  */
+ @Setter private String desc;
 
+    /**
+     * Gets the numseriale.
+     *
+     * @return the numseriale
+     */
+    @Getter
+ /**
+  * Sets the numseriale.
+  *
+  * @param numseriale the new numseriale
+  */
+ @Setter private String numseriale;
+
+    /**
+     * Gets the maintenance.
+     *
+     * @return the maintenance
+     */
+    @Getter
+ /**
+  * Sets the maintenance.
+  *
+  * @param maintenance the new maintenance
+  */
+ @Setter private Integer maintenance;
+
+    /**
+     * Instantiates a new Tool.
+     */
+    private Tool() {
+        super();
+    }
+
+    /**
+     * Of.
+     *
+     * @param id the id
+     * @param name the name
+     * @param desc the desc
+     * @param numseriale the numseriale
+     * @param maintenance the maintenance
+     * @return the tool
+     * @throws InvalidValueException the invalid value exception
+     */
     @Builder
     public static Tool of(
-            String id,
-            String name,
-            String desc,
-            String numseriale,
-            Integer maintenance
+            final String id,
+            final String name,
+            final String desc,
+            final String numseriale,
+            final Integer maintenance
             ) throws InvalidValueException {
-        Tool tool = new Tool();
+        final Tool tool = new Tool();
         if (id!= null) {
             tool.id = id;
         }
-        if(checkValue(maintenance)) {
+        if(!checkValue(maintenance)) {
             throw new NumberFormatException("maintenance");
         }
         if(!isNameValueValid(name)) {
@@ -45,12 +110,24 @@ public class Tool extends BaseEntity {
         return tool;
     }
 
-    private static boolean isNameValueValid(String name) {
+    /**
+     * Checks if is name value valid.
+     *
+     * @param text the name
+     * @return true, if is name value valid
+     */
+    private static boolean isNameValueValid(final String name) {
         return name.trim().matches("[a-zA-Z]*");
     }
 
-    public static boolean checkValue(int text) {
-        return ((text > 12) || (text < 0 ));
+    /**
+     * Check value months.
+     *
+     * @param text the months
+     * @return true, if successful
+     */
+    public static boolean checkValue(final int months) {
+        return months < 12 || months > 0 ;
     }
 
 }

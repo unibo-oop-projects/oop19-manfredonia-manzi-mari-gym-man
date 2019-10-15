@@ -236,7 +236,7 @@ public class Main extends Application {
 
 			// Tool
 			final Page tool = new NewToolPage();
-			final Controller toolCtrl = new NewToolController(toolrepository, navService, authService);
+			final Controller toolCtrl = new NewToolController(toolrepository, navService);
 			tool.setController(toolCtrl);
 			navService.registerPage(tool);
 
@@ -261,19 +261,19 @@ public class Main extends Application {
 
 			// InfoClient
 			final Page infoclient = new InfoClientPage();
-			final Controller infoclientCtrl = new InfoClientController(serviceRepo, registrationRepo, bmirepo, navService, authService);
+			final Controller infoclientCtrl = new InfoClientController(serviceRepo, registrationRepo, bmirepo, navService);
 			infoclient.setController(infoclientCtrl);
 			navService.registerPage(infoclient);
 
 			// InfoClient
             final Page loginClient = new LoginClientPage();
-            final Controller loginClientCtrl = new LoginClientController(customerRepo, navService, authService);
+            final Controller loginClientCtrl = new LoginClientController(customerRepo, navService);
             loginClient.setController(loginClientCtrl);
             navService.registerPage(loginClient);
 
             // BMIClient
             final Page BMIClient = new BMIPage();
-            final Controller BMICtrl = new BMIController(bmirepo, navService, authService);
+            final Controller BMICtrl = new BMIController(bmirepo, navService);
             BMIClient.setController(BMICtrl);
             navService.registerPage(BMIClient);
 

@@ -22,7 +22,7 @@ public class User extends BaseEntity {
 	}
 
 	public boolean verifyPassword(final String password) {
-		return Hashing.sha256().hashString(password, Charsets.UTF_8).equals(this.password); // NOPMD by mattia on 29/08/19 9.38
+		return Hashing.sha256().hashString(password, Charsets.UTF_8).equals(this.password); 
 	}
 
 	public void setPassword(final String password) {
@@ -45,7 +45,7 @@ public class User extends BaseEntity {
 	public static class Builder {
 		private Optional<String> id = Optional.empty();
 		private String username;
-		private Optional<String> password = Optional.empty(); // NOPMD by mattia on 29/08/19 9.42
+		private Optional<String> password = Optional.empty(); 
 		private Set<String> roles = new HashSet<>();
 
 		public Builder(final String username) {

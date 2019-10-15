@@ -1,3 +1,6 @@
+/*
+ *
+ */
 package gymman.tool;
 
 import java.util.List;
@@ -7,12 +10,15 @@ import java.util.stream.Collectors;
 import gymman.common.DuplicateEntityException;
 import gymman.common.MemoryRepository;
 
-public class ToolRepository extends MemoryRepository<Tool> {
-
+// TODO: Auto-generated Javadoc
+/**
+ * The Class ToolRepository.
+ */
+public final class ToolRepository extends MemoryRepository<Tool> {
 
     @Override
-    public void add(Tool tool) throws DuplicateEntityException {
-        Optional<Tool> existing = this.items.stream()
+    public void add(final Tool tool) throws DuplicateEntityException {
+        final Optional<Tool> existing = this.items.stream()
             .filter(e -> e.getName().equals(tool.getName()) && e.getNumseriale().equals(tool.getNumseriale()) && !e.getId().equals(tool.getId()))
             .findFirst();
         if (existing.isPresent()) {
@@ -21,13 +27,25 @@ public class ToolRepository extends MemoryRepository<Tool> {
         super.add(tool);
     }
 
-    public Optional<Tool> getByName(String name) {
+    /**
+     * Gets the by name.
+     *
+     * @param name the name
+     * @return the by name
+     */
+    public Optional<Tool> getByName(final String name) {
         return this.items.stream()
                 .filter(e -> e.getName().equals(name))
                 .findFirst();
     }
 
-    public List<Tool> searchByName(String name) {
+    /**
+     * Search by name.
+     *
+     * @param name the name
+     * @return the list
+     */
+    public List<Tool> searchByName(final String name) {
         return this.items.stream()
             .filter(e -> e.getName().contains(name))
             .collect(Collectors.toList());
