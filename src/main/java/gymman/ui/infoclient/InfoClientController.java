@@ -22,6 +22,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.GridPane;
 
+// TODO: Auto-generated Javadoc
 /**
  * The Class InfoClientController.
  */
@@ -139,7 +140,6 @@ public class InfoClientController implements Controller {
      * @param regiRepo the regi repo
      * @param bmirepo the bmirepo
      * @param nav the nav
-     * @param auth the auth
      */
     public InfoClientController(
             final AdditionalServiceRepository serviceRepo,
@@ -154,10 +154,13 @@ public class InfoClientController implements Controller {
 
 
     /**
-     * Initialize
+     * Initialize.
      */
     public void initialize() {}
 
+    /* (non-Javadoc)
+     * @see gymman.ui.Controller#onDisplay()
+     */
     @Override
     public void onDisplay() {
         clearAll();
@@ -227,31 +230,31 @@ public class InfoClientController implements Controller {
     * @return the string
     */
    public String GetCalcBmi(final Double media) {
-       final String messageBmi = "";
+       String messageBmi = "";
       if(media < 18.5) {
            this.lblBmi1.setStyle("-fx-background-color: #66c2ff ");
            this.lblBmi2.setStyle("-fx-background-color: #66c2ff ");
-           messageBmi.concat(" Sottopeso");
+           messageBmi += " Sottopeso";
       } else if (media >= 18.5 && media <= 24.9) {
            this.lblBmi3.setStyle("-fx-background-color: Aqua");
            this.lblBmi4.setStyle("-fx-background-color: Aqua");
-           messageBmi.concat(" Peso normale o forma");
+           messageBmi += " Peso normale o forma";
        } else if (media >= 25.0 && media <= 29.9) {
            this.lblBmi5.setStyle("-fx-background-color: GreenYellow");
            this.lblBmi6.setStyle("-fx-background-color: GreenYellow");
-           messageBmi.concat(" Sovrappeso (Pre-obesità)");
+           messageBmi += " Sovrappeso (Pre-obesità)";
        } else if (media >= 30.0 && media <= 34.9) {
            this.lblBmi7.setStyle("-fx-background-color: Yellow");
            this.lblBmi8.setStyle("-fx-background-color: Yellow");
-           messageBmi.concat(" Obesità di 1° classe");
+           messageBmi += " Obesità di 1° classe";
        } else if (media >= 35.0 && media <= 39.9) {
            this.lblBmi9.setStyle("-fx-background-color: Orange");
            this.lblBmi10.setStyle("-fx-background-color: Orange");
-           messageBmi.concat(" Obesità di 2° classe");
-       } else if (media >= 40.0) {
+           messageBmi += " Obesità di 2° classe";
+       } if (media >= 40.0) {
            this.lblBmi11.setStyle("-fx-background-color: #ff6666");
            this.lblBmi12.setStyle("-fx-background-color: #ff6666");
-           messageBmi.concat(" Obesità di 3° classe");
+           messageBmi += " Obesità di 3° classe";
        }
        return messageBmi;
    }

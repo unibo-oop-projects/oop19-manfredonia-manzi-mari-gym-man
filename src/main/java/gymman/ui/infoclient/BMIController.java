@@ -63,9 +63,6 @@ public class BMIController implements Controller {
     /** The bminew. */
     private Optional<Bmi> bminew = Optional.empty();
 
-    /** The bmiedit.
-  aaaaaaaaaaaaaaaaaaa  private Optional<Bmi> bmiedit = Optional.empty();
-*/
     /** The listbmi. */
     private final ObservableList<Bmi> listbmi = FXCollections.observableArrayList();
 
@@ -80,7 +77,6 @@ public class BMIController implements Controller {
      *
      * @param bmirepo the bmirepo
      * @param nav the nav
-     * @param auth the auth
      */
     public BMIController(
             final BmiRepository bmirepo,
@@ -120,6 +116,9 @@ public class BMIController implements Controller {
         this.lstBMI.setItems(listbmi);
     }
 
+    /*
+     * onDisplay()
+     */
     @Override
     public void onDisplay() {
         cleartxt();
@@ -169,8 +168,6 @@ public class BMIController implements Controller {
                     this.nav.backOr("page_InfoClient_Page");
                 }catch (DuplicateEntityException e) {
                     this.alertDuplicateBmi.showAndWait();
-                }catch (NumberFormatException e) {
-                    this.alertWrongValue.showAndWait();
                 }catch (InvalidValueException e) {
                     this.alertWrongValue.showAndWait();
                 }

@@ -1,6 +1,3 @@
-/*
- *
- */
 package gymman.tool;
 
 import gymman.common.BaseEntity;
@@ -21,12 +18,30 @@ public final class Tool extends BaseEntity {
      *
      * @return the name
      */
+
+    /**
+     * Gets the name.
+     *
+     * @return the name
+     */
     @Getter /**
   * Sets the name.
   *
   * @param name the new name
   */
+
+ /**
+  * Sets the name.
+  *
+  * @param name the new name
+  */
  @Setter private String name;
+
+    /**
+     * Gets the desc.
+     *
+     * @return the desc
+     */
 
     /**
      * Gets the desc.
@@ -39,7 +54,19 @@ public final class Tool extends BaseEntity {
   *
   * @param desc the new desc
   */
+
+ /**
+  * Sets the desc.
+  *
+  * @param desc the new desc
+  */
  @Setter private String desc;
+
+    /**
+     * Gets the numseriale.
+     *
+     * @return the numseriale
+     */
 
     /**
      * Gets the numseriale.
@@ -52,6 +79,12 @@ public final class Tool extends BaseEntity {
   *
   * @param numseriale the new numseriale
   */
+
+ /**
+  * Sets the numseriale.
+  *
+  * @param numseriale the new numseriale
+  */
  @Setter private String numseriale;
 
     /**
@@ -59,7 +92,19 @@ public final class Tool extends BaseEntity {
      *
      * @return the maintenance
      */
+
+    /**
+     * Gets the maintenance.
+     *
+     * @return the maintenance
+     */
     @Getter
+ /**
+  * Sets the maintenance.
+  *
+  * @param maintenance the new maintenance
+  */
+
  /**
   * Sets the maintenance.
   *
@@ -84,6 +129,10 @@ public final class Tool extends BaseEntity {
      * @param maintenance the maintenance
      * @return the tool
      * @throws InvalidValueException the invalid value exception
+     */
+
+    /* (non-Javadoc)
+     * @see java.lang.Object#toString()
      */
     @Builder
     public static Tool of(
@@ -123,13 +172,20 @@ public final class Tool extends BaseEntity {
         return tool;
     }
 
+    /**
+     * Checks if value is Empty.
+     *
+     * @param tmp the tmp
+     * @return true, if is empty value
+     */
     private static boolean isEmptyValue(final String tmp) {
         return tmp.trim().isEmpty();
     }
+
     /**
      * Checks if is name value valid.
      *
-     * @param text the name
+     * @param name the name
      * @return true, if is name value valid
      */
     private static boolean isNameValueValid(final String name) {
@@ -137,9 +193,9 @@ public final class Tool extends BaseEntity {
     }
 
     /**
-     * Check value months.
+     * Check value months valid.
      *
-     * @param text the months
+     * @param months the months
      * @return true, if successful
      */
     public static boolean checkValue(final int months) {

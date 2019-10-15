@@ -14,6 +14,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.Alert.AlertType;
 
 
+// TODO: Auto-generated Javadoc
 /**
  * The Class LoginClientController.
  */
@@ -54,6 +55,9 @@ public class LoginClientController implements Controller {
     public void initialize() {
     }
 
+    /* (non-Javadoc)
+     * @see gymman.ui.Controller#onDisplay()
+     */
     @Override
     public void onDisplay() {
     }

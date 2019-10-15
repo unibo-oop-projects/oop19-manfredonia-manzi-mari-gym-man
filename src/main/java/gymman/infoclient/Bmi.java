@@ -21,12 +21,30 @@ public final class Bmi extends BaseEntity{
      *
      * @return the customerid
      */
+
+    /**
+     * Gets the customerid.
+     *
+     * @return the customerid
+     */
     @Getter /**
   * Sets the customerid.
   *
   * @param customerid the new customerid
   */
+
+ /**
+  * Sets the customerid.
+  *
+  * @param customerid the new customerid
+  */
  @Setter private String customerid;
+
+    /**
+     * Gets the weight.
+     *
+     * @return the weight
+     */
 
     /**
      * Gets the weight.
@@ -39,7 +57,19 @@ public final class Bmi extends BaseEntity{
   *
   * @param weight the new weight
   */
+
+ /**
+  * Sets the weight.
+  *
+  * @param weight the new weight
+  */
  @Setter private Double weight;
+
+    /**
+     * Gets the height.
+     *
+     * @return the height
+     */
 
     /**
      * Gets the height.
@@ -52,6 +82,12 @@ public final class Bmi extends BaseEntity{
   *
   * @param height the new height
   */
+
+ /**
+  * Sets the height.
+  *
+  * @param height the new height
+  */
  @Setter private Double height;
 
     /**
@@ -59,7 +95,19 @@ public final class Bmi extends BaseEntity{
      *
      * @return the date
      */
+
+    /**
+     * Gets the date.
+     *
+     * @return the date
+     */
     @Getter
+ /**
+  * Sets the date.
+  *
+  * @param date the new date
+  */
+
  /**
   * Sets the date.
   *
@@ -83,7 +131,11 @@ public final class Bmi extends BaseEntity{
      * @param height the height
      * @param date the date
      * @return the bmi
-     * @throws InvalidValueException
+     * @throws InvalidValueException the invalid value exception
+     */
+
+    /*
+     * Build the Bmi
      */
     @Builder
     public static Bmi of(
@@ -122,14 +174,32 @@ public final class Bmi extends BaseEntity{
     }
 
 
-    private static boolean checkValueDate(LocalDateTime date) {
+    /**
+     * Check value date is Before at Now.
+     *
+     * @param date the date
+     * @return true, if successful
+     */
+    private static boolean checkValueDate(final LocalDateTime date) {
         return date.isAfter(LocalDateTime.of(LocalDate.now(),LocalTime.now()));
     }
 
-    private static boolean isHeightValueValid(Double heights) {
+    /**
+     * Checks if is height value valid.
+     *
+     * @param heights the heights
+     * @return true, if is height value valid
+     */
+    private static boolean isHeightValueValid(final Double heights) {
         return String.valueOf(heights).matches("[0-9]+(\\.[0-9]+){0,1}");
     }
 
+    /**
+     * Checks if is weight value valid.
+     *
+     * @param weights the weights
+     * @return true, if is weight value valid
+     */
     private static boolean isWeightValueValid(final Double weights) {
         return String.valueOf(weights).matches("[0-9]+(\\.[0-9]+){0,1}");
     }
