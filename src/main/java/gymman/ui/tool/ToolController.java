@@ -1,3 +1,6 @@
+/*
+ *
+ */
 package gymman.ui.tool;
 
 import gymman.auth.AuthService;
@@ -20,25 +23,57 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Alert.AlertType;
 
+// TODO: Auto-generated Javadoc
+/**
+ * The Class ToolController.
+ */
 public class ToolController implements Controller {
 
+    /** The btn new tool. */
     @FXML private Button btnNewTool;
+
+    /** The txt search. */
     @FXML private TextField txtSearch;
+
+    /** The lst tools. */
     @FXML private TableView<Tool> lstTools;
+
+    /** The col maintenance. */
     @FXML private TableColumn<Tool, String> colName, colDescription, colSerial, colMaintenance;
+
+    /** The col buttons. */
     @FXML private TableColumn<Tool, Void> colButtons;
 
+    /** The tool repo. */
     private final ToolRepository toolRepo;
+
+    /** The nav. */
     private final NavigationService nav;
-    private AuthService authService;
-    private Permission createTool = new PermissionImpl("create_tool", "Creazione Attrezzo");
-    private Permission editTool = new PermissionImpl("edit_tool", "Edit Attrezzo");
-    private Permission deleteTool = new PermissionImpl("delete_tool", "Delete Attrezzo");
 
-    private ObservableList<Tool> listTool = FXCollections.observableArrayList();
+    /** The auth service. */
+    private final AuthService authService;
 
-    public ToolController(ToolRepository toolRepo, NavigationService nav,
-            AuthService authService) {
+    /** The create tool. */
+    private final Permission createTool = new PermissionImpl("create_tool", "Creazione Attrezzo");
+
+    /** The edit tool. */
+    private final Permission editTool = new PermissionImpl("edit_tool", "Edit Attrezzo");
+
+    /** The delete tool. */
+    private final Permission deleteTool = new PermissionImpl("delete_tool", "Delete Attrezzo");
+
+    /** The list tool. */
+    private final ObservableList<Tool> listTool = FXCollections.observableArrayList();
+
+    /**
+     * Instantiates a new tool controller.
+     *
+     * @param toolRepo the tool repo
+     * @param nav the nav
+     * @param authService the auth service
+     */
+    public ToolController(final ToolRepository toolRepo,final  NavigationService nav,
+            final AuthService authService) {
         this.toolRepo = toolRepo;
         this.nav = nav;
         this.authService = authService;
@@ -48,6 +83,9 @@ public class ToolController implements Controller {
 
     }
 
+    /**
+     * Initialize.
+     */
     public void initialize() {
         this.colName.setCellValueFactory(
                 cellTool -> new ReadOnlyStringWrapper(cellTool.getValue().getName()));
@@ -66,7 +104,7 @@ public class ToolController implements Controller {
         });
         factory.addButton("Elimina", this.authService.userHasPermission(deleteTool),
                 tool -> {
-            Alert alert = new Alert(AlertType.CONFIRMATION, "Sicuro di Cancellare?", ButtonType.YES,ButtonType.NO);
+            final Alert alert = new Alert(AlertType.CONFIRMATION, "Sicuro di Cancellare?", ButtonType.YES,ButtonType.NO);
             alert.showAndWait();
             if(alert.getResult()==ButtonType.YES) {
             toolRepo.remove(tool);
@@ -86,16 +124,21 @@ public class ToolController implements Controller {
             }*/
     }
 
+    /**
+     * On search text changed.
+     */
     @FXML
     public void onSearchTextChanged() {
-        final String text = this.txtSearch.getText().toLowerCase();
-        if (text.trim().isEmpty()) {
+        if (this.txtSearch.getText().toLowerCase().trim().isEmpty()) {
             this.listTool.setAll(this.toolRepo.getAll());
             return;
         }
-        this.listTool.setAll(this.toolRepo.searchByName(text.toLowerCase()));
+        this.listTool.setAll(this.toolRepo.searchByName(this.txtSearch.getText().toLowerCase()));
     }
 
+    /**
+     * On new tools clicked.
+     */
     @FXML
     public void onNewToolsClicked() {
         this.nav.navigate("page_Tool_Page");

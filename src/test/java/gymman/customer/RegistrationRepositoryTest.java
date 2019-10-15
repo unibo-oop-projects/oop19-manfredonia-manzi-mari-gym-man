@@ -19,7 +19,7 @@ import gymman.customers.SubscriptionType;
 
 public class RegistrationRepositoryTest {
 
-    RegistrationRepository repo;
+    private RegistrationRepository repo;
 
 
     @Before
@@ -40,7 +40,7 @@ public class RegistrationRepositoryTest {
                 .build();
         SubscriptionType subscription = SubscriptionType.builder().name("sala pesi").description("tirare su pesi").unitPrice(10).build();
         Registration registration = Registration.builder().username(customer.getUsername())
-                .IDClient(customer.getId())
+                .idClient(customer.getId())
                 .type(subscription)
                 .signingDate(LocalDate.of(2030, 07, 10))
                 .duration(4)
@@ -69,14 +69,14 @@ public class RegistrationRepositoryTest {
         SubscriptionType subscriptionA = SubscriptionType.builder().name("sala pesi").description("tirare su pesi").unitPrice(10).build();
         SubscriptionType subscriptionB = SubscriptionType.builder().name("zumba").description("balla e salta").unitPrice(8).build();
         Registration registrationA = Registration.builder().username(customer.getUsername())
-                .IDClient(customer.getId())
+                .idClient(customer.getId())
                 .type(subscriptionA)
                 .signingDate(LocalDate.of(2020, 7, 10))
                 .duration(4)
                 .discount(10)
                 .additionalService(null).build();
         Registration registrationB = Registration.builder().username(customer.getUsername())
-                .IDClient(customer.getId())
+                .idClient(customer.getId())
                 .type(subscriptionB)
                 .signingDate(LocalDate.of(2020, 7, 10))
                 .duration(4)
@@ -105,7 +105,7 @@ public class RegistrationRepositoryTest {
                 .build();
         SubscriptionType subscription = SubscriptionType.builder().name("sala pesi").description("tirare su pesi").unitPrice(10).build();
         Registration registration = Registration.builder().username(customer.getUsername())
-                .IDClient(customer.getId())
+                .idClient(customer.getId())
                 .type(subscription)
                 .signingDate(LocalDate.of(2030, 7, 10))
                 .duration(4)
@@ -116,7 +116,7 @@ public class RegistrationRepositoryTest {
     }
 
     @Test(expected = DuplicateEntityException.class)
-    public void testPreventAddingRegistrationWithSameSubscriptionTypeInTheSamePeriod() throws DuplicateEntityException, InvalidValueException{
+    public void testPreventAddingRegistrationWithSameSubscriptionTypeInTheSamePeriod() throws DuplicateEntityException, InvalidValueException {
         Customer customer = Customer.builder()
                 .firstname("Mario")
                 .lastname("Rossi")
@@ -128,14 +128,14 @@ public class RegistrationRepositoryTest {
                 .build();
         SubscriptionType subscription = SubscriptionType.builder().name("sala pesi").description("tirare su pesi").unitPrice(10).build();
         Registration registrationA = Registration.builder().username(customer.getUsername())
-                .IDClient(customer.getId())
+                .idClient(customer.getId())
                 .type(subscription)
                 .signingDate(LocalDate.of(2020, 1, 1))
                 .duration(4)
                 .discount(10)
                 .additionalService(null).build();
         Registration registrationB = Registration.builder().username(customer.getUsername())
-                .IDClient(customer.getId())
+                .idClient(customer.getId())
                 .type(subscription)
                 .signingDate(LocalDate.of(2020, 2, 2))
                 .duration(4)
@@ -158,7 +158,7 @@ public class RegistrationRepositoryTest {
                 .build();
         SubscriptionType subscription = SubscriptionType.builder().name("sala pesi").description("tirare su pesi").unitPrice(10).build();
         Registration.builder().username(customer.getUsername())
-                .IDClient(customer.getId())
+                .idClient(customer.getId())
                 .type(subscription)
                 .signingDate(LocalDate.of(2000, 1, 1))
                 .duration(4)
