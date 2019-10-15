@@ -1,9 +1,14 @@
 package gymman.ui.instructor;
 
 import gymman.auth.AuthService;
+import gymman.auth.NotLoggedInException;
 import gymman.auth.Permission;
 import gymman.auth.PermissionImpl;
+import gymman.auth.User;
 import gymman.common.DuplicateEntityException;
+import gymman.employees.Employee;
+import gymman.employees.EmployeeRepository;
+import gymman.employees.EmployeeRepositoryImpl;
 import gymman.fitness.DateUtils;
 import gymman.fitness.TrainingProgram;
 import gymman.fitness.TrainingProgramPlanRepository;
@@ -39,6 +44,22 @@ public class CompileTrainingProgramController extends AbstractModifyProgramContr
         this.authService = auth;
         this.authService.registerPermission(compileProgram);
     }
+
+
+    @Override
+    public void onDisplay() {
+
+        Employee tutor;
+        try {
+            tutor = tutor(this.authService.getLoggedInUser());
+            this.instructorLabel.setText(tutor.getFirstname() + tutor.getLastname());
+        } catch (NotLoggedInException e) {
+            e.printStackTrace();
+        }
+
+        updateView();
+    }
+
 
     /**
      * Method to save to the {@link TrainingProgramPlanRepository} the new
@@ -88,6 +109,15 @@ public class CompileTrainingProgramController extends AbstractModifyProgramContr
 
         resetExerciseFields();
         this.getNav().navigate("instructor");
+    }
+
+    private Employee tutor(User user) {
+        if(user.getRole().equals("tutor")){
+            final EmployeeRepository employees = new EmployeeRepositoryImpl();
+            employees.get(user.getId());
+        }else {
+            throw new IllegalArgumentException("Tutor not found");
+        }
     }
 
 }

@@ -13,6 +13,7 @@ import javafx.collections.*;
 import javafx.fxml.*;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.*;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.*;
 
@@ -45,20 +46,21 @@ public class InstructorController implements Controller {
     @FXML private TableView<Customer> customersTable;
     /** search field to filter the list customers rows. */
     @FXML private TextField searchInputTxt;
+    /**  icon that if clicked, changes the interface to Training Program . */
+    @FXML private ImageView programIcon;
     /** Surname interface column. */
     @FXML private  TableColumn<Customer, String> surnameCol = new TableColumn<>("Cognome");
     /** Name interface column. */
     @FXML private  TableColumn<Customer, String> nameCol = new TableColumn<>("Nome");
     /** CoficeFiscale interface column. */
     @FXML private  TableColumn<Customer, String> codiceFiscaleCol = new TableColumn<>("CF");
-
     /** Contact interface column. */
     @FXML private  TableColumn<Customer, String> telephoneCol = new TableColumn<>("Telefono");
     /** Birthday interface column. */
     @FXML private  TableColumn<Customer, String> birthdayCol = new TableColumn<>("Nato il");
 
     /** permission to view all the customers list. **/
-    private final Permission viewCustomers = new PermissionImpl("view_customers", "Vedi l'elenco dei clienti");
+    private final Permission viewInfoBox = new PermissionImpl("view_info_box", "Vedi le view card dei clienti");
 
     /**
      * Constructor of the instructor interface controller.
@@ -78,7 +80,7 @@ public class InstructorController implements Controller {
         this.customerRepo = customerRepo;
         this.registrationRepo = registrationRepo;
         this.authService = auth;
-        this.authService.registerPermission(viewCustomers);
+        this.authService.registerPermission(viewInfoBox);
     }
 
     /**
@@ -99,13 +101,24 @@ public class InstructorController implements Controller {
         this.customersTable.setItems(this.myCustomerList);
     }
 
+
+
     /**
      * Method to update the view on user navigation.
      */
     @Override
     public void onDisplay() {
 
-        //
+        /* Check if user has the permission to see
+         * customer training program.
+         * If he hasn't the permission, hide training
+         * program icon.
+         */
+        if(this.authService.userHasPermission(viewInfoBox)) {
+            this.programIcon.setVisible(true);
+        }else {
+            this.programIcon.setVisible(false);
+        }
 
         this.myCustomerList.setAll(this.customerRepo.getItems());
     }

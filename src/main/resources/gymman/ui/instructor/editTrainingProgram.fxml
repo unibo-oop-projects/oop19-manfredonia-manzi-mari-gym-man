@@ -82,7 +82,15 @@
     </AnchorPane>
     <AnchorPane id="customerExercises" fx:id="exercisesPane" layoutX="258.0" layoutY="42.0" minWidth="526.0" prefHeight="455.0" prefWidth="571.0">
       <children>
-        <TableView fx:id="exercisesTable" layoutX="14.0" layoutY="13.0" prefHeight="218.0" prefWidth="537.0" />
+        <TableView fx:id="exercisesTable" layoutX="14.0" layoutY="13.0" prefHeight="218.0" prefWidth="537.0">
+          <columns>
+            <TableColumn maxWidth="5000.0" minWidth="10.0" prefWidth="135.0" text="Denominzaione" fx:id="nameCol" />
+            <TableColumn maxWidth="5000.0" minWidth="10.0" prefWidth="116.0" text="Categoria" fx:id="categoryCol" />
+            <TableColumn maxWidth="5000.0" minWidth="10.0" prefWidth="107.0" text="Tipo" fx:id="typeCol" />
+            <TableColumn maxWidth="5000.0" minWidth="10.0" prefWidth="78.0" text="Metrica" fx:id="metricCol" />
+            <TableColumn maxWidth="5000.0" minWidth="10.0" prefWidth="114.0" text="" fx:id="deleteCol" />
+          </columns>
+        </TableView>
         <AnchorPane id="customerExercises" layoutX="23.0" layoutY="253.0" minHeight="196.0" minWidth="526.0" prefHeight="196.0" prefWidth="526.0">
           <children>
             <Label layoutX="236.0" layoutY="20.0" text="Denomination : " />

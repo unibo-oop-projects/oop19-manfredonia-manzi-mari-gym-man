@@ -4,6 +4,9 @@ import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 
+import gymman.auth.AuthService;
+import gymman.auth.Permission;
+import gymman.auth.PermissionImpl;
 import gymman.customers.Customer;
 import gymman.fitness.DateUtils;
 import gymman.fitness.Exercise;
@@ -15,6 +18,7 @@ import gymman.ui.navigation.NavigationService;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.image.ImageView;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
@@ -31,6 +35,8 @@ public class TrainingProgramController implements Controller {
     private final NavigationService nav;
     /** repository of all the training programs. */
     private final TrainingProgramPlanRepository programsRepo;
+    /** service of authentication. */
+    private final AuthService authService;
 
     /** View Labels. **/
     @FXML private Label customerName, contactLabel, cfLabel, typeLabel, durationLabel, goalLabel, validFromLabel, validToLabel, instructorLabel;
@@ -38,26 +44,49 @@ public class TrainingProgramController implements Controller {
     @FXML private AnchorPane programAnchorPane;
     /** exercise container. **/
     @FXML private FlowPane exContainer;
-
+    /**  icon that if clicked, changes the interface to Edit Training Program . */
+    @FXML private ImageView editIcon;
     /** alert window. */
     private final Alert noProgramAlert  = new Alert(AlertType.WARNING,
                                                              "Questo cliente non ha una scheda d'allenamento.\n"
                                                            + "Vorresti compilare una nuova ?!",
                                                             ButtonType.YES, ButtonType.NO);
+
+    /** permission to compile a new training program. **/
+    private final Permission compileProgram = new PermissionImpl("compile_program", "Compile una nuova scheda d'allenamento");
+    /** permission to edit an existing training program. **/
+    private final Permission editProgram = new PermissionImpl("editProgram", "Modifica una scheda d'allenamento");
     /**
      * Constructor to create the TrainingProgram Controller.
      * @param nav : the navigation service passed to all controllers
      * @param programsRepo : the repository of all training programs
      *
      */
-    public TrainingProgramController(final NavigationService nav, final TrainingProgramPlanRepository programsRepo) {
+    public TrainingProgramController(
+            final NavigationService nav,
+            final TrainingProgramPlanRepository programsRepo,
+            final AuthService auth
+    ) {
         this.nav = nav;
         this.programsRepo = programsRepo;
+        this.authService = auth;
+        this.authService.registerPermission(compileProgram);
+        this.authService.registerPermission(editProgram);
     }
 
 
     @Override
     public final void onDisplay() {
+
+        /* Check if user has the permission to edit the training program.
+         * If he hasn't the permission, hide edit icon.
+         */
+        if(this.authService.userHasPermission(editProgram)) {
+            this.editIcon.setVisible(true);
+        }else {
+            this.editIcon.setVisible(false);
+        }
+
         uploadCustomerDataToView();
     }
 
@@ -73,7 +102,6 @@ public class TrainingProgramController implements Controller {
 
         final Object customerObj = this.nav.getNavParams().getWithoutRemoving("customer");
         final Object durationObj = this.nav.getNavParams().getWithoutRemoving("duration");
-        final Object sinceDateObj = this.nav.getNavParams().getWithoutRemoving("sinceDate");
         final Object typeObj = this.nav.getNavParams().getWithoutRemoving("type");
 
 
@@ -83,14 +111,24 @@ public class TrainingProgramController implements Controller {
             final Integer duration = Integer.class.cast(durationObj);
 
             /* check if the customer has a training program
-             * upload the data or ask the istructor to compile a new one */
-            if (!hasTrainingProgram(customer.getUsername())) {
-                askToCompileProgram();
+             * upload the data or ask the instructor to compile a new one */
+            if (!hasTrainingProgram(customer.getUsername()) ) {
+                /* Check if user has the permission to compile a new training
+                 * customer program.
+                 * If user hasn't the permission, turn back to instructor interface.
+                 */
+                if(this.authService.userHasPermission(compileProgram)) {
+                    askToCompileProgram();
+                }else {
+                    this.nav.navigate("instructor");
+                }
             } else {
                  /* Customer has the training program. Going to upload all the data to the view */
-                final Goal goal = getTrainingProgramPlanOf(customer.getUsername()).get().getGoal();
-                final String validFrom = DateUtils.parseDateToString(getTrainingProgramPlanOf(customer.getUsername()).get().getValidFrom());
-                final String validTo = DateUtils.parseDateToString(getTrainingProgramPlanOf(customer.getUsername()).get().getValidTo());
+                final TrainingProgram program = getTrainingProgramPlanOf(customer.getUsername()).get();
+                final Goal goal = program.getGoal();
+                final String validFrom = DateUtils.parseDateToString(program.getValidFrom());
+                final String validTo = DateUtils.parseDateToString(program.getValidTo());
+                final String tutor = program.getTutor().getFirstname() + program.getTutor().getLastname();
 
                 this.customerName.setText(customer.getFirstname() + " " + customer.getLastname());
                 this.contactLabel.setText(customer.getTelephoneNumber());
@@ -100,7 +138,7 @@ public class TrainingProgramController implements Controller {
                 this.goalLabel.setText(goal.toString());
                 this.validFromLabel.setText(validFrom);
                 this.validToLabel.setText(validTo);
-                this.instructorLabel.setText("To be implemented");
+                this.instructorLabel.setText(tutor);
             }
             /* Clean the exercise container if there is any exercise,
              * and upload the new ones. */

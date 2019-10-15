@@ -63,10 +63,6 @@ public abstract class AbstractModifyProgramController implements Controller {
         this.trainingProgramRepo = trainingProgramRepo;
     }
 
-    @Override
-    public void onDisplay() {
-        updateView();
-    }
 
     /**
      * Method to update the view any time a controller is called.
@@ -79,13 +75,12 @@ public abstract class AbstractModifyProgramController implements Controller {
         subscriptionDuration = Integer.class.cast(this.nav.getNavParams().getWithoutRemoving("duration"));
 
         String type = String.class.cast(this.nav.getNavParams().getWithoutRemoving("type"));
-        //LocalDate toDate = DateUtils.addDays(sinceDate, subscriptionDuration);
 
 
         this.nameLabel.setText(customer.getFirstname() + " " + customer.getLastname());
         this.contactLabel.setText(customer.getTelephoneNumber());
         this.typeLabel.setText(type);
-        this.instructorLabel.setText("Mister Giusepppppe");
+        //this.instructorLabel.setText(this.auth);
 
         this.goalCombo.setItems(FXCollections.observableArrayList(Arrays.asList(Goal.values())
                       .stream().map(Goal::toString).collect(Collectors.toList())));

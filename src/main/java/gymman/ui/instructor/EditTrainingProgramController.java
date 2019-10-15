@@ -35,18 +35,22 @@ public class EditTrainingProgramController extends AbstractModifyProgramControll
 
     private final AuthService authService;
 
-    private TableColumn<Exercise, String> nameCol;
-    private TableColumn<Exercise, String> categoryCol;
-    private TableColumn<Exercise, String> typeCol;
-    private TableColumn<Exercise, String> metricCol;
-    private TableColumn<Exercise, Void> deleteCol;
-
     @Getter @Setter private TrainingProgram  trainingProgram;
     @Getter private Set<Exercise> deletedEx = new HashSet<>();
 
+    /** Exercise denomination column. */
+    @FXML private  TableColumn<Exercise, String> nameCol = new TableColumn<>("Denominazine");
+    /** Exercise category column. */
+    @FXML private  TableColumn<Exercise, String> categoryCol = new TableColumn<>("Categoria");
+    /** Exercise type column. */
+    //@FXML private  TableColumn<Exercise, String> typeCol = new TableColumn<>("Tipo");
+    /** Exercise execution metric column. */
+    @FXML private  TableColumn<Exercise, String> metricCol = new TableColumn<>("Metrica");
+    /** Delete button column. */
+    @FXML private  TableColumn<Exercise, Void> deleteCol = new TableColumn<>("");
+
+
     private Permission editProgram = new PermissionImpl("edit_program", "Modifica la scheda dell'allenamento");
-    private Permission addExercise = new PermissionImpl("add_exercise", "Aggiungi un nuovo esercizio");
-    private Permission deleteExercise = new PermissionImpl("delete_exercise", "Cancelli un esercizio");
 
     /**
      * Constructor of the edit page controller.
@@ -63,8 +67,6 @@ public class EditTrainingProgramController extends AbstractModifyProgramControll
         super(nav, trainingProgramRepo);
         this.authService = auth;
         this.authService.registerPermission(editProgram);
-        this.authService.registerPermission(addExercise);
-        this.authService.registerPermission(deleteExercise);
     }
 
     @FXML
@@ -80,27 +82,23 @@ public class EditTrainingProgramController extends AbstractModifyProgramControll
     @FXML
     public void initialize() throws NotLoggedInException {
 
-        //EmployeeRepository employeeRepo = new EmployeeRepositoryImpl();
-        //User user = this.authService.getLoggedInUser();
-
-        //user.get
-        //Employee empoloyee =  employeeRepo.get(user.getUsername()).get();
-
-
         saveButton.setVisible(false);
 
-        nameCol = new TableColumn<Exercise, String>("Name");
-        categoryCol = new TableColumn<Exercise, String>("Category");
-        typeCol = new TableColumn<Exercise, String>("Type");
-        metricCol = new TableColumn<Exercise, String>("Metric");
-        deleteCol = new TableColumn<Exercise, Void>("");
+        nameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
+        categoryCol.setCellValueFactory(new PropertyValueFactory<>("category"));
+       // typeCol.setCellValueFactory(new PropertyValueFactory<>("type"));
+        metricCol.setCellValueFactory(new PropertyValueFactory<>("executionMetric"));
 
-        nameCol.setCellValueFactory(new PropertyValueFactory<Exercise, String>("name"));
-        categoryCol.setCellValueFactory(new PropertyValueFactory<Exercise, String>("category"));
-        typeCol.setCellValueFactory(new PropertyValueFactory<Exercise, String>("type"));
-        metricCol.setCellValueFactory(new PropertyValueFactory<Exercise, String>("executionMetric"));
+        ButtonsCellFactory<Exercise> buttonsFactory = new ButtonsCellFactory<>(0, 0);
 
-        this.exercisesTable.getColumns().addAll(nameCol,categoryCol,typeCol,metricCol, deleteCol);
+        buttonsFactory.addButton("Delete", ex -> {
+            saveButton.setVisible(true);
+            deletedEx.add(ex);
+            this.exSizeLabel.setText(String.valueOf(getAllExercises().size() - getDeletedEx().size()));
+            exercisesTable.getItems().remove(ex);
+        });
+
+        this.deleteCol.setCellFactory(buttonsFactory.getFactory());
 
     }
 
@@ -140,16 +138,8 @@ public class EditTrainingProgramController extends AbstractModifyProgramControll
         this.exercisesTable.setItems(getExercises(getAllExercises()));
         this.exSizeLabel.setText(String.valueOf(getAllExercises().size()));
 
-        ButtonsCellFactory<Exercise> buttonsFactory = new ButtonsCellFactory<>(0, 0);
 
-        buttonsFactory.addButton("Delete", ex -> {
-            saveButton.setVisible(true);
-            deletedEx.add(ex);
-            this.exSizeLabel.setText(String.valueOf(getAllExercises().size() - getDeletedEx().size()));
-            exercisesTable.getItems().remove(ex);
-        });
 
-        deleteCol.setCellFactory(buttonsFactory.getFactory());
     }
 
     /**

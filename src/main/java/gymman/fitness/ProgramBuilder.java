@@ -2,6 +2,8 @@ package gymman.fitness;
 
 import java.util.Date;
 import gymman.customers.Customer;
+import gymman.employees.Employee;
+import gymman.fitness.TrainingProgram.TrainingProgramBuilder;
 
 /**
  *
@@ -56,6 +58,13 @@ public interface ProgramBuilder {
      */
      ProgramBuilder addNewExercise(Exercise newExercise);
 
+     /**
+      * Method to set the customer tutor.
+      *
+      * @param tutor : employee that follows the customer during the workout
+      * @return the builder
+      */
+     ProgramBuilder tutor(Employee tutor);
 
     /**
      * Method to build the new Training Program. Check if the necessary fields
@@ -64,5 +73,6 @@ public interface ProgramBuilder {
      * @return the new builded TrainingProgram
      */
      TrainingProgram buildTrainingProgramPlan();
+
 
 }
