@@ -103,6 +103,7 @@ public class Main extends Application {
             final TrainingProgramPlanRepository trainingProgramRepo = new TrainingProgramPlanRepositoryImpl();
             final BmiRepository bmirepo = new BmiRepository();
 
+
             Customer.CustomerBuilder customerBuilder = Customer.builder()
                 .firstname("Matteo")
                 .lastname("Manzi")
@@ -223,11 +224,11 @@ public class Main extends Application {
             addService.setController(createServiceCtrl);
             navService.registerPage(addService);
 
-            // Instructor form
-            final Page instructor = new InstructorPage();
-            final Controller instructorCtrl = new InstructorController(navService, customerRepo, registrationRepo);
-            instructor.setController(instructorCtrl);
-            navService.registerPage(instructor);
+		    // Instructor form
+		    final Page instructor = new InstructorPage();
+		    final Controller instructorCtrl = new InstructorController(navService, customerRepo, registrationRepo, authService);
+		    instructor.setController(instructorCtrl);
+			navService.registerPage(instructor);
 
             // TrainingProgram form
             final Page trainingProgram = new TrainingProgramPage();
@@ -241,18 +242,17 @@ public class Main extends Application {
             tool.setController(toolCtrl);
             navService.registerPage(tool);
 
-            // Compile TrainingProgram form
-            final Page compileTrainingProgram = new CompileTrainingProgramPage();
-            final Controller compileTrainingCtrl = new CompileTrainingProgramController(navService, trainingProgramRepo);
-            compileTrainingProgram.setController(compileTrainingCtrl);
-            navService.registerPage(compileTrainingProgram);
+			// Compile TrainingProgram form
+			final Page compileTrainingProgram = new CompileTrainingProgramPage();
+			final Controller compileTrainingCtrl = new CompileTrainingProgramController(navService, trainingProgramRepo, authService);
+			compileTrainingProgram.setController(compileTrainingCtrl);
+			navService.registerPage(compileTrainingProgram);
 
-            // Edit TrainingProgram form
-            final Page editTrainingProgram = new EditTrainingProgramPage();
-            final Controller editTrainingCtrl = new EditTrainingProgramController(navService, trainingProgramRepo);
-            editTrainingProgram.setController(editTrainingCtrl);
-            navService.registerPage(editTrainingProgram);
-
+			// Edit TrainingProgram form
+			final Page editTrainingProgram = new EditTrainingProgramPage();
+			final Controller editTrainingCtrl = new EditTrainingProgramController(navService, trainingProgramRepo, authService);
+			editTrainingProgram.setController(editTrainingCtrl);
+			navService.registerPage(editTrainingProgram);
 
             // SearchTools
             final Page searchtool = new ToolPage();
@@ -260,11 +260,11 @@ public class Main extends Application {
             searchtool.setController(searchtoolCtrl);
             navService.registerPage(searchtool);
 
-            // InfoClient
-            final Page infoclient = new InfoClientPage();
-            final Controller infoclientCtrl = new InfoClientController(registrationRepo, customerRepo, bmirepo, navService, authService);
-            infoclient.setController(infoclientCtrl);
-            navService.registerPage(infoclient);
+			// InfoClient
+			final Page infoclient = new InfoClientPage();
+			final Controller infoclientCtrl = new InfoClientController(serviceRepo, registrationRepo, bmirepo, navService, authService);
+			infoclient.setController(infoclientCtrl);
+			navService.registerPage(infoclient);
 
             // InfoClient
             final Page loginClient = new LoginClientPage();

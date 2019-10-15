@@ -2,56 +2,123 @@ package gymman.fitness;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.time.*;
-import java.util.*;
-import java.util.concurrent.*;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.Date;
+import java.util.concurrent.TimeUnit;
 
-public class DateUtils {
+/**
+ *
+ * Date utility class to offer operations with dates.
+ *
+ */
+//final, because it's not supposed to be subclassed
+public final class DateUtils {
+
+    private DateUtils() {
+        // private constructor to avoid unnecessary instantiation of the class
+    }
+
+    private static long getDateDiff(final Date date1, final Date date2, final TimeUnit timeUnit) {
+        final long diffInMillies = date2.getTime() - date1.getTime();
+         return timeUnit.convert(diffInMillies, TimeUnit.MILLISECONDS);
+    }
 
     /**
-     * Get a diff between two dates
+    *
+    * Method to get the difference between two local dates.
+    *
+    * @param date1 the oldest date
+    * @param date2 the newest date
+    * @return the difference value, in the provided unit
+    *
+    */
+   public static long daysBetweenLocalDates(final LocalDate date1, final LocalDate date2) {
+       final Date fromDate = DateUtils.convertToDateViaInstant(date1);
+       final Date toDate =  DateUtils.convertToDateViaInstant(date2);
+       return getDateDiff(fromDate, toDate, TimeUnit.DAYS);
+   }
+
+
+    /**
+     *
+     * Method to convert LocalDate to Date.
+     *
+     * @param dateToConvert {@link LocalDate} : local date to be converted
+     * @return date
+     */
+    public static Date convertToDateViaInstant(final LocalDate dateToConvert) {
+        return java.util.Date.from(
+                dateToConvert.atStartOfDay().atZone(ZoneId.systemDefault()).toInstant());
+    }
+
+    /**
+     *
+     * Method to convert Date to LocalDate.
+     *
+     * @param dateToConvert : date to be converted
+     * @return localDate
+     *
+     */
+    public static LocalDate convertToLocalDateViaInstant(final Date dateToConvert) {
+        return dateToConvert.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+    }
+
+
+    /**
+     *
+     * Method to get the difference between two dates.
+     *
      * @param date1 the oldest date
      * @param date2 the newest date
-     * @param timeUnit the unit in which you want the diff
-     * @return the diff value, in the provided unit
+     * @return the difference value, in the provided unit
+     *
      */
-    public static long getDateDiff(Date date1, Date date2, TimeUnit timeUnit) {
-        long diffInMillies = date2.getTime() - date1.getTime();
-        /*return timeUnit.convert(diffInMillies, timeUnit); */
-        return diffInMillies/86400000;
+    public static long daysBetweenDates(final Date date1, final Date date2) {
+        return DateUtils.getDateDiff(date1, date2, TimeUnit.DAYS);
     }
 
-
-    public static Date convertToDateViaInstant(LocalDate dateToConvert) {
-        return java.util.Date.from(dateToConvert.atStartOfDay()
-          .atZone(ZoneId.systemDefault())
-          .toInstant());
+    /**
+     *
+     * Method to convert a date in a string format.
+     *
+     * @param date : date to be converted
+     * @return date in the string format
+     *
+     */
+    public static String parseDateToString(final Date date) {
+        return new SimpleDateFormat("MM/dd/yyyy").format(date);
     }
 
-    public static LocalDate convertToLocalDateViaInstant(Date dateToConvert) {
-        return dateToConvert.toInstant()
-          .atZone(ZoneId.systemDefault())
-          .toLocalDate();
-    }
-
-    public static long daysBetweenLocalDates(LocalDate d1, LocalDate d2) {
-        return DateUtils.getDateDiff(DateUtils.convertToDateViaInstant(d1), DateUtils.convertToDateViaInstant(d2), TimeUnit.DAYS);
-    }
-
-    public static long daysBetweenDates(Date d1, Date d2) {
-        return DateUtils.getDateDiff(d1, d2, TimeUnit.DAYS);
-    }
-
-    public static String parseDateToString(Date d) {
-        return new SimpleDateFormat("MM/dd/yyyy").format(d);
-    }
-
-    public static Date parseDateFromString(String date) {
+    /**
+     *
+     * Method to convert a string in a date format.
+     *
+     * @param date : date in the string format
+     * @return Date
+     *
+     * @throws ParseException
+     *
+     */
+    public static Date parseDateFromString(final String date) {
         try {
             return new SimpleDateFormat("yyyy-MM-dd").parse(date);
-        } catch (ParseException e) {
+        } catch (ParseException error) {
             return null;
         }
     }
+
+    /**
+     * Method to return a Local date from another LocalDate,
+     * adding a number of days to the current day.
+     * @param date : current LocalDate
+     * @param daysToAdd : number of the days to be added to current date
+     * @return LocalDate : the new date
+     */
+    public static LocalDate addDays(final LocalDate date, final long daysToAdd) {
+        final LocalDate nextDate  =  date.plusDays(daysToAdd);
+        return nextDate;
+    }
+
 
 }

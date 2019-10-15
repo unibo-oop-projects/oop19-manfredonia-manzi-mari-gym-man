@@ -3,6 +3,9 @@ package gymman.ui.instructor;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import gymman.auth.AuthService;
+import gymman.auth.Permission;
+import gymman.auth.PermissionImpl;
 import gymman.customers.*;
 import gymman.ui.*;
 import gymman.ui.navigation.*;
@@ -10,159 +13,192 @@ import javafx.collections.*;
 import javafx.fxml.*;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.*;
-import javafx.scene.image.*;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.*;
 
+/**
+ * Class to implement the instructor controller. There is the customers
+ * table and the customer card. Everyone has the permission to see these
+ * informations. In this interface, the user that has the permissions,
+ * can go the {@link Customer}'s {@link TrainingProgram} page or can decide
+ * to create a new one.
+ *
+ */
 public class InstructorController implements Controller {
-
+    /** repository of all customers. */
     private final CustomerRepository customerRepo;
+    /** repository of all registrations. */
     private final RegistrationRepository registrationRepo;
-
+    /** service of authentication. */
+    private final AuthService authService;
+    /** service of navigation. */
     private final NavigationService nav;
+    /** customers list to fulfill the table. */
+    private final ObservableList<Customer> myCustomerList = FXCollections.observableArrayList();
 
-    private ObservableList<Customer> myList = FXCollections.observableArrayList();
 
+    /** pane of the customer card. To be hidden if no row has been selected */
+    @FXML private Pane leftPane;
+    /** interface labels. */
+    @FXML private Label emailLabel, birthdayLabel, durationLabel, signInLabel, typeLabel, cardNameLabel;
+    /** Customer table. Each row represents a customer */
+    @FXML private TableView<Customer> customersTable;
+    /** search field to filter the list customers rows. */
+    @FXML private TextField searchInputTxt;
+    /** Surname interface column. */
+    @FXML private  TableColumn<Customer, String> surnameCol = new TableColumn<>("Cognome");
+    /** Name interface column. */
+    @FXML private  TableColumn<Customer, String> nameCol = new TableColumn<>("Nome");
+    /** CoficeFiscale interface column. */
+    @FXML private  TableColumn<Customer, String> codiceFiscaleCol = new TableColumn<>("CF");
 
+    /** Contact interface column. */
+    @FXML private  TableColumn<Customer, String> telephoneCol = new TableColumn<>("Telefono");
+    /** Birthday interface column. */
+    @FXML private  TableColumn<Customer, String> birthdayCol = new TableColumn<>("Nato il");
+
+    /** permission to view all the customers list. **/
+    private final Permission viewCustomers = new PermissionImpl("view_customers", "Vedi l'elenco dei clienti");
+
+    /**
+     * Constructor of the instructor interface controller.
+     * Uploads the table of the customers and their card
+     * @param nav : navigation service
+     * @param customerRepo : all customers repository
+     * @param registrationRepo : customers registrations repository
+     * @param auth : authentication service to control users permissions
+     */
     public InstructorController(
-            NavigationService nav,
-            CustomerRepository customerRepo,
-            RegistrationRepository registrationRepo
-            ) {
+            final NavigationService nav,
+            final CustomerRepository customerRepo,
+            final RegistrationRepository registrationRepo,
+            final AuthService auth
+     ) {
         this.nav = nav;
         this.customerRepo = customerRepo;
         this.registrationRepo = registrationRepo;
+        this.authService = auth;
+        this.authService.registerPermission(viewCustomers);
     }
 
-    @FXML private Pane leftPane;
-
-    @FXML private AnchorPane customerDetails;
-
-    @FXML private ImageView programIcon, measureIcon, statisticIcon, deleteIcon;
-    @FXML private ImageView copyIcon, pdfIcon, printIcon;
-
-    @FXML private Label emailLabel, birthdayLabel, durationLabel, signInLabel, typeLabel;
-    @FXML private Label cardNameLabel;
-
-    @FXML private TableView<Customer> customersTable;
-
-    @FXML private Button searchBtn;
-
-    @FXML private TextField searchInputTxt;
-
-
+    /**
+     * Method to initialize the view.
+     */
     @FXML
     public void initialize() {
-        TableColumn<Customer, String> surnameCol = new TableColumn<Customer, String>("Surname");
-        TableColumn<Customer, String> nameCol = new TableColumn<Customer, String>("Name");
-        TableColumn<Customer, String> codiceFiscaleCol = new TableColumn<Customer, String>("CF");
-        TableColumn<Customer, String> telephoneCol = new TableColumn<Customer, String>("Contact");
-        TableColumn<Customer, String> birthdayCol = new TableColumn<Customer, String>("Birthday");
 
-        surnameCol.setCellValueFactory(new PropertyValueFactory<Customer, String>("lastname"));
-        nameCol.setCellValueFactory(new PropertyValueFactory<Customer, String>("firstname"));
-        codiceFiscaleCol.setCellValueFactory(new PropertyValueFactory<Customer, String>("fiscalCode"));
-        telephoneCol.setCellValueFactory(new PropertyValueFactory<Customer, String>("telephoneNumber"));
-        birthdayCol.setCellValueFactory(new PropertyValueFactory<Customer, String>("birthdate"));
+        surnameCol.setCellValueFactory(new PropertyValueFactory<>("lastname"));
+        nameCol.setCellValueFactory(new PropertyValueFactory<>("firstname"));
+        codiceFiscaleCol.setCellValueFactory(new PropertyValueFactory<>("fiscalCode"));
+        telephoneCol.setCellValueFactory(new PropertyValueFactory<>("telephoneNumber"));
+        birthdayCol.setCellValueFactory(new PropertyValueFactory<>("birthdate"));
 
         attachListenerToRows();
         this.leftPane.setVisible(false);
-        this.customersTable.getColumns().addAll(surnameCol,nameCol,codiceFiscaleCol,telephoneCol,birthdayCol);
-        this.customersTable.setItems(getCustomers());
+        this.myCustomerList.setAll(this.customerRepo.getAll());
+        this.customersTable.setItems(this.myCustomerList);
     }
 
+    /**
+     * Method to update the view on user navigation.
+     */
+    @Override
+    public void onDisplay() {
+
+        //
+
+        this.myCustomerList.setAll(this.customerRepo.getItems());
+    }
+
+
     private void attachListenerToRows() {
-        this.customersTable.setRowFactory(t-> {
-            TableRow<Customer> row = new TableRow<>();
-            row.setOnMouseClicked( event ->{
-                if (!row.isEmpty() && event.getButton()== MouseButton.PRIMARY) {
-                    passDataToController(this.nav, row.getItem());
+        this.customersTable.setRowFactory(t -> {
+            final TableRow<Customer> row = new TableRow<>();
+            row.setOnMouseClicked((event) -> {
+                if (!row.isEmpty() && event.getButton() == MouseButton.PRIMARY) {
+                    passDataToController(row.getItem());
                     showCustomerCard(row.getItem());
                 }
             });
             return row;
         });
-
-    }
-
-    private void showCustomerCard(Customer customer) {
-        this.cardNameLabel.setText(customer.getFirstname()+ " " + customer.getLastname());
-        this.birthdayLabel.setText(customer.getBirthdate().toString());
-        this.durationLabel.setText(String.valueOf(subscriptionDuration(customer.getUsername())+" days"));
-        this.typeLabel.setText(subscriptionType(customer.getUsername()));
-        this.signInLabel.setText(signInDate(customer.getUsername()));
-        this.emailLabel.setText(customer.getEmail());
-        this.leftPane.setVisible(true);
-    }
-
-    private void passDataToController(NavigationService nav, Customer customer) {
-        nav.getNavParams().set("customer", customer);
-        nav.getNavParams().set("type", subscriptionType(customer.getUsername()));
-        nav.getNavParams().set("duration", subscriptionDuration(customer.getUsername()));
     }
 
 
+    /*
+     * Method to upload the customer card. If the customer has no
+     * registration saved, throw NullPointerException.
+     */
+    private void showCustomerCard(final Customer customer) {
+       if (customer != null) {
 
-    private String signInDate(String username) {
-        return this.registrationRepo.getByUsername(username).get().getSigningDate().toString();
+           if (this.registrationRepo.getByUsername(customer.getUsername()).isPresent()) {
+                final Registration customerReg = this.registrationRepo.getByUsername(customer.getUsername()).get();
+
+                this.cardNameLabel .setText(customer.getFirstname() + " " + customer.getLastname());
+                this.birthdayLabel.setText(customer.getBirthdate().toString());
+                this.durationLabel.setText(customerReg.getDuration() + " days");
+                this.typeLabel.setText(customerReg.getType().getName());
+                this.signInLabel.setText(customerReg.getSigningDate().toString());
+                this.emailLabel.setText(customer.getEmail());
+                this.leftPane.setVisible(true);
+            }
+        } else {
+            throw new NullPointerException("Customer has not membership saved.");
+        }
     }
 
-    private int subscriptionDuration(String username) {
-        return this.registrationRepo.getByUsername(username).get().getDuration();
+
+    private void passDataToController(final Customer customer) {
+
+        if (customer != null) {
+            if (this.registrationRepo.getByUsername(customer.getUsername()).isPresent()) {
+                final Registration customerReg = this.registrationRepo.getByUsername(customer.getUsername()).get();
+
+                this.nav.getNavParams().set("customer", customer);
+                this.nav.getNavParams().set("type", customerReg.getType().getName());
+                this.nav.getNavParams().set("sinceDate", customerReg.getSigningDate());
+                this.nav.getNavParams().set("duration", customerReg.getDuration());
+            }
+        } else {
+            throw new IllegalArgumentException();
+        }
     }
 
-
-    private String subscriptionType(String username) {
-        return this.registrationRepo.getByUsername(username).get().getType().getName();
-    }
-
+    /**
+     * Method to filter the customers from the table. Any time the user inserts
+     * characters to the field, the table with the rows will be updated.
+     * This method will call a static method to be sure the first character of the
+     * inserted string will be uppercase.
+     */
     @FXML
     public void onSearchTextChanged() {
-        final String text = this.searchInputTxt.getText();
-        if (text.trim().isEmpty()) {
-            this.myList.setAll(this.customerRepo.getAll());
+        final String text = controlledInput(this.searchInputTxt.getText());
+        if (text.isEmpty()) {
+            this.myCustomerList.setAll(this.customerRepo.getAll());
             return;
         }
 
-        this.myList.setAll(Stream.of(this.customerRepo.searchByUserName(text).stream(),
+        this.myCustomerList.setAll(Stream.of(this.customerRepo.searchByUserName(text).stream(),
                 this.customerRepo.searchByFirstName(text).stream(),
-                this.customerRepo.searchByLastName(text).stream()).flatMap(e->e).distinct().collect(Collectors.toList()));
+                this.customerRepo.searchByLastName(text).stream()).flatMap(e -> e).distinct().collect(Collectors.toList()));
     }
 
-    private ObservableList<Customer> getCustomers(){
-        this.myList.setAll(this.customerRepo.getAll());
-        return this.myList;
+    /**
+     * Method to be called when the user has clicked to see the customer
+     * training program.
+     */
+    public void callProgramView() {
+
+        this.nav.navigate("page_trainingProgram");
     }
 
 
-    @Override
-    public void onDisplay() {
-        this.myList.setAll(this.customerRepo.getItems());
+    private static String controlledInput(final String txt) {
+        String text = "";
+        if (!txt.isEmpty()) {
+            text = text + txt.substring(0, 1).toUpperCase() + txt.substring(1).toLowerCase();
+        }
+        return text;
     }
-
-    public void callEditView() {
-    }
-
-    public void callProgramView()  {
-          this.nav.navigate("trainingProgram");
-    }
-
-    public void callMeasureView() {
-    }
-
-    public void callStatisticView() {
-    }
-
-    public void callDeleteView() {
-    }
-
-    public void copyInfo() {
-    }
-
-    public void downloadPDF() {
-    }
-
-    public void print() {
-    }
-
 }

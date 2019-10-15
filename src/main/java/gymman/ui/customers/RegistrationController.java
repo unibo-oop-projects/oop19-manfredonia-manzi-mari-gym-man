@@ -171,7 +171,6 @@ public class RegistrationController implements Controller {
         if (customerObj != null && Customer.class.isInstance(customerObj)) {
             final Customer customer = Customer.class.cast(customerObj);
             this.values.setAll(this.registrationRepo.getByIDClient(customer.getId()));
-            this.navService.getNavParams().set("customer", customer);
         }
    }
 }

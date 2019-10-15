@@ -23,7 +23,7 @@
         <Image url="@images/exercise1.png" />
       </image>
     </ImageView>
-    <Text layoutX="97.0" layoutY="29.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Category :" wrappingWidth="67.9833984375">
+    <Text layoutX="97.0" layoutY="29.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Categoria :" wrappingWidth="67.9833984375">
       <fill>
         <Color blue="0.149" green="0.141" red="0.129" fx:id="x1" />
       </fill>
@@ -31,8 +31,8 @@
     <Label fx:id="categoryLabel" layoutX="156.0" layoutY="13.0" prefHeight="21.0" prefWidth="117.0" text="Strength" textFill="BLACK" />
     <Label fx:id="metricLabel" layoutX="171.0" layoutY="54.0" prefHeight="21.0" prefWidth="106.0" text="with timer(1 min)" textFill="BLACK" />
     <!--  ><Text fill="BLACK" layoutX="197.0" layoutY="105.0" onMouseClicked="#showMusclesPopUp" strokeType="OUTSIDE" strokeWidth="0.0" text="See involved muscles" wrappingWidth="0.0" />-->
-    <Text fill="BLACK" layoutX="96.0" layoutY="69.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Exec. Metric :" wrappingWidth="0.0" />
-    <Text fill="BLACK" layoutX="95.0" layoutY="50.0" scaleX="0.910001819999954" scaleY="1.12456406020558" strokeType="OUTSIDE" strokeWidth="0.0" text="Type :" wrappingWidth="50.0" />
+    <Text fill="BLACK" layoutX="96.0" layoutY="69.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Esecuzione :" wrappingWidth="0.0" />
+    <Text fill="BLACK" layoutX="95.0" layoutY="50.0" scaleX="0.910001819999954" scaleY="1.12456406020558" strokeType="OUTSIDE" strokeWidth="0.0" text="Tipo :" wrappingWidth="50.0" />
     <Label fx:id="nameLabel" layoutX="120.0" layoutY="81.0" prefWidth="117.0" text="JACK BURPEES">
       <font>
         <Font name="System Bold Italic" size="12.0" />

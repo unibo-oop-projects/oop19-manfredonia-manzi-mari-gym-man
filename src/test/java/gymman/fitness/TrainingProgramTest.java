@@ -4,19 +4,33 @@ import gymman.customers.Customer;
 import gymman.customers.InvalidValueException;
 
 import static org.junit.Assert.*;
-
 import java.time.LocalDate;
 import org.junit.*;
 
+
+/**
+ * Class for testing {@link TrainingProgram} functionalities.
+ *
+ */
 public class TrainingProgramTest {
+    /** training program field. */
+    private TrainingProgram trainingProgram;
+    /** declare customer. */
+    private Customer customer;
+    /** declare first exercise. */
+    private Exercise ex1;
+    /** declare second exercise. */
+    private Exercise ex2;
+    /** declare third exercise. */
+    private Exercise ex3;
+    /** declare fourth exercise. */
+    private Exercise ex4;
+    /** declare fifth exercise. */
+    private Exercise ex5;
 
-        private TrainingProgram trainingProgram;
-        private Customer customer;
 
-        private Exercise ex1, ex2, ex3, ex4, ex5;
-
-        @Before
-        public void setUp() throws InvalidValueException {
+     @Before
+     public void setUp() throws InvalidValueException {
         ex1 = new Exercise.ExerciseBuilder().name("first")
                 .executionMetric(ExecutionMetric.withTimer(10, 10))
                 .category(Category.FULL_BODY).buildExercise();
@@ -37,7 +51,15 @@ public class TrainingProgramTest {
                 .executionMetric(ExecutionMetric.withTimer(10, 10))
                 .category(Category.FULL_BODY).buildExercise();
 
-        customer = Customer.of("123", "sokol", "guri", LocalDate.of(1998, 07, 10), "grusokww043", "cokle@gmail.com", "0687245", "cokle");
+        customer = Customer.builder().firstname("Matteo")
+                    .lastname("Manzi")
+                    .username("ad")
+                    .fiscalCode("MNZMTT95E22C573O")
+                    .birthdate(LocalDate.of(1995, 05, 22))
+                    .email("ad@gmail.com")
+                    .telephoneNumber("3317426961")
+                    .build();
+
 
         trainingProgram = new TrainingProgram.TrainingProgramBuilder()
                                         .customer(customer)
@@ -45,6 +67,7 @@ public class TrainingProgramTest {
                                         .periodValidationFrom(DateUtils.parseDateFromString("2019-04-04"))
                                         .periodValidationTo(DateUtils.parseDateFromString("2019-05-05"))
                                         .buildTrainingProgramPlan();
+
         trainingProgram.addNewExercise(ex1);
         trainingProgram.addNewExercise(ex2);
         trainingProgram.addNewExercise(ex3);
@@ -53,6 +76,9 @@ public class TrainingProgramTest {
 
     }
 
+    /**
+     *  Method to test adding a new exercise to the training program.
+     */
     @Test
     public void trainingProgramExercisesTest() {
 
@@ -68,7 +94,10 @@ public class TrainingProgramTest {
 
     }
 
-
+    /**
+     *  Method to test the training program validation period.
+     *  @throws {@link IllegalStateException}
+     */
     @Test(expected = IllegalStateException.class)
     public void validationPeriodErrorTest() {
         new TrainingProgram.TrainingProgramBuilder()
@@ -79,11 +108,14 @@ public class TrainingProgramTest {
                 .buildTrainingProgramPlan();
     }
 
-
+    /**
+     *  Method to test adding a the same exercise twice.
+     *  @throws {@link IllegalStateException}
+     */
     @Test(expected = IllegalStateException.class)
     public void addingSameExerciseToProgramTest() {
 
-        Exercise newEx = new Exercise.ExerciseBuilder().name("first")
+       final Exercise newEx = new Exercise.ExerciseBuilder().name("first")
                 .executionMetric(ExecutionMetric.withTimer(10, 10))
                 .category(Category.FULL_BODY).buildExercise();
 

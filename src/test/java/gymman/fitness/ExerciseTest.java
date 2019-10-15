@@ -4,73 +4,56 @@ import gymman.fitness.Exercise.ExerciseBuilder;
 import static org.junit.Assert.*;
 import org.junit.*;
 
-
+/**
+ *
+ * Class to test functionalities from {@link Exercise}.
+ *
+ */
 public class ExerciseTest {
-
+    /** Uninitialized exercise. Will be initialized on setUp **/
     private  Exercise exercise;
-    private ExerciseBuilder exerciseBuilder = new Exercise.ExerciseBuilder();
+    /** Exercise builder to build {@link Exercise}.**/
+    private final ExerciseBuilder exerciseBuilder = new Exercise.ExerciseBuilder();
 
+
+    /**
+     * Method to set a  new {@link Exercise} before executing the tests.
+     */
     @Before
     public void setUp() {
-        exercise = exerciseBuilder
+        exercise = this.exerciseBuilder
                 .name("HelloExercise")
                 .category(Category.CARDIO)
                 .executionMetric(ExecutionMetric.withTimer(10, 10))
                 .buildExercise();
     }
 
-
+    /**
+     * Method to test building a new {@link Exercise}.
+     * It will fail because informations are missing.
+     */
     @Test(expected = IllegalStateException.class)
     public void failBuildingNewExerciseTest() {
-        Exercise exerciseF = new Exercise.ExerciseBuilder()
+    @SuppressWarnings("unused")
+    final  Exercise abdominal = new Exercise.ExerciseBuilder()
                        .name("abs")
                        .executionMetric(ExecutionMetric.withTimer(10, 10))
                        .buildExercise();
     }
 
+    /**
+     * Method to test building a new {@link Exercise}.
+     */
     @Test
     public void successfullyBuildingNewExerciseTest() {
-        assertNotNull(exercise);
-        assertEquals(exercise.getCategory(), Category.CARDIO);
-        assertEquals(exercise.getName(), "HelloExercise");
-        /*
-         * Will fail because the static class ExecutionMetric will create another object with different
-         * address in memory
-         */
-        assertNotEquals(exercise.getExecutionMetric(), ExecutionMetric.withTimer(10, 10));
+        assertNotNull("Exercise initalized", exercise);
+        assertEquals("Exercise category is cardio", exercise.getCategory(), Category.CARDIO);
+        assertEquals("Exercise name is HelloExercise", exercise.getName(), "HelloExercise");
 
         exercise.setName("abs2");
-        assertEquals(exercise.getName(), "abs2");
+        assertEquals("Exercise name is abs2 now", exercise.getName(), "abs2");
 
         exercise.setCategory(Category.CORE);
-        assertEquals(exercise.getCategory(), Category.CORE);
     }
-
-    @Test
-    public void involvedMusclesTest() {
-
-        assertEquals(exercise.getInvolvedMuscles().size(), 0);
-
-        exercise.addInvolvedMuscle(Muscle.ABDOMINALS, 10);
-        assertNotNull(exercise.getInvolvedMuscles());
-
-        exercise.removeInvolvedMuscle(Muscle.ABDOMINALS);
-        assertEquals(exercise.getInvolvedMuscles().size(), 0);
-    }
-
-    @Test(expected = IllegalStateException.class)
-    public void addingSameInvolvedMuscleToSetTest() {
-
-        exercise.addInvolvedMuscle(Muscle.ABDOMINALS, 10);
-        exercise.addInvolvedMuscle(Muscle.ABDOMINALS, 10);
-    }
-
-    @Test(expected = IllegalStateException.class)
-    public void removeUninvolvedMuscleTest() {
-
-        exercise.addInvolvedMuscle(Muscle.ABDOMINALS, 10);
-        exercise.removeInvolvedMuscle(Muscle.ABDUCTORS);
-    }
-
 
 }

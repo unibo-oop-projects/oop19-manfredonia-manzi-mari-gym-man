@@ -1,21 +1,28 @@
 package gymman.fitness;
 
-import java.util.*;
+import java.util.Optional;
+
 import gymman.common.DuplicateEntityException;
 import gymman.common.MemoryRepository;
 
+/**
+ * Class to create a {@link TrainingProgram} repository.
+ * Offer basic functionalities to search the training program and
+ * to add the new ones if they hadn't been already added to the
+ * repository.
+ *
+ */
 public class TrainingProgramPlanRepositoryImpl extends MemoryRepository<TrainingProgram> implements TrainingProgramPlanRepository {
 
-
    @Override
-    public Optional<TrainingProgram> getByUsername(String username) {
+   public final Optional<TrainingProgram> getByUsername(final String username) {
         return  this.items.stream()
                     .filter(e -> e.getCustomer().getUsername().equals(username))
                     .findFirst();
        }
 
     @Override
-    public boolean thereIsKey(String key) {
+    public final boolean thereIsKey(final String key) {
         return this.items.stream()
                 .filter(e -> e.getKey().equals(key))
                 .findFirst().isPresent();
@@ -25,9 +32,9 @@ public class TrainingProgramPlanRepositoryImpl extends MemoryRepository<Training
      * @see model.MemoryRepository#add(model.Entity)
      */
     @Override
-    public void add(TrainingProgram program) throws DuplicateEntityException {
-        Optional<TrainingProgram> existing = this.items.stream()
-            .filter(e -> e.getKey() == program.getKey())
+    public void add(final TrainingProgram program) throws DuplicateEntityException {
+        final Optional<TrainingProgram> existing = this.items.stream()
+            .filter(e -> e.getKey().equals(program.getKey()))
             .findFirst();
         if (existing.isPresent()) {
             throw new DuplicateEntityException(program.toString(), existing.toString());

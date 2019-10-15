@@ -4,46 +4,66 @@ import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 
-import gymman.customers.*;
-import gymman.fitness.*;
+import gymman.customers.Customer;
+import gymman.fitness.DateUtils;
+import gymman.fitness.Exercise;
+import gymman.fitness.Goal;
+import gymman.fitness.TrainingProgram;
+import gymman.fitness.TrainingProgramPlanRepository;
 import gymman.ui.Controller;
-import gymman.ui.navigation.*;
-import javafx.fxml.*;
-import javafx.scene.control.*;
+import gymman.ui.navigation.NavigationService;
+import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.FlowPane;
 
-public class TrainingProgramController implements Controller{
-
+/**
+ * Class to create the training program interface controller.
+ * It will get the data from the instructor interface and will
+ * upload them in the view.
+ *
+ */
+public class TrainingProgramController implements Controller {
+    /** navigation service. */
     private final NavigationService nav;
-    private final TrainingProgramPlanRepository trainingProgramRepo;
-    private final Alert noTrainingProgramAlert  = new Alert(AlertType.WARNING,
-                                                           "This customer hasn't any training program. Do you want to compile his Training Program ?!",
+    /** repository of all the training programs. */
+    private final TrainingProgramPlanRepository programsRepo;
+
+    /** View Labels. **/
+    @FXML private Label customerName, contactLabel, cfLabel, typeLabel, durationLabel, goalLabel, validFromLabel, validToLabel, instructorLabel;
+    /** training program container. **/
+    @FXML private AnchorPane programAnchorPane;
+    /** exercise container. **/
+    @FXML private FlowPane exContainer;
+
+    /** alert window. */
+    private final Alert noProgramAlert  = new Alert(AlertType.WARNING,
+                                                             "Questo cliente non ha una scheda d'allenamento.\n"
+                                                           + "Vorresti compilare una nuova ?!",
                                                             ButtonType.YES, ButtonType.NO);
-
-    public TrainingProgramController(NavigationService nav, TrainingProgramPlanRepository trainingProgramRepo) {
+    /**
+     * Constructor to create the TrainingProgram Controller.
+     * @param nav : the navigation service passed to all controllers
+     * @param programsRepo : the repository of all training programs
+     *
+     */
+    public TrainingProgramController(final NavigationService nav, final TrainingProgramPlanRepository programsRepo) {
         this.nav = nav;
-        this.trainingProgramRepo = trainingProgramRepo;
+        this.programsRepo = programsRepo;
     }
 
-
-    @FXML private Label customerName, contactLabel, codicefiscaleLabel, typeLabel, durationLabel, goalLabel, validFromLabel, validToLabel, instructorNameLabel;
-
-    @FXML private AnchorPane trainingProgramAnchorPane;
-
-    @FXML private FlowPane exercisesContainer;
-
-
-    @FXML
-    public void initialize() {
-    }
 
     @Override
-    public void onDisplay() {
+    public final void onDisplay() {
         uploadCustomerDataToView();
     }
 
+    /**
+     *  Method to pass to the editing interface page.
+     */
     @FXML
     public void editTrainingProgram() {
         this.nav.navigate("editTrainingProgram");
@@ -51,50 +71,56 @@ public class TrainingProgramController implements Controller{
 
     private void uploadCustomerDataToView() {
 
-        final Object customerObj = this.nav.getNavParams().get("customer");
-        final Object durationObj = this.nav.getNavParams().get("duration");
-        final Object typeObj = this.nav.getNavParams().get("type");
+        final Object customerObj = this.nav.getNavParams().getWithoutRemoving("customer");
+        final Object durationObj = this.nav.getNavParams().getWithoutRemoving("duration");
+        final Object sinceDateObj = this.nav.getNavParams().getWithoutRemoving("sinceDate");
+        final Object typeObj = this.nav.getNavParams().getWithoutRemoving("type");
 
-        if(Customer.class.isInstance(customerObj)) {
+
+        if (Customer.class.isInstance(customerObj)) {
             final Customer customer = Customer.class.cast(customerObj);
+            final String type = String.class.cast(typeObj);
+            final Integer duration = Integer.class.cast(durationObj);
+
+            /* check if the customer has a training program
+             * upload the data or ask the istructor to compile a new one */
             if (!hasTrainingProgram(customer.getUsername())) {
-                sendDataToController(customer, String.class.cast(typeObj), Integer.class.cast(durationObj));
                 askToCompileProgram();
             } else {
-                sendDataToController(customer, String.class.cast(typeObj), Integer.class.cast(durationObj));
-                this.customerName.setText(customer.getFirstname()+ " " +customer.getLastname());
+                 /* Customer has the training program. Going to upload all the data to the view */
+                final Goal goal = getTrainingProgramPlanOf(customer.getUsername()).get().getGoal();
+                final String validFrom = DateUtils.parseDateToString(getTrainingProgramPlanOf(customer.getUsername()).get().getValidFrom());
+                final String validTo = DateUtils.parseDateToString(getTrainingProgramPlanOf(customer.getUsername()).get().getValidTo());
+
+                this.customerName.setText(customer.getFirstname() + " " + customer.getLastname());
                 this.contactLabel.setText(customer.getTelephoneNumber());
-                this.codicefiscaleLabel.setText(customer.getFiscalCode());
-                this.typeLabel.setText(String.class.cast(typeObj));
-                this.durationLabel.setText(Integer.class.cast(durationObj).toString());
-                this.goalLabel.setText(getTrainingProgramPlanOf(customer.getUsername()).get().getGoal().toString());
-                this.validFromLabel.setText(DateUtils.parseDateToString(getTrainingProgramPlanOf(customer.getUsername()).get().getValidFrom()));
-                this.validToLabel.setText(DateUtils.parseDateToString(getTrainingProgramPlanOf(customer.getUsername()).get().getValidTo()));
-                this.instructorNameLabel.setText("To be implemented");
+                this.cfLabel.setText(customer.getFiscalCode());
+                this.typeLabel.setText(type);
+                this.durationLabel.setText(duration.toString() + " giorni");
+                this.goalLabel.setText(goal.toString());
+                this.validFromLabel.setText(validFrom);
+                this.validToLabel.setText(validTo);
+                this.instructorLabel.setText("To be implemented");
             }
-            if(this.exercisesContainer.getChildren().size()>0) {
-                this.exercisesContainer.getChildren().removeAll(this.exercisesContainer.getChildren());
+            /* Clean the exercise container if there is any exercise,
+             * and upload the new ones. */
+            if (this.exContainer.getChildren().size() > 0) {
+                this.exContainer.getChildren().removeAll(this.exContainer.getChildren());
             }
             getExercisesOf(customer.getUsername()).stream().forEach(exercise -> uploadExercise(exercise));
         }
 
     }
 
-    private void sendDataToController(Customer c, String type, int duration) {
-            this.nav.getNavParams().set("customer", c);
-            this.nav.getNavParams().set("type", type);
-            this.nav.getNavParams().set("duration", duration);
-
-    }
-
     private void askToCompileProgram() {
-        Optional<ButtonType> result = this.noTrainingProgramAlert.showAndWait();
+        final Optional<ButtonType> result = this.noProgramAlert.showAndWait();
         if (result.get() == ButtonType.YES) {
             compileTrainingProgram();
         } else {
-            this.nav.getNavParams().get("customer");
-            this.nav.getNavParams().get("type");
-            this.nav.getNavParams().get("duration");
+            this.nav.getNavParams().getWithoutRemoving("customer");
+            this.nav.getNavParams().getWithoutRemoving("type");
+            this.nav.getNavParams().getWithoutRemoving("sinceDate");
+            this.nav.getNavParams().getWithoutRemoving("duration");
             this.nav.back();
         }
     }
@@ -103,22 +129,22 @@ public class TrainingProgramController implements Controller{
         this.nav.navigate("page_compileTrainingProgram");
     }
 
-    private void uploadExercise(Exercise ex) {
-        ExerciseController exercise = new ExerciseController();
-        this.exercisesContainer.getChildren().add(exercise.loadExercises(ex));
+    private void uploadExercise(final Exercise exercise) {
+        final ExerciseController exerciseCtrl = new ExerciseController();
+        this.exContainer.getChildren().add(exerciseCtrl.loadExercises(exercise));
     }
 
-    private boolean hasTrainingProgram(String username) {
-        return this.trainingProgramRepo.getByUsername(username).isPresent();
+    private boolean hasTrainingProgram(final String username) {
+        return this.programsRepo.getByUsername(username).isPresent();
     }
 
-    private Optional<TrainingProgram> getTrainingProgramPlanOf(String username) {
-        return this.trainingProgramRepo.getByUsername(username);
+    private Optional<TrainingProgram> getTrainingProgramPlanOf(final String username) {
+        return this.programsRepo.getByUsername(username);
     }
 
-    private Set<Exercise> getExercisesOf(String username){
-         if(hasTrainingProgram(username)) {
-             return this.trainingProgramRepo.getByUsername(username).get().getExercises();
+    private Set<Exercise> getExercisesOf(final String username) {
+         if (hasTrainingProgram(username)) {
+             return this.programsRepo.getByUsername(username).get().getExercises();
         } else {
             return new HashSet<>();
         }

@@ -129,9 +129,9 @@ public class CreateCustomerController implements Controller {
                         .email(getTextTrimmed(this.txfEmail).toLowerCase())
                         .telephoneNumber(getTextTrimmed(this.txfTelephoneNumber))
                         .username(getTextTrimmed(this.txfUsername));
-
             if (this.customer.isPresent()) {
                 customerBuilder.id(this.customer.get().getId());
+                customer = Optional.empty();
             }
                 this.customerRepo.add(customerBuilder.build());
                 clearForm();
