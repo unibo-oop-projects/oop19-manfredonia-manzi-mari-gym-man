@@ -75,7 +75,7 @@ public class InstructorController implements Controller {
         this.customersTable.setRowFactory(t-> {
             TableRow<Customer> row = new TableRow<>();
             row.setOnMouseClicked( event ->{
-                if(!row.isEmpty() && event.getButton()== MouseButton.PRIMARY) {
+                if (!row.isEmpty() && event.getButton()== MouseButton.PRIMARY) {
                     passDataToController(this.nav, row.getItem());
                     showCustomerCard(row.getItem());
                 }

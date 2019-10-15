@@ -12,120 +12,138 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
-import javafx.scene.control.Control;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.layout.Pane;
+import static gymman.ui.FormHelper.*;
 
+// TODO: Auto-generated Javadoc
+/**
+ * The Class CreateSubscriptionController.
+ */
 public class CreateSubscriptionController implements Controller {
 
-    private SubscriptionTypeRepository subscriptionRepo;
+    /** The subscription repo. */
+    private final SubscriptionTypeRepository subscriptionRepo;
+
+    /** The nav service. */
     private final NavigationService navService;
+
+    /** The subscription. */
     private Optional<SubscriptionType> subscription = Optional.empty();
 
+    /** The txf username. */
+    @FXML
+    private TextField txfUsername;
+
+    /** The txa description. */
+    @FXML
+    private TextArea txaDescription;
+
+    /** The txf unit price. */
+    @FXML
+    private TextField txfUnitPrice;
+
+    /** The btn create. */
+    @FXML
+    private Button btnCreate;
+
+    /** The form. */
+    @FXML
+    private Pane form;
+
+    /**
+     * Instantiates a new creates the subscription controller.
+     *
+     * @param subscriptionRepo the subscription repo
+     * @param navService the nav service
+     */
     public CreateSubscriptionController(
-            SubscriptionTypeRepository subscriptionRepo,
-            NavigationService navService
+            final SubscriptionTypeRepository subscriptionRepo,
+            final NavigationService navService
         ) {
             this.subscriptionRepo = subscriptionRepo;
             this.navService = navService;
         }
 
-    @FXML
-    private TextField txfUsername;
-
-    @FXML
-    private TextArea txaDescription;
-
-    @FXML
-    private TextField txfUnitPrice;
-
-    @FXML
-    private Button btnCreate;
-
+    /**
+     * Initialize.
+     */
     public void initialize() {
-        this.txfUnitPrice.setTextFormatter(new TextFormatter<String>((TextFormatter.Change change)-> {
-            String newText = change.getControlNewText();
-            if(!newText.matches("^\\d{0,2}+[\\.]{0,1}\\d{0,2}$")) {
-                return null;
-            } else {
+        this.txfUnitPrice.setTextFormatter(new TextFormatter<String>((TextFormatter.Change change) -> {
+            final String newText = change.getControlNewText();
+            if (newText.matches("^\\d{0,2}+[\\.]{0,1}\\d{0,2}$")) {
                 return change;
             }
+
+            return null;
+
         }));
     }
 
+    /**
+     * Creates the.
+     *
+     * @throws InvalidValueException the invalid value exception
+     */
     @FXML
     public void create() throws InvalidValueException {
-    	this.txfUsername.setStyle("");
-    	this.txaDescription.setStyle("");
-    	this.txfUnitPrice.setStyle("");
-        if (!this.isFilledOut()) {
-
-    	}else {
-    		Alert alert = new Alert(AlertType.CONFIRMATION, "Creare l'abbonamento?", ButtonType.YES,ButtonType.NO);
-    		alert.showAndWait();
-    		if(alert.getResult().equals(ButtonType.YES)) {
-    		    try {
-    		    SubscriptionType.SubscriptionTypeBuilder subscriptionBuilder = SubscriptionType.builder()
-    			        .name(this.txfUsername.getText().trim().toLowerCase())
-    			        .description(this.txaDescription.getText())
-    			        .unitPrice(Double.valueOf(this.txfUnitPrice.getText()));
-    		    if (this.subscription.isPresent()) {
-    		        subscriptionBuilder.id(this.subscription.get().getId());
-                }
-                    this.subscriptionRepo.add(subscriptionBuilder.build());
-                    clearAll();
-                } catch (DuplicateEntityException e) {
-                    Alert al = new Alert(AlertType.WARNING, "Abbonamento già presente", ButtonType.OK);
-                    al.showAndWait();
-                }catch (NumberFormatException e) {
-                    Alert a = new Alert(AlertType.ERROR, "Inserito valore non valido nel campo prezzo", ButtonType.OK);
-                    a.showAndWait();
-                }
-        	}
+        this.deselectAllfields();
+        final Alert alert = new Alert(AlertType.CONFIRMATION, "Creare l'abbonamento?", ButtonType.YES, ButtonType.NO);
+        alert.showAndWait();
+        if (alert.getResult().equals(ButtonType.YES)) {
+            try {
+            final SubscriptionType.SubscriptionTypeBuilder subscriptionBuilder = SubscriptionType.builder()
+                    .name(getTextTrimmed(this.txfUsername).toLowerCase())
+                    .description(this.txaDescription.getText())
+                    .unitPrice(Double.valueOf(getTextTrimmed(this.txfUnitPrice)));
+            if (this.subscription.isPresent()) {
+                subscriptionBuilder.id(this.subscription.get().getId());
+            }
+                this.subscriptionRepo.add(subscriptionBuilder.build());
+                clearForm();
+                this.navService.back();
+            } catch (DuplicateEntityException e) {
+                new Alert(AlertType.WARNING, "Abbonamento già presente", ButtonType.OK).showAndWait();
+            } catch (NumberFormatException e) {
+                new Alert(AlertType.ERROR, "Inserito valore non valido nel campo prezzo", ButtonType.OK).showAndWait();
+            }
         }
     }
 
-    public void clearAll() {
+
+    private void deselectAllfields() {
+        this.txfUsername.setStyle("");
+        this.txaDescription.setStyle("");
+        this.txfUnitPrice.setStyle("");
+    }
+
+    /**
+     * Clear all.
+     */
+    public void clearForm() {
         this.txfUsername.clear();
         this.txaDescription.clear();
         this.txfUnitPrice.clear();
     }
 
-    public boolean isFilledOut() {
-    	boolean check=false;
-        String error="I seguenti campi non sono stati compilati\n";
-        if (this.txfUsername.getText().isEmpty()) {
-            this.highlight(this.txfUsername);
-            error+=" nome \n";
-            check=true;
-        }
-        if (this.txaDescription.getText().isEmpty()) {
-            this.highlight(this.txaDescription);
-            error+=" descrizione \n";
-            check=true;
-        }
-        if (this.txfUnitPrice.getText().isEmpty()) {
-            this.highlight(this.txfUnitPrice);
-            error+=" prezzo\n";
-            check=true;
-        }
-        if(check) {
-            Alert alert=new Alert(AlertType.ERROR,error,ButtonType.OK);
-            alert.showAndWait();
-            return false;
-        }else {
-            return true;
-        }
+    /**
+     * On text change.
+     */
+    @FXML
+    private void onTextChange() {
+        this.btnCreate.setDisable(!isFilledOut(this.form));
     }
 
-    public void highlight(Control cont) {
-        cont.setStyle("-fx-border-color: red");
-    }
-
+    /**
+     * On display.
+     */
     @Override
     public void onDisplay() {
+        this.btnCreate.setDisable(true);
+        this.clearForm();
         this.txfUsername.setStyle("");
         this.txaDescription.setStyle("");
         this.txfUnitPrice.setStyle("");

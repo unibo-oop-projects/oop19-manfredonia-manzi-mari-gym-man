@@ -3,157 +3,156 @@ package gymman.ui.customers;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Optional;
+import java.util.function.Function;
 
 import gymman.common.DuplicateEntityException;
 import gymman.customers.Customer;
+import gymman.customers.Customer.Gender;
 import gymman.customers.CustomerRepository;
 import gymman.customers.InvalidValueException;
 import gymman.ui.Controller;
 import gymman.ui.navigation.NavigationService;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
-import javafx.scene.control.Control;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
-import javafx.scene.control.Alert.AlertType;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.Pane;
+import static gymman.ui.FormHelper.*;
 
+// TODO: Auto-generated Javadoc
+/**
+ * The Class CreateCustomerController.
+ */
 public class CreateCustomerController implements Controller {
 
-    private CustomerRepository customerRepo;
+    /** The customer repo. */
+    private final CustomerRepository customerRepo;
+
+    /** The nav service. */
     private final NavigationService navService;
+
+    /** The customer. */
     private Optional<Customer> customer = Optional.empty();
 
-    private Alert alertDuplicateCustomer = new Alert(AlertType.WARNING, "A customer with the same name already exists.");
+    /** The check functions. */
+    private final Map<String, Function<String, Boolean>> checkFunctions = new HashMap<>();
 
-    public CreateCustomerController(
-            CustomerRepository customerRepo,
-            NavigationService navService
-        ) {
-            this.customerRepo = customerRepo;
-            this.navService = navService;
-        }
-
+    /** The txf first name. */
     @FXML
     private TextField txfFirstName;
 
+    /** The txf last name. */
     @FXML
     private TextField txfLastName;
+
+    /** The txf fiscal code. */
+
+    @FXML
+    private ComboBox<String> cmbGender;
 
     @FXML
     private TextField txfFiscalCode;
 
+    /** The txf email. */
     @FXML
     private TextField txfEmail;
 
+    /** The txf telephone number. */
     @FXML
     private TextField txfTelephoneNumber;
 
+    /** The txf username. */
     @FXML
     private TextField txfUsername;
 
+    /** The form. */
+    @FXML
+    private Pane form;
+
+    /** The txf birthdate. */
     @FXML
     private TextField txfBirthdate;
 
+    /** The btn create. */
     @FXML
     private Button btnCreate;
 
+    /**
+     * Instantiates a new creates the customer controller.
+     *
+     * @param customerRepo the customer repo
+     * @param navService the nav service
+     */
+    public CreateCustomerController(
+            final CustomerRepository customerRepo,
+            final NavigationService navService
+        ) {
+            this.customerRepo = customerRepo;
+            this.navService = navService;
+
+            this.checkFunctions.put("txfFirstName", Customer::isNameValid);
+            this.checkFunctions.put("txfLastName", Customer::isNameValid);
+            this.checkFunctions.put("txfUsername", Customer::isNameValid);
+            this.checkFunctions.put("txfFiscalCode", Customer::isFiscalcodeValid);
+            this.checkFunctions.put("txfEmail", Customer::isEmailValid);
+            this.checkFunctions.put("txfTelephoneNumber", Customer::isTelephoneNumberValid);
+            this.checkFunctions.put("txfBirthdate", Customer::isBirthdateValid);
+        }
+
+    public void initialize() {
+
+    }
+
+    /**
+     * Creates the.
+     */
     @FXML
     public void create() {
-        this.deselectAllfields();
-        if(!this.isFilledOut()) {
-        }
-        else {
-            Alert alert = new Alert(AlertType.CONFIRMATION, "Creare il cliente?", ButtonType.YES,ButtonType.NO);
-            alert.showAndWait();
-            if(alert.getResult().equals(ButtonType.YES)) {
-                try {
-                    Customer.CustomerBuilder customerBuilder = Customer.builder()
-                            .firstname(this.txfFirstName.getText().trim().toLowerCase())
-                            .lastname(this.txfLastName.getText().trim().toLowerCase())
-                            .fiscalCode(this.txfFiscalCode.getText().trim().toUpperCase())
-                            .birthdate(LocalDate.parse(this.txfBirthdate.getText().trim(),DateTimeFormatter.ofPattern("dd/MM/yyyy")))
-                            .email(this.txfEmail.getText().toLowerCase())
-                            .telephoneNumber(this.txfTelephoneNumber.getText())
-                            .username(this.txfUsername.getText());
+        final Alert alertConfirmation = new Alert(AlertType.CONFIRMATION, "Creare il cliente?", ButtonType.YES, ButtonType.NO);
+        alertConfirmation.showAndWait();
+        if (alertConfirmation.getResult().equals(ButtonType.YES)) {
+            try {
+                final Customer.CustomerBuilder customerBuilder = Customer.builder()
+                        .firstname(getTextTrimmed(this.txfFirstName).toLowerCase())
+                        .lastname(getTextTrimmed(this.txfLastName).toLowerCase())
+                        .gender(Gender.valueOf(this.cmbGender.getValue()))
+                        .fiscalCode(getTextTrimmed(this.txfFiscalCode).toUpperCase())
+                        .birthdate(LocalDate.parse(getTextTrimmed(this.txfBirthdate), DateTimeFormatter.ofPattern("dd/MM/yyyy")))
+                        .email(getTextTrimmed(this.txfEmail).toLowerCase())
+                        .telephoneNumber(getTextTrimmed(this.txfTelephoneNumber))
+                        .username(getTextTrimmed(this.txfUsername));
 
-                if (this.customer.isPresent()) {
-                    customerBuilder.id(this.customer.get().getId());
-                }
-                    this.customerRepo.add(customerBuilder.build());
-                    cleanAllFields();
-                    this.navService.back();
-                }
-                catch (InvalidValueException e) {
-                    Alert a = new Alert(AlertType.ERROR, e.getMessage(), ButtonType.OK);
-                    a.showAndWait();
-                }
-                catch(DateTimeParseException e) {
-                    Alert a = new Alert(AlertType.ERROR, "Inserito valore non valido nel campo data di nascita", ButtonType.OK);
-                    a.showAndWait();
-                }
-                catch (DuplicateEntityException e) {
-                    this.alertDuplicateCustomer.showAndWait();
-                }
-
+            if (this.customer.isPresent()) {
+                customerBuilder.id(this.customer.get().getId());
+            }
+                this.customerRepo.add(customerBuilder.build());
+                clearForm();
+                this.navService.back();
+            }
+            catch (InvalidValueException e) {
+                new Alert(AlertType.ERROR, e.getMessage(), ButtonType.OK).showAndWait();
+            }
+            catch (DateTimeParseException e) {
+                new Alert(AlertType.ERROR, "Inserito valore non valido nel campo data di nascita", ButtonType.OK).showAndWait();
+            }
+            catch (DuplicateEntityException e) {
+                new Alert(AlertType.WARNING, "Cliente già presente").showAndWait();
             }
         }
     }
 
-        private boolean isFilledOut() {
-        boolean check=false;
-        String error="I seguenti campi non sono stati compilati\n";
-        if (this.txfFirstName.getText().isEmpty()) {
-            this.highlightWrongField(this.txfFirstName);
-            error+=" nome\n";
-            check=true;
-        }
-        if (this.txfLastName.getText().isEmpty()) {
-            this.highlightWrongField(this.txfLastName);
-            error+=" cognome\n";
-            check=true;
-        }
-        if (this.txfBirthdate.getText().isEmpty()) {
-            this.highlightWrongField(this.txfBirthdate);
-            error+=" data di nascita\n";
-            check=true;
-        }
-        if (this.txfFiscalCode.getText().isEmpty()) {
-            this.highlightWrongField(this.txfFiscalCode);
-            error+=" codice fiscale\n";
-            check=true;
-        }
-        if (this.txfEmail.getText().isEmpty()) {
-            this.highlightWrongField(this.txfEmail);
-            error+=" email \n";
-            check=true;
-        }
-        if (this.txfTelephoneNumber.getText().isEmpty()) {
-            this.highlightWrongField(this.txfTelephoneNumber);
-            error+=" numero di telefono\n";
-            check=true;
-        }
-        if (this.txfUsername.getText().isEmpty()) {
-            this.highlightWrongField(this.txfUsername);
-            error+=" nome utente\n";
-            check=true;
-        }
-        if(check) {
-            Alert alert=new Alert(AlertType.ERROR,error,ButtonType.OK);
-            alert.showAndWait();
-            return false;
-        }else {
-            return true;
-        }
-    }
-
-    public void highlightWrongField(Control cont) {
-        cont.setStyle("-fx-border-color: red");
-
-    }
-
-    private void cleanAllFields() {
+    /**
+     * Clean all fields.
+     */
+    private void clearForm() {
         this.txfFirstName.clear();
         this.txfLastName.clear();
         this.txfBirthdate.clear();
@@ -161,8 +160,12 @@ public class CreateCustomerController implements Controller {
         this.txfFiscalCode.clear();
         this.txfTelephoneNumber.clear();
         this.txfUsername.clear();
+        this.cmbGender.setValue(null);
     }
 
+    /**
+     * Deselect allfields.
+     */
     private void deselectAllfields() {
         this.txfFirstName.setStyle("");
         this.txfLastName.setStyle("");
@@ -173,16 +176,44 @@ public class CreateCustomerController implements Controller {
         this.txfUsername.setStyle("");
     }
 
+    @FXML
+    private void onComboBoxChange() {
+        this.btnCreate.setDisable(!isFilledOut(this.form) || this.cmbGender.getValue() == null);
+    }
+
+    /**
+     * On text change.
+     *
+     * @param event the event
+     */
+    @FXML
+    private void onTextChange(final KeyEvent event) {
+        this.btnCreate.setDisable(!isFilledOut(this.form) || this.cmbGender.getValue() == null);
+        final TextField field = TextField.class.cast(event.getSource());
+        final boolean res = this.checkFunctions.get(field.getId()).apply(field.getText());
+        if (res) {
+            field.setStyle("");
+        } else {
+            highlightWrongField(field);
+        }
+    }
+
+    /**
+     * On display.
+     */
     @Override
     public void onDisplay() {
+        this.btnCreate.setDisable(true);
         this.deselectAllfields();
-        this.cleanAllFields();
+        this.clearForm();
+        this.cmbGender.setItems(FXCollections.observableArrayList(Gender.M.toString(), Gender.F.toString()));
         final Object customerObj = this.navService.getNavParams().get("customer");
         if (customerObj != null && Customer.class.isInstance(customerObj)) {
             final Customer customer = Customer.class.cast(customerObj);
             this.customer = Optional.of(customer);
             this.txfFirstName.setText(customer.getFirstname());
             this.txfLastName.setText(customer.getLastname());
+            this.cmbGender.setValue(customer.getGender().toString());
             this.txfFiscalCode.setText(customer.getFiscalCode());
             this.txfEmail.setText(customer.getEmail());
             this.txfTelephoneNumber.setText(customer.getTelephoneNumber());

@@ -14,40 +14,48 @@ import gymman.common.MemoryRepository;
  */
 public class RegistrationRepositoryImpl extends MemoryRepository<Registration> implements RegistrationRepository {
 
-	@Override
-	public void add(Registration registration) throws DuplicateEntityException {
-        List<Registration> existing = this.items.stream()
-                .filter(e -> e.getIDClient().equals(registration.getIDClient()) && !e.getId().equals(registration.getId())).collect(Collectors.toList());
-        List<Boolean> activeRegistration=existing.stream().filter(e->e.getType().equals(registration.getType())).map(e->e.isActive(registration.getSigningDate())).collect(Collectors.toList());
+    public RegistrationRepositoryImpl() {
+        super();
+    }
+
+    @Override
+    public void add(final Registration registration) throws DuplicateEntityException {
+        final List<Registration> existing = this.items.stream()
+                .filter(e -> e.getIdClient().equals(registration.getIdClient()) && !e.getId().equals(registration.getId()))
+                .collect(Collectors.toList());
+        final List<Boolean> activeRegistration = existing.stream()
+                .filter(e -> e.getType().equals(registration.getType()))
+                .map(e -> e.isActive(registration.getSigningDate()))
+                .collect(Collectors.toList());
         if (!existing.isEmpty() && activeRegistration.contains(true)) {
-        	throw new DuplicateEntityException(registration.toString(), existing.toString());
+            throw new DuplicateEntityException(registration.toString(), existing.toString());
         }
         super.add(registration);
     }
 
     @Override
-    public Optional<Registration> getByUsername(String username) {
-    	return this.items.stream()
+    public Optional<Registration> getByUsername(final String username) {
+        return this.items.stream()
                 .filter(e -> e.getUsername().equals(username))
                 .findFirst();
     }
 
     @Override
-    public boolean hasUsername(String username) {
+    public boolean hasUsername(final String username) {
         return this.items.stream()
                 .filter(e -> e.getUsername().equals(username))
                 .findFirst().isPresent();
     }
 
-	@Override
-	public Collection<Registration> getList() {
-		return this.items;
-	}
+    @Override
+    public Collection<Registration> getList() {
+        return this.items;
+    }
 
     @Override
-    public List<Registration> getByIDClient(String IDclient) {
+    public List<Registration> getByIDClient(final String idClient) {
         return this.items.stream()
-                .filter(e -> e.getIDClient().equals(IDclient)).collect(Collectors.toList());
+                .filter(e -> e.getIdClient().equals(idClient)).collect(Collectors.toList());
     }
 
 }
