@@ -23,7 +23,7 @@ public class NewToolPage extends AbstractPage  {
      */
     @Override
     public String getId() {
-        return "page_Tool_Page";
+        return "page_tool_edit";
     }
 
     /* (non-Javadoc)

@@ -100,7 +100,7 @@ public class ToolController implements Controller {
         factory.addButton("Modifica", this.authService.userHasPermission(editTool),
                 tool -> {
             this.nav.getNavParams().set("tool", tool);
-            this.nav.navigate("page_Tool_Page");
+            this.nav.navigate("page_tool_edit");
         });
         factory.addButton("Elimina", this.authService.userHasPermission(deleteTool),
                 tool -> {
@@ -141,7 +141,7 @@ public class ToolController implements Controller {
      */
     @FXML
     public void onNewToolsClicked() {
-        this.nav.navigate("page_Tool_Page");
+        this.nav.navigate("page_tool_edit");
     }
 
 }

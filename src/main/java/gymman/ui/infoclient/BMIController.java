@@ -166,7 +166,7 @@ public class BMIController implements Controller {
                     this.bmirepo.add(bminew);
                     cleartxt();
                     this.nav.getNavParams().set("customer", customer.get());
-                    this.nav.backOr("page_InfoClient_Page");
+                    this.nav.backOr("page_customer_info");
                 }catch (DuplicateEntityException e) {
                     this.alertDuplicateBmi.showAndWait();
                 }catch (NumberFormatException e) {

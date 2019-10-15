@@ -1,7 +1,9 @@
 package gymman.ui.app;
 
 import java.io.IOException;
-
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import gymman.auth.AuthService;
@@ -20,7 +22,15 @@ public class AppController implements Controller {
 
 	@FXML private Label pageTitle;
 	@FXML private VBox sideMenu;
-	@FXML private Pane content;
+    @FXML private Pane content;
+    
+    private final List<String> menuEntries = Arrays.asList(
+        "page_dashboard",
+        "page_employee_list",
+        "page_trainingProgram",
+        "page_customers_list",
+        "page_tool_list"
+    );
 
 	public AppController(
         final NavigationService navService,
@@ -49,13 +59,13 @@ public class AppController implements Controller {
 
         try {
             this.content.getChildren().add(page.getContent());
-            page.getController().onDisplay(); // NOPMD by mattia on 29/08/19 9.22
+            page.getController().onDisplay();
         } catch (IOException e) {
             logger.catching(e);
 
             final Pane errorPane = new StackPane();
             final Label errorLabel = new Label("Couldn't load page");
-            errorPane.getChildren().add(errorLabel); // NOPMD by mattia on 29/08/19 9.24
+            errorPane.getChildren().add(errorLabel);
             this.content.getChildren().add(errorPane);
         }
     }

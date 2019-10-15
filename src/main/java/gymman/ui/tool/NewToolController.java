@@ -97,7 +97,7 @@ public class NewToolController implements Controller{
                    }
                try {
                     this.toolRepositoryImpl.add(toolBuilder.build());
-                    this.nav.backOr("page_SearchTool_Page");
+                    this.nav.backOr("page_tool_list");
                     clearAll();
                 } catch (DuplicateEntityException e) {
                     alert = new Alert(AlertType.WARNING,"Esiste già un Attrezzo con questo Nome - Seriale",ButtonType.OK);

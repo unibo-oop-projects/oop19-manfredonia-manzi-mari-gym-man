@@ -280,7 +280,7 @@ public class InfoClientController implements Controller {
     @FXML
     public void Updates() {
         this.nav.getNavParams().set("customer", customer.get());
-        this.nav.navigate("page_BMI_Page");
+        this.nav.navigate("page_bmi);
     }
 
     /**

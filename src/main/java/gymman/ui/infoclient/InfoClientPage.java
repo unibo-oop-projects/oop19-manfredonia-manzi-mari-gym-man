@@ -17,7 +17,7 @@ public class InfoClientPage extends AbstractPage {
 
     @Override
     public String getId() {
-        return "page_InfoClient_Page";
+        return "page_customer_info";
     }
 
     @Override
