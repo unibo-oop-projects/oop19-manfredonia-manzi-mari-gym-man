@@ -5,11 +5,12 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The Class AdditionalService.
  */
-public class AdditionalService extends BaseEntity {
+
+public final class AdditionalService extends BaseEntity {
 
     @Getter @Setter private String name;
 
@@ -19,16 +20,31 @@ public class AdditionalService extends BaseEntity {
 
     @Getter @Setter private double price;
 
-    private AdditionalService() {}
+    /**
+     * Instantiates a new additional service.
+     */
+    private AdditionalService() {
+        super();
+    }
 
+    /**
+     * Build the registration using Lombok.
+     *
+     * @param id the id of the additional service
+     * @param name the name of the additional service
+     * @param description the description of the additional service
+     * @param price the monthly price of the additional service
+     *
+     * @return the new additional service
+     */
     @Builder
     public static AdditionalService of(
-        String id,
-        String name,
-        String description,
-        double price
+        final String id,
+        final String name,
+        final String description,
+        final double price
     ) {
-        AdditionalService service = new AdditionalService();
+        final AdditionalService service = new AdditionalService();
 
         if (id != null) {
             service.id = id;
@@ -41,9 +57,14 @@ public class AdditionalService extends BaseEntity {
         return service;
     }
 
+    /**
+     * To string.
+     *
+     * @return the string representation of the additional service
+     */
     @Override
     public String toString() {
-        return String.format("%s %s %s", this.name, this.description,String.valueOf(this.price));
+        return String.format("%s %s %s", this.name, this.description, String.valueOf(this.price));
     }
 
 }

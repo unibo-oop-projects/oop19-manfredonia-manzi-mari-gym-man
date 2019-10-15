@@ -2,6 +2,7 @@ package gymman.customers;
 
 import java.time.LocalDate;
 import java.time.ZoneId;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
@@ -17,15 +18,13 @@ import lombok.Setter;
 /**
  * The Class RegistrationImpl.
  */
-public class Registration extends BaseEntity {
+public final class Registration extends BaseEntity {
 
     @Getter @Setter private String username;
 
-    @Getter @Setter private String ID;
+    @Getter @Setter private String idClient;
 
-    @Getter @Setter private String IDClient;
-
-    @Getter @Setter private String IDSubscription;
+    @Getter @Setter private String idSubscription;
 
     @Getter @Setter private SubscriptionType type;
 
@@ -35,56 +34,122 @@ public class Registration extends BaseEntity {
 
     @Getter @Setter private double discount;
 
-    @Getter @Setter private List<AdditionalService> additionalService;
+    @Getter @Setter private List<AdditionalService> additionalService = new ArrayList<>();
 
-    private Registration() { }
+    /**
+     * Instantiates a new registration.
+     */
+    private Registration() {
+        super();
+    }
 
+    /**
+     * Build the registration using Lombok.
+     *
+     * @param id the id of registration
+     * @param idClient the idClient of the registration
+     * @param type the subscription type of the registration
+     * @param signingDate the date when the registration starts
+     * @param duration the duration of the registration
+     * @param discount the discount of the registration
+     * @param additionalService the additionalService of the registration
+     * @param username the userName of customer to which it is associated the registration
+     *
+     * @throws InvalidValueException the InvalidValueException throw if there is a not valid value
+     *
+     * @return the new registration
+     */
     @Builder
     public static Registration of(
-        String id,
-        String IDClient,
-        SubscriptionType type,
-        LocalDate signingDate,
-        int duration,
-        double discount,
-        List<AdditionalService> additionalService,
-        String username
+        final String id,
+        final String idClient,
+        final SubscriptionType type,
+        final LocalDate signingDate,
+        final int duration,
+        final double discount,
+        final List<AdditionalService> additionalService,
+        final String username
     ) throws InvalidValueException {
-        Registration registration  = new Registration();
+        final Registration registration  = new Registration();
 
         if (id != null) {
             registration.id = id;
         }
-        if(signingDate.isBefore(LocalDate.now())) {
+        if (!isSigningDateValid(signingDate)) {
             throw new InvalidValueException("giorno di inizio");
         }
-        if(duration==0){
+        if (!isDurationValid(duration)) {
             throw new InvalidValueException("durata");
         }
-        if(discount > 100 || discount < 0){
+        if (!isDiscountValid(discount)) {
             throw new InvalidValueException("sconto");
         }
-        registration.IDClient = IDClient;
+        registration.idClient = idClient;
         registration.type = type;
         registration.signingDate = signingDate;
         registration.duration = duration;
         registration.discount = discount;
-        registration.additionalService = additionalService;
+        if (additionalService != null) {
+            registration.additionalService = additionalService;
+        }
         registration.username = username;
 
         return registration;
     }
 
+    /**
+     * Gets the price.
+     *
+     * @return the total price of registration including additional services
+     */
     public double getPrice() {
-        return this.duration * (this.additionalService.stream().mapToDouble(e->e.getPrice()).sum()+this.type.getUnitPrice()*(1-this.getDiscount()/100));
+        return this.duration
+                * (this.additionalService.stream().mapToDouble(e -> e.getPrice()).sum() + this.type.getUnitPrice()
+                        * (1 - this.getDiscount() / 100));
     }
 
-    public boolean isActive(LocalDate date) {
-        Calendar data = Calendar.getInstance(TimeZone.getTimeZone("Europe/Rome"), Locale.ITALY);
-        Calendar d = Calendar.getInstance(TimeZone.getTimeZone("Europe/Rome"), Locale.ITALY);
+    /**
+     * Checks if duration is valid.
+     *
+     * @param duration the duration
+     * @return true, if duration is a positive number
+     */
+    public static boolean isDurationValid(final int duration) {
+        return duration > 0;
+    }
+
+    /**
+     * Checks if  discount is valid.
+     *
+     * @param discount the discount
+     * @return true, if discount is valid
+     */
+    public static boolean isDiscountValid(final double discount) {
+        return discount <= 100 || discount >= 0;
+    }
+
+    /**
+     * Checks if is signing date valid.
+     *
+     * @param date the date
+     * @return true, if signing date follows the current date
+     */
+    public static boolean isSigningDateValid(final LocalDate date) {
+        return date.isAfter(LocalDate.now());
+    }
+
+    /**
+     * Checks if is active.
+     *
+     * @param date the date
+     * @return true, if the registration is still active
+     */
+    public boolean isActive(final LocalDate date) {
+        final Calendar data = Calendar.getInstance(TimeZone.getTimeZone("Europe/Rome"), Locale.ITALY);
+        final Calendar d = Calendar.getInstance(TimeZone.getTimeZone("Europe/Rome"), Locale.ITALY);
         data.setTime(Date.from(this.getSigningDate().atStartOfDay(ZoneId.systemDefault()).toInstant()));
         d.setTime(Date.from(date.atStartOfDay(ZoneId.systemDefault()).toInstant()));
-        data.add(Calendar.MONTH, duration );
+        data.add(Calendar.MONTH, duration);
         return data.after(d);
     }
 }

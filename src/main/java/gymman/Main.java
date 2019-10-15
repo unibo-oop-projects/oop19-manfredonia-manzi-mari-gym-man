@@ -19,6 +19,7 @@ import gymman.customers.RegistrationRepositoryImpl;
 import gymman.customers.SubscriptionType;
 import gymman.customers.SubscriptionTypeRepository;
 import gymman.customers.SubscriptionTypeRepositoryImpl;
+import gymman.customers.Customer.Gender;
 import gymman.employees.EmployeeRepository;
 import gymman.employees.EmployeeRepositoryImpl;
 import gymman.fitness.TrainingProgramPlanRepository;
@@ -79,103 +80,104 @@ import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
 public class Main extends Application {
-	public static final int WINDOW_WIDTH_MIN = 1200;
-	public static final int WINDOW_HEIGHT_MIN = 800;
+    public static final int WINDOW_WIDTH_MIN = 1200;
+    public static final int WINDOW_HEIGHT_MIN = 800;
 
-	@Override
-	public void init() {
+    @Override
+    public void init() {
 
-	}
+    }
 
-	@Override
-	public void start(Stage primaryStage) {
-		try {
-		    // Repositories
-		    final UserRepository userRepo = new UserRepositoryImpl();
-			final RoleRepository roleRepo = new RoleRepositoryImpl();
-			final EmployeeRepository employeeRepo = new EmployeeRepositoryImpl();
-		    final CustomerRepository customerRepo = new CustomerRepositoryImpl();
-		    final RegistrationRepository registrationRepo = new RegistrationRepositoryImpl();
-		    final SubscriptionTypeRepository subscriptionTypeRepo = new SubscriptionTypeRepositoryImpl();
-		    final ToolRepository toolrepository = new ToolRepository();
-		    final AdditionalServiceRepository serviceRepo = new AdditionalServiceRepositoryImpl();
-		    final TrainingProgramPlanRepository trainingProgramRepo = new TrainingProgramPlanRepositoryImpl();
+    @Override
+    public void start(final Stage primaryStage) {
+        try {
+            // Repositories
+            final UserRepository userRepo = new UserRepositoryImpl();
+            final RoleRepository roleRepo = new RoleRepositoryImpl();
+            final EmployeeRepository employeeRepo = new EmployeeRepositoryImpl();
+            final CustomerRepository customerRepo = new CustomerRepositoryImpl();
+            final RegistrationRepository registrationRepo = new RegistrationRepositoryImpl();
+            final SubscriptionTypeRepository subscriptionTypeRepo = new SubscriptionTypeRepositoryImpl();
+            final ToolRepository toolrepository = new ToolRepository();
+            final AdditionalServiceRepository serviceRepo = new AdditionalServiceRepositoryImpl();
+            final TrainingProgramPlanRepository trainingProgramRepo = new TrainingProgramPlanRepositoryImpl();
             final BmiRepository bmirepo = new BmiRepository();
 
 
-         Customer.CustomerBuilder customerBuilder = Customer.builder()
-				.firstname("Matteo")
-				.lastname("Manzi")
-				.fiscalCode("MNZMTT95E22C573O")
-				.birthdate(LocalDate.of(1995, 05, 22))
-				.email("ad@gmail.com")
-				.telephoneNumber("3317426961")
-				.username("ad");
+            Customer.CustomerBuilder customerBuilder = Customer.builder()
+                .firstname("Matteo")
+                .lastname("Manzi")
+                .fiscalCode("MNZMTT95E22C573O")
+                .gender(Gender.M)
+                .birthdate(LocalDate.of(1995, 05, 22))
+                .email("ad@gmail.com")
+                .telephoneNumber("3317426961")
+                .username("ad");
             customerRepo.add(customerBuilder.build());
 
             customerBuilder = Customer.builder()
-				.firstname("daniele")
-				.lastname("Manfredonia")
-				.fiscalCode("MNZMTT84E22C573O")
-				.birthdate(LocalDate.of(1995, 05, 22))
-				.email("da@gmail.com")
-				.telephoneNumber("3317426966")
-				.username("da");
+                .firstname("daniele")
+                .lastname("Manfredonia")
+                .gender(Gender.M)
+                .fiscalCode("MNZMTT84E22C573O")
+                .birthdate(LocalDate.of(1995, 05, 22))
+                .email("da@gmail.com")
+                .telephoneNumber("3317426966")
+                .username("da");
             customerRepo.add(customerBuilder.build());
 
-			Customer c = Customer.builder()
-				.firstname("Mario")
-				.lastname("Rossi")
-				.username("ma")
-				.fiscalCode("RSSMRA80A01H199L")
-				.birthdate(LocalDate.of(1980, 1, 1))
-				.email("ma@gmail.com")
-				.telephoneNumber("3312468247")
-				.build();
-			customerRepo.add(c);
-			SubscriptionType s = SubscriptionType.builder().name("sala pesi").description("tirare su pesi").unitPrice(10).build();
-			subscriptionTypeRepo.add(s);
-			Registration r = Registration.builder().username(c.getUsername())
-				.IDClient(c.getId())
-				.type(s)
-				.signingDate(LocalDate.of(2020, 1, 1))
-				.duration(4)
-				.discount(10)
-				.additionalService(null).build();
-			registrationRepo.add(r);
+            Customer c = Customer.builder()
+                .firstname("Mario")
+                .lastname("Rossi")
+                .username("mRed")
+                .gender(Gender.M)
+                .fiscalCode("RSSMRA80A01H199L")
+                .birthdate(LocalDate.of(1980, 1, 1))
+                .email("mariorossi@gmail.com")
+                .telephoneNumber("3312468247")
+                .build();
+            customerRepo.add(c);
+            SubscriptionType s = SubscriptionType.builder().name("sala pesi").description("tirare su pesi").unitPrice(10).build();
+            subscriptionTypeRepo.add(s);
+            Registration r = Registration.builder().username(c.getUsername())
+                .idClient(c.getId())
+                .type(s)
+                .signingDate(LocalDate.of(2020, 01, 01))
+                .duration(4)
+                .discount(10)
+                .additionalService(null).build();
+            registrationRepo.add(r);
 
+            // Services
+            final NavigationService navService = new NavigationServiceImpl();
+            final AuthService authService = new AuthServiceImpl(userRepo, roleRepo);
 
+            // Roles
+            final Page roles = new RolesPage();
+            final Controller rolesCtrl = new RolesController(roleRepo, navService, authService);
+            roles.setController(rolesCtrl);
+            navService.registerPage(roles);
 
-		    // Services
-		    final NavigationService navService = new NavigationServiceImpl();
-			final AuthService authService = new AuthServiceImpl(userRepo, roleRepo);
+            // New Role
+            final Page newRole = new NewRolePage();
+            final Controller newRoleCtrl = new NewRoleController(authService, roleRepo, navService);
+            newRole.setController(newRoleCtrl);
+            navService.registerPage(newRole);
 
-			// Roles
-		    final Page roles = new RolesPage();
-		    final Controller rolesCtrl = new RolesController(roleRepo, navService, authService);
-		    roles.setController(rolesCtrl);
-			navService.registerPage(roles);
+            // Employees
+            final Page employees = new EmployeesPage();
+            final Controller employeesCtrl = new EmployeesController(employeeRepo, navService, authService);
+            employees.setController(employeesCtrl);
+            navService.registerPage(employees);
 
-			// New Role
-			final Page newRole = new NewRolePage();
-			final Controller newRoleCtrl = new NewRoleController(authService, roleRepo, navService);
-			newRole.setController(newRoleCtrl);
-			navService.registerPage(newRole);
+            // Edit employee
+            final Page editEmployee = new EditEmployeePage();
+            final Controller editEmployeeCtrl = new EditEmployeeController(authService, employeeRepo, navService);
+            editEmployee.setController(editEmployeeCtrl);
+            navService.registerPage(editEmployee);
 
-			// Employees
-			final Page employees = new EmployeesPage();
-			final Controller employeesCtrl = new EmployeesController(employeeRepo, navService, authService);
-			employees.setController(employeesCtrl);
-			navService.registerPage(employees);
-
-			// Edit employee
-			final Page editEmployee = new EditEmployeePage();
-			final Controller editEmployeeCtrl = new EditEmployeeController(authService, employeeRepo, navService);
-			editEmployee.setController(editEmployeeCtrl);
-			navService.registerPage(editEmployee);
-
-		    //Customer
-		    final Page customer = new CustomerPage();
+            //Customer
+            final Page customer = new CustomerPage();
             final Controller customerCtrl = new CustomerController(customerRepo, navService, authService);
             customer.setController(customerCtrl);
             navService.registerPage(customer);
@@ -188,35 +190,35 @@ public class Main extends Application {
 
             // Registration
             final Page registration = new RegistrationPage();
-            final Controller registrationCtrl = new RegistrationController(registrationRepo,navService,authService);
+            final Controller registrationCtrl = new RegistrationController(registrationRepo, navService, authService);
             registration.setController(registrationCtrl);
             navService.registerPage(registration);
 
-		    // New Registration
-		    final Page addRegistration = new AddRegistrationPage();
-		    final Controller createRegistrationCtrl = new CreateRegistrationController(customerRepo, subscriptionTypeRepo, registrationRepo,serviceRepo, navService);
-		    addRegistration.setController(createRegistrationCtrl);
-		    navService.registerPage(addRegistration);
+            // New Registration
+            final Page addRegistration = new AddRegistrationPage();
+            final Controller createRegistrationCtrl = new CreateRegistrationController(customerRepo, subscriptionTypeRepo, registrationRepo, serviceRepo, navService);
+            addRegistration.setController(createRegistrationCtrl);
+            navService.registerPage(addRegistration);
 
-		    // Subscription
-		    final Page subscription = new SubscriptionPage();
-		    final Controller subscriptionCtrl = new SubscriptionController(subscriptionTypeRepo, navService, authService);
-		    subscription.setController(subscriptionCtrl);
-		    navService.registerPage(subscription);
+            // Subscription
+            final Page subscription = new SubscriptionPage();
+            final Controller subscriptionCtrl = new SubscriptionController(subscriptionTypeRepo, navService, authService);
+            subscription.setController(subscriptionCtrl);
+            navService.registerPage(subscription);
 
-		    // New Subscription
-		    final Page addSubscription = new AddSubscriptionPage();
-		    final Controller createSubscriptionCtrl = new CreateSubscriptionController(subscriptionTypeRepo, navService);
-		    addSubscription.setController(createSubscriptionCtrl);
-		    navService.registerPage(addSubscription);
+            // New Subscription
+            final Page addSubscription = new AddSubscriptionPage();
+            final Controller createSubscriptionCtrl = new CreateSubscriptionController(subscriptionTypeRepo, navService);
+            addSubscription.setController(createSubscriptionCtrl);
+            navService.registerPage(addSubscription);
 
-		    // AdditionalService
-		    final Page additionalService = new AdditionalServicePage();
-            final Controller addServiceCtrl = new ServiceController(serviceRepo,navService,authService);
+            // AdditionalService
+            final Page additionalService = new AdditionalServicePage();
+            final Controller addServiceCtrl = new ServiceController(serviceRepo, navService, authService);
             additionalService.setController(addServiceCtrl);
             navService.registerPage(additionalService);
 
-		    // New AdditionalService
+            // New AdditionalService
             final Page addService = new AddServicePage();
             final Controller createServiceCtrl = new CreateServiceController(serviceRepo, navService);
             addService.setController(createServiceCtrl);
@@ -228,17 +230,17 @@ public class Main extends Application {
 		    instructor.setController(instructorCtrl);
 			navService.registerPage(instructor);
 
-	        // TrainingProgram form
+            // TrainingProgram form
             final Page trainingProgram = new TrainingProgramPage();
             final Controller trainingProgramCtrl = new TrainingProgramController(navService, trainingProgramRepo);
             trainingProgram.setController(trainingProgramCtrl);
             navService.registerPage(trainingProgram);
 
-			// Tool
-			final Page tool = new NewToolPage();
-			final Controller toolCtrl = new NewToolController(toolrepository, navService, authService);
-			tool.setController(toolCtrl);
-			navService.registerPage(tool);
+            // Tool
+            final Page tool = new NewToolPage();
+            final Controller toolCtrl = new NewToolController(toolrepository, navService, authService);
+            tool.setController(toolCtrl);
+            navService.registerPage(tool);
 
 			// Compile TrainingProgram form
 			final Page compileTrainingProgram = new CompileTrainingProgramPage();
@@ -252,12 +254,11 @@ public class Main extends Application {
 			editTrainingProgram.setController(editTrainingCtrl);
 			navService.registerPage(editTrainingProgram);
 
-
-			// SearchTools
-	        final Page searchtool = new ToolPage();
+            // SearchTools
+            final Page searchtool = new ToolPage();
             final Controller searchtoolCtrl = new ToolController(toolrepository, navService, authService);
             searchtool.setController(searchtoolCtrl);
-			navService.registerPage(searchtool);
+            navService.registerPage(searchtool);
 
 			// InfoClient
 			final Page infoclient = new InfoClientPage();
@@ -265,7 +266,7 @@ public class Main extends Application {
 			infoclient.setController(infoclientCtrl);
 			navService.registerPage(infoclient);
 
-			// InfoClient
+            // InfoClient
             final Page loginClient = new LoginClientPage();
             final Controller loginClientCtrl = new LoginClientController(customerRepo, navService, authService);
             loginClient.setController(loginClientCtrl);
@@ -277,32 +278,32 @@ public class Main extends Application {
             BMIClient.setController(BMICtrl);
             navService.registerPage(BMIClient);
 
-			final FXMLLoader loader = new FXMLLoader(getClass().getResource("ui/app/App.fxml"));
-			final AppController appController = new AppController(navService);
+            final FXMLLoader loader = new FXMLLoader(getClass().getResource("ui/app/App.fxml"));
+            final AppController appController = new AppController(navService);
 
-			loader.setController(appController);
+            loader.setController(appController);
 
-			final Pane root = loader.load();
+            final Pane root = loader.load();
 
-			final Scene scene = new Scene(root, WINDOW_WIDTH_MIN, WINDOW_HEIGHT_MIN);
+            final Scene scene = new Scene(root, WINDOW_WIDTH_MIN, WINDOW_HEIGHT_MIN);
 
-			primaryStage.setMinWidth(WINDOW_WIDTH_MIN);
-			primaryStage.setMinHeight(WINDOW_HEIGHT_MIN);
-			primaryStage.setScene(scene);
+            primaryStage.setMinWidth(WINDOW_WIDTH_MIN);
+            primaryStage.setMinHeight(WINDOW_HEIGHT_MIN);
+            primaryStage.setScene(scene);
 
-			primaryStage.show();
-			appController.onDisplay();
-		} catch(Exception e) {
-			e.printStackTrace();
-		}
-	}
+            primaryStage.show();
+            appController.onDisplay();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 
-	@Override
-	public void stop() {
+    @Override
+    public void stop() {
 
-	}
+    }
 
-	public static void main(String[] args) {
-		launch(args);
-	}
+    public static void main(String[] args) {
+        launch(args);
+    }
 }

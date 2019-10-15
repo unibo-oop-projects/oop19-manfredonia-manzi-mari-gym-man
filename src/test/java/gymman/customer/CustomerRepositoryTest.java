@@ -117,4 +117,30 @@ public class CustomerRepositoryTest {
         assertThat(this.repo.getByUserName(customer.getUsername()).isPresent(), is(true));
     }
 
+    @Test (expected = InvalidValueException.class)
+    public void testPreventAddingCustomerBornAfterTheCurrentDay() throws InvalidValueException {
+        Customer.builder()
+                .firstname("Mario")
+                .lastname("Rossi")
+                .username("mRed")
+                .fiscalCode("RSSMRA80A01H199L")
+                .birthdate(LocalDate.of(2025, 01, 01))
+                .email("mariorossi@gmail.com")
+                .telephoneNumber("3312468247")
+                .build();
+    }
+
+    @Test (expected = InvalidValueException.class)
+    public void testPreventAddingCustomerWithInvalidFiscalCode() throws InvalidValueException {
+        Customer.builder()
+                .firstname("Mario")
+                .lastname("Rossi")
+                .username("mRed")
+                .fiscalCode("ABC")
+                .birthdate(LocalDate.of(1980, 01, 01))
+                .email("mariorossi@gmail.com")
+                .telephoneNumber("3312468247")
+                .build();
+    }
+
 }
