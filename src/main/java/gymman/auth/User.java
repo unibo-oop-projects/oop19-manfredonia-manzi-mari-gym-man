@@ -1,8 +1,5 @@
 package gymman.auth;
 
-import java.util.HashSet;
-import java.util.Set;
-
 import com.google.common.base.Charsets;
 import com.google.common.hash.HashCode;
 import com.google.common.hash.Hashing;

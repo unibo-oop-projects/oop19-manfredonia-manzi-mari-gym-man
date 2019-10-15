@@ -10,18 +10,18 @@
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="474.0" prefWidth="384.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <VBox layoutX="22.0" layoutY="20.0" prefHeight="390.0" prefWidth="342.0" spacing="16.0">
+      <VBox fx:id="form" layoutX="22.0" layoutY="20.0" prefHeight="390.0" prefWidth="342.0" spacing="16.0">
          <children>
             <VBox spacing="8.0">
                <children>
                   <Label text="Nome" />
-                  <TextField fx:id="txfUsername" />
+                  <TextField fx:id="txfUsername" onKeyReleased="#onTextChange" />
                </children>
             </VBox>
             <VBox spacing="8.0">
                <children>
                   <Label text="Descrizione" />
-                  <TextArea fx:id="txaDescription" prefHeight="200.0" prefWidth="200.0" />
+                  <TextArea fx:id="txaDescription" onKeyReleased="#onTextChange" prefHeight="200.0" prefWidth="200.0" />
                </children>
             </VBox>
             <VBox spacing="8.0">
@@ -29,7 +29,7 @@
                   <Label text="Prezzo mensile" />
                   <HBox spacing="4.0">
                      <children>
-                        <TextField fx:id="txfUnitPrice" />
+                        <TextField fx:id="txfUnitPrice" onKeyReleased="#onTextChange" />
                         <Label text="€" />
                      </children>
                   </HBox>
@@ -39,7 +39,7 @@
                <children>
                   <HBox>
                      <children>
-                        <Button fx:id="btnCreate" mnemonicParsing="false" onAction="#create" text="Crea" />
+                        <Button fx:id="btnCreate" defaultButton="true" disable="true" mnemonicParsing="false" onAction="#create" text="Crea" />
                      </children>
                   </HBox>
                </children>

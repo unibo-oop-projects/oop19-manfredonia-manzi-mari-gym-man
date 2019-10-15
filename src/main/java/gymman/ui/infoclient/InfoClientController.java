@@ -3,7 +3,6 @@ package gymman.ui.infoclient;
 import java.math.BigDecimal;
 import java.util.Optional;
 
-import gymman.auth.AuthService;
 import gymman.customers.AdditionalService;
 import gymman.customers.AdditionalServiceRepository;
 import gymman.customers.Customer;
@@ -23,66 +22,141 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.GridPane;
 
+/**
+ * The Class InfoClientController.
+ */
 public class InfoClientController implements Controller {
 
+    /** The lbl name surname. */
     @FXML private Label lblNameSurname;
+
+    /** The lbl date. */
     @FXML private Label lblDate;
+
+    /** The lbl fiscal code. */
     @FXML private Label lblFiscalCode;
+
+    /** The lbl email. */
     @FXML private Label lblEmail;
+
+    /** The lbl phone. */
     @FXML private Label lblPhone;
+
+    /** The lbl weight. */
     @FXML private Label lblWeight;
+
+    /** The lbl height. */
     @FXML private Label lblHeight;
+
+    /** The lbl BMI. */
     @FXML private Label lblBMI;
+
+    /** The lbl tipologia abb. */
     @FXML private Label lblTipologiaAbb;
+
+    /** The lbl data abb. */
     @FXML private Label lblDataAbb;
+
+    /** The lbl durata abb. */
     @FXML private Label lblDurataAbb;
+
+    /** The btn updates. */
     @FXML private Button btnUpdates;
+
+    /** The btn scheda. */
     @FXML private Button btnScheda;
+
+    /** The grd graph bmi. */
     @FXML private GridPane grdGraphBmi;
+
+    /** The lbl bmi 1. */
     @FXML private Label lblBmi1;
+
+    /** The lbl bmi 2. */
     @FXML private Label lblBmi2;
+
+    /** The lbl bmi 3. */
     @FXML private Label lblBmi3;
+
+    /** The lbl bmi 4. */
     @FXML private Label lblBmi4;
+
+    /** The lbl bmi 5. */
     @FXML private Label lblBmi5;
+
+    /** The lbl bmi 6. */
     @FXML private Label lblBmi6;
+
+    /** The lbl bmi 7. */
     @FXML private Label lblBmi7;
+
+    /** The lbl bmi 8. */
     @FXML private Label lblBmi8;
+
+    /** The lbl bmi 9. */
     @FXML private Label lblBmi9;
+
+    /** The lbl bmi 10. */
     @FXML private Label lblBmi10;
+
+    /** The lbl bmi 11. */
     @FXML private Label lblBmi11;
+
+    /** The lbl bmi 12. */
     @FXML private Label lblBmi12;
+
+    /** The lbl name tutor. */
     @FXML private Label lblNameTutor;
+
+    /** The service table. */
     @FXML private TableView<AdditionalService> serviceTable;
+
+    /** The name col. */
     @FXML private TableColumn<AdditionalService, String> nameCol;
+
+    /** The description col. */
     @FXML private TableColumn<AdditionalService, String> descriptionCol;
 
+    /** The bmirepo. */
     private final BmiRepository bmirepo;
+
+    /** The customer. */
     private Optional<Customer> customer = Optional.empty();
 
- // CA    private ObservableList<AdditionalService> values = FXCollections.observableArrayList();
+    /** The service repo. */
+    private final AdditionalServiceRepository serviceRepo;
 
-    private AdditionalServiceRepository serviceRepo;
+    /** The regi repo. */
     private final RegistrationRepository regiRepo;
+
+    /** The nav. */
     private final NavigationService nav;
-    private final AuthService authService;
-// CA     id;
 
-
+    /**
+     * Instantiates a new info client controller.
+     *
+     * @param serviceRepo the service repo
+     * @param regiRepo the regi repo
+     * @param bmirepo the bmirepo
+     * @param nav the nav
+     * @param auth the auth
+     */
     public InfoClientController(
-            AdditionalServiceRepository serviceRepo,
-            RegistrationRepository regiRepo,
-            BmiRepository bmirepo,
-            NavigationService nav,
-            AuthService auth) {
+            final AdditionalServiceRepository serviceRepo,
+            final RegistrationRepository regiRepo,
+            final BmiRepository bmirepo,
+            final NavigationService nav) {
         this.serviceRepo=serviceRepo;
         this.regiRepo = regiRepo;
         this.bmirepo = bmirepo;
         this.nav = nav;
-        this.authService = auth;
     }
 
-    public void initialize() {
-    }
+
+    /**
+     * Initialize
+     */
+    public void initialize() {}
 
     @Override
     public void onDisplay() {
@@ -100,25 +174,27 @@ public class InfoClientController implements Controller {
             this.lblNameSurname.setText(cust.getFirstname().toString() + " " + cust.getLastname().toString());
             //String id = cust.getId();
             // SECONDO SETTORE CALCOLO BMI
-            Optional<Bmi> bmis = this.bmirepo.getByCustomerId(cust.getId()).stream()
+            final Optional<Bmi> bmis = this.bmirepo.getByCustomerId(cust.getId()).stream()
                     .sorted((a,b) -> b.getDate().compareTo(a.getDate()))
                     .findFirst();
+           styleclear();
            if(bmis.isPresent()) {
                this.lblHeight.setText(
                        bmis.get().getHeight().toString());
                this.lblWeight.setText(
                        bmis.get().getWeight().toString());
-                   String valore = new BigDecimal(bmis.get().getBmicalc()).setScale(2,BigDecimal.ROUND_UP).toString();
-               this.lblBMI.setText(valore + GetCalcBmi(valore));
+               final String valore = new BigDecimal(bmis.get().getBmicalc()).setScale(2,BigDecimal.ROUND_UP).toString();
+               this.lblBMI.setText(valore + GetCalcBmi(Double.valueOf(valore)));
            }
            // TERZO SETTORE ABBONAMENTI
-           Optional<Registration> regis = this.regiRepo.getByIDClient(cust.getId()).stream().findFirst();
+           final Optional<Registration> regis = this.regiRepo.getByIDClient(cust.getId()).stream().findFirst();
+           //this.btnScheda.setDisable(true);
            if(regis.isPresent()) {
                this.lblDurataAbb.setText(String.valueOf(regis.get().getDuration()));
                this.lblDataAbb.setText(regis.get().getSigningDate().plusDays(regis.get().getDuration()*30).toString());
                this.lblTipologiaAbb.setText(regis.get().getType().getName().toString());
            }
-           ObservableList<AdditionalService> values = FXCollections.observableArrayList(this.serviceRepo.getByIDClient(cust.getId()));
+           final ObservableList<AdditionalService> values = FXCollections.observableArrayList(this.serviceRepo.getByIDClient(cust.getId()));
            if(!values.isEmpty()) {
                nameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
                descriptionCol.setCellValueFactory(new PropertyValueFactory<>("description"));
@@ -126,6 +202,9 @@ public class InfoClientController implements Controller {
         }
     }
 
+   /**
+    * Clear all.
+    */
    public void clearAll() {
        this.lblDate.setText("Data");
        this.lblBMI.setText("BMI");
@@ -141,38 +220,45 @@ public class InfoClientController implements Controller {
        initialize();
    }
 
-   public String GetCalcBmi(String medias) {
-       styleclear();
-       Double media = Double.parseDouble(medias);
-       if(media < 18.5) {
+   /**
+    * Gets the calc bmi.
+    *
+    * @param media the media
+    * @return the string
+    */
+   public String GetCalcBmi(final Double media) {
+       final String messageBmi = "";
+      if(media < 18.5) {
            this.lblBmi1.setStyle("-fx-background-color: #66c2ff ");
            this.lblBmi2.setStyle("-fx-background-color: #66c2ff ");
-           return " Sottopeso";
-      } else if ( media >= 18.5 && media <= 24.9) {
+           messageBmi.concat(" Sottopeso");
+      } else if (media >= 18.5 && media <= 24.9) {
            this.lblBmi3.setStyle("-fx-background-color: Aqua");
            this.lblBmi4.setStyle("-fx-background-color: Aqua");
-           return " Peso normale o forma";
+           messageBmi.concat(" Peso normale o forma");
        } else if (media >= 25.0 && media <= 29.9) {
            this.lblBmi5.setStyle("-fx-background-color: GreenYellow");
            this.lblBmi6.setStyle("-fx-background-color: GreenYellow");
-           return " Sovrappeso (Pre-obesità)";
+           messageBmi.concat(" Sovrappeso (Pre-obesità)");
        } else if (media >= 30.0 && media <= 34.9) {
            this.lblBmi7.setStyle("-fx-background-color: Yellow");
            this.lblBmi8.setStyle("-fx-background-color: Yellow");
-           return " Obesità di 1° classe";
+           messageBmi.concat(" Obesità di 1° classe");
        } else if (media >= 35.0 && media <= 39.9) {
            this.lblBmi9.setStyle("-fx-background-color: Orange");
            this.lblBmi10.setStyle("-fx-background-color: Orange");
-           return " Obesità di 2° classe";
+           messageBmi.concat(" Obesità di 2° classe");
        } else if (media >= 40.0) {
            this.lblBmi11.setStyle("-fx-background-color: #ff6666");
            this.lblBmi12.setStyle("-fx-background-color: #ff6666");
-           return " Obesità di 3° classe";
-       } else {
-           return " ";
+           messageBmi.concat(" Obesità di 3° classe");
        }
+       return messageBmi;
    }
 
+    /**
+     * Styleclear.
+     */
     private void styleclear() {
         this.lblBmi1.setStyle("");
         this.lblBmi2.setStyle("");
@@ -188,17 +274,26 @@ public class InfoClientController implements Controller {
         this.lblBmi12.setStyle("");
     }
 
+    /**
+     * Updates.
+     */
     @FXML
     public void Updates() {
         this.nav.getNavParams().set("customer", customer.get());
         this.nav.navigate("page_BMI_Page");
     }
 
+    /**
+     * View scheda.
+     */
     @FXML
     public void viewScheda() {
+        final Registration customerReg = this.regiRepo.getByUsername(customer.get().getUsername()).get();
         this.nav.getNavParams().set("customer", customer.get());
+        this.nav.getNavParams().set("type", customerReg.getType().getName());
+        this.nav.getNavParams().set("sinceDate", customerReg.getSigningDate());
+        this.nav.getNavParams().set("duration", customerReg.getDuration());
         this.nav.navigate("page_trainingProgram");
 
     }
-
 }
