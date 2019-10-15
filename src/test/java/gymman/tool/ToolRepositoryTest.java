@@ -58,8 +58,8 @@ public class ToolRepositoryTest {
         this.repo.add(b);
     }
 
-    @Test(expected = NumberFormatException.class)
-    public void testPreventAddingWrongMaintenance() throws DuplicateEntityException, InvalidValueException {
+    @Test(expected = InvalidValueException.class)
+    public void testPreventAddingWrongMaintenance() throws InvalidValueException {
         Tool a = Tool.builder()
             .name("Bilanciere")
             .desc("Serve per posizionarci i pesi e sollevarlo")
@@ -80,6 +80,21 @@ public class ToolRepositoryTest {
             .desc("Serve per posizionarci i pesi e sollevarlo")
             .maintenance(2)
             .numseriale("ASDASD123ASD2")
+            .build();
+        try {
+            this.repo.add(a);
+        } catch (DuplicateEntityException e) {
+            fail();
+        }
+    }
+
+    @Test(expected = InvalidValueException.class)
+    public void testPreventAddingNullName() throws InvalidValueException {
+        Tool a = Tool.builder()
+            .name(" ")
+            .desc(" ")
+            .maintenance(2)
+            .numseriale(" ")
             .build();
         try {
             this.repo.add(a);
