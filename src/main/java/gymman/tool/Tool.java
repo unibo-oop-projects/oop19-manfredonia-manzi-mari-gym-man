@@ -98,11 +98,24 @@ public final class Tool extends BaseEntity {
             tool.id = id;
         }
         if(!checkValue(maintenance)) {
-            throw new NumberFormatException("maintenance");
+            throw new InvalidValueException("maintenance");
         }
         if(!isNameValueValid(name)) {
             throw new InvalidValueException("nome");
         }
+        if(isEmptyValue(name)) {
+            throw new InvalidValueException("nome");
+        }
+        if(isEmptyValue(desc)) {
+            throw new InvalidValueException("desc");
+        }
+        if(isEmptyValue(numseriale)) {
+            throw new InvalidValueException("numseriale");
+        }
+        if(isEmptyValue(String.valueOf(maintenance))) {
+            throw new InvalidValueException("maintenance");
+        }
+
         tool.name = name;
         tool.desc = desc;
         tool.numseriale = numseriale;
@@ -110,6 +123,9 @@ public final class Tool extends BaseEntity {
         return tool;
     }
 
+    private static boolean isEmptyValue(final String tmp) {
+        return tmp.trim().isEmpty();
+    }
     /**
      * Checks if is name value valid.
      *
@@ -117,7 +133,7 @@ public final class Tool extends BaseEntity {
      * @return true, if is name value valid
      */
     private static boolean isNameValueValid(final String name) {
-        return name.trim().matches("[a-zA-Z]*");
+        return name.matches("[a-zA-Z]*");
     }
 
     /**
@@ -127,7 +143,7 @@ public final class Tool extends BaseEntity {
      * @return true, if successful
      */
     public static boolean checkValue(final int months) {
-        return months < 12 || months > 0 ;
+        return months <= 12 && months >= 0 ;
     }
 
 }

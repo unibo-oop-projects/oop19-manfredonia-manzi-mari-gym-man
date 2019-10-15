@@ -1,6 +1,8 @@
 package gymman.infoclient;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 
 import gymman.common.BaseEntity;
 import gymman.customers.InvalidValueException;
@@ -102,11 +104,14 @@ public final class Bmi extends BaseEntity{
             throw new InvalidValueException("height");
         }
         if(!checkValueWeight(weight)) {
-            throw new NumberFormatException("weight");
-        }if(!checkValueHeight(height)) {
-            throw new NumberFormatException("height");
+            throw new InvalidValueException("weight");
         }
-
+        if(!checkValueHeight(height)) {
+            throw new InvalidValueException("height");
+        }
+        if(checkValueDate(date)) {
+            throw new InvalidValueException("date");
+        }
 
         bmi.customerid = customerid;
         bmi.weight = weight;
@@ -116,6 +121,10 @@ public final class Bmi extends BaseEntity{
 
     }
 
+
+    private static boolean checkValueDate(LocalDateTime date) {
+        return date.isAfter(LocalDateTime.of(LocalDate.now(),LocalTime.now()));
+    }
 
     private static boolean isHeightValueValid(Double heights) {
         return String.valueOf(heights).matches("[0-9]+(\\.[0-9]+){0,1}");
