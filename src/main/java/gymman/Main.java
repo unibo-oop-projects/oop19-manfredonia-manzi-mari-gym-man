@@ -103,27 +103,30 @@ public class Main extends Application {
             final BmiRepository bmirepo = new BmiRepository();
 
 
-         Customer.CustomerBuilder customerBuilder = Customer.builder()
+            Customer c1 = Customer.builder()
 				.firstname("Matteo")
 				.lastname("Manzi")
+                .username("ad")
 				.fiscalCode("MNZMTT95E22C573O")
 				.birthdate(LocalDate.of(1995, 05, 22))
 				.email("ad@gmail.com")
 				.telephoneNumber("3317426961")
-				.username("ad");
-            customerRepo.add(customerBuilder.build());
+                .build();
 
-            customerBuilder = Customer.builder()
+            customerRepo.add(c1);
+
+            Customer c2 = Customer.builder()
 				.firstname("daniele")
 				.lastname("Manfredonia")
 				.fiscalCode("MNZMTT84E22C573O")
 				.birthdate(LocalDate.of(1995, 05, 22))
 				.email("da@gmail.com")
 				.telephoneNumber("3317426966")
-				.username("da");
-            customerRepo.add(customerBuilder.build());
+				.username("da")
+				.build();
+            customerRepo.add(c2);
 
-			Customer c = Customer.builder()
+			Customer c3 = Customer.builder()
 				.firstname("Mario")
 				.lastname("Rossi")
 				.username("ma")
@@ -132,17 +135,39 @@ public class Main extends Application {
 				.email("ma@gmail.com")
 				.telephoneNumber("3312468247")
 				.build();
-			customerRepo.add(c);
+			customerRepo.add(c3);
 			SubscriptionType s = SubscriptionType.builder().name("sala pesi").description("tirare su pesi").unitPrice(10).build();
 			subscriptionTypeRepo.add(s);
-			Registration r = Registration.builder().username(c.getUsername())
-				.IDClient(c.getId())
+
+			Registration r = Registration.builder()
+			    .username(c1.getUsername())
+				.IDClient(c1.getId())
 				.type(s)
 				.signingDate(LocalDate.of(2020, 1, 1))
 				.duration(4)
 				.discount(10)
 				.additionalService(null).build();
 			registrationRepo.add(r);
+
+	         Registration r1 = Registration.builder()
+	                 .username(c2.getUsername())
+	                 .IDClient(c2.getId())
+	                 .type(s)
+	                 .signingDate(LocalDate.of(2020, 1, 1))
+	                 .duration(4)
+	                 .discount(10)
+	                 .additionalService(null).build();
+	         registrationRepo.add(r1);
+
+	           Registration r2 = Registration.builder()
+	                     .username(c3.getUsername())
+	                     .IDClient(c3.getId())
+	                     .type(s)
+	                     .signingDate(LocalDate.of(2020, 1, 1))
+	                     .duration(4)
+	                     .discount(10)
+	                     .additionalService(null).build();
+	           registrationRepo.add(r2);
 
 
 
@@ -224,13 +249,13 @@ public class Main extends Application {
 
 		    // Instructor form
 		    final Page instructor = new InstructorPage();
-		    final Controller instructorCtrl = new InstructorController(navService, customerRepo, registrationRepo);
+		    final Controller instructorCtrl = new InstructorController(navService, customerRepo, registrationRepo, authService);
 		    instructor.setController(instructorCtrl);
 			navService.registerPage(instructor);
 
 	        // TrainingProgram form
             final Page trainingProgram = new TrainingProgramPage();
-            final Controller trainingProgramCtrl = new TrainingProgramController(navService, trainingProgramRepo);
+            final Controller trainingProgramCtrl = new TrainingProgramController(navService, trainingProgramRepo, authService);
             trainingProgram.setController(trainingProgramCtrl);
             navService.registerPage(trainingProgram);
 
@@ -242,13 +267,13 @@ public class Main extends Application {
 
 			// Compile TrainingProgram form
 			final Page compileTrainingProgram = new CompileTrainingProgramPage();
-			final Controller compileTrainingCtrl = new CompileTrainingProgramController(navService, trainingProgramRepo);
+			final Controller compileTrainingCtrl = new CompileTrainingProgramController(navService, trainingProgramRepo, authService);
 			compileTrainingProgram.setController(compileTrainingCtrl);
 			navService.registerPage(compileTrainingProgram);
 
 			// Edit TrainingProgram form
 			final Page editTrainingProgram = new EditTrainingProgramPage();
-			final Controller editTrainingCtrl = new EditTrainingProgramController(navService, trainingProgramRepo);
+			final Controller editTrainingCtrl = new EditTrainingProgramController(navService, trainingProgramRepo, authService);
 			editTrainingProgram.setController(editTrainingCtrl);
 			navService.registerPage(editTrainingProgram);
 
