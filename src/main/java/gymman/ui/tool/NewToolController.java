@@ -1,5 +1,6 @@
 package gymman.ui.tool;
 
+import java.util.Locale;
 import java.util.Optional;
 
 import gymman.common.DuplicateEntityException;
@@ -17,6 +18,7 @@ import javafx.scene.control.Control;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
+// TODO: Auto-generated Javadoc
 /**
  * The Class NewToolController.
  */
@@ -46,7 +48,6 @@ public class NewToolController implements Controller{
      *
      * @param tool the tool
      * @param nav the nav
-     * @param auth the auth
      */
     public NewToolController(
              final ToolRepository tool,
@@ -63,6 +64,9 @@ public class NewToolController implements Controller{
     private void initialize() {
     }
 
+    /* (non-Javadoc)
+     * @see gymman.ui.Controller#onDisplay()
+     */
     @Override
     public void onDisplay() {
         this.tool = Optional.empty();
@@ -88,9 +92,9 @@ public class NewToolController implements Controller{
             alert.showAndWait();
             if(alert.getResult()==ButtonType.YES) {
                    final Tool.ToolBuilder toolBuilder = Tool.builder()
-                           .name(this.txtname.getText().toLowerCase().trim())
+                           .name(this.txtname.getText().toLowerCase(Locale.getDefault()).trim())
                            .desc(this.txtdescrizione.getText().trim())
-                           .numseriale(this.txtnumserie.getText().toUpperCase().trim())
+                           .numseriale(this.txtnumserie.getText().toUpperCase(Locale.getDefault()).trim())
                            .maintenance(Integer.valueOf(this.txtmanutenzione.getText()));
                    if(this.tool.isPresent()) {
                        toolBuilder.id(tool.get().getId());
@@ -166,6 +170,9 @@ public class NewToolController implements Controller{
         initialize();
     }
 
+    /**
+     * Clear set style all.
+     */
     public void clearSetStyleAll() {
         this.txtname.setStyle("");
         this.txtdescrizione.setStyle("");

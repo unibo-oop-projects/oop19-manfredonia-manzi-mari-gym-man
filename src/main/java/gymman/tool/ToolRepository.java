@@ -1,6 +1,3 @@
-/*
- *
- */
 package gymman.tool;
 
 import java.util.List;
@@ -10,12 +7,15 @@ import java.util.stream.Collectors;
 import gymman.common.DuplicateEntityException;
 import gymman.common.MemoryRepository;
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The Class ToolRepository.
  */
 public final class ToolRepository extends MemoryRepository<Tool> {
 
+    /**
+     * Control inser to Duplicate the same Tool with name and NumSerial equals
+     */
     @Override
     public void add(final Tool tool) throws DuplicateEntityException {
         final Optional<Tool> existing = this.items.stream()
