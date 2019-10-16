@@ -1,6 +1,3 @@
-/*
- *
- */
 package gymman.infoclient;
 
 import java.util.List;
@@ -16,6 +13,9 @@ import gymman.common.MemoryRepository;
  */
 public class BmiRepository extends MemoryRepository<Bmi>{
 
+    /*
+     * Control for Duplicate Insert at the same times
+     */
     @Override
     public void add(final Bmi bmi) throws DuplicateEntityException {
         final Optional<Bmi> existing = this.items.stream()

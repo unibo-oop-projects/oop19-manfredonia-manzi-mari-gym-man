@@ -3,6 +3,8 @@
  */
 package gymman.ui.tool;
 
+import java.util.Locale;
+
 import gymman.auth.AuthService;
 import gymman.auth.Permission;
 import gymman.auth.PermissionImpl;
@@ -100,7 +102,7 @@ public class ToolController implements Controller {
         factory.addButton("Modifica", this.authService.userHasPermission(editTool),
                 tool -> {
             this.nav.getNavParams().set("tool", tool);
-            this.nav.navigate("page_Tool_Page");
+            this.nav.navigate("page_tool_edit");
         });
         factory.addButton("Elimina", this.authService.userHasPermission(deleteTool),
                 tool -> {
@@ -116,6 +118,9 @@ public class ToolController implements Controller {
         this.lstTools.setItems(this.listTool);
     }
 
+    /* (non-Javadoc)
+     * @see gymman.ui.Controller#onDisplay()
+     */
     @Override
     public void onDisplay() {
         this.listTool.setAll(this.toolRepo.getAll());
@@ -129,11 +134,11 @@ public class ToolController implements Controller {
      */
     @FXML
     public void onSearchTextChanged() {
-        if (this.txtSearch.getText().toLowerCase().trim().isEmpty()) {
+        if (this.txtSearch.getText().toLowerCase(Locale.getDefault()).trim().isEmpty()) {
             this.listTool.setAll(this.toolRepo.getAll());
             return;
         }
-        this.listTool.setAll(this.toolRepo.searchByName(this.txtSearch.getText().toLowerCase()));
+        this.listTool.setAll(this.toolRepo.searchByName(this.txtSearch.getText().toLowerCase(Locale.getDefault())));
     }
 
     /**
@@ -141,7 +146,7 @@ public class ToolController implements Controller {
      */
     @FXML
     public void onNewToolsClicked() {
-        this.nav.navigate("page_Tool_Page");
+        this.nav.navigate("page_tool_edit");
     }
 
 }

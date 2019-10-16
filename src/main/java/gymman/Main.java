@@ -1,11 +1,11 @@
 package gymman;
 
 import java.time.LocalDate;
-
 import gymman.auth.AuthService;
 import gymman.auth.AuthServiceImpl;
 import gymman.auth.RoleRepository;
 import gymman.auth.RoleRepositoryImpl;
+import gymman.auth.User;
 import gymman.auth.UserRepository;
 import gymman.auth.UserRepositoryImpl;
 import gymman.customers.AdditionalServiceRepository;
@@ -19,8 +19,10 @@ import gymman.customers.RegistrationRepositoryImpl;
 import gymman.customers.SubscriptionType;
 import gymman.customers.SubscriptionTypeRepository;
 import gymman.customers.SubscriptionTypeRepositoryImpl;
+import gymman.employees.Employee;
 import gymman.employees.EmployeeRepository;
 import gymman.employees.EmployeeRepositoryImpl;
+import gymman.employees.EmployeeService;
 import gymman.fitness.TrainingProgramPlanRepository;
 import gymman.fitness.TrainingProgramPlanRepositoryImpl;
 import gymman.infoclient.BmiRepository;
@@ -44,6 +46,8 @@ import gymman.ui.customers.RegistrationPage;
 import gymman.ui.customers.ServiceController;
 import gymman.ui.customers.SubscriptionController;
 import gymman.ui.customers.SubscriptionPage;
+import gymman.ui.dashboard.DashboardController;
+import gymman.ui.dashboard.DashboardPage;
 import gymman.ui.employees.EditEmployeeController;
 import gymman.ui.employees.EditEmployeePage;
 import gymman.ui.employees.EmployeesController;
@@ -62,6 +66,8 @@ import gymman.ui.instructor.InstructorController;
 import gymman.ui.instructor.InstructorPage;
 import gymman.ui.instructor.TrainingProgramController;
 import gymman.ui.instructor.TrainingProgramPage;
+import gymman.ui.login.LoginController;
+import gymman.ui.login.LoginPage;
 import gymman.ui.navigation.NavigationService;
 import gymman.ui.navigation.NavigationServiceImpl;
 import gymman.ui.roles.NewRoleController;
@@ -102,36 +108,64 @@ public class Main extends Application {
             final TrainingProgramPlanRepository trainingProgramRepo = new TrainingProgramPlanRepositoryImpl();
             final BmiRepository bmirepo = new BmiRepository();
 
-            // Services
-            final NavigationService navService = new NavigationServiceImpl();
-            final AuthService authService = new AuthServiceImpl(userRepo, roleRepo);
+			userRepo.add(User.builder()
+				.username("superadmin")
+				.password("admin123")
+				.build());
 
-            // Roles
-            final Page roles = new RolesPage();
-            final Controller rolesCtrl = new RolesController(roleRepo, navService, authService);
-            roles.setController(rolesCtrl);
-            navService.registerPage(roles);
+			employeeRepo.add(Employee.builder()
+				.firstname("Admin")
+				.lastname("Admin")
+				.username("superadmin")
+				.fiscalCode("ABCDEF99A67E123K")
+				.birthdate(LocalDate.of(1990, 1, 1))
+				.address("abc")
+				.phone("+39 123 456 7890")
+				.build());
 
-            // New Role
-            final Page newRole = new NewRolePage();
-            final Controller newRoleCtrl = new NewRoleController(authService, roleRepo, navService);
-            newRole.setController(newRoleCtrl);
-            navService.registerPage(newRole);
+		    // Services
+		    final NavigationService navService = new NavigationServiceImpl();
+			final AuthService authService = new AuthServiceImpl(userRepo, roleRepo);
+			final EmployeeService employeeService = new EmployeeService(userRepo, employeeRepo, roleRepo);
 
-            // Employees
-            final Page employees = new EmployeesPage();
-            final Controller employeesCtrl = new EmployeesController(employeeRepo, navService, authService);
-            employees.setController(employeesCtrl);
-            navService.registerPage(employees);
+			// Login
+			final Page login = new LoginPage();
+			final Controller loginCtrl = new LoginController(authService, navService);
+			login.setController(loginCtrl);
+			navService.registerPage(login);
 
-            // Edit employee
-            final Page editEmployee = new EditEmployeePage();
-            final Controller editEmployeeCtrl = new EditEmployeeController(authService, employeeRepo, navService);
-            editEmployee.setController(editEmployeeCtrl);
-            navService.registerPage(editEmployee);
+			// Dashboard
+			final Page dashboard = new DashboardPage();
+			final Controller dashboardCtrl = new DashboardController(authService, employeeRepo);
+			dashboard.setController(dashboardCtrl);
+			navService.registerPage(dashboard);
 
-            //Customer
-            final Page customer = new CustomerPage();
+			// Roles
+		    final Page roles = new RolesPage();
+		    final Controller rolesCtrl = new RolesController(roleRepo, navService, authService);
+		    roles.setController(rolesCtrl);
+			navService.registerPage(roles);
+
+			// New Role
+			final Page newRole = new NewRolePage();
+			final Controller newRoleCtrl = new NewRoleController(authService, roleRepo, navService);
+			newRole.setController(newRoleCtrl);
+			navService.registerPage(newRole);
+
+			// Employees
+			final Page employees = new EmployeesPage();
+			final Controller employeesCtrl = new EmployeesController(employeeRepo, navService, authService);
+			employees.setController(employeesCtrl);
+			navService.registerPage(employees);
+
+			// Edit employee
+			final Page editEmployee = new EditEmployeePage();
+			final Controller editEmployeeCtrl = new EditEmployeeController(authService, employeeService, navService, roleRepo);
+			editEmployee.setController(editEmployeeCtrl);
+			navService.registerPage(editEmployee);
+
+		    //Customer
+		    final Page customer = new CustomerPage();
             final Controller customerCtrl = new CustomerController(customerRepo, navService, authService);
             customer.setController(customerCtrl);
             navService.registerPage(customer);
@@ -301,10 +335,8 @@ public class Main extends Application {
 
 
 
-
-
             final FXMLLoader loader = new FXMLLoader(getClass().getResource("ui/app/App.fxml"));
-            final AppController appController = new AppController(navService);
+			final AppController appController = new AppController(navService, authService);
 
             loader.setController(appController);
 

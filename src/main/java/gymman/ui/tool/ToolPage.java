@@ -23,7 +23,7 @@ public class ToolPage extends AbstractPage {
      */
     @Override
     public String getId() {
-        return "page_SearchTool_Page";
+        return "page_tool_list";
     }
 
     /* (non-Javadoc)
@@ -31,7 +31,7 @@ public class ToolPage extends AbstractPage {
      */
     @Override
     public String getTitle() {
-        return "Cerca Attrezzo";
+        return "Attrezzi";
     }
 
     /* (non-Javadoc)

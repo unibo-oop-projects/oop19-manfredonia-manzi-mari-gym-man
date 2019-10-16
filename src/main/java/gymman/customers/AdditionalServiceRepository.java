@@ -41,4 +41,5 @@ public interface AdditionalServiceRepository extends Repository<AdditionalServic
      */
     List<AdditionalService> searchByName(String name);
 
+    List<AdditionalService> getByIDClient(String IDclient);
 }

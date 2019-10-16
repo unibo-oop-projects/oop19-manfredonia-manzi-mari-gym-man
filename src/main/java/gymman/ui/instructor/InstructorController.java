@@ -114,11 +114,11 @@ public class InstructorController implements Controller {
          * If he hasn't the permission, hide training
          * program icon.
          */
-        if(this.authService.userHasPermission(viewInfoBox)) {
+       /* if(this.authService.userHasPermission(viewInfoBox)) {
             this.programIcon.setVisible(true);
         }else {
             this.programIcon.setVisible(false);
-        }
+        } */
 
         this.myCustomerList.setAll(this.customerRepo.getItems());
     }
