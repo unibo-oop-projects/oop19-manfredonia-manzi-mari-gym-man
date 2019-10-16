@@ -11,6 +11,11 @@ import lombok.Setter;
  */
 public class MetricWithRepetitions extends Metric {
 
+    /** maximum repetitions allowed for an exercise. **/
+    private static final int MAX_REPETITIONS = 50;
+    /** minimum repetitions allowed for an exercise. **/
+    private static final int MIN_REPETITIONS = 1;
+
     /** repetitions: how many repetitions a set will have. */
     @Getter @Setter private int repetitions;
 
@@ -23,8 +28,12 @@ public class MetricWithRepetitions extends Metric {
      */
     public MetricWithRepetitions(final int nrSets, final int nrRepetitions) {
         super(nrSets);
-        this.setMetricType(MetricType.METRIC_WITH_REPETITIONS);
+
+        if (nrRepetitions < MIN_REPETITIONS || nrRepetitions > MAX_REPETITIONS) {
+            throw new IllegalArgumentException("Illegal repetitions value");
+        }
         this.repetitions = nrRepetitions;
+        this.setMetricType(MetricType.METRIC_WITH_REPETITIONS);
     }
 
 }

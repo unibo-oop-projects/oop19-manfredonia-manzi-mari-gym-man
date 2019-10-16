@@ -72,8 +72,7 @@ public final class TrainingProgram extends BaseEntity implements EditableTrainin
 
         @Override
         public final TrainingProgramBuilder periodValidationTo(final Date dateTo) {
-            if (DateUtils.daysBetweenDates(this.validFrom, dateTo
-                    ) < MIN_VALID_DAYS) {
+            if (DateUtils.daysBetweenDates(this.validFrom, dateTo) < MIN_VALID_DAYS) {
                 throw new IllegalStateException("Validation Date not correct");
             } else {
                 this.validTo = dateTo;
@@ -124,7 +123,7 @@ public final class TrainingProgram extends BaseEntity implements EditableTrainin
                     if (trainingProgram.getValidTo() == null) {
                         throw new IllegalStateException("Validation Date To not specified");
                     }  if (trainingProgram.getTutor() == null) {
-                        throw new IllegalStateException("Tutor not specified");
+                    	throw new IllegalStateException("Tutor not specified");
                     } else {
                         return trainingProgram;
                     }

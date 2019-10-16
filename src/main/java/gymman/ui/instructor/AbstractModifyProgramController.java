@@ -9,11 +9,12 @@ import java.util.stream.Collectors;
 import gymman.customers.Customer;
 import gymman.fitness.Category;
 import gymman.fitness.DateUtils;
-import gymman.fitness.ExecutionMetric;
 import gymman.fitness.Exercise;
 import gymman.fitness.Goal;
 import gymman.fitness.Metric;
-import gymman.fitness.TrainingProgramPlanRepository;
+import gymman.fitness.MetricWithRepetitions;
+import gymman.fitness.MetricWithTimer;
+import gymman.fitness.TrainingProgramRepository;
 import gymman.ui.Controller;
 import gymman.ui.navigation.NavigationService;
 import javafx.collections.FXCollections;
@@ -39,7 +40,7 @@ public abstract class AbstractModifyProgramController implements Controller {
     /** navigation service to make possible the controllers communication. */
     @Getter @Setter private NavigationService nav;
     /** repository of all training programs. */
-    @Getter @Setter private TrainingProgramPlanRepository trainingProgramRepo;
+    @Getter @Setter private TrainingProgramRepository trainingProgramRepo;
 
     private static final int MIN_VALIDATION_DAYS = 1;
     private static final int MAX_SEC_ALLOWED = 300;
@@ -69,7 +70,7 @@ public abstract class AbstractModifyProgramController implements Controller {
      * @param nav : navigation service
      * @param trainingProgramRepo : training programs repository
      */
-    public AbstractModifyProgramController(final NavigationService nav, final TrainingProgramPlanRepository trainingProgramRepo) {
+    public AbstractModifyProgramController(final NavigationService nav, final TrainingProgramRepository trainingProgramRepo) {
         this.nav = nav;
         this.trainingProgramRepo = trainingProgramRepo;
     }
@@ -130,11 +131,11 @@ public abstract class AbstractModifyProgramController implements Controller {
         } else {
             final Metric exerciseMetric;
             if (getSelectedMetric().equals("with timer")) {
-                exerciseMetric = ExecutionMetric.withTimer(
+                exerciseMetric = new MetricWithTimer(
                         Integer.valueOf(this.setsField.getText()),
                         Integer.valueOf(this.secondsField.getText()));
             } else {
-                exerciseMetric = ExecutionMetric.withRepetitions(
+                exerciseMetric = new MetricWithRepetitions(
                         Integer.valueOf(this.setsField.getText()),
                         Integer.valueOf(this.repetitionsField.getText()));
             }

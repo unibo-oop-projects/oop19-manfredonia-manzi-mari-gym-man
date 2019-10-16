@@ -11,9 +11,9 @@ import gymman.fitness.Metric.MetricType;
  */
 public class ExecutionMetricTest {
     /** timerMetric field. Execution method with timer metric */
-    private final Metric timerMetric = ExecutionMetric.withTimer(10, 10);
+    private final Metric timerMetric = new MetricWithTimer(10, 10);
     /** repetitionMetric field. Execution method with timer repetitions */
-    private final Metric repetitionMetric = ExecutionMetric.withRepetitions(10, 10);
+    private final Metric repetitionMetric = new MetricWithRepetitions(10, 10);
 
     /**
      * Test timer with metric.
@@ -77,7 +77,7 @@ public class ExecutionMetricTest {
     @Test(expected = IllegalArgumentException.class)
     public void illegalTimerMetricParametersTest() {
         /** timer metric with not compatible parameters */
-        final Metric timerMetric = ExecutionMetric.withTimer(0, 0);
+        final Metric timerMetric = new MetricWithTimer(0, 0);
     }
 
     /**
@@ -86,6 +86,6 @@ public class ExecutionMetricTest {
     @Test(expected = IllegalArgumentException.class)
     public void illegalRepetitionsMetricParametersTest() {
         /** repetitions metric with not compatible parameters */
-        final Metric repetitionsMetric = ExecutionMetric.withRepetitions(0, 0);
+        final Metric repetitionsMetric = new MetricWithRepetitions(0, 0);
     }
 }

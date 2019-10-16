@@ -5,7 +5,7 @@ import gymman.common.DuplicateEntityException;
 import gymman.fitness.DateUtils;
 import gymman.fitness.Exercise;
 import gymman.fitness.TrainingProgram;
-import gymman.fitness.TrainingProgramPlanRepository;
+import gymman.fitness.TrainingProgramRepository;
 import gymman.ui.navigation.NavigationService;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -29,7 +29,7 @@ public class CompileTrainingProgramController extends AbstractModifyProgramContr
      */
     public CompileTrainingProgramController(
             final NavigationService nav,
-            final TrainingProgramPlanRepository tProgramRepo,
+            final TrainingProgramRepository tProgramRepo,
             final AuthService auth
     ) {
         super(nav, tProgramRepo);
@@ -44,7 +44,7 @@ public class CompileTrainingProgramController extends AbstractModifyProgramContr
 
 
     /**
-     * Method to save to the {@link TrainingProgramPlanRepository} the new
+     * Method to save to the {@link TrainingProgramRepository} the new
      * {@link TrainingProgram}. The training program will not be saved if
      * there isn't at least one {@link Exercise}. After saving the new program,
      * it will turn back to the instructor interface.

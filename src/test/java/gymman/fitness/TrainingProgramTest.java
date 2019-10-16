@@ -2,6 +2,7 @@ package gymman.fitness;
 
 import gymman.customers.Customer;
 import gymman.customers.InvalidValueException;
+import gymman.employees.Employee;
 
 import static org.junit.Assert.*;
 import java.time.LocalDate;
@@ -32,23 +33,23 @@ public class TrainingProgramTest {
      @Before
      public void setUp() throws InvalidValueException {
         ex1 = new Exercise.ExerciseBuilder().name("first")
-                .executionMetric(ExecutionMetric.withTimer(10, 10))
+                .executionMetric(new MetricWithTimer(10, 10))
                 .category(Category.FULL_BODY).buildExercise();
 
         ex2 = new Exercise.ExerciseBuilder().name("second")
-                .executionMetric(ExecutionMetric.withTimer(10, 10))
+                .executionMetric(new MetricWithTimer(10, 10))
                 .category(Category.FULL_BODY).buildExercise();
 
         ex3 = new Exercise.ExerciseBuilder().name("third")
-                .executionMetric(ExecutionMetric.withTimer(10, 10))
+                .executionMetric(new MetricWithTimer(10, 10))
                 .category(Category.FULL_BODY).buildExercise();
 
         ex4 = new Exercise.ExerciseBuilder().name("fourth")
-                .executionMetric(ExecutionMetric.withTimer(10, 10))
+                .executionMetric(new MetricWithTimer(10, 10))
                 .category(Category.FULL_BODY).buildExercise();
 
         ex5 = new Exercise.ExerciseBuilder().name("fifth")
-                .executionMetric(ExecutionMetric.withTimer(10, 10))
+                .executionMetric(new MetricWithTimer(10, 10))
                 .category(Category.FULL_BODY).buildExercise();
 
         customer = Customer.builder().firstname("Matteo")
@@ -66,6 +67,15 @@ public class TrainingProgramTest {
                                         .goal(Goal.BUILD_MUSCLE)
                                         .periodValidationFrom(DateUtils.parseDateFromString("2019-04-04"))
                                         .periodValidationTo(DateUtils.parseDateFromString("2019-05-05"))
+                                        .tutor(Employee.builder()
+                                        		.firstname("Admin")
+                                        		.lastname("Admin")
+                                        		.username("superadmin")
+                                        		.fiscalCode("ABCDEF99A67E123K")
+                                        		.birthdate(LocalDate.of(1990, 1, 1))
+                                        		.address("abc")
+                                        		.phone("+39 123 456 7890")
+                                        		.build())
                                         .buildTrainingProgramPlan();
 
         trainingProgram.addNewExercise(ex1);
@@ -88,7 +98,7 @@ public class TrainingProgramTest {
         assertEquals(trainingProgram.getExercises().size(), 4);
 
         trainingProgram.addNewExercise(new Exercise.ExerciseBuilder().name("fifth")
-                .executionMetric(ExecutionMetric.withRepetitions(10, 10))
+                .executionMetric(new MetricWithRepetitions(10, 10))
                 .category(Category.FULL_BODY).buildExercise());
         assertEquals(trainingProgram.getExercises().size(), 5);
 
@@ -105,6 +115,15 @@ public class TrainingProgramTest {
                 .goal(Goal.BUILD_MUSCLE)
                 .periodValidationFrom(DateUtils.parseDateFromString("2019-04-04"))
                 .periodValidationTo(DateUtils.parseDateFromString("2019-01-05"))
+                .tutor(Employee.builder()
+        				.firstname("Admin")
+        				.lastname("Admin")
+        				.username("superadmin")
+        				.fiscalCode("ABCDEF99A67E123K")
+        				.birthdate(LocalDate.of(1990, 1, 1))
+        				.address("abc")
+        				.phone("+39 123 456 7890")
+        				.build())
                 .buildTrainingProgramPlan();
     }
 
@@ -116,7 +135,7 @@ public class TrainingProgramTest {
     public void addingSameExerciseToProgramTest() {
 
        final Exercise newEx = new Exercise.ExerciseBuilder().name("first")
-                .executionMetric(ExecutionMetric.withTimer(10, 10))
+                .executionMetric(new MetricWithTimer(10, 10))
                 .category(Category.FULL_BODY).buildExercise();
 
         trainingProgram.addNewExercise(newEx);

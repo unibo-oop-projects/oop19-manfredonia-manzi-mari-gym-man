@@ -24,7 +24,7 @@ public class ExerciseTest {
         exercise = this.exerciseBuilder
                 .name("HelloExercise")
                 .category(Category.CARDIO)
-                .executionMetric(ExecutionMetric.withTimer(10, 10))
+                .executionMetric(new MetricWithTimer(10, 10))
                 .buildExercise();
     }
 
@@ -37,7 +37,7 @@ public class ExerciseTest {
     @SuppressWarnings("unused")
     final  Exercise abdominal = new Exercise.ExerciseBuilder()
                        .name("abs")
-                       .executionMetric(ExecutionMetric.withTimer(10, 10))
+                       .executionMetric(new MetricWithTimer(10, 10))
                        .buildExercise();
     }
 

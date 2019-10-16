@@ -11,7 +11,7 @@ import gymman.common.DuplicateEntityException;
 import gymman.fitness.DateUtils;
 import gymman.fitness.Exercise;
 import gymman.fitness.TrainingProgram;
-import gymman.fitness.TrainingProgramPlanRepository;
+import gymman.fitness.TrainingProgramRepository;
 import gymman.ui.ButtonsCellFactory;
 import gymman.ui.navigation.NavigationService;
 import javafx.collections.FXCollections;
@@ -60,7 +60,7 @@ public class EditTrainingProgramController extends AbstractModifyProgramControll
      */
     public EditTrainingProgramController(
             final NavigationService nav,
-            final TrainingProgramPlanRepository trainingProgramRepo,
+            final TrainingProgramRepository trainingProgramRepo,
             final AuthService auth
     ) {
         super(nav, trainingProgramRepo);
