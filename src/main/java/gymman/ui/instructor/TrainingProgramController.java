@@ -120,7 +120,7 @@ public class TrainingProgramController implements Controller {
                 if(this.authService.userHasPermission(compileProgram)) {
                     askToCompileProgram();
                 }else {
-                    this.nav.navigate("instructor");
+                    this.nav.navigate("page_instructor");
                 }
             } else {
                  /* Customer has the training program. Going to upload all the data to the view */

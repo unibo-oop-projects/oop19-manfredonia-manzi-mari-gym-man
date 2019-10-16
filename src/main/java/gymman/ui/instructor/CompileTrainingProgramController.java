@@ -84,13 +84,13 @@ public class CompileTrainingProgramController extends AbstractModifyProgramContr
                     this.getTrainingProgramRepo().add(trainingPrg);
                 } else if (alert.getResult().equals(ButtonType.NO)) {
                        resetExerciseFields();
-                      this.getNav().navigate("instructor");
+                      this.getNav().navigate("page_instructor");
                    }
             }
         }
 
         resetExerciseFields();
-        this.getNav().navigate("instructor");
+        this.getNav().navigate("page_instructor");
     }
 
 }

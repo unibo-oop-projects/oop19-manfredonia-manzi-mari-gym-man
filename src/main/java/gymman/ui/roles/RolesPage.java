@@ -14,7 +14,7 @@ public class RolesPage extends AbstractPage {
 
     @Override
     public String getTitle() {
-        return "User Roles";
+        return "Ruoli utente";
     }
 
     @Override

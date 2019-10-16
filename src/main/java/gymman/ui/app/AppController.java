@@ -27,12 +27,14 @@ public class AppController implements Controller {
 	@FXML private Label pageTitle;
 	@FXML private VBox sideMenu;
     @FXML private Pane content;
-    
+
     private final List<String> menuEntries = Arrays.asList(
         "page_dashboard",
         "page_employee_list",
-        "page_trainingProgram",
+        "page_instructor",
         "page_customers_list",
+        "page_subscription_list",
+        "page_additionalService_list",
         "page_tool_list",
         "page_role_list"
     );
@@ -90,7 +92,7 @@ public class AppController implements Controller {
             .map(Optional::get)
             .map(page -> this.createMenuButton(page))
             .forEach(btn -> this.sideMenu.getChildren().add(btn));
-        
+
         Button btnLogout = new Button("Esci");
         btnLogout.getStyleClass().add("menu-button");
         btnLogout.setOnAction(event -> {
