@@ -122,7 +122,7 @@ public class EditTrainingProgramController extends AbstractModifyProgramControll
         if (this.getCustomer() != null) {
             this.setTrainingProgram(this.getTrainingProgramRepo().getByUsername(getCustomer().getUsername()).get());
         } else {
-            this.getNav().navigate("instructor");
+            this.getNav().navigate("page_instructor");
         }
 
         fromDateP.setValue(DateUtils.convertToLocalDateViaInstant(trainingProgram.getValidFrom()));
@@ -169,12 +169,12 @@ public class EditTrainingProgramController extends AbstractModifyProgramControll
                 this.getTrainingProgramRepo().add(tp);
             } else if (alert.getResult().equals(ButtonType.NO)) {
                 resetExerciseFields();
-                this.getNav().navigate("instructor");
+                this.getNav().navigate("page_instructor");
             }
         }
 
         resetExerciseFields();
-        this.getNav().navigate("instructor");
+        this.getNav().navigate("page_instructor");
     }
 
 }

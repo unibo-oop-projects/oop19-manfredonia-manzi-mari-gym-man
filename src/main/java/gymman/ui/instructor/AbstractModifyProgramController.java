@@ -156,7 +156,7 @@ public abstract class AbstractModifyProgramController implements Controller {
     @FXML
     public void backToInstructorPage() {
         resetAllFields();
-        this.nav.navigate("instructor");
+        this.nav.navigate("page_instructor");
     }
 
     /**
