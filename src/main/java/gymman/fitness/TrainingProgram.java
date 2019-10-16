@@ -8,6 +8,7 @@ import java.util.Set;
 
 import gymman.common.BaseEntity;
 import gymman.customers.Customer;
+import gymman.employees.Employee;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -29,6 +30,8 @@ public final class TrainingProgram extends BaseEntity implements EditableTrainin
     @Getter @Setter private Date validTo;
     /** Goal of training programs. **/
     @Getter @Setter private Goal goal;
+    /** Tutor to follow the customer workout **/
+    @Getter @Setter private Employee tutor;
     /** Set of all the exercises of training program. Firstly is empty **/
     @Getter @Setter private Set<Exercise> exercises;
 
@@ -49,12 +52,10 @@ public final class TrainingProgram extends BaseEntity implements EditableTrainin
         private Date validTo;
         /** Goal of training programs. **/
         private Goal programGoal;
+        /** Tutor to follow the customer workout **/
+        private Employee tutor;
         /** Set of all the exercises of training program. Firstly is empty **/
         private final Set<Exercise> exercises = new HashSet<>();
-        /*
-         * TODO employee as INSTRUCTOR private Instructor instructor;
-         */
-
 
         @Override
         public TrainingProgramBuilder customer(final Customer customer) {
@@ -87,6 +88,12 @@ public final class TrainingProgram extends BaseEntity implements EditableTrainin
         }
 
         @Override
+        public final TrainingProgramBuilder tutor(final Employee tutor) {
+            this.tutor = tutor;
+            return this;
+        }
+
+        @Override
         public final TrainingProgramBuilder addNewExercise(final Exercise newExercise) {
             if (this.exercises.contains(newExercise)) {
                 throw new IllegalStateException("Exercise already added");
@@ -105,6 +112,7 @@ public final class TrainingProgram extends BaseEntity implements EditableTrainin
             trainingProgram.validFrom = this.validFrom;
             trainingProgram.validTo = this.validTo;
             trainingProgram.goal = this.programGoal;
+            trainingProgram.tutor = this.tutor;
             trainingProgram.exercises = this.exercises;
 
             if (trainingProgram.getCustomer() == null) {
@@ -115,6 +123,8 @@ public final class TrainingProgram extends BaseEntity implements EditableTrainin
                 } else {
                     if (trainingProgram.getValidTo() == null) {
                         throw new IllegalStateException("Validation Date To not specified");
+                    }  if (trainingProgram.getTutor() == null) {
+                        throw new IllegalStateException("Tutor not specified");
                     } else {
                         return trainingProgram;
                     }
@@ -128,7 +138,6 @@ public final class TrainingProgram extends BaseEntity implements EditableTrainin
     private TrainingProgram() {
         super();
         exercises = new HashSet<>();
-
     }
 
     /**

@@ -43,7 +43,7 @@
             <TableColumn prefWidth="75.0" text="Nato il" fx:id="birthdayCol" />
           </columns>
           <effect>
-            <DropShadow blurType="GAUSSIAN" color="#81827b" radius="7.61500909805298" spread="0.09" width="16.23" />
+            <DropShadow blurType="GAUSSIAN" color="#81827b" radius="7.615004549026491" spread="0.09" width="16.23" />
           </effect>
         </TableView>
         <TextField fx:id="searchInputTxt" layoutX="14.0" layoutY="73.0" onKeyReleased="#onSearchTextChanged" prefHeight="24.0" prefWidth="482.0" promptText="Search by name or surname" />
@@ -74,7 +74,7 @@
             <Label fx:id="durationLabel" layoutX="155.0" layoutY="122.0" prefHeight="21.0" prefWidth="71.91943359375" text="35 days" textFill="$x1" />
             <Text fill="$x1" layoutX="25.0" layoutY="180.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Tipo abbonamento :" />
             <Label id="statusLabel" fx:id="typeLabel" layoutX="142.0" layoutY="165.0" prefHeight="20.0" prefWidth="95.26611328125" text="Crossfit" textFill="$x1" />
-            <ImageView fitHeight="43.999977111816406" fitWidth="43.999977111816406" layoutX="98.0" layoutY="278.0" onMouseClicked="#callProgramView" pickOnBounds="true" preserveRatio="true">
+            <ImageView fx:id="programIcon" fitHeight="43.999977111816406" fitWidth="43.999977111816406" layoutX="98.0" layoutY="278.0" onMouseClicked="#callProgramView" pickOnBounds="true" preserveRatio="true">
               <image>
                 <Image url="@images/icons/icons8-statistics-64.png" />
               </image>
