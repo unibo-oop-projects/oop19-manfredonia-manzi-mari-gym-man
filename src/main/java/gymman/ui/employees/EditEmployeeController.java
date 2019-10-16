@@ -3,28 +3,21 @@ package gymman.ui.employees;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
 import java.util.Optional;
-
 import gymman.auth.AuthService;
 import gymman.auth.Role;
 import gymman.auth.RoleRepository;
-import gymman.auth.UserRepository;
 import gymman.common.DuplicateEntityException;
 import gymman.employees.Employee;
-import gymman.employees.EmployeeRepository;
 import gymman.employees.EmployeeService;
 import gymman.ui.Controller;
 import gymman.ui.navigation.NavigationService;
-import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
-import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.TextField;
 
 public class EditEmployeeController implements Controller {
@@ -95,23 +88,13 @@ public class EditEmployeeController implements Controller {
             return;
         }
 
-        Employee.EmployeeBuilder employeeBuilder;
-
-        try {
-            employeeBuilder = Employee.builder()
-                .username(this.txtUsername.getText())
-                .firstname(this.txtFirstname.getText())
-                .lastname(this.txtLastname.getText())
-                .birthdate(LocalDate.parse(txtBirthdate.getText(), dateFormatter))
-                .fiscalCode(this.txtFiscalCode.getText())
-                .address(this.txtAddress.getText()).phone(this.txtPhone.getText());
-        } catch (DateTimeParseException e) {
-            new Alert(AlertType.WARNING, "La data inserita non è corretta").show();
-            return;
-        } catch (IllegalArgumentException e) {
-            new Alert(AlertType.WARNING, "Uno o più campi non sono corretti: " + e.getMessage()).show();
-            return;
-        }
+        Employee.EmployeeBuilder employeeBuilder = Employee.builder()
+            .username(this.txtUsername.getText())
+            .firstname(this.txtFirstname.getText())
+            .lastname(this.txtLastname.getText())
+            .birthdate(LocalDate.parse(txtBirthdate.getText(), dateFormatter))
+            .fiscalCode(this.txtFiscalCode.getText())
+            .address(this.txtAddress.getText()).phone(this.txtPhone.getText());
 
         if (this.employee.isPresent()) {
             employeeBuilder.id(this.employee.get().getId());
@@ -119,22 +102,26 @@ public class EditEmployeeController implements Controller {
 
         try {
             this.employeeService.addEmployee(employeeBuilder.build(), this.txtPassword.getText(), this.cmbRole.getValue());
-
             this.clearForm();
             this.nav.backOr("page_employee_list");
         } catch (DuplicateEntityException e) {
             this.alertDuplicateEmployee.showAndWait();
+        } catch (DateTimeParseException e) {
+            new Alert(AlertType.WARNING, "La data inserita non è corretta").showAndWait();
+        } catch (IllegalArgumentException e) {
+            new Alert(AlertType.WARNING, "Uno o più campi non sono corretti: " + e.getMessage()).showAndWait();
         }
     }
 
-    public void onFormTextChange() {
+    public void onFormInputChange() {
         boolean filledOut = !isEmpty(this.txtUsername)
             && !isEmpty(this.txtFirstname)
             && !isEmpty(this.txtLastname)
             && !isEmpty(this.txtBirthdate)
             && !isEmpty(this.txtFiscalCode)
             && !isEmpty(this.txtAddress)
-            && !isEmpty(this.txtPhone);
+            && !isEmpty(this.txtPhone)
+            && this.cmbRole.getValue() != null;
 
         this.btnSave.setDisable(!filledOut);
     }
@@ -149,6 +136,7 @@ public class EditEmployeeController implements Controller {
         this.txtPhone.clear();
         this.txtPassword.clear();
         this.txtPasswordAgain.clear();
+        this.cmbRole.setValue(null);
     }
 
     private static boolean isEmpty(TextField field) {

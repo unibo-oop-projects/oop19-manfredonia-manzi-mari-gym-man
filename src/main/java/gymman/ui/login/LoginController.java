@@ -6,20 +6,18 @@ import gymman.ui.Controller;
 import gymman.ui.navigation.NavigationService;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-import javafx.scene.control.Alert.AlertType;
 
 public class LoginController implements Controller {
 
     private AuthService auth;
     private NavigationService navService;
 
-    @FXML
-    private TextField txtUsername;
-    @FXML
-    private PasswordField txtPassword;
+    @FXML private TextField txtUsername;
+    @FXML private PasswordField txtPassword;
     @FXML private Button btnLogin;
 
     public LoginController(AuthService auth, NavigationService navService) {
@@ -35,6 +33,7 @@ public class LoginController implements Controller {
     public void btnLoginClicked() {
         try {
             this.auth.login(this.txtUsername.getText(), this.txtPassword.getText());
+            this.clearForm();
             this.navService.navigate("page_dashboard");
         } catch (LoginException e) {
             new Alert(AlertType.ERROR, "Impossibile accedere. Username o password errati.")
@@ -52,4 +51,8 @@ public class LoginController implements Controller {
         this.btnLogin.setDisable(inputsAreEmpty);
     }
 
+    private void clearForm() {
+        this.txtUsername.clear();
+        this.txtPassword.clear();
+    }
 }

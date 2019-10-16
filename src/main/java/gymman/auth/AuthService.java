@@ -23,4 +23,6 @@ public interface AuthService {
     List<Permission> getRegisteredPermissions();
 
     void addOnLoginHandler(Consumer<User> handler);
+
+    void addOnLogoutHandler(Consumer<User> handler);
 }

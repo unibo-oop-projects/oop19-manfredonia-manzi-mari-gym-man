@@ -9,7 +9,7 @@ public class RolesPage extends AbstractPage {
 
     @Override
     public String getId() {
-        return "roles_list";
+        return "page_role_list";
     }
 
     @Override

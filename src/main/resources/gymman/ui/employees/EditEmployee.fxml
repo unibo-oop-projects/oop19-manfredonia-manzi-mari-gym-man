@@ -19,7 +19,7 @@
             <VBox spacing="4.0">
                <children>
                   <Label text="Username" />
-                  <TextField fx:id="txtUsername" onKeyReleased="#onFormTextChange" />
+                  <TextField fx:id="txtUsername" onKeyReleased="#onFormInputChange" />
                </children>
                <padding>
                   <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
@@ -37,7 +37,7 @@
                   <VBox spacing="4.0">
                      <children>
                         <Label text="Nome" />
-                        <TextField fx:id="txtFirstname" maxWidth="300.0" onKeyReleased="#onFormTextChange" />
+                        <TextField fx:id="txtFirstname" maxWidth="300.0" onKeyReleased="#onFormInputChange" />
                      </children>
                      <padding>
                         <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
@@ -46,7 +46,7 @@
                   <VBox spacing="4.0" GridPane.columnIndex="1">
                      <children>
                         <Label text="Cognome" />
-                        <TextField fx:id="txtLastname" maxWidth="300.0" onKeyReleased="#onFormTextChange" />
+                        <TextField fx:id="txtLastname" maxWidth="300.0" onKeyReleased="#onFormInputChange" />
                      </children>
                      <padding>
                         <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
@@ -60,7 +60,7 @@
             <VBox spacing="4.0">
                <children>
                   <Label text="Data di nascita" />
-                  <TextField fx:id="txtBirthdate" onKeyReleased="#onFormTextChange">
+                  <TextField fx:id="txtBirthdate" onKeyReleased="#onFormInputChange">
                      <VBox.margin>
                         <Insets />
                      </VBox.margin>
@@ -73,7 +73,7 @@
             <VBox spacing="4.0">
                <children>
                   <Label text="Codice fiscale" />
-                  <TextField fx:id="txtFiscalCode" onKeyReleased="#onFormTextChange">
+                  <TextField fx:id="txtFiscalCode" onKeyReleased="#onFormInputChange">
                      <VBox.margin>
                         <Insets />
                      </VBox.margin>
@@ -86,7 +86,7 @@
             <VBox spacing="4.0">
                <children>
                   <Label text="Indirizzo" />
-                  <TextField fx:id="txtAddress" onKeyReleased="#onFormTextChange">
+                  <TextField fx:id="txtAddress" onKeyReleased="#onFormInputChange">
                      <VBox.margin>
                         <Insets />
                      </VBox.margin>
@@ -99,7 +99,7 @@
             <VBox spacing="4.0">
                <children>
                   <Label text="Numero di telefono" />
-                  <TextField fx:id="txtPhone" onKeyReleased="#onFormTextChange">
+                  <TextField fx:id="txtPhone" onKeyReleased="#onFormInputChange">
                      <VBox.margin>
                         <Insets />
                      </VBox.margin>
@@ -144,7 +144,7 @@
             <VBox spacing="4.0">
                <children>
                   <Label text="Ruolo" />
-                  <ComboBox fx:id="cmbRole" />
+                  <ComboBox fx:id="cmbRole" onAction="#onFormInputChange" />
                </children>
                <padding>
                   <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />

@@ -1,25 +1,26 @@
 package gymman.auth;
 
-import static org.junit.Assert.*;
-import static org.hamcrest.CoreMatchers.*;
-
+import static org.hamcrest.CoreMatchers.is;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertThat;
+import static org.junit.Assert.assertTrue;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Consumer;
-
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.Mockito;
 
 public class AuthServiceTest {
 
-	public AuthService auth;
+	private AuthService auth;
+	private User user1;
 
 	@Before
 	public void setUp() throws Exception {
-		User user1 = User.builder().username("pippo")
+		user1 = User.builder().username("pippo")
 			.id("123")
 			.password("passpass")
 			.role("ROLE_1")
@@ -159,5 +160,31 @@ public class AuthServiceTest {
 		}
 
 		Mockito.verify(handler, Mockito.never()).accept(Mockito.any(User.class));
+	}
+
+	@Test
+	public void testOnLogoutHandlerIsCalledOnLogout() {
+		@SuppressWarnings("unchecked")
+		Consumer<User> handler = Mockito.mock(Consumer.class);
+
+		this.auth.login("pippo", "passpass");
+
+		this.auth.addOnLogoutHandler(handler);
+
+		this.auth.logout();
+
+		Mockito.verify(handler, Mockito.times(1)).accept(this.user1);
+	}
+
+	@Test
+	public void testOnLogoutHandlerIsNeverCalledWhenAlreadyLoggedOut() {
+		@SuppressWarnings("unchecked")
+		Consumer<User> handler = Mockito.mock(Consumer.class);
+
+		this.auth.addOnLogoutHandler(handler);
+
+		this.auth.logout();
+
+		Mockito.verify(handler, Mockito.times(0)).accept(this.user1);
 	}
 }

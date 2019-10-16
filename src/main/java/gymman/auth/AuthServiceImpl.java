@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Consumer;
-import java.util.stream.Collectors;
 
 public class AuthServiceImpl implements AuthService {
 	private final UserRepository userRepo;
@@ -16,6 +15,7 @@ public class AuthServiceImpl implements AuthService {
 	private boolean loggedIn = false;
 	private final Set<Permission> permissions = new HashSet<>();
 	private List<Consumer<User>> onLoginHandlers = new ArrayList<>();
+	private List<Consumer<User>> onLogoutHandlers = new ArrayList<>();
 
 	public AuthServiceImpl(final UserRepository userRepo, final RoleRepository roleRepo) {
 		this.userRepo = userRepo;
@@ -30,13 +30,12 @@ public class AuthServiceImpl implements AuthService {
 		}
 
 		if (!user.get().verifyPassword(password)) {
-			throw new LoginException(
-					String.format("Invalid password for user '%s'", username));
+			throw new LoginException(String.format("Invalid password for user '%s'", username));
 		}
 
 		this.user = user;
 		this.loggedIn = true;
-		
+
 		for (Consumer<User> handler : this.onLoginHandlers) {
 			handler.accept(user.get());
 		}
@@ -44,8 +43,16 @@ public class AuthServiceImpl implements AuthService {
 
 	@Override
 	public void logout() {
+		if (!this.isLoggedIn()) {
+			return;
+		}
+		User tmp = this.user.get();
 		this.user = Optional.empty();
 		this.loggedIn = false;
+
+		for (Consumer<User> handler : this.onLogoutHandlers) {
+			handler.accept(tmp);
+		}
 	}
 
 	@Override
@@ -99,5 +106,10 @@ public class AuthServiceImpl implements AuthService {
 	@Override
 	public void addOnLoginHandler(Consumer<User> handler) {
 		this.onLoginHandlers.add(handler);
+	}
+
+	@Override
+	public void addOnLogoutHandler(Consumer<User> handler) {
+		this.onLogoutHandlers.add(handler);
 	}
 }
