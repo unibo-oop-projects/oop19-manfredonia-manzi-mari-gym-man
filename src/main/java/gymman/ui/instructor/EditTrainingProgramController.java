@@ -86,7 +86,6 @@ public class EditTrainingProgramController extends AbstractModifyProgramControll
 
         nameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
         categoryCol.setCellValueFactory(new PropertyValueFactory<>("category"));
-       // typeCol.setCellValueFactory(new PropertyValueFactory<>("type"));
         metricCol.setCellValueFactory(new PropertyValueFactory<>("executionMetric"));
 
         ButtonsCellFactory<Exercise> buttonsFactory = new ButtonsCellFactory<>(0, 0);

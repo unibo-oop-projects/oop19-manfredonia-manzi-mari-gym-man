@@ -2,8 +2,6 @@ package gymman.ui.instructor;
 
 import gymman.auth.AuthService;
 import gymman.auth.NotLoggedInException;
-import gymman.auth.Permission;
-import gymman.auth.PermissionImpl;
 import gymman.auth.User;
 import gymman.common.DuplicateEntityException;
 import gymman.employees.Employee;
@@ -24,10 +22,8 @@ import javafx.scene.control.ButtonType;
  *
  */
 public class CompileTrainingProgramController extends AbstractModifyProgramController {
-
+    /** authentication service to control user permissions */
     private final AuthService authService;
-
-    private Permission compileProgram = new PermissionImpl("compile_program", "Compila una nuova scheda d'allenamento");
 
     /**
      * Constructor of {@link CompileTrainingProgramController}.
@@ -42,19 +38,13 @@ public class CompileTrainingProgramController extends AbstractModifyProgramContr
     ) {
         super(nav, tProgramRepo);
         this.authService = auth;
-        this.authService.registerPermission(compileProgram);
     }
 
 
     @Override
     public void onDisplay() {
-
-        Employee tutor;
-        try {
-            tutor = tutor(this.authService.getLoggedInUser());
-            this.instructorLabel.setText(tutor.getFirstname() + tutor.getLastname());
-        } catch (NotLoggedInException e) {
-            e.printStackTrace();
+        if(tutor()!=null) {
+            this.instructorLabel.setText(tutor().getFirstname() + tutor().getLastname());
         }
 
         updateView();
@@ -111,13 +101,20 @@ public class CompileTrainingProgramController extends AbstractModifyProgramContr
         this.getNav().navigate("instructor");
     }
 
-    private Employee tutor(User user) {
-        if(user.getRole().equals("tutor")){
-            final EmployeeRepository employees = new EmployeeRepositoryImpl();
-            employees.get(user.getId());
-        }else {
-            throw new IllegalArgumentException("Tutor not found");
+    private Employee tutor() {
+        final User user;
+
+        try {
+            user = this.authService.getLoggedInUser();
+            if (user.getRoles().contains("tutor")) {
+                final EmployeeRepository employees = new EmployeeRepositoryImpl();
+                return employees.get(user.getId()).get();
+            }
+        } catch (NotLoggedInException e) {
+            e.printStackTrace();
         }
+        return null;
+
     }
 
 }

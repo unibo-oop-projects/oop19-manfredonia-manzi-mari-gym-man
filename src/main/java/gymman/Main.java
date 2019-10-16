@@ -19,7 +19,6 @@ import gymman.customers.RegistrationRepositoryImpl;
 import gymman.customers.SubscriptionType;
 import gymman.customers.SubscriptionTypeRepository;
 import gymman.customers.SubscriptionTypeRepositoryImpl;
-import gymman.customers.Customer.Gender;
 import gymman.employees.EmployeeRepository;
 import gymman.employees.EmployeeRepositoryImpl;
 import gymman.fitness.TrainingProgramPlanRepository;
@@ -299,50 +298,8 @@ public class Main extends Application {
 	                     .additionalService(null).build();
 	           registrationRepo.add(r2);
 
-            Customer.CustomerBuilder customerBuilder = Customer.builder()
-                .firstname("Matteo")
-                .lastname("Manzi")
-                .fiscalCode("MNZMTT95E22C573O")
-                .gender(Gender.M)
-                .birthdate(LocalDate.of(1995, 05, 22))
-                .email("ad@gmail.com")
-                .telephoneNumber("3317426961")
-                .username("ad");
-            customerRepo.add(customerBuilder.build());
 
-            customerBuilder = Customer.builder()
-                .firstname("daniele")
-                .lastname("Manfredonia")
-                .gender(Gender.M)
-                .fiscalCode("MNZMTT84E22C573O")
-                .birthdate(LocalDate.of(1995, 05, 22))
-                .email("da@gmail.com")
-                .telephoneNumber("3317426966")
-                .username("da");
-            customerRepo.add(customerBuilder.build());
 
-            Customer c = Customer.builder()
-                .firstname("Mario")
-                .lastname("Rossi")
-                .username("mRed")
-                .gender(Gender.M)
-                .fiscalCode("RSSMRA80A01H199L")
-                .birthdate(LocalDate.of(1980, 1, 1))
-                .email("mariorossi@gmail.com")
-                .telephoneNumber("3312468247")
-                .build();
-            customerRepo.add(c);
-            SubscriptionType s1 = SubscriptionType.builder().name("sala pesi").description("tirare su pesi").unitPrice(10).build();
-            subscriptionTypeRepo.add(s1);
-
-            Registration r3 = Registration.builder().username(c.getUsername())
-                .idClient(c.getId())
-                .type(s1)
-                .signingDate(LocalDate.of(2020, 01, 01))
-                .duration(4)
-                .discount(10)
-                .additionalService(null).build();
-            registrationRepo.add(r);
 
 
 
