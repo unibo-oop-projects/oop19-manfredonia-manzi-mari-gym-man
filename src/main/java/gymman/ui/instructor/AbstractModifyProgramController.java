@@ -1,18 +1,33 @@
 package gymman.ui.instructor;
 
 import java.time.LocalDate;
-import java.util.*;
-import java.util.stream.*;
-
-import gymman.customers.*;
-import gymman.fitness.*;
-import gymman.ui.*;
-import gymman.ui.navigation.*;
-import javafx.collections.*;
-import javafx.fxml.*;
-import javafx.scene.control.*;
-import javafx.scene.control.Alert.*;
-import lombok.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
+import gymman.customers.Customer;
+import gymman.fitness.Category;
+import gymman.fitness.DateUtils;
+import gymman.fitness.ExecutionMetric;
+import gymman.fitness.Exercise;
+import gymman.fitness.Goal;
+import gymman.fitness.Metric;
+import gymman.fitness.TrainingProgramPlanRepository;
+import gymman.ui.Controller;
+import gymman.ui.navigation.NavigationService;
+import javafx.collections.FXCollections;
+import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Control;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
  * Abstract class to offer the basic functionalities
@@ -39,10 +54,6 @@ public abstract class AbstractModifyProgramController implements Controller {
     @Getter @Setter private LocalDate sinceDate;
     @Getter @Setter private Customer customer;
     @Getter private List<Exercise> allExercises = new ArrayList<>();
-
-    //private static ObservableList<String> seconds = FXCollections.observableArrayList(Arrays.asList("30", "60", "90", "120", "150", "180", "210"));
-    //private static ObservableList<String> sets = FXCollections.observableArrayList(Arrays.asList("1", "2", "3", "4", "5", "6", "7", "8", "9", "10"));
-    //private static ObservableList<String> repetitions =  FXCollections.observableArrayList(Arrays.asList("3", "5", "8", "10", "12", "15"));
 
     /** view Combo boxes. */
     @FXML protected ComboBox<String> goalCombo, categoryCombo, typeCombo, metricCombo;
@@ -80,7 +91,6 @@ public abstract class AbstractModifyProgramController implements Controller {
         this.nameLabel.setText(customer.getFirstname() + " " + customer.getLastname());
         this.contactLabel.setText(customer.getTelephoneNumber());
         this.typeLabel.setText(type);
-        //this.instructorLabel.setText(this.auth);
 
         this.goalCombo.setItems(FXCollections.observableArrayList(Arrays.asList(Goal.values())
                       .stream().map(Goal::toString).collect(Collectors.toList())));

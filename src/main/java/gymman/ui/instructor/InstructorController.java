@@ -2,20 +2,28 @@ package gymman.ui.instructor;
 
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-
 import gymman.auth.AuthService;
 import gymman.auth.Permission;
 import gymman.auth.PermissionImpl;
-import gymman.customers.*;
-import gymman.ui.*;
-import gymman.ui.navigation.*;
-import javafx.collections.*;
-import javafx.fxml.*;
-import javafx.scene.control.*;
-import javafx.scene.control.cell.*;
+import gymman.customers.Customer;
+import gymman.customers.CustomerRepository;
+import gymman.customers.Registration;
+import gymman.customers.RegistrationRepository;
+import gymman.fitness.TrainingProgram;
+import gymman.ui.Controller;
+import gymman.ui.navigation.NavigationService;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.fxml.FXML;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseButton;
-import javafx.scene.layout.*;
+import javafx.scene.layout.Pane;
 
 /**
  * Class to implement the instructor controller. There is the customers
@@ -114,11 +122,7 @@ public class InstructorController implements Controller {
          * If he hasn't the permission, hide training
          * program icon.
          */
-        if(this.authService.userHasPermission(viewInfoBox)) {
-            this.programIcon.setVisible(true);
-        }else {
-            this.programIcon.setVisible(false);
-        }
+        this.programIcon.setVisible(this.authService.userHasPermission(viewInfoBox));
 
         this.myCustomerList.setAll(this.customerRepo.getItems());
     }

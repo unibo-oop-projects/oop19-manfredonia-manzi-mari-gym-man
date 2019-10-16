@@ -3,7 +3,6 @@ package gymman.ui.instructor;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-
 import gymman.auth.AuthService;
 import gymman.auth.NotLoggedInException;
 import gymman.auth.Permission;
@@ -86,7 +85,6 @@ public class EditTrainingProgramController extends AbstractModifyProgramControll
 
         nameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
         categoryCol.setCellValueFactory(new PropertyValueFactory<>("category"));
-       // typeCol.setCellValueFactory(new PropertyValueFactory<>("type"));
         metricCol.setCellValueFactory(new PropertyValueFactory<>("executionMetric"));
 
         ButtonsCellFactory<Exercise> buttonsFactory = new ButtonsCellFactory<>(0, 0);

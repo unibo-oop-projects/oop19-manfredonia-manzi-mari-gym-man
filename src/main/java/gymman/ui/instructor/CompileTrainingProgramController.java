@@ -1,12 +1,7 @@
 package gymman.ui.instructor;
 
 import gymman.auth.AuthService;
-import gymman.auth.Permission;
-import gymman.auth.PermissionImpl;
-import gymman.auth.User;
 import gymman.common.DuplicateEntityException;
-import gymman.employees.Employee;
-import gymman.employees.EmployeeRepository;
 import gymman.fitness.DateUtils;
 import gymman.fitness.Exercise;
 import gymman.fitness.TrainingProgram;
@@ -23,11 +18,8 @@ import javafx.scene.control.ButtonType;
  *
  */
 public class CompileTrainingProgramController extends AbstractModifyProgramController {
-
+    /** authentication service to control user permissions */
     private final AuthService authService;
-    private final EmployeeRepository employeeRepo;
-
-    private Permission compileProgram = new PermissionImpl("compile_program", "Compila una nuova scheda d'allenamento");
 
     /**
      * Constructor of {@link CompileTrainingProgramController}.
@@ -38,23 +30,14 @@ public class CompileTrainingProgramController extends AbstractModifyProgramContr
     public CompileTrainingProgramController(
             final NavigationService nav,
             final TrainingProgramPlanRepository tProgramRepo,
-            final AuthService auth,
-            final EmployeeRepository employeeRepo
+            final AuthService auth
     ) {
         super(nav, tProgramRepo);
         this.authService = auth;
-        this.employeeRepo = employeeRepo;
-        this.authService.registerPermission(compileProgram);
     }
 
     @Override
     public void onDisplay() {
-        if (this.authService.isLoggedIn()) {
-            User user = this.authService.getLoggedInUser();
-            Employee tutor = this.employeeRepo.getByUsername(user.getUsername()).get();
-
-            this.instructorLabel.setText(tutor.getFirstname() + tutor.getLastname());
-        }
 
         updateView();
     }
@@ -109,4 +92,5 @@ public class CompileTrainingProgramController extends AbstractModifyProgramContr
         resetExerciseFields();
         this.getNav().navigate("instructor");
     }
+
 }

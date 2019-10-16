@@ -216,7 +216,7 @@ public class Main extends Application {
 
             // Compile TrainingProgram form
             final Page compileTrainingProgram = new CompileTrainingProgramPage();
-            final Controller compileTrainingCtrl = new CompileTrainingProgramController(navService, trainingProgramRepo, authService, employeeRepo);
+            final Controller compileTrainingCtrl = new CompileTrainingProgramController(navService, trainingProgramRepo, authService);
             compileTrainingProgram.setController(compileTrainingCtrl);
             navService.registerPage(compileTrainingProgram);
 
