@@ -29,8 +29,11 @@ public class EmployeesController implements Controller {
 
     private final EmployeeRepository employeeRepo;
     private final NavigationService nav;
+    private final AuthService auth;
 
-    private final Permission PERM_ADD_EMPLOYEE = new PermissionImpl("employee_add", "Can add new employees");
+    private static final Permission PERM_EMPLOYEE_ADD = new PermissionImpl("employee_add", "Può aggiungere nuovi impiegati");
+    private static final Permission PERM_EMPLOYEE_EDIT = new PermissionImpl("employee_edit", "Può modificare gli impiegati");
+    private static final Permission PERM_EMPLOYEE_DELETE = new PermissionImpl("employee_delete", "Può cancellare impiegati");
 
     private final Alert alertDelete = new Alert(AlertType.CONFIRMATION, "Do you really want to delete this employee?");
 
@@ -43,20 +46,23 @@ public class EmployeesController implements Controller {
     ) {
         this.employeeRepo = employeeRepo;
         this.nav = nav;
+        this.auth = auth;
 
-        auth.registerPermission(PERM_ADD_EMPLOYEE);
+        auth.registerPermission(PERM_EMPLOYEE_ADD);
+        auth.registerPermission(PERM_EMPLOYEE_EDIT);
+        auth.registerPermission(PERM_EMPLOYEE_DELETE);
 
         this.listData.addListener((Change<? extends Employee> c) -> this.refreshList());
     }
 
     @FXML
     public void initialize() {
-
     }
 
     @Override
     public void onDisplay() {
         this.listData.setAll(this.employeeRepo.getAll());
+        this.btnNewEmployee.setDisable(!this.auth.userHasPermission(PERM_EMPLOYEE_ADD));
     }
 
     @FXML
@@ -97,6 +103,9 @@ public class EmployeesController implements Controller {
                 this.listData.remove(e);
             }
         });
+
+        card.setEditEnabled(this.auth.userHasPermission(PERM_EMPLOYEE_EDIT));
+        card.setDeleteEnabled(this.auth.userHasPermission(PERM_EMPLOYEE_DELETE));
 
         return card;
     }

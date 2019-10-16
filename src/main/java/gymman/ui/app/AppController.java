@@ -7,6 +7,7 @@ import java.util.Optional;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import gymman.auth.AuthService;
+import gymman.auth.PermissionImpl;
 import gymman.ui.Controller;
 import gymman.ui.Page;
 import gymman.ui.navigation.NavigationService;
@@ -43,6 +44,7 @@ public class AppController implements Controller {
         this.navService = navService;
         this.authService = authService;
         this.navService.addOnPageChangeHandler(page -> this.display(page));
+        this.generatePagePermissions();
 	}
 
 	public void initialize() {
@@ -54,6 +56,11 @@ public class AppController implements Controller {
     @Override
     public void onDisplay() {
 
+    }
+
+    @FXML
+    public void onBackClicked() {
+        this.navService.back();
     }
 
     private void display(final Page page) {
@@ -77,6 +84,7 @@ public class AppController implements Controller {
 
     private void populateMenu() {
         this.menuEntries.stream()
+            .filter(e -> this.authService.userHasPermission(e))
             .map(e -> this.navService.findById(e))
             .filter(Optional::isPresent)
             .map(Optional::get)
@@ -103,8 +111,9 @@ public class AppController implements Controller {
         return btn;
     }
 
-    @FXML
-    public void onBackClicked() {
-        this.navService.back();
+    private void generatePagePermissions() {
+        this.navService.getPages().stream()
+            .map(page -> new PermissionImpl(page.getId(), String.format("Visualizza la pagina '%s'", page.getTitle())))
+            .forEach(perm -> this.authService.registerPermission(perm));
     }
 }

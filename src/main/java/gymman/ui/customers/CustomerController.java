@@ -147,8 +147,8 @@ public class CustomerController implements Controller {
         final ButtonsCellFactory<Customer> buttonsFactory = new ButtonsCellFactory<>(4, 4);
 
         buttonsFactory.addButton(
-            "Modifica"/*,
-            this.authService.userHasPermission(createCustomer)*/,
+            "Modifica",
+            this.authService.userHasPermission(createCustomer),
             customer -> {
                 this.navService.getNavParams().set("customer", customer);
                 this.navService.navigate("page_customer_creation");
@@ -156,7 +156,7 @@ public class CustomerController implements Controller {
 
         buttonsFactory.addButton(
             "Nuova iscrizione",
-            //this.authService.userHasPermission(createRegistration),
+            this.authService.userHasPermission(createRegistration),
             customer -> {
             this.navService.getNavParams().set("customer", customer);
             this.navService.navigate("page_registration_creation");
@@ -211,9 +211,9 @@ public class CustomerController implements Controller {
      */
     @Override
     public void onDisplay() {
-        /*if(!this.authService.userHasPermission(createCustomer)) {
+        if(!this.authService.userHasPermission(createCustomer)) {
             this.btnCreate.setDisable(true);
-        }*/
+        }
         this.values.setAll(this.customerRepo.getItems());
     }
 

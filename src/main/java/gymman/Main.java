@@ -1,8 +1,10 @@
 package gymman;
 
 import java.time.LocalDate;
+import java.util.HashSet;
 import gymman.auth.AuthService;
 import gymman.auth.AuthServiceImpl;
+import gymman.auth.Role;
 import gymman.auth.RoleRepository;
 import gymman.auth.RoleRepositoryImpl;
 import gymman.auth.User;
@@ -104,21 +106,6 @@ public class Main extends Application {
             final AdditionalServiceRepository serviceRepo = new AdditionalServiceRepositoryImpl();
             final TrainingProgramPlanRepository trainingProgramRepo = new TrainingProgramPlanRepositoryImpl();
             final BmiRepository bmirepo = new BmiRepository();
-
-			userRepo.add(User.builder()
-				.username("superadmin")
-				.password("admin123")
-				.build());
-
-			employeeRepo.add(Employee.builder()
-				.firstname("Admin")
-				.lastname("Admin")
-				.username("superadmin")
-				.fiscalCode("ABCDEF99A67E123K")
-				.birthdate(LocalDate.of(1990, 1, 1))
-				.address("abc")
-				.phone("+39 123 456 7890")
-				.build());
 
 		    // Services
 		    final NavigationService navService = new NavigationServiceImpl();
@@ -275,6 +262,26 @@ public class Main extends Application {
             primaryStage.setMinWidth(WINDOW_WIDTH_MIN);
             primaryStage.setMinHeight(WINDOW_HEIGHT_MIN);
             primaryStage.setScene(scene);
+
+            // Super admin
+            roleRepo.add(Role.builder()
+                .name("super_admin")
+                .permissions(new HashSet<>(authService.getRegisteredPermissions()))
+                .build());
+            userRepo.add(User.builder()
+				.username("superadmin")
+                .password("admin123")
+                .role("super_admin")
+				.build());
+			employeeRepo.add(Employee.builder()
+				.firstname("Admin")
+				.lastname("Admin")
+				.username("superadmin")
+				.fiscalCode("ABCDEF99A67E123K")
+				.birthdate(LocalDate.of(1990, 1, 1))
+				.address("abc")
+				.phone("+39 123 456 7890")
+				.build());
 
             primaryStage.show();
             appController.onDisplay();

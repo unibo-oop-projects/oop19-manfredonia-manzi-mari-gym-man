@@ -18,6 +18,8 @@ public interface AuthService {
 
     boolean userHasPermission(Permission permission);
 
+    boolean userHasPermission(String permissionId);
+
     void registerPermission(Permission permission);
 
     List<Permission> getRegisteredPermissions();

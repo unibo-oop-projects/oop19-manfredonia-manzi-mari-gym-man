@@ -2,6 +2,7 @@ package gymman.ui.roles;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Optional;
 import gymman.auth.AuthService;
 import gymman.auth.Permission;
@@ -43,7 +44,9 @@ public class NewRoleController implements Controller {
     @Override
     public void onDisplay() {
         this.clearForm();
-        this.lstPermissions.setItems(this.authService.getRegisteredPermissions());
+        List<Permission> permissions = this.authService.getRegisteredPermissions();
+        permissions.sort((a, b) -> a.getName().compareTo(b.getName()));
+        this.lstPermissions.setItems(permissions);
 
         final Object roleObj = this.nav.getNavParams().get("role");
         if (roleObj != null && Role.class.isInstance(roleObj)) {
