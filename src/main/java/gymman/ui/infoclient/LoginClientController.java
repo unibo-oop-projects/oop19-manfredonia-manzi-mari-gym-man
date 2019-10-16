@@ -65,7 +65,7 @@ public class LoginClientController implements Controller {
     public void loginClient() {
         if(login()) {
             this.nav.getNavParams().set("customer", customer.get());
-            this.nav.navigate("page_InfoClient_Page");
+            this.nav.navigate("page_customer_info");
         }else{
             final Alert alert = new Alert(AlertType.WARNING, "Dati Immessi Errati", ButtonType.OK);
             alert.showAndWait();

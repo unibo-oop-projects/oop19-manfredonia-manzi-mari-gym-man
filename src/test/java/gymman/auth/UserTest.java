@@ -2,10 +2,6 @@ package gymman.auth;
 
 import static org.junit.Assert.*;
 
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
-
 import static org.hamcrest.CoreMatchers.*;
 
 import org.junit.Before;
@@ -19,38 +15,27 @@ public class UserTest {
 
 	@Test
 	public void testCanVerifyPassword() {
-		User user = new User.Builder("pippo").password("pluto").build();
+		User user = User.builder().username("pippo").password("plutopluto").build();
 
-		assertThat(user.verifyPassword("pluto"), is(true));
+		assertThat(user.verifyPassword("plutopluto"), is(true));
 		assertThat(user.verifyPassword("paperino"), is(false));
 	}
 
 	@Test
-	public void testCanGetRoles() {
-		User user = new User.Builder("pippo")
-			.password("pluto")
-			.roles(new HashSet<>(Arrays.asList("role1")))
+	public void testCanGetRole() {
+		User user = User.builder().username("pippo")
+			.password("plutopluto")
+			.role("role1")
 			.build();
 
-		assertThat(user.getRoles().contains("role1"), is(true));
+		assertThat(user.getRole(), is("role1"));
 	}
 
-	@Test
-	public void testRolesCollectionCannotBeModifiedExternally() {
-		Set<String> buildRoles = new HashSet<>(Arrays.asList("role1", "role2"));
-
-		User user = new User.Builder("pippo")
-			.password("pluto")
-			.roles(buildRoles)
+	@Test(expected=IllegalArgumentException.class)
+	public void testErrorOnInvalidPassword() {
+		User.builder()
+			.username("pippo")
+			.password("abc") // password is not long enough
 			.build();
-
-		buildRoles.add("role3");
-
-		assertThat(user.getRoles().contains("role3"), is(false));
-
-		Set<String> roles = user.getRoles();
-		roles.add("role3");
-
-		assertThat(user.getRoles().contains("role3"), is(false));
 	}
 }

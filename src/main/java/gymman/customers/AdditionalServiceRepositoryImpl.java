@@ -87,10 +87,10 @@ public class AdditionalServiceRepositoryImpl extends MemoryRepository<Additional
                 .collect(Collectors.toList());
     }
 
-    /*@Override
+    @Override
     public List<AdditionalService> getByIDClient(String IDclient) {
         return this.items.stream()
                 .filter(e -> e.getIDClient().equals(IDclient)).collect(Collectors.toList());
-    }*/
+    }
 
 }

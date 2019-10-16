@@ -8,7 +8,6 @@ import java.util.NoSuchElementException;
 import java.util.Optional;
 import java.util.Set;
 import java.util.Stack;
-
 import gymman.ui.Page;
 
 public class NavigationServiceImpl implements NavigationService {
@@ -85,7 +84,8 @@ public class NavigationServiceImpl implements NavigationService {
         return this.stack.peek();
     }
 
-    private Optional<Page> findById(String id) {
+    @Override
+    public Optional<Page> findById(String id) {
         return this.pages.stream().filter(p -> p.getId() == id).findFirst();
     }
 

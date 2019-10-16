@@ -6,6 +6,7 @@ import gymman.auth.AuthService;
 import gymman.auth.AuthServiceImpl;
 import gymman.auth.RoleRepository;
 import gymman.auth.RoleRepositoryImpl;
+import gymman.auth.User;
 import gymman.auth.UserRepository;
 import gymman.auth.UserRepositoryImpl;
 import gymman.customers.AdditionalServiceRepository;
@@ -19,9 +20,11 @@ import gymman.customers.RegistrationRepositoryImpl;
 import gymman.customers.SubscriptionType;
 import gymman.customers.SubscriptionTypeRepository;
 import gymman.customers.SubscriptionTypeRepositoryImpl;
+import gymman.employees.Employee;
 import gymman.customers.Customer.Gender;
 import gymman.employees.EmployeeRepository;
 import gymman.employees.EmployeeRepositoryImpl;
+import gymman.employees.EmployeeService;
 import gymman.fitness.TrainingProgramPlanRepository;
 import gymman.fitness.TrainingProgramPlanRepositoryImpl;
 import gymman.infoclient.BmiRepository;
@@ -45,6 +48,8 @@ import gymman.ui.customers.RegistrationPage;
 import gymman.ui.customers.ServiceController;
 import gymman.ui.customers.SubscriptionController;
 import gymman.ui.customers.SubscriptionPage;
+import gymman.ui.dashboard.DashboardController;
+import gymman.ui.dashboard.DashboardPage;
 import gymman.ui.employees.EditEmployeeController;
 import gymman.ui.employees.EditEmployeePage;
 import gymman.ui.employees.EmployeesController;
@@ -63,6 +68,8 @@ import gymman.ui.instructor.InstructorController;
 import gymman.ui.instructor.InstructorPage;
 import gymman.ui.instructor.TrainingProgramController;
 import gymman.ui.instructor.TrainingProgramPage;
+import gymman.ui.login.LoginController;
+import gymman.ui.login.LoginPage;
 import gymman.ui.navigation.NavigationService;
 import gymman.ui.navigation.NavigationServiceImpl;
 import gymman.ui.roles.NewRoleController;
@@ -103,6 +110,20 @@ public class Main extends Application {
             final TrainingProgramPlanRepository trainingProgramRepo = new TrainingProgramPlanRepositoryImpl();
             final BmiRepository bmirepo = new BmiRepository();
 
+			userRepo.add(User.builder()
+				.username("superadmin")
+				.password("admin123")
+				.build());
+
+			employeeRepo.add(Employee.builder()
+				.firstname("Admin")
+				.lastname("Admin")
+				.username("superadmin")
+				.fiscalCode("ABCDEF99A67E123K")
+				.birthdate(LocalDate.of(1990, 1, 1))
+				.address("abc")
+				.phone("+39 123 456 7890")
+				.build());
 
             Customer.CustomerBuilder customerBuilder = Customer.builder()
                 .firstname("Matteo")
@@ -127,57 +148,70 @@ public class Main extends Application {
             customerRepo.add(customerBuilder.build());
 
             Customer c = Customer.builder()
-                .firstname("Mario")
-                .lastname("Rossi")
-                .username("mRed")
-                .gender(Gender.M)
-                .fiscalCode("RSSMRA80A01H199L")
-                .birthdate(LocalDate.of(1980, 1, 1))
-                .email("mariorossi@gmail.com")
-                .telephoneNumber("3312468247")
-                .build();
+                    .firstname("Mario")
+                    .lastname("Rossi")
+                    .username("mRed")
+                    .gender(Gender.M)
+                    .fiscalCode("RSSMRA80A01H199L")
+                    .birthdate(LocalDate.of(1980, 1, 1))
+                    .email("mariorossi@gmail.com")
+                    .telephoneNumber("3312468247")
+                    .build();
             customerRepo.add(c);
             SubscriptionType s = SubscriptionType.builder().name("sala pesi").description("tirare su pesi").unitPrice(10).build();
             subscriptionTypeRepo.add(s);
             Registration r = Registration.builder().username(c.getUsername())
-                .idClient(c.getId())
-                .type(s)
-                .signingDate(LocalDate.of(2020, 01, 01))
-                .duration(4)
-                .discount(10)
-                .additionalService(null).build();
+                    .idClient(c.getId())
+                    .type(s)
+                    .signingDate(LocalDate.of(2020, 01, 01))
+                    .duration(4)
+                    .discount(10)
+                    .additionalService(null).build();
             registrationRepo.add(r);
 
-            // Services
-            final NavigationService navService = new NavigationServiceImpl();
-            final AuthService authService = new AuthServiceImpl(userRepo, roleRepo);
+		    // Services
+		    final NavigationService navService = new NavigationServiceImpl();
+			final AuthService authService = new AuthServiceImpl(userRepo, roleRepo);
+			final EmployeeService employeeService = new EmployeeService(userRepo, employeeRepo, roleRepo);
 
-            // Roles
-            final Page roles = new RolesPage();
-            final Controller rolesCtrl = new RolesController(roleRepo, navService, authService);
-            roles.setController(rolesCtrl);
-            navService.registerPage(roles);
+			// Login
+			final Page login = new LoginPage();
+			final Controller loginCtrl = new LoginController(authService, navService);
+			login.setController(loginCtrl);
+			navService.registerPage(login);
 
-            // New Role
-            final Page newRole = new NewRolePage();
-            final Controller newRoleCtrl = new NewRoleController(authService, roleRepo, navService);
-            newRole.setController(newRoleCtrl);
-            navService.registerPage(newRole);
+			// Dashboard
+			final Page dashboard = new DashboardPage();
+			final Controller dashboardCtrl = new DashboardController(authService, employeeRepo);
+			dashboard.setController(dashboardCtrl);
+			navService.registerPage(dashboard);
 
-            // Employees
-            final Page employees = new EmployeesPage();
-            final Controller employeesCtrl = new EmployeesController(employeeRepo, navService, authService);
-            employees.setController(employeesCtrl);
-            navService.registerPage(employees);
+			// Roles
+		    final Page roles = new RolesPage();
+		    final Controller rolesCtrl = new RolesController(roleRepo, navService, authService);
+		    roles.setController(rolesCtrl);
+			navService.registerPage(roles);
 
-            // Edit employee
-            final Page editEmployee = new EditEmployeePage();
-            final Controller editEmployeeCtrl = new EditEmployeeController(authService, employeeRepo, navService);
-            editEmployee.setController(editEmployeeCtrl);
-            navService.registerPage(editEmployee);
+			// New Role
+			final Page newRole = new NewRolePage();
+			final Controller newRoleCtrl = new NewRoleController(authService, roleRepo, navService);
+			newRole.setController(newRoleCtrl);
+			navService.registerPage(newRole);
 
-            //Customer
-            final Page customer = new CustomerPage();
+			// Employees
+			final Page employees = new EmployeesPage();
+			final Controller employeesCtrl = new EmployeesController(employeeRepo, navService, authService);
+			employees.setController(employeesCtrl);
+			navService.registerPage(employees);
+
+			// Edit employee
+			final Page editEmployee = new EditEmployeePage();
+			final Controller editEmployeeCtrl = new EditEmployeeController(authService, employeeService, navService, roleRepo);
+			editEmployee.setController(editEmployeeCtrl);
+			navService.registerPage(editEmployee);
+
+		    //Customer
+		    final Page customer = new CustomerPage();
             final Controller customerCtrl = new CustomerController(customerRepo, navService, authService);
             customer.setController(customerCtrl);
             navService.registerPage(customer);
@@ -279,7 +313,7 @@ public class Main extends Application {
             navService.registerPage(BMIClient);
 
             final FXMLLoader loader = new FXMLLoader(getClass().getResource("ui/app/App.fxml"));
-            final AppController appController = new AppController(navService);
+			final AppController appController = new AppController(navService, authService);
 
             loader.setController(appController);
 

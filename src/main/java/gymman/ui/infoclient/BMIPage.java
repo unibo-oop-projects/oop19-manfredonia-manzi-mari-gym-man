@@ -16,7 +16,7 @@ public class BMIPage extends AbstractPage {
 
     @Override
     public String getId() {
-        return "page_BMI_Page";
+        return "page_bmi";
     }
 
     @Override

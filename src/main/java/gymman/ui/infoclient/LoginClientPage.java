@@ -16,7 +16,7 @@ public class LoginClientPage extends AbstractPage {
 
    @Override
     public String getId() {
-        return "page_LoginClient_Page";
+        return "page_customer_login";
     }
 
    @Override

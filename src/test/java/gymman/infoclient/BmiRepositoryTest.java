@@ -33,8 +33,7 @@ public class BmiRepositoryTest {
             fail();
         }
         assertThat(this.repo.contains(bmi), is(true));
-    } */
-
+    }
 
     @Test(expected = DuplicateEntityException.class)
     public void testPreventAddingDuplicateDate() throws DuplicateEntityException, InvalidValueException {

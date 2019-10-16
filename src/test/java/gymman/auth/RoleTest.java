@@ -11,7 +11,7 @@ public class RoleTest {
 
 	@Before
 	public void setUp() throws Exception {
-		this.role = new Role.Builder("foo").description("foobar").build();
+		this.role = Role.builder().name("foo").description("foobar").build();
 	}
 
 	@Test

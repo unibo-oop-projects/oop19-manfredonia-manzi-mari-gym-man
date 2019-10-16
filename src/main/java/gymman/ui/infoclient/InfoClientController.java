@@ -2,7 +2,6 @@ package gymman.ui.infoclient;
 
 import java.math.BigDecimal;
 import java.util.Optional;
-
 import gymman.customers.AdditionalService;
 import gymman.customers.AdditionalServiceRepository;
 import gymman.customers.Customer;
@@ -280,7 +279,7 @@ public class InfoClientController implements Controller {
     @FXML
     public void Updates() {
         this.nav.getNavParams().set("customer", customer.get());
-        this.nav.navigate("page_BMI_Page");
+        this.nav.navigate("page_bmi");
     }
 
     /**
