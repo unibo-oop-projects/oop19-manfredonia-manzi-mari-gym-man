@@ -17,76 +17,89 @@
    <children>
       <VBox alignment="CENTER" prefHeight="407.0" prefWidth="738.0" spacing="8.0">
          <children>
-            <HBox prefWidth="200.0">
+            <HBox alignment="TOP_CENTER" spacing="24.0">
                <children>
-                  <VBox prefWidth="100.0" />
-                  <VBox prefWidth="100.0">
+                  <VBox alignment="TOP_CENTER">
                      <children>
-                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="DATI PERSONALI" />
+                        <Label text="DATI PERSONALI" />
+                        <GridPane fx:id="grdGraphBmi2" alignment="TOP_RIGHT" prefHeight="118.0" prefWidth="340.0">
+                           <columnConstraints>
+                              <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="179.0" minWidth="10.0" prefWidth="100.0" />
+                              <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="251.0" minWidth="10.0" prefWidth="145.0" />
+                           </columnConstraints>
+                           <rowConstraints>
+                              <RowConstraints maxHeight="1.7976931348623157E308" minHeight="-Infinity" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                           </rowConstraints>
+                           <children>
+                              <Label fx:id="lblBmi11" text="Data di Nascita:" GridPane.rowIndex="1" />
+                              <Label fx:id="lblBmi32" text="Nome Cognome:" />
+                              <Label fx:id="lblBmi52" text="Codice Fiscale:" GridPane.rowIndex="2" />
+                              <Label fx:id="lblBmi72" text="Email:" GridPane.rowIndex="3" />
+                              <Label fx:id="lblBmi91" text="Telefono:" GridPane.rowIndex="4" />
+                              <Label fx:id="lblDate" text="Data" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <Label fx:id="lblFiscalCode" text="CodiceFiscale" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                              <Label fx:id="lblEmail" text="Email" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                              <Label fx:id="lblPhone" text="Telefono" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                              <Label fx:id="lblNameSurname" text="NomeCognome" GridPane.columnIndex="1" />
+                           </children>
+                        </GridPane>
                      </children>
                   </VBox>
-                  <VBox prefWidth="100.0" />
-                  <VBox prefWidth="100.0">
+                  <VBox alignment="TOP_CENTER" spacing="10.0">
                      <children>
-                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="SCHEDA TECNICA" />
+                        <VBox alignment="TOP_CENTER" prefWidth="100.0">
+                           <children>
+                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="SCHEDA TECNICA" />
+                           </children>
+                        </VBox>
+                        <GridPane fx:id="grdGraphBmi21" alignment="TOP_CENTER">
+                           <columnConstraints>
+                              <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="179.0" minWidth="10.0" prefWidth="108.0" />
+                              <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="251.0" minWidth="10.0" prefWidth="168.0" />
+                           </columnConstraints>
+                           <rowConstraints>
+                              <RowConstraints maxHeight="1.7976931348623157E308" minHeight="-Infinity" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                           </rowConstraints>
+                           <children>
+                              <Label fx:id="lblBmi111" text="Attività:" GridPane.rowIndex="1" />
+                              <Label fx:id="lblBmi321" text="Tutor:" />
+                              <Label fx:id="lblDate1" text="Data" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <Label fx:id="lblNameTutor" text="NomeTutor" GridPane.columnIndex="1" />
+                              <Button fx:id="btnScheda" mnemonicParsing="false" onAction="#viewScheda" text="Visiona Scheda" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                           </children>
+                        </GridPane>
                      </children>
                   </VBox>
-                  <VBox prefWidth="100.0" />
-                  <VBox prefWidth="100.0">
+                  <VBox alignment="TOP_CENTER" prefHeight="126.0" prefWidth="269.0" spacing="10.0">
                      <children>
                         <Text fx:id="lblTitoloBMI" strokeType="OUTSIDE" strokeWidth="0.0" text="CALCOLO BMI" />
-                     </children>
-                  </VBox>
-               </children>
-               <padding>
-                  <Insets top="5.0" />
-               </padding>
-            </HBox>
-            <HBox spacing="24.0">
-               <children>
-                  <VBox>
-                     <children>
-                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Data di Nascita" />
-                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Nome Cognome" />
-                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Codice Fiscale" />
-                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Email" />
-                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Telefono" />
-                     </children>
-                  </VBox>
-                  <VBox>
-                     <children>
-                        <Label fx:id="lblNameSurname" text="NomeCognome" />
-                        <Label fx:id="lblDate" text="Data" />
-                        <Label fx:id="lblFiscalCode" text="CodiceFiscale" />
-                        <Label fx:id="lblEmail" text="Email" />
-                        <Label fx:id="lblPhone" text="Telefono" />
-                     </children>
-                  </VBox>
-                  <VBox spacing="10.0">
-                     <children>
-                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Tutor" />
-                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Attività" />
-                     </children>
-                  </VBox>
-                  <VBox prefHeight="85.0" prefWidth="105.0" spacing="10.0">
-                     <children>
-                        <Label fx:id="lblNameTutor" text="NomeTutor" />
-                        <Button fx:id="btnScheda" mnemonicParsing="false" onAction="#viewScheda" text="Visiona Scheda" />
-                     </children>
-                  </VBox>
-                  <VBox>
-                     <children>
-                        <Text fx:id="lblpeso" strokeType="OUTSIDE" strokeWidth="0.0" text="Peso (Kg)" />
-                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Altezza (m)" />
-                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Il tuo BMI " />
-                     </children>
-                  </VBox>
-                  <VBox>
-                     <children>
-                        <Label fx:id="lblWeight" text="Kg" />
-                        <Label fx:id="lblHeight" text="Altezza" />
-                        <Label fx:id="lblBMI" text="BMI" />
-                        <Button fx:id="btnUpdates" mnemonicParsing="false" onAction="#Updates" text="Aggiorna Dati" />
+                        <GridPane fx:id="grdGraphBmi211" alignment="TOP_CENTER">
+                           <columnConstraints>
+                              <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="179.0" minWidth="10.0" prefWidth="108.0" />
+                              <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="251.0" minWidth="10.0" prefWidth="168.0" />
+                           </columnConstraints>
+                           <rowConstraints>
+                              <RowConstraints maxHeight="1.7976931348623157E308" minHeight="-Infinity" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                           </rowConstraints>
+                           <children>
+                              <Text fx:id="lblpeso" strokeType="OUTSIDE" strokeWidth="0.0" text="Peso (Kg)" />
+                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Altezza (m)" GridPane.rowIndex="1" />
+                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Il tuo BMI " GridPane.rowIndex="2" />
+                              <Label fx:id="lblWeight" text="Kg" GridPane.columnIndex="1" />
+                              <Label fx:id="lblHeight" text="Altezza" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <Label fx:id="lblBMI" text="BMI" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                              <Button fx:id="btnUpdates" mnemonicParsing="false" onAction="#Updates" text="Aggiorna Dati" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                           </children>
+                        </GridPane>
                      </children>
                   </VBox>
                </children>
@@ -94,36 +107,33 @@
                   <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                </padding>
             </HBox>
-            <HBox prefWidth="200.0">
+            <HBox alignment="TOP_CENTER" spacing="20.0">
                <children>
-                  <VBox prefWidth="100.0" />
-                  <VBox prefWidth="100.0">
+                  <VBox alignment="TOP_CENTER">
                      <children>
                         <Text strokeType="OUTSIDE" strokeWidth="0.0" text="ABBONAMENTI" />
-                     </children>
-                  </VBox>
-                  <VBox prefWidth="100.0" />
-                  <VBox prefWidth="100.0" />
-                  <VBox prefWidth="100.0" />
-                  <VBox prefWidth="100.0">
-                     <children>
-                        <Text fx:id="lblTitoloBMI2" strokeType="OUTSIDE" strokeWidth="0.0" text="LEGENDA BMI" />
-                     </children>
-                  </VBox>
-               </children>
-               <padding>
-                  <Insets top="5.0" />
-               </padding>
-            </HBox>
-            <HBox spacing="20.0">
-               <children>
-                  <VBox>
-                     <children>
-                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Tipologia Abbonamento" />
-                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Durata" />
-                        <Label text="Data Scadenza" />
-                        <Label text="Servizi Aggiuntivi" />
-                        <TableView fx:id="Tlbservice" prefHeight="159.0" prefWidth="482.0">
+                        <GridPane fx:id="grdGraphBmi1" alignment="TOP_CENTER">
+                           <columnConstraints>
+                              <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                              <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                           </columnConstraints>
+                           <rowConstraints>
+                              <RowConstraints maxHeight="1.7976931348623157E308" minHeight="-Infinity" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                           </rowConstraints>
+                           <children>
+                              <Label fx:id="lblBmi11" text="Tipologia Abbonamento" textAlignment="CENTER" />
+                              <Label fx:id="lblTipologiaAbb" text="Tipologia" GridPane.columnIndex="1" />
+                              <Label fx:id="lblBmi31" text="Durata" GridPane.rowIndex="1" />
+                              <Label fx:id="lblDurataAbb" text="Durata" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <Label fx:id="lblBmi51" text="Data Scadenza" GridPane.rowIndex="2" />
+                              <Label fx:id="lblBmi71" text="Servizi Aggiuntivi" GridPane.rowIndex="3" />
+                              <Label fx:id="lblDataAbb" text="Data Scadenza" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                           </children>
+                        </GridPane>
+                        <TableView fx:id="Tlbservice" prefHeight="96.0" prefWidth="345.0">
                            <columns>
                               <TableColumn fx:id="nameCol" prefWidth="160.0" text="Nome" />
                               <TableColumn fx:id="descriptionCol" prefWidth="160.0" text="Descrizione" />
@@ -131,28 +141,16 @@
                            <padding>
                               <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                            </padding>
-                           <VBox.margin>
-                              <Insets bottom="5.0" left="5.0" right="5.0" top="10.0" />
-                           </VBox.margin>
                         </TableView>
                      </children>
                   </VBox>
-                  <VBox prefHeight="167.0" prefWidth="158.0">
+                  <VBox alignment="TOP_CENTER" prefHeight="167.0" prefWidth="387.0">
                      <children>
-                        <Label fx:id="lblTipologiaAbb" text="Tipologia" />
-                        <Label fx:id="lblDurataAbb" text="Durata" />
-                        <Label fx:id="lblDataAbb" text="Data Scadenza" />
-                     </children>
-                  </VBox>
-                  <VBox prefHeight="167.0" prefWidth="50.0" />
-                  <VBox />
-                  <VBox />
-                  <VBox alignment="TOP_RIGHT" prefHeight="167.0" prefWidth="293.0">
-                     <children>
+                        <Text fx:id="lblTitoloBMI2" strokeType="OUTSIDE" strokeWidth="0.0" text="LEGENDA BMI" />
                         <GridPane fx:id="grdGraphBmi" alignment="TOP_RIGHT">
                           <columnConstraints>
-                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                            <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="183.0" minWidth="10.0" prefWidth="162.0" />
+                            <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="213.0" minWidth="10.0" prefWidth="213.0" />
                           </columnConstraints>
                           <rowConstraints>
                             <RowConstraints maxHeight="1.7976931348623157E308" minHeight="-Infinity" vgrow="SOMETIMES" />

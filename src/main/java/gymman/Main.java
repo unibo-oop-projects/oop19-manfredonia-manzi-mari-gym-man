@@ -10,6 +10,7 @@ import gymman.auth.UserRepository;
 import gymman.auth.UserRepositoryImpl;
 import gymman.customers.AdditionalServiceRepository;
 import gymman.customers.AdditionalServiceRepositoryImpl;
+import gymman.customers.Customer;
 import gymman.customers.CustomerRepository;
 import gymman.customers.CustomerRepositoryImpl;
 import gymman.customers.RegistrationRepository;
@@ -105,6 +106,17 @@ public class Main extends Application {
             final TrainingProgramPlanRepository trainingProgramRepo = new TrainingProgramPlanRepositoryImpl();
             final BmiRepository bmirepo = new BmiRepository();
 
+            Customer mario = Customer.builder()
+                    .firstname("Mario")
+                    .lastname("Rossi")
+                    .username("ma")
+                    .fiscalCode("RSSMRA80A01H199L")
+                    .birthdate(LocalDate.of(1980, 1, 1))
+                    .email("ma@gmail.com")
+                    .telephoneNumber("3312468247")
+                    .build();
+            customerRepo.add(mario);
+
 			userRepo.add(User.builder()
 				.username("superadmin")
 				.password("admin123")
@@ -119,6 +131,7 @@ public class Main extends Application {
 				.address("abc")
 				.phone("+39 123 456 7890")
 				.build());
+
 
 
 
