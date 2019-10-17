@@ -208,7 +208,7 @@ public class BMIController implements Controller {
     }
 
     /**
-     * Highlight.
+     * Highlight the textbox with wrong value.
      *
      * @param cont the cont
      */
@@ -217,7 +217,7 @@ public class BMIController implements Controller {
     }
 
     /**
-     * Cleartxt.
+     * method for clear txt value.
      */
     private void cleartxt() {
         this.txtHeight.setText("");

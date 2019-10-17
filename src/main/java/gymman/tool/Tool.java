@@ -131,9 +131,6 @@ public final class Tool extends BaseEntity {
      * @throws InvalidValueException the invalid value exception
      */
 
-    /* (non-Javadoc)
-     * @see java.lang.Object#toString()
-     */
     @Builder
     public static Tool of(
             final String id,

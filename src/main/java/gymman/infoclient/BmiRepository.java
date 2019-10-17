@@ -25,6 +25,7 @@ public class BmiRepository extends MemoryRepository<Bmi>{
         }
         super.add(bmi);
     }
+
     /**
      * Gets the by customer id.
      *
@@ -35,7 +36,6 @@ public class BmiRepository extends MemoryRepository<Bmi>{
         return this.items.stream()
                 .filter(e -> e.getCustomerid().equals(customerID))
                 .collect(Collectors.toList());
-
     }
 
 }

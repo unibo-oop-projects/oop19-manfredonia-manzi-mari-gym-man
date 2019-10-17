@@ -120,6 +120,8 @@ public class Main extends Application {
 				.phone("+39 123 456 7890")
 				.build());
 
+
+
 		    // Services
 		    final NavigationService navService = new NavigationServiceImpl();
 			final AuthService authService = new AuthServiceImpl(userRepo, roleRepo);

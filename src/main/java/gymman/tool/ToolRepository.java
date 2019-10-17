@@ -14,7 +14,9 @@ import gymman.common.MemoryRepository;
 public final class ToolRepository extends MemoryRepository<Tool> {
 
     /**
-     * Control inser to Duplicate the same Tool with name and NumSerial equals
+     * Control insert to Duplicate the same Tool with name and NumSerial equals
+     * @param Tool the tool
+     *
      */
     @Override
     public void add(final Tool tool) throws DuplicateEntityException {

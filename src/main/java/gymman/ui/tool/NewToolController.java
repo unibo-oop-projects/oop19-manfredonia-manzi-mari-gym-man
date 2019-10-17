@@ -18,7 +18,6 @@ import javafx.scene.control.Control;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
-// TODO: Auto-generated Javadoc
 /**
  * The Class NewToolController.
  */
@@ -64,9 +63,6 @@ public class NewToolController implements Controller{
     private void initialize() {
     }
 
-    /* (non-Javadoc)
-     * @see gymman.ui.Controller#onDisplay()
-     */
     @Override
     public void onDisplay() {
         this.tool = Optional.empty();
@@ -81,6 +77,7 @@ public class NewToolController implements Controller{
             this.txtnumserie.setText(tool.getNumseriale());
         }
     }
+
     /**
      * Creates the.
      *
