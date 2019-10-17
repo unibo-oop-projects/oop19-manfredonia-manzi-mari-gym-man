@@ -1,30 +1,18 @@
 package gymman.ui.customers;
 
-import java.io.IOException;
-import java.util.Optional;
-
-import gymman.ui.Controller;
-import gymman.ui.Page;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.layout.Pane;
+import gymman.ui.AbstractPage;
 
 // TODO: Auto-generated Javadoc
 /**
  * The Class CustomerPage.
  */
-public class CustomerPage implements Page {
-
-    /** The loader. */
-    private final FXMLLoader loader;
-
-    /** The root. */
-    private Optional<Pane> root = Optional.empty();
+public class CustomerPage extends AbstractPage {
 
     /**
      * Instantiates a new customer page.
      */
     public CustomerPage() {
-        this.loader = new FXMLLoader(getClass().getResource("elencoClienti.fxml"));
+        super(CustomerPage.class.getResource("elencoClienti.fxml"));
     }
 
     /**
@@ -56,39 +44,4 @@ public class CustomerPage implements Page {
     public boolean hasMenuEntry() {
         return true;
     }
-
-    /**
-     * Sets the controller.
-     *
-     * @param controller the new controller
-     */
-    @Override
-    public void setController(final Controller controller) {
-        this.loader.setController(controller);
-    }
-
-    /**
-     * Gets the controller.
-     *
-     * @return the controller
-     */
-    @Override
-    public Controller getController() {
-        return this.loader.getController();
-    }
-
-    /**
-     * Gets the content.
-     *
-     * @return the content
-     * @throws IOException Signals that an I/O exception has occurred.
-     */
-    @Override
-    public Pane getContent() throws IOException {
-        if (!this.root.isPresent()) {
-            this.root = Optional.of(this.loader.load());
-        }
-        return this.root.get();
-    }
-
 }
