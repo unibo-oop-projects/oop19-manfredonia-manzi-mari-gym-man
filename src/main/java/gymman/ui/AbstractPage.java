@@ -42,4 +42,10 @@ public abstract class AbstractPage implements Page {
         }
         return this.root.get();
     }
+
+    @Override
+    public boolean canNavigateBackTo() {
+    	// returning true by default prevents breaking existing Pages
+    	return true;
+    }
 }

@@ -8,6 +8,7 @@ public interface Page {
     String getId();
     String getTitle();
     boolean hasMenuEntry();
+    boolean canNavigateBackTo();
     void setController(Controller controller);
     Controller getController();
     Pane getContent() throws IOException;
