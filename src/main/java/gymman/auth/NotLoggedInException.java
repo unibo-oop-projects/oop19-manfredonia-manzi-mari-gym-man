@@ -1,6 +1,6 @@
 package gymman.auth;
 
-public class NotLoggedInException extends Exception {
+public class NotLoggedInException extends RuntimeException {
 
 	/**
 	 *

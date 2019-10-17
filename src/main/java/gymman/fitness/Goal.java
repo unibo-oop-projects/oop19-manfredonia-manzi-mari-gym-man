@@ -1,7 +1,11 @@
 package gymman.fitness;
 
+/**
+ * All the goals that can be added in one
+ * training program.
+ *
+ */
 public enum Goal {
-
 
     GAIN_STRENGTH("gain_strength"),
     INCREASE_MUSCLE_SIZE("increase_muscle_size"),
@@ -9,14 +13,16 @@ public enum Goal {
     SLIMMING("slimming"),
     BUILD_MUSCLE("build_muscle");
 
+    /** goal denomination. */
     private final String goal;
 
-    private Goal(final String g) {
-        this.goal = g;
+    Goal(final String goal) {
+        this.goal = goal;
     }
 
     @Override
-    public String toString(){
+    public String toString() {
         return this.goal;
     }
+
 }

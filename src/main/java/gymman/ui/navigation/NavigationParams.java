@@ -17,4 +17,8 @@ public class NavigationParams {
     public Object get(String key) {
         return this.items.remove(key);
     }
+
+    public Object getWithoutRemoving(String key) {
+        return this.items.get(key);
+    }
 }

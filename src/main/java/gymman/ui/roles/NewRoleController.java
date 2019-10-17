@@ -2,8 +2,8 @@ package gymman.ui.roles;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Optional;
-
 import gymman.auth.AuthService;
 import gymman.auth.Permission;
 import gymman.auth.Role;
@@ -24,7 +24,6 @@ public class NewRoleController implements Controller {
     private final NavigationService nav;
     private Optional<Role> role = Optional.empty();
 
-    @FXML private TextField txtId;
     @FXML private TextField txtName;
     @FXML private TextArea txtDescription;
     @FXML private SelectableList<Permission> lstPermissions;
@@ -45,13 +44,14 @@ public class NewRoleController implements Controller {
     @Override
     public void onDisplay() {
         this.clearForm();
-        this.lstPermissions.setItems(this.authService.getRegisteredPermissions());
+        List<Permission> permissions = this.authService.getRegisteredPermissions();
+        permissions.sort((a, b) -> a.getName().compareTo(b.getName()));
+        this.lstPermissions.setItems(permissions);
 
         final Object roleObj = this.nav.getNavParams().get("role");
         if (roleObj != null && Role.class.isInstance(roleObj)) {
             final Role role = Role.class.cast(roleObj);
             this.role = Optional.of(role);
-            this.txtId.setText(role.getId());
             this.txtName.setText(role.getName());
             this.txtDescription.setText(role.getDescription());
             this.lstPermissions.setSelected(new ArrayList<>(role.getPermissions()));
@@ -69,12 +69,12 @@ public class NewRoleController implements Controller {
             return;
         }
 
-        Role.Builder roleBuilder = new Role.Builder(this.txtName.getText().trim())
+        Role.RoleBuilder roleBuilder = Role.builder().name(this.txtName.getText().trim())
             .description(this.txtDescription.getText().trim())
             .permissions(new HashSet<>(this.lstPermissions.getSelectedItems()));
 
         if (this.role.isPresent()) {
-            roleBuilder.withId(this.role.get().getId());
+            roleBuilder.id(this.role.get().getId());
         }
 
         try {
@@ -87,7 +87,6 @@ public class NewRoleController implements Controller {
     }
 
     private void clearForm() {
-        this.txtId.clear();
         this.txtName.clear();
         this.txtDescription.clear();
         this.lstPermissions.clear();

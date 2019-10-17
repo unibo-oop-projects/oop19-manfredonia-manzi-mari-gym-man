@@ -1,185 +1,225 @@
 package gymman.ui.customers;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
+import java.util.function.Function;
+
 import gymman.common.DuplicateEntityException;
 import gymman.customers.Customer;
-import gymman.customers.CustomerImpl;
+import gymman.customers.Customer.Gender;
 import gymman.customers.CustomerRepository;
-import gymman.customers.RegistrationRepository;
-import gymman.customers.SubscriptionTypeRepository;
+import gymman.customers.InvalidValueException;
 import gymman.ui.Controller;
+import gymman.ui.navigation.NavigationService;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
-import javafx.scene.control.Control;
-import javafx.scene.control.DatePicker;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
-import javafx.scene.control.Alert.AlertType;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.Pane;
+import static gymman.ui.FormHelper.*;
 
+// TODO: Auto-generated Javadoc
+/**
+ * The Class CreateCustomerController.
+ */
 public class CreateCustomerController implements Controller {
 
-    private CustomerRepository customerRepo;
-    private SubscriptionTypeRepository subscriptionRepo;
-    private RegistrationRepository registrationRepo;
+    /** The customer repo. */
+    private final CustomerRepository customerRepo;
 
-    public CreateCustomerController(
-            CustomerRepository customerRepo,
-            SubscriptionTypeRepository subscriptionRepo,
-            RegistrationRepository registrationRepo
-        ) {
-            this.customerRepo = customerRepo;
-            this.subscriptionRepo = subscriptionRepo;
-            this.registrationRepo = registrationRepo;
-        }
+    /** The nav service. */
+    private final NavigationService navService;
 
+    /** The customer. */
+    private Optional<Customer> customer = Optional.empty();
+
+    /** The check functions. */
+    private final Map<String, Function<String, Boolean>> checkFunctions = new HashMap<>();
+
+    /** The txf first name. */
     @FXML
     private TextField txfFirstName;
 
+    /** The txf last name. */
     @FXML
     private TextField txfLastName;
+
+    /** The txf fiscal code. */
+
+    @FXML
+    private ComboBox<String> cmbGender;
 
     @FXML
     private TextField txfFiscalCode;
 
+    /** The txf email. */
     @FXML
     private TextField txfEmail;
 
+    /** The txf telephone number. */
     @FXML
     private TextField txfTelephoneNumber;
 
+    /** The txf username. */
     @FXML
-    private DatePicker dtpBirthday;
+    private TextField txfUsername;
 
+    /** The form. */
+    @FXML
+    private Pane form;
+
+    /** The txf birthdate. */
+    @FXML
+    private TextField txfBirthdate;
+
+    /** The btn create. */
     @FXML
     private Button btnCreate;
 
-    @FXML
-    public void create() throws DuplicateEntityException {
-        this.txfFirstName.setStyle("");
-        this.txfLastName.setStyle("");
-        this.txfFiscalCode.setStyle("");
-        this.dtpBirthday.setStyle("");
-        this.txfEmail.setStyle("");
-        this.txfTelephoneNumber.setStyle("");
-        if(!this.isFilledOut()) {
+    /**
+     * Instantiates a new creates the customer controller.
+     *
+     * @param customerRepo the customer repo
+     * @param navService the nav service
+     */
+    public CreateCustomerController(
+            final CustomerRepository customerRepo,
+            final NavigationService navService
+        ) {
+            this.customerRepo = customerRepo;
+            this.navService = navService;
 
+            this.checkFunctions.put("txfFirstName", Customer::isNameValid);
+            this.checkFunctions.put("txfLastName", Customer::isNameValid);
+            this.checkFunctions.put("txfUsername", Customer::isNameValid);
+            this.checkFunctions.put("txfFiscalCode", Customer::isFiscalcodeValid);
+            this.checkFunctions.put("txfEmail", Customer::isEmailValid);
+            this.checkFunctions.put("txfTelephoneNumber", Customer::isTelephoneNumberValid);
+            this.checkFunctions.put("txfBirthdate", Customer::isBirthdateValid);
         }
-        else if(this.checkName(this.txfFirstName.getText())
-                && this.checkName(this.txfLastName.getText())
-                && this.dtpBirthday!=null
-                && this.checkFiscalCode()
-                && this.checkEmail()
-                && this.checkTelephoneNumber()) {
-            Alert alert = new Alert(AlertType.CONFIRMATION, "Creare il cliente?", ButtonType.YES,ButtonType.NO);
-            alert.showAndWait();
-            if(alert.getResult()==ButtonType.YES) {
-                Customer customer = new CustomerImpl(this.txfFirstName.getText()+this.txfLastName.getText(),this.txfFirstName.getText(),
-                                                    this.txfLastName.getText(),
-                                                    this.txfFiscalCode.getText(),
-                                                    this.dtpBirthday.getValue(),
-                                                    this.txfEmail.getText(),
-                                                    this.txfTelephoneNumber.getText());
-                this.customerRepo.add(customer);
-                clearAll();
+
+    public void initialize() {
+
+    }
+
+    /**
+     * Creates the.
+     */
+    @FXML
+    public void create() {
+        final Alert alertConfirmation = new Alert(AlertType.CONFIRMATION, "Creare il cliente?", ButtonType.YES, ButtonType.NO);
+        alertConfirmation.showAndWait();
+        if (alertConfirmation.getResult().equals(ButtonType.YES)) {
+            try {
+                final Customer.CustomerBuilder customerBuilder = Customer.builder()
+                        .firstname(getTextTrimmed(this.txfFirstName).toLowerCase())
+                        .lastname(getTextTrimmed(this.txfLastName).toLowerCase())
+                        .gender(Gender.valueOf(this.cmbGender.getValue()))
+                        .fiscalCode(getTextTrimmed(this.txfFiscalCode).toUpperCase())
+                        .birthdate(LocalDate.parse(getTextTrimmed(this.txfBirthdate), DateTimeFormatter.ofPattern("dd/MM/yyyy")))
+                        .email(getTextTrimmed(this.txfEmail).toLowerCase())
+                        .telephoneNumber(getTextTrimmed(this.txfTelephoneNumber))
+                        .username(getTextTrimmed(this.txfUsername));
+            if (this.customer.isPresent()) {
+                customerBuilder.id(this.customer.get().getId());
+                customer = Optional.empty();
+            }
+                this.customerRepo.add(customerBuilder.build());
+                clearForm();
+                this.navService.back();
+            }
+            catch (InvalidValueException e) {
+                new Alert(AlertType.ERROR, e.getMessage(), ButtonType.OK).showAndWait();
+            }
+            catch (DateTimeParseException e) {
+                new Alert(AlertType.ERROR, "Inserito valore non valido nel campo data di nascita", ButtonType.OK).showAndWait();
+            }
+            catch (DuplicateEntityException e) {
+                new Alert(AlertType.WARNING, "Cliente già presente").showAndWait();
             }
         }
     }
 
-    //to check first name and last name that can only match with characters
-    public boolean checkName(String s) {
-        if(!s.matches("[a-z]{2,}")) {
-            Alert alert = new Alert(AlertType.WARNING, "Inserito valore non valido nel campo Name", ButtonType.OK);
-            alert.showAndWait();
-            return false;
-        }
-        return true;
-    }
-
-    public boolean checkFiscalCode() {
-        if (!this.txfFiscalCode.getText().matches("[a-zA-Z]{6}\\d\\d[a-zA-Z]\\d\\d[a-zA-Z]\\d\\d\\d[a-zA-Z]")) {
-            Alert alert = new Alert(AlertType.WARNING, "Inserito valore non valido nel campo codice fiscale", ButtonType.OK);
-            alert.showAndWait();
-            return false;
-        }
-        return true;
-    }
-
-    public boolean checkEmail() {
-        if(!this.txfEmail.getText().matches("[a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,4}")) {
-            Alert alert = new Alert(AlertType.WARNING, "Inserito valore non valido nel campo email", ButtonType.OK);
-            alert.showAndWait();
-            return false;
-        }
-        return true;
-    }
-
-    public boolean checkTelephoneNumber() {
-        if (!this.txfTelephoneNumber.getText().matches("[0-9]{10}")) {
-            Alert alert = new Alert(AlertType.WARNING, "Inserito valore non valido nel campo numero di telefono", ButtonType.OK);
-            alert.showAndWait();
-            return false;
-        }
-        return true;
-    }
-
-    public boolean isFilledOut() {
-        boolean check=false;
-        String error="I seguenti campi non sono stati compilati\n";
-        if (this.txfFirstName.getText().isEmpty()) {
-            this.highlight(this.txfFirstName);
-            error+=" firstname \n";
-            check=true;
-        }
-        if (this.txfLastName.getText().isEmpty()) {
-            this.highlight(this.txfLastName);
-            error+=" lastname \n";
-            check=true;
-        }
-        if (this.dtpBirthday.getValue()==null) {
-            this.highlight(this.dtpBirthday);
-            error+=" birthday\n";
-            check=true;
-        }
-        if (this.txfFiscalCode.getText().isEmpty()) {
-            this.highlight(this.txfFiscalCode);
-            error+=" fiscal code\n";
-            check=true;
-        }
-        if (this.txfEmail.getText().isEmpty()) {
-            this.highlight(this.txfEmail);
-            error+=" email \n";
-            check=true;
-        }
-        if (this.txfTelephoneNumber.getText().isEmpty()) {
-            this.highlight(this.txfTelephoneNumber);
-            error+=" telephone number\n";
-            check=true;
-        }
-        if(check) {
-            Alert alert=new Alert(AlertType.WARNING,error,ButtonType.OK);
-            alert.showAndWait();
-            return false;
-        }else {
-            return true;
-        }
-    }
-
-    private void highlight(Control cont) {
-        cont.setStyle("-fx-border-color: red");
-
-    }
-
-    public void clearAll() {
+    /**
+     * Clean all fields.
+     */
+    private void clearForm() {
         this.txfFirstName.clear();
         this.txfLastName.clear();
-        this.dtpBirthday.setValue(null);
+        this.txfBirthdate.clear();
         this.txfEmail.clear();
         this.txfFiscalCode.clear();
         this.txfTelephoneNumber.clear();
+        this.txfUsername.clear();
+        this.cmbGender.setValue(null);
     }
 
+    /**
+     * Deselect allfields.
+     */
+    private void deselectAllfields() {
+        this.txfFirstName.setStyle("");
+        this.txfLastName.setStyle("");
+        this.txfFiscalCode.setStyle("");
+        this.txfBirthdate.setStyle("");
+        this.txfEmail.setStyle("");
+        this.txfTelephoneNumber.setStyle("");
+        this.txfUsername.setStyle("");
+    }
+
+    @FXML
+    private void onComboBoxChange() {
+        this.btnCreate.setDisable(!isFilledOut(this.form) || this.cmbGender.getValue() == null);
+    }
+
+    /**
+     * On text change.
+     *
+     * @param event the event
+     */
+    @FXML
+    private void onTextChange(final KeyEvent event) {
+        this.btnCreate.setDisable(!isFilledOut(this.form) || this.cmbGender.getValue() == null);
+        final TextField field = TextField.class.cast(event.getSource());
+        final boolean res = this.checkFunctions.get(field.getId()).apply(field.getText());
+        if (res) {
+            field.setStyle("");
+        } else {
+            highlightWrongField(field);
+        }
+    }
+
+    /**
+     * On display.
+     */
     @Override
     public void onDisplay() {
+        this.btnCreate.setDisable(true);
+        this.deselectAllfields();
+        this.clearForm();
+        this.cmbGender.setItems(FXCollections.observableArrayList(Gender.M.toString(), Gender.F.toString()));
+        final Object customerObj = this.navService.getNavParams().get("customer");
+        if (customerObj != null && Customer.class.isInstance(customerObj)) {
+            final Customer customer = Customer.class.cast(customerObj);
+            this.customer = Optional.of(customer);
+            this.txfFirstName.setText(customer.getFirstname());
+            this.txfLastName.setText(customer.getLastname());
+            this.cmbGender.setValue(customer.getGender().toString());
+            this.txfFiscalCode.setText(customer.getFiscalCode());
+            this.txfEmail.setText(customer.getEmail());
+            this.txfTelephoneNumber.setText(customer.getTelephoneNumber());
+            this.txfUsername.setText(customer.getUsername());
+            this.txfBirthdate.setText(customer.getBirthdate().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+        }
     }
 
 }

@@ -1,6 +1,7 @@
 package gymman.employees;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -12,7 +13,10 @@ public class EmployeeRepositoryImpl extends MemoryRepository<Employee> implement
     @Override
     public void add(Employee employee) throws DuplicateEntityException {
         Optional<Employee> existing = this.items.stream()
-			.filter(e -> e.getFiscalCode().equals(employee.getFiscalCode()) && !e.getId().equals(employee.getId()))
+            .filter(e -> (e.getFiscalCode().equals(employee.getFiscalCode())
+                || e.getUsername().equals(employee.getUsername()))
+                && !e.getId().equals(employee.getId())
+            )
 			.findFirst();
 
 		if (existing.isPresent()) {
@@ -25,7 +29,21 @@ public class EmployeeRepositoryImpl extends MemoryRepository<Employee> implement
     @Override
     public List<Employee> searchByName(String name) {
         return this.items.stream()
-            .filter(e -> (e.getFirstname() + " " + e.getLastname()).contains(name))
+            .filter(e -> {
+                return lowercase(e.getFirstname()).contains(lowercase(name))
+                    || lowercase(e.getLastname()).contains(lowercase(name));
+            })
             .collect(Collectors.toList());
+    }
+
+    @Override
+    public Optional<Employee> getByUsername(String username) {
+        return this.items.stream()
+            .filter(e -> e.getUsername().equals(username))
+            .findFirst();
+    }
+
+    private static String lowercase(String str) {
+        return str.toLowerCase(Locale.getDefault());
     }
 }

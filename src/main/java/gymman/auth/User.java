@@ -1,40 +1,22 @@
 package gymman.auth;
 
-import java.util.HashSet;
-import java.util.Optional;
-import java.util.Set;
-
 import com.google.common.base.Charsets;
 import com.google.common.hash.HashCode;
 import com.google.common.hash.Hashing;
 
 import gymman.common.BaseEntity;
+import lombok.Builder;
+import lombok.Getter;
 
 public class User extends BaseEntity {
-	private String username;
-	private HashCode password;
-	private Set<String> roles;
+	@Getter private String username;
+	@Getter private HashCode password;
+	@Getter private String role;
 
 	private User() { }
 
-	public String getUsername() {
-		return this.username;
-	}
-
 	public boolean verifyPassword(final String password) {
-		return Hashing.sha256().hashString(password, Charsets.UTF_8).equals(this.password); // NOPMD by mattia on 29/08/19 9.38
-	}
-
-	public void setPassword(final String password) {
-		this.password = Hashing.sha256().hashString(password, Charsets.UTF_8);
-	}
-
-	public Set<String> getRoles() {
-		return new HashSet<String>(this.roles);
-	}
-
-	public void addRole(final String role) {
-		this.roles.add(role);
+		return getHash(password).equals(this.password);
 	}
 
 	@Override
@@ -42,45 +24,48 @@ public class User extends BaseEntity {
 		return String.format("User<id='%s' username='%s'>", this.id, this.username);
 	}
 
-	public static class Builder {
-		private Optional<String> id = Optional.empty();
-		private String username;
-		private Optional<String> password = Optional.empty(); // NOPMD by mattia on 29/08/19 9.42
-		private Set<String> roles = new HashSet<>();
+	@Builder
+	public static User of(
+		String id,
+		String username,
+		String password,
+		HashCode passwordHash,
+		String role
+	) {
+		final User user = new User();
 
-		public Builder(final String username) {
-			this.username = username;
+		if (id != null) {
+			user.id = id;
 		}
 
-		public Builder withId(final String id) {
-			this.id = Optional.of(id);
-			return this;
-		}
-
-		public Builder password(String password) {
-			this.password = Optional.of(password);
-			return this;
-		}
-
-		public Builder roles(final Set<String> roles) {
-			this.roles = new HashSet<>(roles);
-			return this;
-		}
-
-		public User build() {
-			final User user = new User();
-
-			if (this.id.isPresent()) {
-				user.id = this.id.get();
+		if (password != null) {
+			if (!isValidPassword(password)) {
+				throw new IllegalArgumentException("La password deve contenere almeno 8 caratteri");
 			}
-
-			if (this.password.isPresent()) {
-				user.setPassword(this.password.get());
-			}
-
-			user.username = this.username;
-			user.roles = this.roles;
-			return user;
+			user.setPassword(password);
 		}
+
+		if (passwordHash != null) {
+			user.password = HashCode.fromBytes(passwordHash.asBytes());
+		}
+
+		user.username = username;
+		user.role = role;
+
+		return user;
+	}
+
+	private void setPassword(final String password) {
+		this.password = getHash(password);
+	}
+
+	public static boolean isValidPassword(String password) {
+		return password != null
+			&& password.trim().length() > 0
+			&& password.length() >= 8;
+	}
+
+	public static HashCode getHash(String password) {
+		return Hashing.sha256().hashString(password, Charsets.UTF_8);
 	}
 }

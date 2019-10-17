@@ -1,26 +1,77 @@
 package gymman.fitness;
 
-import java.util.*;
-
-import javafx.util.Pair;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
- * Exercise interface
- * @author sokol
+ * Class to create a new Exercise with all necessary informations.
+ * The {@link Exercise} object will be created by {@link ExerciseBuilder}.
  *
  */
-public interface Exercise {
+public final class Exercise {
+    /** Exercise name. **/
+    @Getter @Setter private String name;
+    /** Exercise category. **/
+    @Getter @Setter private Category category;
+    /** Exercise execution metric. It can be with timer or with repetitions **/
+    @Getter @Setter private Metric executionMetric;
 
+    /**
+     * Class to implement an exercise builder. Controlling if all the informations
+     * are correct, before building a new exercise.
+     *
+     */
+    public static final class ExerciseBuilder implements WorkoutBuilder {
+        /** Exercise name. **/
+        private String name;
+        /** Exercise category. **/
+        private Category category;
+        /** Exercise execution metric. It can be with timer or with repetitions **/
+        private Metric executionMode;
 
-	String getName();
+        @Override
+        public ExerciseBuilder name(final String name) {
+            this.name = name;
+            return this;
+        }
 
-	Category getCategory();
+        @Override
+        public ExerciseBuilder category(final Category category) {
+            this.category = category;
+            return this;
+        }
 
-	Metric getExecutionMetric();
+        @Override
+        public ExerciseBuilder executionMetric(final Metric executionMetric) {
+            this.executionMode = executionMetric;
+            return this;
+        }
 
-	Set<Pair<Muscle, Integer>> getInvolvedMuscles();
+        @Override
+        public Exercise buildExercise() {
+            final Exercise exercise = new Exercise();
 
-	void addInvolvedMuscle(Muscle m, int percentage);
+            exercise.name = this.name;
+            exercise.category = this.category;
+            exercise.executionMetric = this.executionMode;
 
-	void removeInvolvedMuscle(Muscle m);
+            if (exercise.getName() == null) {
+                throw new IllegalStateException("Missing exercise denomination");
+            } else {
+                if (exercise.getCategory() == null) {
+                    throw new IllegalStateException("Missing exercise category");
+                } else {
+                    if (exercise.getExecutionMetric() == null) {
+                        throw new IllegalStateException("Missing exercise execution metric");
+                    } else {
+                        return exercise;
+                    }
+                }
+            }
+        }
+    }
+
+    private Exercise() {
+        /* Constructor is now private. */
+    }
 }

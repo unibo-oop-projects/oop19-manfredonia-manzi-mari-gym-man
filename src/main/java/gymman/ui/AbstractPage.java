@@ -8,13 +8,17 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.layout.Pane;
 
 public abstract class AbstractPage implements Page {
+
     private FXMLLoader loader;
     private Optional<Pane> root = Optional.empty();
 
+    @Override
     abstract public String getId();
 
+    @Override
     abstract public String getTitle();
 
+    @Override
     abstract public boolean hasMenuEntry();
 
     public AbstractPage(URL fxml) {
@@ -37,5 +41,11 @@ public abstract class AbstractPage implements Page {
             this.root = Optional.of(this.loader.load());
         }
         return this.root.get();
+    }
+
+    @Override
+    public boolean canNavigateBackTo() {
+    	// returning true by default prevents breaking existing Pages
+    	return true;
     }
 }

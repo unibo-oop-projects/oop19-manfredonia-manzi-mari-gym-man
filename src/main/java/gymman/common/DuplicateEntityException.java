@@ -1,6 +1,6 @@
 package gymman.common;
 
-public class DuplicateEntityException extends Exception {
+public class DuplicateEntityException extends RuntimeException {
 	/**
 	 *
 	 */

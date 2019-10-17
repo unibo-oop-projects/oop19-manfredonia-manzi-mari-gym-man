@@ -13,22 +13,33 @@ import gymman.common.Repository;
 public interface SubscriptionTypeRepository extends Repository<SubscriptionType> {
 
     /**
-     * Gets the by username.
+     * Gets the by name.
      *
-     * @param username the username
-     * @return the by username
+     * @param name the name
+     * @return the by name
      */
     Optional<SubscriptionType> getByName(String name);
 
     /**
-     * Checks for username.
+     * Checks for name.
      *
-     * @param username the username
+     * @param name the name
      * @return true, if successful
      */
     boolean hasName(String name);
 
+    /**
+     * Gets the items.
+     *
+     * @return the items
+     */
     Collection<SubscriptionType> getItems();
 
+    /**
+     * Search by name.
+     *
+     * @param name the name
+     * @return the list
+     */
     List<SubscriptionType> searchByName(String name);
 }

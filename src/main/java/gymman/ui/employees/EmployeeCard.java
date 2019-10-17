@@ -1,12 +1,12 @@
 package gymman.ui.employees;
 
 import java.io.IOException;
-import java.text.SimpleDateFormat;
+import java.time.format.DateTimeFormatter;
 import java.util.function.Consumer;
-
 import gymman.employees.Employee;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 
@@ -17,6 +17,8 @@ public class EmployeeCard extends VBox {
     @FXML private Label txtFiscalCode;
     @FXML private Label txtPhone;
     @FXML private Label txtAddress;
+    @FXML private Button btnEdit;
+    @FXML private Button btnDelete;
 
     private Employee employee;
     private Consumer<Employee> onEditCallback;
@@ -33,11 +35,13 @@ public class EmployeeCard extends VBox {
             throw new RuntimeException(e);
         }
 
-        final SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
-
         this.employee = employee;
         this.txtName.setText(employee.getFirstname() + " " + employee.getLastname());
-        this.txtBirthdate.setText(dateFormat.format(employee.getBirthdate()));
+
+        if (employee.getBirthdate() != null) {
+            this.txtBirthdate.setText(employee.getBirthdate().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+        }
+        
         this.txtFiscalCode.setText(employee.getFiscalCode());
         this.txtPhone.setText(employee.getPhone());
         this.txtAddress.setText(employee.getAddress());
@@ -49,6 +53,14 @@ public class EmployeeCard extends VBox {
 
     public void onDelete(Consumer<Employee> callback) {
         this.onDeleteCallback = callback;
+    }
+
+    public void setEditEnabled(boolean enabled) {
+        this.btnEdit.setDisable(!enabled);
+    }
+
+    public void setDeleteEnabled(boolean enabled) {
+        this.btnDelete.setDisable(!enabled);
     }
 
     @FXML

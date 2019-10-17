@@ -5,7 +5,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
-import java.util.stream.Collectors;
+import java.util.function.Consumer;
 
 public class AuthServiceImpl implements AuthService {
 	private final UserRepository userRepo;
@@ -14,6 +14,8 @@ public class AuthServiceImpl implements AuthService {
 	private Optional<User> user;
 	private boolean loggedIn = false;
 	private final Set<Permission> permissions = new HashSet<>();
+	private List<Consumer<User>> onLoginHandlers = new ArrayList<>();
+	private List<Consumer<User>> onLogoutHandlers = new ArrayList<>();
 
 	public AuthServiceImpl(final UserRepository userRepo, final RoleRepository roleRepo) {
 		this.userRepo = userRepo;
@@ -21,7 +23,7 @@ public class AuthServiceImpl implements AuthService {
 	}
 
 	@Override
-    public void login(final String username, final String password) throws LoginException {
+	public void login(final String username, final String password) {
 		Optional<User> user = this.userRepo.getByUsername(username);
 		if (!user.isPresent()) {
 			throw new LoginException(String.format("User '%s' not found", username));
@@ -33,21 +35,33 @@ public class AuthServiceImpl implements AuthService {
 
 		this.user = user;
 		this.loggedIn = true;
+
+		for (Consumer<User> handler : this.onLoginHandlers) {
+			handler.accept(user.get());
+		}
 	}
 
 	@Override
-    public void logout() {
+	public void logout() {
+		if (!this.isLoggedIn()) {
+			return;
+		}
+		User tmp = this.user.get();
 		this.user = Optional.empty();
 		this.loggedIn = false;
+
+		for (Consumer<User> handler : this.onLogoutHandlers) {
+			handler.accept(tmp);
+		}
 	}
 
 	@Override
-    public boolean isLoggedIn() {
+	public boolean isLoggedIn() {
 		return this.loggedIn;
 	}
 
 	@Override
-    public User getLoggedInUser() throws NotLoggedInException {
+	public User getLoggedInUser() {
 		if (!this.loggedIn) {
 			throw new NotLoggedInException();
 		}
@@ -55,26 +69,40 @@ public class AuthServiceImpl implements AuthService {
 	}
 
 	@Override
-    public Set<Permission> getUserPermissions() {
+	public Set<Permission> getUserPermissions() {
 		if (!this.loggedIn) {
 			return new HashSet<>();
 		}
 
-		return this.user.get().getRoles().stream()
-			.map(e -> this.roleRepo.getByName(e))
-			.filter(e -> e.isPresent())
-			.map(e -> e.get())
-			.flatMap(e -> e.getPermissions().stream())
-			.collect(Collectors.toSet());
+		Optional<Role> role = this.roleRepo.getByName(this.user.get().getRole());
+
+		if (!role.isPresent()) {
+			return new HashSet<>();
+		}
+
+		return role.get().getPermissions();
+
 	}
 
 	@Override
-    public boolean userHasPermission(final Permission permission) {
+	public boolean userHasPermission(final Permission permission) {
 		if (!this.isLoggedIn()) {
 			return false;
 		}
 
 		return this.getUserPermissions().contains(permission);
+	}
+
+	@Override
+	public boolean userHasPermission(String permissionId) {
+		if (!this.isLoggedIn()) {
+			return false;
+		}
+
+		return this.getUserPermissions().stream()
+			.filter(e -> e.getName().equals(permissionId))
+			.findFirst()
+			.isPresent();
 	}
 
 	@Override
@@ -85,5 +113,15 @@ public class AuthServiceImpl implements AuthService {
 	@Override
 	public List<Permission> getRegisteredPermissions() {
 		return new ArrayList<>(this.permissions);
-    }
+	}
+
+	@Override
+	public void addOnLoginHandler(Consumer<User> handler) {
+		this.onLoginHandlers.add(handler);
+	}
+
+	@Override
+	public void addOnLogoutHandler(Consumer<User> handler) {
+		this.onLogoutHandlers.add(handler);
+	}
 }

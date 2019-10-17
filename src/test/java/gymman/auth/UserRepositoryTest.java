@@ -2,7 +2,6 @@ package gymman.auth;
 
 import static org.junit.Assert.*;
 import static org.hamcrest.CoreMatchers.*;
-
 import java.util.Optional;
 
 import org.junit.Before;
@@ -25,7 +24,7 @@ public class UserRepositoryTest {
 
 	@Test
 	public void testHasUsernameReturnsTrueWhenUsernameFound() {
-		User user = new User.Builder("pippo").build();
+		User user = User.builder().username("pippo").build();
 
 		try {
 			this.repo.add(user);
@@ -44,7 +43,7 @@ public class UserRepositoryTest {
 
 	@Test
 	public void testCanGetUserByUsername() {
-		User user = new User.Builder("pippo").build();
+		User user = User.builder().username("pippo").build();
 
 		try {
 			this.repo.add(user);
@@ -57,8 +56,8 @@ public class UserRepositoryTest {
 
 	@Test
 	public void testPreventAddingUserWithSameUsernameButDifferentId() {
-		User user1 = new User.Builder("pippo").build();
-		User user2 = new User.Builder("pippo").build();
+		User user1 = User.builder().username("pippo").build();
+		User user2 = User.builder().username("pippo").build();
 
 		try {
 			this.repo.add(user1);
