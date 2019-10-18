@@ -1,6 +1,7 @@
 package gymman.ui.customers;
 
 import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -10,6 +11,7 @@ import gymman.auth.PermissionImpl;
 import gymman.customers.Customer;
 import gymman.customers.Customer.Gender;
 import gymman.customers.CustomerRepository;
+import gymman.customers.RegistrationRepository;
 import gymman.ui.ButtonsCellFactory;
 import gymman.ui.Controller;
 import gymman.ui.navigation.NavigationService;
@@ -26,13 +28,12 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 
-// TODO: Auto-generated Javadoc
 /**
  * The Class CustomerController.
  */
-public class CustomerController implements Controller {
+public final class CustomerController implements Controller {
 
-    /** The txt search. */
+    /** The text field to search a customer. */
     @FXML
     private TextField txtSearch;
 
@@ -40,83 +41,90 @@ public class CustomerController implements Controller {
     @FXML
     private TableView<Customer> customerTable;
 
-    /** The btn create. */
+    /** The button to create a customer. */
     @FXML
     private Button btnCreate;
 
-    /** The username col. */
+    /** The column for userName. */
     @FXML
     private TableColumn<Customer, String> usernameCol;
 
-    /** The firstname col. */
+    /** The column for first name. */
     @FXML
     private TableColumn<Customer, String> firstnameCol;
 
-    /** The lastname col. */
+    /** The column for last name. */
     @FXML
     private TableColumn<Customer, String> lastnameCol;
 
+    /** The column for gender. */
     @FXML
     private TableColumn<Customer, Gender> genderCol;
 
-    /** The fiscal code col. */
+    /** The column for fiscal code. */
     @FXML
     private TableColumn<Customer, String> fiscalCodeCol;
 
-    /** The birthdate col. */
+    /** The column for birth date. */
     @FXML
     private TableColumn<Customer, String> birthdateCol;
 
-    /** The email col. */
+    /** The column for email. */
     @FXML
     private TableColumn<Customer, String> emailCol;
 
-    /** The telephone number col. */
+    /** The column for telephone number. */
     @FXML
     private TableColumn<Customer, String> telephoneNumberCol;
 
-    /** The buttons col. */
+    /** The column for buttons. */
     @FXML
     private TableColumn<Customer, Void> buttonsCol;
 
-    /** The customer repo. */
+    /** The customer repository. */
     private final CustomerRepository customerRepo;
 
-    /** The nav service. */
+    /** The registration repository. */
+    private final RegistrationRepository registrationRepo;
+
+    /** The navigation service. */
     private final NavigationService navService;
 
-    /** The auth service. */
+    /** The authorization service. */
     private final AuthService authService;
 
-    /** The create customer. */
+    /** The permission to create customer. */
     private final Permission createCustomer = new PermissionImpl("customer_create", "Creazione cliente");
 
-    /** The delete customer. */
+    /** The permission to delete customer. */
     private final Permission deleteCustomer = new PermissionImpl("customer_delete", "Cancellazione cliente");
 
-    /** The create registration. */
+    /** The permission to create registration. */
     private final Permission createRegistration = new PermissionImpl("registration_create", "Creazione iscrizione");
 
 
 
-    /** The values. */
+    /** The values with which fill in the table. */
     private final ObservableList<Customer> values = FXCollections.observableArrayList();
 
     /**
      * Instantiates a new customer controller.
      *
-     * @param customerRepo the customer repo
-     * @param navService the nav service
-     * @param authService the auth service
+     * @param customerRepo the customer repository
+     * @param registrationRepo the registration repository
+     * @param navService the navigation service
+     * @param authService the authorization service
      */
-    public CustomerController(
+    private CustomerController(
             final CustomerRepository customerRepo,
             final NavigationService navService,
-            final AuthService authService
+            final AuthService authService,
+            final RegistrationRepository registrationRepo
         ) {
             this.customerRepo = customerRepo;
             this.navService = navService;
             this.authService = authService;
+            this.registrationRepo = registrationRepo;
             this.authService.registerPermission(createCustomer);
             this.authService.registerPermission(createRegistration);
             this.authService.registerPermission(deleteCustomer);
@@ -168,12 +176,15 @@ public class CustomerController implements Controller {
         });
 
         buttonsFactory.addButton("Elimina",
-                this.authService.userHasPermission(deleteCustomer),
+                //this.authService.userHasPermission(deleteCustomer),
                 customer -> {
                     final Alert alertDelete = new Alert(AlertType.CONFIRMATION, "Sicuro di voler eliminare questo cliente", ButtonType.YES, ButtonType.NO);
                     alertDelete.showAndWait();
                     if (alertDelete.getResult().equals(ButtonType.YES)) {
-                        customerRepo.remove(customer);
+                        this.customerRepo.remove(customer);
+                        this.registrationRepo.getByIDClient(customer.getId())
+                        .stream()
+                        .forEach(e -> this.registrationRepo.remove(e));
                         customerTable.getItems().remove(customer);
                     }
         });
@@ -183,11 +194,11 @@ public class CustomerController implements Controller {
     }
 
     /**
-     * On search text changed.
+     * Method to filter table when search text changed.
      */
     @FXML
-    public void onSearchTextChanged() {
-        final String text = this.txtSearch.getText().toLowerCase();
+    private void onSearchTextChanged() {
+        final String text = this.txtSearch.getText().toLowerCase(Locale.getDefault());
         if (text.trim().isEmpty()) {
             this.values.setAll(this.customerRepo.getAll());
             return;
@@ -199,7 +210,7 @@ public class CustomerController implements Controller {
     }
 
     /**
-     * Handle new customer.
+     * Navigate in customer creation page.
      */
     @FXML
     private void handleNewCustomer() {
@@ -215,6 +226,7 @@ public class CustomerController implements Controller {
             this.btnCreate.setDisable(true);
         }*/
         this.values.setAll(this.customerRepo.getItems());
+        this.navService.getNavParams().get("customer");
     }
 
 }

@@ -3,50 +3,17 @@ package gymman.customers;
 import gymman.common.BaseEntity;
 import lombok.Builder;
 import lombok.Getter;
-import lombok.Setter;
 
-// TODO: Auto-generated Javadoc
 /**
  * The Class SubscriptionType.
  */
 public final class SubscriptionType extends BaseEntity {
 
+    @Getter private String name;
 
-    /**
-     * Gets the name.
-     *
-     * @return the name
-     */
-    @Getter /**
-  * Sets the name.
-  *
-  * @param name the new name
-  */
- @Setter private String name;
+    @Getter private String description;
 
-    /**
-     * Gets the description.
-     *
-     * @return the description
-     */
-    @Getter /**
-  * Sets the description.
-  *
-  * @param description the new description
-  */
- @Setter private String description;
-
-    /**
-     * Gets the unit price.
-     *
-     * @return the unit price
-     */
-    @Getter /**
-  * Sets the unit price.
-  *
-  * @param unitPrice the new unit price
-  */
- @Setter private double unitPrice;
+    @Getter private double unitPrice;
 
 
 
@@ -63,7 +30,8 @@ public final class SubscriptionType extends BaseEntity {
      * @param name the name of subscription
      * @param description the description of subscription
      * @param unitPrice the monthly price of subscription
-     * @return the java.lang. string
+     *
+     * @return the new subscription
      */
     @Builder
     public static SubscriptionType of(
@@ -83,5 +51,10 @@ public final class SubscriptionType extends BaseEntity {
         subscription.unitPrice = unitPrice;
 
         return subscription;
+    }
+
+    @Override
+    public String toString() {
+        return String.format(this.name);
     }
 }

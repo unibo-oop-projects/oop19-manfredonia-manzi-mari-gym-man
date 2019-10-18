@@ -8,7 +8,6 @@ import gymman.ui.Page;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.layout.Pane;
 
-// TODO: Auto-generated Javadoc
 /**
  * The Class AddCustomerPage.
  */

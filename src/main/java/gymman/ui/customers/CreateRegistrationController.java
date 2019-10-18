@@ -2,8 +2,6 @@ package gymman.ui.customers;
 
 import java.math.BigDecimal;
 import java.util.Optional;
-import java.util.stream.Collectors;
-
 import gymman.common.DuplicateEntityException;
 import gymman.customers.AdditionalService;
 import gymman.customers.AdditionalServiceRepository;
@@ -23,25 +21,24 @@ import javafx.scene.control.*;
 import javafx.scene.control.Alert.AlertType;
 import static gymman.ui.FormHelper.*;
 
-// TODO: Auto-generated Javadoc
 /**
  * The Class CreateRegistrationController.
  */
-public class CreateRegistrationController implements Controller {
+public final class CreateRegistrationController implements Controller {
 
-    /** The customer repo. */
+    /** The customer repository. */
     private final CustomerRepository customerRepo;
 
-    /** The subscription repo. */
+    /** The subscription repository. */
     private final SubscriptionTypeRepository subscriptionRepo;
 
-    /** The registration repo. */
+    /** The registration repository. */
     private final RegistrationRepository registrationRepo;
 
-    /** The service repo. */
+    /** The service repository. */
     private final AdditionalServiceRepository serviceRepo;
 
-    /** The nav service. */
+    /** The navigation service. */
     private final NavigationService navService;
 
     /** The customer. */
@@ -50,19 +47,19 @@ public class CreateRegistrationController implements Controller {
     /** The registration. */
     private Optional<Registration> registration = Optional.empty();
 
-    /** The btn create. */
+    /** The button create. */
     @FXML
     private Button btnCreate;
 
-    /** The lb customer. */
+    /** The label for customer. */
     @FXML
     private Label lbCustomer;
 
-    /** The lb birth date. */
+    /** The label for birth date. */
     @FXML
     private Label lbBirthDate;
 
-    /** The txf duration. */
+    /** The text field for duration. */
     @FXML
     private TextField txfDuration;
 
@@ -80,7 +77,7 @@ public class CreateRegistrationController implements Controller {
 
     /** The cmb subscription. */
     @FXML
-    private ComboBox<String> cmbSubscription;
+    private ComboBox<SubscriptionType> cmbSubscription;
 
     /** The lst additional service. */
     @FXML
@@ -90,13 +87,13 @@ public class CreateRegistrationController implements Controller {
     /**
      * Instantiates a new creates the registration controller.
      *
-     * @param customerRepo the customer repo
-     * @param subscriptionRepo the subscription repo
-     * @param registrationRepo the registration repo
-     * @param serviceRepo the service repo
-     * @param navService the nav service
+     * @param customerRepo the customer repository
+     * @param subscriptionRepo the subscription repository
+     * @param registrationRepo the registration repository
+     * @param serviceRepo the service repository
+     * @param navService the navigation service
      */
-    public CreateRegistrationController(
+    private CreateRegistrationController(
         final CustomerRepository customerRepo,
         final SubscriptionTypeRepository subscriptionRepo,
         final RegistrationRepository registrationRepo,
@@ -113,7 +110,7 @@ public class CreateRegistrationController implements Controller {
     /**
      * Initialize.
      */
-    public void initialize() {
+    private void initialize() {
         this.txfDuration.setTextFormatter(new TextFormatter<String>((TextFormatter.Change change) -> {
             final String newText = change.getControlNewText();
             if (newText.matches("[0-9]*") || newText.length() > 2) {
@@ -137,7 +134,7 @@ public class CreateRegistrationController implements Controller {
     /**
      * Creates the.
      */
-    public void create() {
+    private void create() {
         this.deselectAllfields();
         if (isBlank(this.txfDiscount)) {
             this.txfDiscount.setText("0");
@@ -147,8 +144,7 @@ public class CreateRegistrationController implements Controller {
         if (alertConfirmation.getResult().equals(ButtonType.YES)) {
             try {
                 final Registration.RegistrationBuilder registrationBuilder = Registration.builder()
-                        .username(customer.get().getUsername())
-                        .type(subscriptionRepo.getByName(this.cmbSubscription.getValue()).get())
+                        .type(this.cmbSubscription.getValue())
                         .idClient(customer.get().getId())
                         .signingDate(this.dtpStartDay.getValue())
                         .discount(Double.valueOf(getTextTrimmed(this.txfDiscount)))
@@ -157,13 +153,13 @@ public class CreateRegistrationController implements Controller {
                 if (this.registration.isPresent()) {
                     registrationBuilder.id(this.registration.get().getId());
                 }
-                final Registration r = registrationBuilder.build();
+                final Registration newRegistration = registrationBuilder.build();
                 final Alert confirmPrice = new Alert(AlertType.INFORMATION, "Costo abbonamento" + " "
-                                        + String.valueOf(new BigDecimal(r.getPrice()).setScale(2, BigDecimal.ROUND_UP)
-                                        .doubleValue()) + "€" + "\nConfermare?", ButtonType.YES, ButtonType.NO);
+                                        + new BigDecimal(newRegistration.getPrice()).setScale(2, BigDecimal.ROUND_UP)
+                                        .doubleValue() + "€" + "\nConfermare?", ButtonType.YES, ButtonType.NO);
                 confirmPrice.showAndWait();
                 if (confirmPrice.getResult().equals(ButtonType.YES)) {
-                    this.registrationRepo.add(r);
+                    this.registrationRepo.add(newRegistration);
                 }
                 this.clearForm();
                 this.deselectAllfields();
@@ -188,7 +184,7 @@ public class CreateRegistrationController implements Controller {
    }
 
     /**
-     * Deselect allfields.
+     * Deselect all fields.
      */
     private void deselectAllfields() {
         this.txfDiscount.setText("");
@@ -202,11 +198,11 @@ public class CreateRegistrationController implements Controller {
      *
      * @return true, if is filled out
      */
-    public boolean isFilledOut() {
+    private boolean isFilledOut() {
         return !isBlank(this.txfDiscount)
                 && !isBlank(this.txfDuration)
-                && !(this.dtpStartDay.getValue() == null)
-                && !(this.cmbSubscription.getValue() == null);
+                && this.dtpStartDay.getValue() != null
+                && this.cmbSubscription.getValue() != null;
     }
 
     /**
@@ -217,15 +213,18 @@ public class CreateRegistrationController implements Controller {
         this.btnCreate.setDisable(!isFilledOut());
     }
 
+
+    /**
+     * Method to set the information of customer and information of registration to modify when this page is opened up.
+     */
     @Override
     public void onDisplay() {
+        this.registration = Optional.empty();
         this.clearForm();
         this.deselectAllfields();
         this.lstAdditionalService.setItems(this.serviceRepo.getList());
         this.cmbSubscription.
-            setItems(FXCollections.observableArrayList(this.subscriptionRepo.getItems().
-                        stream().map(SubscriptionType::getName).
-                        collect(Collectors.toList())));
+            setItems(FXCollections.observableArrayList(this.subscriptionRepo.getAll()));
 
         final Object customerObj = this.navService.getNavParams().get("customer");
         if (customerObj != null && Customer.class.isInstance(customerObj)) {
@@ -234,16 +233,17 @@ public class CreateRegistrationController implements Controller {
             this.lbCustomer.setText(customer.getFirstname() + " " + customer.getLastname());
             this.lbBirthDate.setText(customer.getBirthdate().toString());
         }
-        /**/
+
         final Object registrationObj = this.navService.getNavParams().get("registration");
         if (registrationObj != null && Registration.class.isInstance(registrationObj)) {
             final Registration registration = Registration.class.cast(registrationObj);
             this.registration = Optional.of(registration);
-            this.lbCustomer.setText(this.customerRepo.get(registration.getIdClient()).get().getFirstname() + " " + this.customerRepo.get(registration.getIdClient()).get().getLastname());
+            this.lbCustomer.setText(this.customerRepo.get(registration.getIdClient()).get().getFirstname()
+                    + " " + this.customerRepo.get(registration.getIdClient()).get().getLastname());
             this.lbBirthDate.setText(this.customerRepo.get(registration.getIdClient()).get().getBirthdate().toString());
             this.txfDuration.setText(String.valueOf(registration.getDuration()));
             this.txfDiscount.setText(String.valueOf(registration.getDiscount()));
-            this.cmbSubscription.setValue(registration.getType().getName());
+            this.cmbSubscription.setValue(registration.getType());
             this.dtpStartDay.setValue(registration.getSigningDate());
             this.lstAdditionalService.setItems(this.serviceRepo.getAll());
             this.lstAdditionalService.setSelected(registration.getAdditionalService());

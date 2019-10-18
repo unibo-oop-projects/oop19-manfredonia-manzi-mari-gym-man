@@ -13,10 +13,10 @@ import gymman.common.Repository;
 public interface SubscriptionTypeRepository extends Repository<SubscriptionType> {
 
     /**
-     * Gets the by name.
+     * Gets the first occurrence of subscription by name.
      *
-     * @param name the name
-     * @return the by name
+     * @param name the name to look for
+     * @return the first occurrence of subscription that it is found.
      */
     Optional<SubscriptionType> getByName(String name);
 
@@ -24,7 +24,7 @@ public interface SubscriptionTypeRepository extends Repository<SubscriptionType>
      * Checks for name.
      *
      * @param name the name
-     * @return true, if successful
+     * @return true, if repository contains a subscription with this user name
      */
     boolean hasName(String name);
 
@@ -39,7 +39,7 @@ public interface SubscriptionTypeRepository extends Repository<SubscriptionType>
      * Search by name.
      *
      * @param name the name
-     * @return the list
+     * @return the list of subscriptions that match by this name
      */
     List<SubscriptionType> searchByName(String name);
 }

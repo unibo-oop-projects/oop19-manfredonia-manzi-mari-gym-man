@@ -139,7 +139,7 @@ public class Main extends Application {
             customerRepo.add(c);
             SubscriptionType s = SubscriptionType.builder().name("sala pesi").description("tirare su pesi").unitPrice(10).build();
             subscriptionTypeRepo.add(s);
-            Registration r = Registration.builder().username(c.getUsername())
+            Registration r = Registration.builder()
                 .idClient(c.getId())
                 .type(s)
                 .signingDate(LocalDate.of(2020, 01, 01))
@@ -178,7 +178,7 @@ public class Main extends Application {
 
             //Customer
             final Page customer = new CustomerPage();
-            final Controller customerCtrl = new CustomerController(customerRepo, navService, authService);
+            final Controller customerCtrl = new CustomerController(customerRepo, navService, authService, registrationRepo);
             customer.setController(customerCtrl);
             navService.registerPage(customer);
 

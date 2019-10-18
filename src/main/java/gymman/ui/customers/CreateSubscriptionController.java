@@ -17,36 +17,37 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.layout.Pane;
-import static gymman.ui.FormHelper.*;
+import static gymman.ui.FormHelper.getTextTrimmed;
+import static gymman.ui.FormHelper.isFilledOut;;
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The Class CreateSubscriptionController.
  */
-public class CreateSubscriptionController implements Controller {
+public final class CreateSubscriptionController implements Controller {
 
-    /** The subscription repo. */
+    /** The subscription repository. */
     private final SubscriptionTypeRepository subscriptionRepo;
 
-    /** The nav service. */
+    /** The navigation service. */
     private final NavigationService navService;
 
     /** The subscription. */
     private Optional<SubscriptionType> subscription = Optional.empty();
 
-    /** The txf username. */
+    /** The text field for userName. */
     @FXML
     private TextField txfUsername;
 
-    /** The txa description. */
+    /** The text field for description. */
     @FXML
     private TextArea txaDescription;
 
-    /** The txf unit price. */
+    /** The text field for unit price. */
     @FXML
     private TextField txfUnitPrice;
 
-    /** The btn create. */
+    /** The button to create. */
     @FXML
     private Button btnCreate;
 
@@ -57,10 +58,10 @@ public class CreateSubscriptionController implements Controller {
     /**
      * Instantiates a new creates the subscription controller.
      *
-     * @param subscriptionRepo the subscription repo
-     * @param navService the nav service
+     * @param subscriptionRepo the subscription repository
+     * @param navService the navigation service
      */
-    public CreateSubscriptionController(
+    private CreateSubscriptionController(
             final SubscriptionTypeRepository subscriptionRepo,
             final NavigationService navService
         ) {
@@ -71,7 +72,7 @@ public class CreateSubscriptionController implements Controller {
     /**
      * Initialize.
      */
-    public void initialize() {
+    private void initialize() {
         this.txfUnitPrice.setTextFormatter(new TextFormatter<String>((TextFormatter.Change change) -> {
             final String newText = change.getControlNewText();
             if (newText.matches("^\\d{0,2}+[\\.]{0,1}\\d{0,2}$")) {
@@ -84,12 +85,12 @@ public class CreateSubscriptionController implements Controller {
     }
 
     /**
-     * Creates the.
+     * Method to create the subscription.
      *
      * @throws InvalidValueException the invalid value exception
      */
     @FXML
-    public void create() throws InvalidValueException {
+    private void create() throws InvalidValueException {
         this.deselectAllfields();
         final Alert alert = new Alert(AlertType.CONFIRMATION, "Creare l'abbonamento?", ButtonType.YES, ButtonType.NO);
         alert.showAndWait();
@@ -113,7 +114,9 @@ public class CreateSubscriptionController implements Controller {
         }
     }
 
-
+    /**
+     * Method to deselect wrong field.
+     */
     private void deselectAllfields() {
         this.txfUsername.setStyle("");
         this.txaDescription.setStyle("");
@@ -121,16 +124,16 @@ public class CreateSubscriptionController implements Controller {
     }
 
     /**
-     * Clear all.
+     * Method to clear form.
      */
-    public void clearForm() {
+    private void clearForm() {
         this.txfUsername.clear();
         this.txaDescription.clear();
         this.txfUnitPrice.clear();
     }
 
     /**
-     * On text change.
+     * Method to search a subscription called when text changed.
      */
     @FXML
     private void onTextChange() {
@@ -138,15 +141,13 @@ public class CreateSubscriptionController implements Controller {
     }
 
     /**
-     * On display.
+     * Method to set the information of subscription to modify when this page is opened up.
      */
     @Override
     public void onDisplay() {
+        this.subscription = Optional.empty();
         this.btnCreate.setDisable(true);
         this.clearForm();
-        this.txfUsername.setStyle("");
-        this.txaDescription.setStyle("");
-        this.txfUnitPrice.setStyle("");
         final Object subscriptionObj = this.navService.getNavParams().get("subscription");
         if (subscriptionObj != null && SubscriptionType.class.isInstance(subscriptionObj)) {
             final SubscriptionType subscription = SubscriptionType.class.cast(subscriptionObj);
