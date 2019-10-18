@@ -1,14 +1,14 @@
 package gymman.ui.navigation;
 
-import static org.junit.Assert.*;
-import static org.hamcrest.CoreMatchers.*;
-import static org.mockito.Mockito.*;
-
+import static org.hamcrest.CoreMatchers.is;
+import static org.junit.Assert.assertThat;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 import java.util.EmptyStackException;
-
 import org.junit.Before;
 import org.junit.Test;
-
 import gymman.ui.Controller;
 import gymman.ui.Page;
 
@@ -29,10 +29,12 @@ public class NavigationServiceTest {
         when(this.page1.getId()).thenReturn("page1");
         when(this.page1.getTitle()).thenReturn("Page 1");
         when(this.page1.getController()).thenReturn(this.ctrl);
+        when(this.page1.canNavigateBackTo()).thenReturn(true);
 
         this.page2 = mock(Page.class);
         when(this.page2.getId()).thenReturn("page2");
         when(this.page2.getTitle()).thenReturn("Page 2");
+        when(this.page2.canNavigateBackTo()).thenReturn(true);
     }
 
     @Test
