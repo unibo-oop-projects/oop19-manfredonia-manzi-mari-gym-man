@@ -53,6 +53,7 @@ public class EmployeeRepositoryTest {
         assertThat(this.repo.searchByName("fo").contains(empl), is(true));
         assertThat(this.repo.searchByName("ar").contains(empl2), is(true));
         assertThat(this.repo.searchByName("pluto b").contains(empl2), is(true));
+        assertThat(this.repo.searchByName("foo pi").contains(empl), is(true));
         assertThat(
             this.repo.searchByName("p").contains(empl)
             && this.repo.searchByName("p").contains(empl2),
