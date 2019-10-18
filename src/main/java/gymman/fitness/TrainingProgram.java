@@ -54,8 +54,7 @@ public final class TrainingProgram extends BaseEntity implements EditableTrainin
         private Goal programGoal;
         /** Tutor to follow the customer workout **/
         private Employee tutor;
-        /** Set of all the exercises of training program. Firstly is empty **/
-        private final Set<Exercise> exercises = new HashSet<>();
+
 
         @Override
         public TrainingProgramBuilder customer(final Customer customer) {
@@ -92,15 +91,6 @@ public final class TrainingProgram extends BaseEntity implements EditableTrainin
             return this;
         }
 
-        @Override
-        public final TrainingProgramBuilder addNewExercise(final Exercise newExercise) {
-            if (this.exercises.contains(newExercise)) {
-                throw new IllegalStateException("Exercise already added");
-            } else {
-                this.exercises.add(newExercise);
-                return this;
-            }
-        }
 
         @Override
         public final TrainingProgram buildTrainingProgramPlan() {
@@ -112,7 +102,6 @@ public final class TrainingProgram extends BaseEntity implements EditableTrainin
             trainingProgram.validTo = this.validTo;
             trainingProgram.goal = this.programGoal;
             trainingProgram.tutor = this.tutor;
-            trainingProgram.exercises = this.exercises;
 
             if (trainingProgram.getCustomer() == null) {
                 throw new IllegalStateException("Training Program not assing to any customer");

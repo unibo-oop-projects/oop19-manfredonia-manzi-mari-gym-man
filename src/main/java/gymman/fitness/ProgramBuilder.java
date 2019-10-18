@@ -49,15 +49,6 @@ public interface ProgramBuilder {
      ProgramBuilder goal(Goal exGoal);
 
 
-    /**
-     * Method to add a new exercise to the training program.
-     *
-     * @param newExercise : exercise to be added
-     * @return the builder
-     * @throws {@link IllegalStateException} if exercise name already existed
-     */
-     ProgramBuilder addNewExercise(Exercise newExercise);
-
      /**
       * Method to set the customer tutor.
       *
@@ -66,13 +57,12 @@ public interface ProgramBuilder {
       */
      ProgramBuilder tutor(Employee tutor);
 
-    /**
-     * Method to build the new Training Program. Check if the necessary fields
-     * have been compiled.
-     *
-     * @return the new builded TrainingProgram
-     */
-     TrainingProgram buildTrainingProgramPlan();
-
+	 /**
+	  * Method to build the new Training Program. Check if the necessary fields have
+	  * been compiled.
+	  *
+	  * @return the new builded TrainingProgram
+	  */
+	 TrainingProgram buildTrainingProgramPlan();
 
 }

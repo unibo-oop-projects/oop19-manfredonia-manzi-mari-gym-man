@@ -9,7 +9,7 @@ import lombok.Setter;
  * in sets and repetitions.
  *
  */
-public class MetricWithRepetitions extends Metric {
+public class MetricWithRepetitions extends AbstractMetric {
 
     /** maximum repetitions allowed for an exercise. **/
     private static final int MAX_REPETITIONS = 50;

@@ -2,7 +2,6 @@ package gymman.fitness;
 
 import static org.junit.Assert.*;
 import org.junit.*;
-import gymman.fitness.Metric.MetricType;
 
 /**
  * Class to test the two types of the metric execution.
@@ -11,9 +10,9 @@ import gymman.fitness.Metric.MetricType;
  */
 public class ExecutionMetricTest {
     /** timerMetric field. Execution method with timer metric */
-    private final Metric timerMetric = new MetricWithTimer(10, 10);
+    private final AbstractMetric timerMetric = new MetricWithTimer(10, 10);
     /** repetitionMetric field. Execution method with timer repetitions */
-    private final Metric repetitionMetric = new MetricWithRepetitions(10, 10);
+    private final AbstractMetric repetitionMetric = new MetricWithRepetitions(10, 10);
 
     /**
      * Test timer with metric.
@@ -77,7 +76,7 @@ public class ExecutionMetricTest {
     @Test(expected = IllegalArgumentException.class)
     public void illegalTimerMetricParametersTest() {
         /** timer metric with not compatible parameters */
-        final Metric timerMetric = new MetricWithTimer(0, 0);
+        final AbstractMetric timerMetric = new MetricWithTimer(0, 0);
     }
 
     /**
@@ -86,6 +85,6 @@ public class ExecutionMetricTest {
     @Test(expected = IllegalArgumentException.class)
     public void illegalRepetitionsMetricParametersTest() {
         /** repetitions metric with not compatible parameters */
-        final Metric repetitionsMetric = new MetricWithRepetitions(0, 0);
+        final AbstractMetric repetitionsMetric = new MetricWithRepetitions(0, 0);
     }
 }

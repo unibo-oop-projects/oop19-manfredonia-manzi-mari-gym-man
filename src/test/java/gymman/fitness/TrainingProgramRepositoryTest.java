@@ -69,7 +69,9 @@ public class TrainingProgramRepositoryTest {
                 		.address("abc")
                 		.phone("+39 123 456 7890")
                 		.build())
-                .addNewExercise(ex1).addNewExercise(ex2).buildTrainingProgramPlan();
+                .buildTrainingProgramPlan();
+        manziPlan.addNewExercise(ex1);
+        manziPlan.addNewExercise(ex2);
 
         ricardoPlan = new TrainingProgram.TrainingProgramBuilder()
                 .customer(customerII).goal(Goal.BUILD_MUSCLE)
@@ -84,7 +86,9 @@ public class TrainingProgramRepositoryTest {
                 		.address("abc")
                 		.phone("+39 123 456 7890")
                 		.build())
-                .addNewExercise(ex2).addNewExercise(ex3).buildTrainingProgramPlan();
+                .buildTrainingProgramPlan();
+         ricardoPlan.addNewExercise(ex2);
+         ricardoPlan.addNewExercise(ex3);
 
          programsRepo.add(ricardoPlan);
          programsRepo.add(manziPlan);

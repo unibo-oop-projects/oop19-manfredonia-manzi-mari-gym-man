@@ -9,7 +9,7 @@ import lombok.Setter;
  * It consists in one exercise that can be executed
  * in sets for an amount of time.
  */
-public class MetricWithTimer extends Metric {
+public class MetricWithTimer extends AbstractMetric {
 
 
     /** maximum seconds allowed for a set. **/
