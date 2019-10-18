@@ -168,6 +168,7 @@ public final class CreateServiceController implements Controller {
         this.service = Optional.empty();
         this.btnCreate.setDisable(true);
         this.deselectAllfields();
+        this.clearForm();
         final Object addServiceObj = this.navService.getNavParams().get("addService");
         if (addServiceObj != null && AdditionalService.class.isInstance(addServiceObj)) {
             final AdditionalService service = AdditionalService.class.cast(addServiceObj);

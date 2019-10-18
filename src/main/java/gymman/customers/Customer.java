@@ -114,7 +114,7 @@ public final class Customer extends BaseEntity {
      * @return true, if is name valid
      */
     public static boolean isNameValid(final String name) {
-        return name.trim().matches("[a-zA-Z]*");
+        return name.trim().matches("[a-zA-Z \\s]*");
     }
 
     /**

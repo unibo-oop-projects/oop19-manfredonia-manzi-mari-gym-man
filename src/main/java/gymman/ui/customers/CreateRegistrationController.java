@@ -15,10 +15,18 @@ import gymman.customers.SubscriptionTypeRepository;
 import gymman.ui.Controller;
 import gymman.ui.navigation.NavigationService;
 import gymman.ui.selectable_list.SelectableList;
-import javafx.collections.*;
-import javafx.fxml.*;
-import javafx.scene.control.*;
+import javafx.collections.FXCollections;
+import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.control.TextFormatter;
+
 import static gymman.ui.FormHelper.*;
 
 /**
@@ -110,7 +118,7 @@ public final class CreateRegistrationController implements Controller {
     /**
      * Initialize.
      */
-    private void initialize() {
+    public void initialize() {
         this.txfDuration.setTextFormatter(new TextFormatter<String>((TextFormatter.Change change) -> {
             final String newText = change.getControlNewText();
             if (newText.matches("[0-9]*") || newText.length() > 2) {

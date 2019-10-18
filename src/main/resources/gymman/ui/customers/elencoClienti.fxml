@@ -16,8 +16,8 @@
          <columns>
             <TableColumn fx:id="usernameCol" prefWidth="100.0" text="Nome utente" />
             <TableColumn fx:id="firstnameCol" prefWidth="100.0" text="Nome" />
-            <TableColumn fx:id="genderCol" prefWidth="75.0" text="Sesso" />
             <TableColumn fx:id="lastnameCol" prefWidth="100.0" text="Cognome" />
+            <TableColumn fx:id="genderCol" prefWidth="75.0" text="Sesso" />
             <TableColumn fx:id="fiscalCodeCol" prefWidth="100.0" text="Codice fiscale" />
             <TableColumn fx:id="birthdateCol" prefWidth="100.0" text="Data di nascita" />
             <TableColumn fx:id="emailCol" prefWidth="100.0" text="Email" />
