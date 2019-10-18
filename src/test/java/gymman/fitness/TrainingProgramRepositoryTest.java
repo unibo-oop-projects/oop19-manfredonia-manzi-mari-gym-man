@@ -4,7 +4,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThat;
 import static org.hamcrest.CoreMatchers.*;
-
+import java.text.ParseException;
 import java.time.LocalDate;
 
 import org.junit.Before;
@@ -14,23 +14,26 @@ import gymman.common.DuplicateEntityException;
 import gymman.customers.Customer;
 import gymman.customers.InvalidValueException;
 import gymman.employees.Employee;
+
 /**
  * Class to test the {@link TrainingProgram} repository.
  *
  */
 public class TrainingProgramRepositoryTest {
-    /** All training program repository. */
-    TrainingProgramRepository programsRepo = new TrainingProgramRepositoryImpl();
-    /** Training programs. */
-    TrainingProgram manziPlan, ricardoPlan;
+        /** All training program repository. */
+        TrainingProgramRepository programsRepo = new TrainingProgramRepositoryImpl();
+        /** Training programs. */
+        TrainingProgram manziPlan, ricardoPlan;
 
-    /**
-     * Set up the necessary variables that have to be tested.
-     * @throws InvalidValueException invalid parameters
-     * @throws DuplicateEntityException duplicate entity
-     */
-    @Before
-    public void setUp() throws InvalidValueException, DuplicateEntityException {
+        /**
+         * Set up the necessary variables that have to be tested.
+         * 
+         * @throws InvalidValueException    invalid parameters
+         * @throws DuplicateEntityException duplicate entity
+         * @throws ParseException
+         */
+        @Before
+        public void setUp() throws InvalidValueException, DuplicateEntityException, ParseException {
 
         final Customer customerI = Customer.builder().firstname("Matteo").lastname("Manzi")
                 .username("manzi").fiscalCode("MNZMTT95E22C573O")
@@ -180,13 +183,16 @@ public class TrainingProgramRepositoryTest {
 
     }
 
-    /**
-     * Test adding two training programs for the same customer.
-     * @throws DuplicateEntityException duplicate entity
-     * @throws InvalidValueException invalid parameters
-     */
-    @Test(expected = DuplicateEntityException.class)
-    public void addTwoProgramsForSameCustomerTest() throws InvalidValueException, DuplicateEntityException{
+        /**
+         * Test adding two training programs for the same customer.
+         * 
+         * @throws DuplicateEntityException duplicate entity
+         * @throws InvalidValueException    invalid parameters
+         * @throws ParseException
+         */
+        @Test(expected = DuplicateEntityException.class)
+        public void addTwoProgramsForSameCustomerTest()
+                        throws InvalidValueException, DuplicateEntityException, ParseException {
        final Customer customer1 = Customer.builder().firstname("Matteo").lastname("Manzi")
                .username("manzi").fiscalCode("MNZMTT95E22C573O")
                .birthdate(LocalDate.of(1995, 05, 22)).email("ad@gmail.com")

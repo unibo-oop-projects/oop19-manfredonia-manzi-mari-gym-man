@@ -1,7 +1,7 @@
 package gymman.ui.customers;
 
 import java.math.BigDecimal;
-
+import java.time.format.DateTimeFormatter;
 import gymman.auth.AuthService;
 import gymman.auth.Permission;
 import gymman.auth.PermissionImpl;
@@ -25,69 +25,70 @@ import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.VBox;
 
-// TODO: Auto-generated Javadoc
 /**
  * The Class RegistrationController.
  */
-public class RegistrationController implements Controller {
+public final class RegistrationController implements Controller {
 
-    /** The registration table. */
+    /** The table for registrations. */
     @FXML
     private TableView<Registration> registrationTable;
 
-    /** The subscription col. */
+    /** The column for subscription. */
     @FXML
     private TableColumn<Registration, SubscriptionType> subscriptionCol;
 
-    /** The last day col. */
+    /** The column for deadline of registration. */
     @FXML
     private TableColumn<Registration, String> lastDayCol;
 
-    /** The buttons col. */
+    /** The column for buttons. */
     @FXML
     private TableColumn<Registration, Void> buttonsCol;
 
-    /** The lb duration. */
+    /** The label for duration. */
     @FXML
     private Label lbDuration;
 
-    /** The lb price. */
+    /** The label for total price. */
     @FXML
     private Label lbPrice;
 
-    /** The lb discount. */
+    /** The label for discount. */
     @FXML
     private Label lbDiscount;
 
-    /** The vbox service. */
+    /** The box for additional services. */
     @FXML
     private VBox vboxService;
 
-    /** The registration repo. */
+    /** The registration repository. */
     private final RegistrationRepository registrationRepo;
 
-    /** The nav service. */
+    /** The navigation service. */
     private final NavigationService navService;
 
-    /** The auth service. */
+    /** The authentication service. */
     private final AuthService authService;
 
-    /** The edit registration. */
+    /** The permission to edit registration. */
     private final Permission editRegistration = new PermissionImpl("registration_edit", "Modifica una iscrizione");
 
-    /** The delete registration. */
+    /** The permission to delete registration. */
     private final Permission deleteRegistration = new PermissionImpl("registration_delete", "elimina una iscrizione");
 
-    /** The values. */
+    /** The values with which fill in the table. */
     private final ObservableList<Registration> values = FXCollections.observableArrayList();
+
+    private Customer customer;
 
 
     /**
      * Instantiates a new registration controller.
      *
-     * @param registrationRepo the registration repo
-     * @param navService the nav service
-     * @param authService the auth service
+     * @param registrationRepo the registration repository
+     * @param navService the navigation service
+     * @param authService the authentication service
      */
     public RegistrationController(
             final RegistrationRepository registrationRepo,
@@ -102,13 +103,15 @@ public class RegistrationController implements Controller {
         }
 
     /**
-     * Initialize.
+     * Initialize table.
      */
     @FXML
     private void initialize() {
-        subscriptionCol.setCellValueFactory(new PropertyValueFactory<>("username"));
+        subscriptionCol.setCellValueFactory(new PropertyValueFactory<>("type"));
+
         lastDayCol.setCellValueFactory(cellData ->
-                        new SimpleStringProperty(cellData.getValue().getSigningDate().plusMonths(cellData.getValue().getDuration()).toString()));
+                        new SimpleStringProperty(cellData.getValue().getSigningDate().plusMonths(cellData.getValue().getDuration())
+                                .format(DateTimeFormatter.ofPattern("dd/MM/YYYY")).toString()));
 
         final ButtonsCellFactory<Registration> buttonsFactory = new ButtonsCellFactory<>(4, 4);
 
@@ -116,12 +119,13 @@ public class RegistrationController implements Controller {
                // this.authService.userHasPermission(editRegistration),
                 registration -> {
             this.navService.getNavParams().set("registration", registration);
+            this.navService.getNavParams().set("customer", customer);
             this.navService.navigate("page_registration_creation");
         });
 
 
         buttonsFactory.addButton("Elimina",
-                this.authService.userHasPermission(deleteRegistration),
+                //this.authService.userHasPermission(deleteRegistration),
                 registration -> {
                     final Alert alertDelete = new Alert(AlertType.CONFIRMATION, "Sicuro di voler eliminare questa iscrizione?", ButtonType.YES, ButtonType.NO);
                     alertDelete.showAndWait();
@@ -136,10 +140,10 @@ public class RegistrationController implements Controller {
     }
 
     /**
-     * Sets the registration info.
+     * Sets the information of registration when a cell is selected.
      */
     @FXML
-    public void setRegistrationInfo() {
+    private void setRegistrationInfo() {
         this.vboxService.getChildren().clear();
         final Registration registration = this.registrationTable.getSelectionModel().getSelectedItem();
         if (registration != null) {
@@ -154,23 +158,16 @@ public class RegistrationController implements Controller {
         }
     }
 
-    public void deselectAllfields() {
-        this.lbDuration.setText("");
-        this.lbDiscount.setText("");
-        this.lbPrice.setText("");
-    }
-
     /**
      * On display.
      */
     @Override
     public void onDisplay() {
-        this.deselectAllfields();
         this.vboxService.getChildren().clear();
         final Object customerObj = this.navService.getNavParams().get("customer");
         if (customerObj != null && Customer.class.isInstance(customerObj)) {
-            final Customer customer = Customer.class.cast(customerObj);
-            this.values.setAll(this.registrationRepo.getByIDClient(customer.getId()));
+            customer = Customer.class.cast(customerObj);
+            this.values.setAll(this.registrationRepo.getByIdClient(customer.getId()));
         }
    }
 }

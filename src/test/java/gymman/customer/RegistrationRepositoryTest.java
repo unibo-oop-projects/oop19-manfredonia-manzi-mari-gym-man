@@ -39,7 +39,7 @@ public class RegistrationRepositoryTest {
                 .telephoneNumber("3312468247")
                 .build();
         SubscriptionType subscription = SubscriptionType.builder().name("sala pesi").description("tirare su pesi").unitPrice(10).build();
-        Registration registration = Registration.builder().username(customer.getUsername())
+        Registration registration = Registration.builder()
                 .idClient(customer.getId())
                 .type(subscription)
                 .signingDate(LocalDate.of(2030, 07, 10))
@@ -68,14 +68,14 @@ public class RegistrationRepositoryTest {
                 .build();
         SubscriptionType subscriptionA = SubscriptionType.builder().name("sala pesi").description("tirare su pesi").unitPrice(10).build();
         SubscriptionType subscriptionB = SubscriptionType.builder().name("zumba").description("balla e salta").unitPrice(8).build();
-        Registration registrationA = Registration.builder().username(customer.getUsername())
+        Registration registrationA = Registration.builder()
                 .idClient(customer.getId())
                 .type(subscriptionA)
                 .signingDate(LocalDate.of(2020, 7, 10))
                 .duration(4)
                 .discount(10)
                 .additionalService(null).build();
-        Registration registrationB = Registration.builder().username(customer.getUsername())
+        Registration registrationB = Registration.builder()
                 .idClient(customer.getId())
                 .type(subscriptionB)
                 .signingDate(LocalDate.of(2020, 7, 10))
@@ -92,28 +92,6 @@ public class RegistrationRepositoryTest {
         assertThat(this.repo.contains(registrationB), is(true));
     }
 
-    @Test
-    public void testCanGetExistingRegistrationByUsername() throws DuplicateEntityException, InvalidValueException {
-        Customer customer = Customer.builder()
-                .firstname("Mario")
-                .lastname("Rossi")
-                .username("mRed")
-                .fiscalCode("RSSMRA80A01H199L")
-                .birthdate(LocalDate.of(1980, 1, 1))
-                .email("mariorossi@gmail.com")
-                .telephoneNumber("3312468247")
-                .build();
-        SubscriptionType subscription = SubscriptionType.builder().name("sala pesi").description("tirare su pesi").unitPrice(10).build();
-        Registration registration = Registration.builder().username(customer.getUsername())
-                .idClient(customer.getId())
-                .type(subscription)
-                .signingDate(LocalDate.of(2030, 7, 10))
-                .duration(4)
-                .discount(10)
-                .additionalService(null).build();
-        this.repo.add(registration);
-        assertThat(this.repo.getByUsername(registration.getUsername()).isPresent(), is(true));
-    }
 
     @Test(expected = DuplicateEntityException.class)
     public void testPreventAddingRegistrationWithSameSubscriptionTypeInTheSamePeriod() throws DuplicateEntityException, InvalidValueException {
@@ -127,14 +105,14 @@ public class RegistrationRepositoryTest {
                 .telephoneNumber("3312468247")
                 .build();
         SubscriptionType subscription = SubscriptionType.builder().name("sala pesi").description("tirare su pesi").unitPrice(10).build();
-        Registration registrationA = Registration.builder().username(customer.getUsername())
+        Registration registrationA = Registration.builder()
                 .idClient(customer.getId())
                 .type(subscription)
                 .signingDate(LocalDate.of(2020, 1, 1))
                 .duration(4)
                 .discount(10)
                 .additionalService(null).build();
-        Registration registrationB = Registration.builder().username(customer.getUsername())
+        Registration registrationB = Registration.builder()
                 .idClient(customer.getId())
                 .type(subscription)
                 .signingDate(LocalDate.of(2020, 2, 2))
@@ -157,7 +135,7 @@ public class RegistrationRepositoryTest {
                 .telephoneNumber("3312468247")
                 .build();
         SubscriptionType subscription = SubscriptionType.builder().name("sala pesi").description("tirare su pesi").unitPrice(10).build();
-        Registration.builder().username(customer.getUsername())
+        Registration.builder()
                 .idClient(customer.getId())
                 .type(subscription)
                 .signingDate(LocalDate.of(2000, 1, 1))

@@ -189,14 +189,14 @@ public class InfoClientController implements Controller {
                this.lblBMI.setText(valore + GetCalcBmi(Double.valueOf(valore)));
            }
            // TERZO SETTORE ABBONAMENTI
-           final Optional<Registration> regis = this.regiRepo.getByIDClient(cust.getId()).stream().findFirst();
+           final Optional<Registration> regis = this.regiRepo.getByIdClient(cust.getId()).stream().findFirst();
            //this.btnScheda.setDisable(true);
            if(regis.isPresent()) {
                this.lblDurataAbb.setText(String.valueOf(regis.get().getDuration()));
                this.lblDataAbb.setText(regis.get().getSigningDate().plusDays(regis.get().getDuration()*30).toString());
                this.lblTipologiaAbb.setText(regis.get().getType().getName().toString());
            }
-           final ObservableList<AdditionalService> values = FXCollections.observableArrayList(this.serviceRepo.getByIDClient(cust.getId()));
+           final ObservableList<AdditionalService> values = FXCollections.observableArrayList(this.serviceRepo.getByIdClient(cust.getId()));
            if(!values.isEmpty()) {
                nameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
                descriptionCol.setCellValueFactory(new PropertyValueFactory<>("description"));
@@ -290,12 +290,14 @@ public class InfoClientController implements Controller {
      */
     @FXML
     public void viewScheda() {
-        final Registration customerReg = this.regiRepo.getByUsername(customer.get().getUsername()).get();
+        // FIXME getByIdClient() ritorna una lista. Modificare di conseguenza
+        
+        /* final Registration customerReg = this.regiRepo.getByIdClient(customer.get().getId());
         this.nav.getNavParams().set("customer", customer.get());
         this.nav.getNavParams().set("type", customerReg.getType().getName());
         this.nav.getNavParams().set("sinceDate", customerReg.getSigningDate());
         this.nav.getNavParams().set("duration", customerReg.getDuration());
-        this.nav.navigate("page_trainingProgram");
+        this.nav.navigate("page_trainingProgram"); */
 
     }
 }

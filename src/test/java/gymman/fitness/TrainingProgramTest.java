@@ -5,6 +5,7 @@ import gymman.customers.InvalidValueException;
 import gymman.employees.Employee;
 
 import static org.junit.Assert.*;
+import java.text.ParseException;
 import java.time.LocalDate;
 import org.junit.*;
 
@@ -14,24 +15,24 @@ import org.junit.*;
  *
  */
 public class TrainingProgramTest {
-    /** training program field. */
-    private TrainingProgram trainingProgram;
-    /** declare customer. */
-    private Customer customer;
-    /** declare first exercise. */
-    private Exercise ex1;
-    /** declare second exercise. */
-    private Exercise ex2;
-    /** declare third exercise. */
-    private Exercise ex3;
-    /** declare fourth exercise. */
-    private Exercise ex4;
-    /** declare fifth exercise. */
-    private Exercise ex5;
+        /** training program field. */
+        private TrainingProgram trainingProgram;
+        /** declare customer. */
+        private Customer customer;
+        /** declare first exercise. */
+        private Exercise ex1;
+        /** declare second exercise. */
+        private Exercise ex2;
+        /** declare third exercise. */
+        private Exercise ex3;
+        /** declare fourth exercise. */
+        private Exercise ex4;
+        /** declare fifth exercise. */
+        private Exercise ex5;
 
 
-     @Before
-     public void setUp() throws InvalidValueException {
+        @Before
+        public void setUp() throws InvalidValueException, ParseException {
         ex1 = new Exercise.ExerciseBuilder().name("first")
                 .executionMetric(new MetricWithTimer(10, 10))
                 .category(Category.FULL_BODY).buildExercise();
@@ -104,12 +105,14 @@ public class TrainingProgramTest {
 
     }
 
-    /**
-     *  Method to test the training program validation period.
-     *  @throws {@link IllegalStateException}
-     */
-    @Test(expected = IllegalStateException.class)
-    public void validationPeriodErrorTest() {
+        /**
+         * Method to test the training program validation period.
+         * 
+         * @throws ParseException
+         * @throws {@link         IllegalStateException}
+         */
+        @Test(expected = IllegalStateException.class)
+        public void validationPeriodErrorTest() throws ParseException {
         new TrainingProgram.TrainingProgramBuilder()
                 .customer(customer)
                 .goal(Goal.BUILD_MUSCLE)

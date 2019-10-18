@@ -11,10 +11,10 @@ import gymman.common.Repository;
 public interface AdditionalServiceRepository extends Repository<AdditionalService> {
 
     /**
-     * Gets the by name.
+     * Gets the first occurrence of additional service by name.
      *
      * @param name the name to look for
-     * @return the first occurrence of additional service that it is found
+     * @return the first occurrence of additional service that it is found.
      */
     Optional<AdditionalService> getByName(String name);
 
@@ -37,9 +37,9 @@ public interface AdditionalServiceRepository extends Repository<AdditionalServic
      * Search by name.
      *
      * @param name the name to look for
-     * @return the list of additional services that matches by this name
+     * @return the list of additional services that match by this name.
      */
     List<AdditionalService> searchByName(String name);
 
-    List<AdditionalService> getByIDClient(String IDclient);
+    List<AdditionalService> getByIdClient(String IDclient);
 }

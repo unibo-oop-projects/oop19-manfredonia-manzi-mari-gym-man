@@ -2,22 +2,25 @@ package gymman.customers;
 
 import java.util.Collection;
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
 import gymman.common.DuplicateEntityException;
 import gymman.common.MemoryRepository;
 
-
-// TODO: Auto-generated Javadoc
 /**
  * The Class RegistrationRepositoryImpl.
  */
-public class RegistrationRepositoryImpl extends MemoryRepository<Registration> implements RegistrationRepository {
+public final class RegistrationRepositoryImpl extends MemoryRepository<Registration> implements RegistrationRepository {
 
+    /**
+     * Instantiates a new registration repository.
+     */
     public RegistrationRepositoryImpl() {
         super();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void add(final Registration registration) throws DuplicateEntityException {
         final List<Registration> existing = this.items.stream()
@@ -33,27 +36,19 @@ public class RegistrationRepositoryImpl extends MemoryRepository<Registration> i
         super.add(registration);
     }
 
-    @Override
-    public Optional<Registration> getByUsername(final String username) {
-        return this.items.stream()
-                .filter(e -> e.getUsername().equals(username))
-                .findFirst();
-    }
-
-    @Override
-    public boolean hasUsername(final String username) {
-        return this.items.stream()
-                .filter(e -> e.getUsername().equals(username))
-                .findFirst().isPresent();
-    }
-
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Collection<Registration> getList() {
         return this.items;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public List<Registration> getByIDClient(final String idClient) {
+    public List<Registration> getByIdClient(final String idClient) {
         return this.items.stream()
                 .filter(e -> e.getIdClient().equals(idClient)).collect(Collectors.toList());
     }

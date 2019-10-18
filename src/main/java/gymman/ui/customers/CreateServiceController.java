@@ -17,11 +17,10 @@ import javafx.scene.control.TextFormatter;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.layout.Pane;
 
-// TODO: Auto-generated Javadoc
 /**
  * The Class CreateServiceController.
  */
-public class CreateServiceController implements Controller {
+public final class CreateServiceController implements Controller {
 
     /** The add service repo. */
     private final AdditionalServiceRepository addServiceRepo;
@@ -68,7 +67,7 @@ public class CreateServiceController implements Controller {
      *
      * @return the name
      */
-    public String getName() {
+    private String getName() {
         return this.txfName.getText();
     }
 
@@ -77,7 +76,7 @@ public class CreateServiceController implements Controller {
      *
      * @return the description
      */
-    public String getDescription() {
+    private String getDescription() {
         return this.txaDescription.getText();
     }
 
@@ -86,14 +85,14 @@ public class CreateServiceController implements Controller {
      *
      * @return the price
      */
-    public String getPrice() {
+    private String getPrice() {
         return this.txfPrice.getText().trim();
     }
 
     /**
      * Initialize.
      */
-    public void initialize() {
+    private void initialize() {
         this.txfPrice.setTextFormatter(new TextFormatter<String>((TextFormatter.Change change) -> {
             final String newText = change.getControlNewText();
             if (newText.matches("^\\d{0,2}+[\\.]{0,1}\\d{0,2}$")) {
@@ -108,7 +107,7 @@ public class CreateServiceController implements Controller {
      * Creates the service.
      */
     @FXML
-    public void createService() {
+    private void createService() {
         this.deselectAllfields();
 
         this.txfPrice.setText(this.txfPrice.getText().trim());
@@ -138,14 +137,14 @@ public class CreateServiceController implements Controller {
     /**
      * Clear all.
      */
-    public void clearForm() {
+    private void clearForm() {
         this.txfName.clear();
         this.txaDescription.clear();
         this.txfPrice.clear();
     }
 
     /**
-     * Deselect allfields.
+     * Deselect all fields.
      */
     private void deselectAllfields() {
         this.txfName.setStyle("");
@@ -162,10 +161,11 @@ public class CreateServiceController implements Controller {
     }
 
     /**
-     * On display.
+     * Method to set the information of additional service to modify when this page is opened up.
      */
     @Override
     public void onDisplay() {
+        this.service = Optional.empty();
         this.btnCreate.setDisable(true);
         this.deselectAllfields();
         final Object addServiceObj = this.navService.getNavParams().get("addService");

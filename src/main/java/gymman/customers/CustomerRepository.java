@@ -5,23 +5,21 @@ import java.util.List;
 import java.util.Optional;
 
 import gymman.common.Repository;
-
-// TODO: Auto-generated Javadoc
 /**
  * The Interface CustomerRepository.
  */
 public interface CustomerRepository extends Repository<Customer> {
 
     /**
-     * Gets the by user name.
+     * Gets the first occurrence of customer by user name.
      *
-     * @param username the username
-     * @return the by user name
+     * @param username the user name to look for
+     * @return the first occurrence of customer that it is found.
      */
     Optional<Customer> getByUserName(String username);
 
     /**
-     * Gets the by fiscal code.
+     * Gets customer by fiscal code.
      *
      * @param fiscalCode the fiscal code
      * @return the by fiscal code
@@ -29,15 +27,15 @@ public interface CustomerRepository extends Repository<Customer> {
     Optional<Customer> getByFiscalCode(String fiscalCode);
 
     /**
-     * Checks for username.
+     * Checks if repository contains a customer with this user name.
      *
-     * @param username the username
-     * @return true, if successful
+     * @param username the user name
+     * @return true, if repository contains a customer with this user name
      */
     boolean hasUsername(String username);
 
     /**
-     * Gets the items.
+     * Gets the items of repository.
      *
      * @return the items
      */
@@ -47,7 +45,7 @@ public interface CustomerRepository extends Repository<Customer> {
      * Search by user name.
      *
      * @param userName the user name
-     * @return the list
+     * @return the list of customers that match by this user name
      */
     List<Customer> searchByUserName(String userName);
 
@@ -55,7 +53,7 @@ public interface CustomerRepository extends Repository<Customer> {
      * Search by first name.
      *
      * @param firstName the first name
-     * @return the list
+     * @return the list of customers that match by this first name
      */
     List<Customer> searchByFirstName(String firstName);
 
@@ -63,7 +61,7 @@ public interface CustomerRepository extends Repository<Customer> {
      * Search by last name.
      *
      * @param lastName the last name
-     * @return the list
+     * @return the list of customers that match by this last name
      */
     List<Customer> searchByLastName(String lastName);
 }

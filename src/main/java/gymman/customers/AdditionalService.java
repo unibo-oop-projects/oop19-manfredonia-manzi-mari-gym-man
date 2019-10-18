@@ -3,7 +3,6 @@ package gymman.customers;
 import gymman.common.BaseEntity;
 import lombok.Builder;
 import lombok.Getter;
-import lombok.Setter;
 
 
 /**
@@ -12,13 +11,13 @@ import lombok.Setter;
 
 public final class AdditionalService extends BaseEntity {
 
-    @Getter @Setter private String name;
+    @Getter private String name;
 
-    @Getter @Setter private String IDClient;
+    @Getter private String IdClient;
 
-    @Getter @Setter private String description;
+    @Getter private String description;
 
-    @Getter @Setter private double price;
+    @Getter private double price;
 
     /**
      * Instantiates a new additional service.
@@ -38,7 +37,7 @@ public final class AdditionalService extends BaseEntity {
      * @return the new additional service
      */
     @Builder
-    public static AdditionalService of(
+    private static AdditionalService of(
         final String id,
         final String name,
         final String description,

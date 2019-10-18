@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
@@ -25,51 +26,53 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.Pane;
-import static gymman.ui.FormHelper.*;
+import static gymman.ui.FormHelper.getTextTrimmed;
+import static gymman.ui.FormHelper.highlightWrongField;
+import static gymman.ui.FormHelper.isFilledOut;
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The Class CreateCustomerController.
  */
-public class CreateCustomerController implements Controller {
+public final class CreateCustomerController implements Controller {
 
-    /** The customer repo. */
+    /** The customer repository. */
     private final CustomerRepository customerRepo;
 
-    /** The nav service. */
+    /** The navigation service. */
     private final NavigationService navService;
 
-    /** The customer. */
+    /** The optional customer to modify. */
     private Optional<Customer> customer = Optional.empty();
 
     /** The check functions. */
     private final Map<String, Function<String, Boolean>> checkFunctions = new HashMap<>();
 
-    /** The txf first name. */
+    /** The text field first name. */
     @FXML
     private TextField txfFirstName;
 
-    /** The txf last name. */
+    /** The text field last name. */
     @FXML
     private TextField txfLastName;
 
-    /** The txf fiscal code. */
-
+    /** The combo box gender. */
     @FXML
-    private ComboBox<String> cmbGender;
+    private ComboBox<Gender> cmbGender;
 
+    /** The text field fiscal code. */
     @FXML
     private TextField txfFiscalCode;
 
-    /** The txf email. */
+    /** The text field email. */
     @FXML
     private TextField txfEmail;
 
-    /** The txf telephone number. */
+    /** The text field telephone number. */
     @FXML
     private TextField txfTelephoneNumber;
 
-    /** The txf username. */
+    /** The text field userName. */
     @FXML
     private TextField txfUsername;
 
@@ -77,19 +80,19 @@ public class CreateCustomerController implements Controller {
     @FXML
     private Pane form;
 
-    /** The txf birthdate. */
+    /** The text field birth date. */
     @FXML
     private TextField txfBirthdate;
 
-    /** The btn create. */
+    /** The button to create. */
     @FXML
     private Button btnCreate;
 
     /**
-     * Instantiates a new creates the customer controller.
+     * Instantiates a new customer controller.
      *
-     * @param customerRepo the customer repo
-     * @param navService the nav service
+     * @param customerRepo the customer repository
+     * @param navService the navigation service
      */
     public CreateCustomerController(
             final CustomerRepository customerRepo,
@@ -107,31 +110,26 @@ public class CreateCustomerController implements Controller {
             this.checkFunctions.put("txfBirthdate", Customer::isBirthdateValid);
         }
 
-    public void initialize() {
-
-    }
-
     /**
-     * Creates the.
+     * Creates new customer.
      */
     @FXML
-    public void create() {
+    private void create() {
         final Alert alertConfirmation = new Alert(AlertType.CONFIRMATION, "Creare il cliente?", ButtonType.YES, ButtonType.NO);
         alertConfirmation.showAndWait();
         if (alertConfirmation.getResult().equals(ButtonType.YES)) {
             try {
                 final Customer.CustomerBuilder customerBuilder = Customer.builder()
-                        .firstname(getTextTrimmed(this.txfFirstName).toLowerCase())
-                        .lastname(getTextTrimmed(this.txfLastName).toLowerCase())
-                        .gender(Gender.valueOf(this.cmbGender.getValue()))
-                        .fiscalCode(getTextTrimmed(this.txfFiscalCode).toUpperCase())
+                        .firstname(getTextTrimmed(this.txfFirstName).toLowerCase(Locale.getDefault()))
+                        .lastname(getTextTrimmed(this.txfLastName).toLowerCase(Locale.getDefault()))
+                        .gender(this.cmbGender.getValue())
+                        .fiscalCode(getTextTrimmed(this.txfFiscalCode).toUpperCase(Locale.getDefault()))
                         .birthdate(LocalDate.parse(getTextTrimmed(this.txfBirthdate), DateTimeFormatter.ofPattern("dd/MM/yyyy")))
-                        .email(getTextTrimmed(this.txfEmail).toLowerCase())
+                        .email(getTextTrimmed(this.txfEmail).toLowerCase(Locale.getDefault()))
                         .telephoneNumber(getTextTrimmed(this.txfTelephoneNumber))
                         .username(getTextTrimmed(this.txfUsername));
             if (this.customer.isPresent()) {
                 customerBuilder.id(this.customer.get().getId());
-                customer = Optional.empty();
             }
                 this.customerRepo.add(customerBuilder.build());
                 clearForm();
@@ -145,12 +143,13 @@ public class CreateCustomerController implements Controller {
             }
             catch (DuplicateEntityException e) {
                 new Alert(AlertType.WARNING, "Cliente già presente").showAndWait();
-            }
+                }
+
         }
     }
 
     /**
-     * Clean all fields.
+     * Clear form.
      */
     private void clearForm() {
         this.txfFirstName.clear();
@@ -164,7 +163,7 @@ public class CreateCustomerController implements Controller {
     }
 
     /**
-     * Deselect allfields.
+     * Deselect form.
      */
     private void deselectAllfields() {
         this.txfFirstName.setStyle("");
@@ -176,6 +175,9 @@ public class CreateCustomerController implements Controller {
         this.txfUsername.setStyle("");
     }
 
+    /**
+     * On combo box change.
+     */
     @FXML
     private void onComboBoxChange() {
         this.btnCreate.setDisable(!isFilledOut(this.form) || this.cmbGender.getValue() == null);
@@ -199,21 +201,22 @@ public class CreateCustomerController implements Controller {
     }
 
     /**
-     * On display.
+     * Method to set the information of customer to modify when this page is opened up.
      */
     @Override
     public void onDisplay() {
+        customer = Optional.empty();
         this.btnCreate.setDisable(true);
         this.deselectAllfields();
         this.clearForm();
-        this.cmbGender.setItems(FXCollections.observableArrayList(Gender.M.toString(), Gender.F.toString()));
+        this.cmbGender.setItems(FXCollections.observableArrayList(Gender.M, Gender.F));
         final Object customerObj = this.navService.getNavParams().get("customer");
         if (customerObj != null && Customer.class.isInstance(customerObj)) {
             final Customer customer = Customer.class.cast(customerObj);
             this.customer = Optional.of(customer);
             this.txfFirstName.setText(customer.getFirstname());
             this.txfLastName.setText(customer.getLastname());
-            this.cmbGender.setValue(customer.getGender().toString());
+            this.cmbGender.setValue(customer.getGender());
             this.txfFiscalCode.setText(customer.getFiscalCode());
             this.txfEmail.setText(customer.getEmail());
             this.txfTelephoneNumber.setText(customer.getTelephoneNumber());

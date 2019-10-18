@@ -3,7 +3,6 @@ package gymman.ui.customers;
 
 import gymman.ui.AbstractPage;
 
-// TODO: Auto-generated Javadoc
 /**
  * The Class AdditionalServicePage.
  */

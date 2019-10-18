@@ -20,64 +20,63 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.cell.PropertyValueFactory;
 
-// TODO: Auto-generated Javadoc
 /**
  * The Class ServiceController.
  */
-public class ServiceController implements Controller {
+public final class ServiceController implements Controller {
 
-    /** The service table. */
+    /** The table for additional service. */
     @FXML
     private TableView<AdditionalService> serviceTable;
 
-    /** The txf search. */
+    /** The text field to search. */
     @FXML
     private TextField txfSearch;
 
-    /** The btn create. */
+    /** The button to create. */
     @FXML
     private Button btnCreate;
 
-    /** The name col. */
+    /** The column for the name of additional service. */
     @FXML
     private TableColumn<AdditionalService, String> nameCol;
 
-    /** The description col. */
+    /** The column for the description of additional service. */
     @FXML
     private TableColumn<AdditionalService, String> descriptionCol;
 
-    /** The price col. */
+    /** The column for the price of additional service. */
     @FXML
     private TableColumn<AdditionalService, Double> priceCol;
 
-    /** The buttons col. */
+    /** The column for buttons. */
     @FXML
     private TableColumn<AdditionalService, Void> buttonsCol;
 
-    /** The service repo. */
+    /** The service repository. */
     private final AdditionalServiceRepository serviceRepo;
 
-    /** The nav service. */
+    /** The navigation service. */
     private final NavigationService navService;
 
-    /** The auth service. */
+    /** The authentication service. */
     private final AuthService authService;
 
-    /** The create service. */
+    /** The permission to create an additional service. */
     private final Permission createService = new PermissionImpl("service_create", "Creazione servizio aggiuntivo");
 
-    /** The delete service. */
+    /** The permission to delete an additional service. */
     private final Permission deleteService = new PermissionImpl("service_delete", "Cancellazione servizio aggiuntivo");
 
-    /** The values. */
+    /** The values with which fill in the table. */
     private final ObservableList<AdditionalService> values = FXCollections.observableArrayList();
 
     /**
-     * Instantiates a new service controller.
+     * Instantiates a new additional service controller.
      *
-     * @param serviceRepo the service repo
-     * @param navService the nav service
-     * @param authService the auth service
+     * @param serviceRepo the service repository
+     * @param navService the navigation service
+     * @param authService the authentication service
      */
     public ServiceController(final AdditionalServiceRepository serviceRepo,
                               final NavigationService navService,
@@ -92,7 +91,7 @@ public class ServiceController implements Controller {
     }
 
     /**
-     * Initialize.
+     * Initialize table.
      */
     @FXML
     private void initialize() {
@@ -105,14 +104,14 @@ public class ServiceController implements Controller {
         final ButtonsCellFactory<AdditionalService> buttonsFactory = new ButtonsCellFactory<>(4, 4);
 
         buttonsFactory.addButton("Modifica",
-                this.authService.userHasPermission(createService),
+                //this.authService.userHasPermission(createService),
                 addService -> {
-            this.navService.getNavParams().set("AdditionalService_creation", addService);
+            this.navService.getNavParams().set("addService", addService);
             this.navService.navigate("page_additionalService_creation");
         });
 
         buttonsFactory.addButton("Elimina",
-                this.authService.userHasPermission(deleteService),
+                //this.authService.userHasPermission(deleteService),
                 service -> {
                     final Alert alertDelete = new Alert(AlertType.CONFIRMATION, "Sicuro di voler eliminare questo servizio?", ButtonType.YES, ButtonType.NO);
                     alertDelete.showAndWait();
@@ -128,10 +127,10 @@ public class ServiceController implements Controller {
     }
 
     /**
-     * On search text changed.
+     * Method to search an additional service called when text changed.
      */
     @FXML
-    public void onSearchTextChanged() {
+    private void onSearchTextChanged() {
         final String text = this.txfSearch.getText().toLowerCase();
         if (text.trim().isEmpty()) {
             this.values.setAll(this.serviceRepo.getAll());
@@ -141,7 +140,7 @@ public class ServiceController implements Controller {
     }
 
     /**
-     * Handle new service.
+     * Navigate in subscription creation page.
      */
     @FXML
     private void handleNewService() {

@@ -149,7 +149,8 @@ public class InstructorController implements Controller {
     private void showCustomerCard(final Customer customer) {
        if (customer != null) {
 
-           if (this.registrationRepo.getByUsername(customer.getUsername()).isPresent()) {
+            // FIXME
+            /* if (this.registrationRepo.getByUsername(customer.getUsername()).isPresent()) {
                 final Registration customerReg = this.registrationRepo.getByUsername(customer.getUsername()).get();
 
                 this.cardNameLabel .setText(customer.getFirstname() + " " + customer.getLastname());
@@ -159,7 +160,7 @@ public class InstructorController implements Controller {
                 this.signInLabel.setText(customerReg.getSigningDate().toString());
                 this.emailLabel.setText(customer.getEmail());
                 this.leftPane.setVisible(true);
-            }
+            } */
         } else {
             throw new NullPointerException("Customer has not membership saved.");
         }
@@ -169,14 +170,15 @@ public class InstructorController implements Controller {
     private void passDataToController(final Customer customer) {
 
         if (customer != null) {
-            if (this.registrationRepo.getByUsername(customer.getUsername()).isPresent()) {
+            // FIXME
+            /* if (this.registrationRepo.getByUsername(customer.getUsername()).isPresent()) {
                 final Registration customerReg = this.registrationRepo.getByUsername(customer.getUsername()).get();
 
                 this.nav.getNavParams().set("customer", customer);
                 this.nav.getNavParams().set("type", customerReg.getType().getName());
                 this.nav.getNavParams().set("sinceDate", customerReg.getSigningDate());
                 this.nav.getNavParams().set("duration", customerReg.getDuration());
-            }
+            } */
         } else {
             throw new IllegalArgumentException();
         }

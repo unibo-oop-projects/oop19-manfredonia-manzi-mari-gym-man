@@ -9,8 +9,14 @@ import java.util.stream.Collectors;
 import gymman.common.DuplicateEntityException;
 import gymman.common.MemoryRepository;
 
-public class CustomerRepositoryImpl extends MemoryRepository<Customer> implements CustomerRepository {
+/**
+ * The Class CustomerRepositoryImpl.
+ */
+public final class CustomerRepositoryImpl extends MemoryRepository<Customer> implements CustomerRepository {
 
+    /**
+     * Instantiates a new customer repository.
+     */
     public CustomerRepositoryImpl() {
         super();
     }
