@@ -90,7 +90,7 @@ public final class RegistrationController implements Controller {
      * @param navService the navigation service
      * @param authService the authentication service
      */
-    private RegistrationController(
+    public RegistrationController(
             final RegistrationRepository registrationRepo,
             final NavigationService navService,
             final AuthService authService

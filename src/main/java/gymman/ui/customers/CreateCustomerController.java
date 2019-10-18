@@ -94,7 +94,7 @@ public final class CreateCustomerController implements Controller {
      * @param customerRepo the customer repository
      * @param navService the navigation service
      */
-    private CreateCustomerController(
+    public CreateCustomerController(
             final CustomerRepository customerRepo,
             final NavigationService navService
         ) {

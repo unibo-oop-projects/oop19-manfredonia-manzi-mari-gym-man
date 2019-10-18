@@ -23,7 +23,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 /**
  * The Class ServiceController.
  */
-public class ServiceController implements Controller {
+public final class ServiceController implements Controller {
 
     /** The table for additional service. */
     @FXML
@@ -78,7 +78,7 @@ public class ServiceController implements Controller {
      * @param navService the navigation service
      * @param authService the authentication service
      */
-    private ServiceController(final AdditionalServiceRepository serviceRepo,
+    public ServiceController(final AdditionalServiceRepository serviceRepo,
                               final NavigationService navService,
                               final AuthService authService
             ) {

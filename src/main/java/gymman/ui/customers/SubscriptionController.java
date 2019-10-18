@@ -80,7 +80,7 @@ public final class SubscriptionController implements Controller {
      * @param navService the navigation service
      * @param authService the authentication service
      */
-    private SubscriptionController(
+    public SubscriptionController(
             final SubscriptionTypeRepository subscriptionRepo,
             final NavigationService navService,
             final AuthService authService

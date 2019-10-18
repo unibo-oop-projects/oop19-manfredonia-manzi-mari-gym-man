@@ -57,7 +57,7 @@ public final class CreateServiceController implements Controller {
      * @param addServiceRepo the add service repo
      * @param navService the nav service
      */
-    private CreateServiceController(final AdditionalServiceRepository addServiceRepo, final NavigationService navService) {
+    public CreateServiceController(final AdditionalServiceRepository addServiceRepo, final NavigationService navService) {
         this.addServiceRepo = addServiceRepo;
         this.navService = navService;
     }

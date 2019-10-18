@@ -115,7 +115,7 @@ public final class CustomerController implements Controller {
      * @param navService the navigation service
      * @param authService the authorization service
      */
-    private CustomerController(
+    public CustomerController(
             final CustomerRepository customerRepo,
             final NavigationService navService,
             final AuthService authService,

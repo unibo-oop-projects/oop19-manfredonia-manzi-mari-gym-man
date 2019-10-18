@@ -61,7 +61,7 @@ public final class CreateSubscriptionController implements Controller {
      * @param subscriptionRepo the subscription repository
      * @param navService the navigation service
      */
-    private CreateSubscriptionController(
+    public CreateSubscriptionController(
             final SubscriptionTypeRepository subscriptionRepo,
             final NavigationService navService
         ) {

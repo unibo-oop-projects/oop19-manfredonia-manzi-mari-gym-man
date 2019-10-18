@@ -93,7 +93,7 @@ public final class CreateRegistrationController implements Controller {
      * @param serviceRepo the service repository
      * @param navService the navigation service
      */
-    private CreateRegistrationController(
+    public CreateRegistrationController(
         final CustomerRepository customerRepo,
         final SubscriptionTypeRepository subscriptionRepo,
         final RegistrationRepository registrationRepo,
@@ -134,7 +134,7 @@ public final class CreateRegistrationController implements Controller {
     /**
      * Creates the.
      */
-    private void create() {
+    public void create() {
         this.deselectAllfields();
         if (isBlank(this.txfDiscount)) {
             this.txfDiscount.setText("0");
