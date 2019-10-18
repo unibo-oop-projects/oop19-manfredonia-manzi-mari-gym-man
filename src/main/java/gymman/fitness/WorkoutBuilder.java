@@ -28,7 +28,7 @@ public interface WorkoutBuilder {
      * @param executionMetric is the exercise metric. It can be with timer or with repetitions.
      * @return the builder
      */
-     WorkoutBuilder executionMetric(Metric executionMetric);
+     WorkoutBuilder executionMetric(AbstractMetric executionMetric);
 
     /**
      * Method to build the new Exercise after verifying all the information.

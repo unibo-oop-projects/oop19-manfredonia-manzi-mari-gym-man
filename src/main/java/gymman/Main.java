@@ -22,8 +22,8 @@ import gymman.employees.Employee;
 import gymman.employees.EmployeeRepository;
 import gymman.employees.EmployeeRepositoryImpl;
 import gymman.employees.EmployeeService;
-import gymman.fitness.TrainingProgramPlanRepository;
-import gymman.fitness.TrainingProgramPlanRepositoryImpl;
+import gymman.fitness.TrainingProgramRepository;
+import gymman.fitness.TrainingProgramRepositoryImpl;
 import gymman.infoclient.BmiRepository;
 import gymman.tool.ToolRepository;
 import gymman.ui.Controller;
@@ -104,7 +104,7 @@ public class Main extends Application {
             final SubscriptionTypeRepository subscriptionTypeRepo = new SubscriptionTypeRepositoryImpl();
             final ToolRepository toolrepository = new ToolRepository();
             final AdditionalServiceRepository serviceRepo = new AdditionalServiceRepositoryImpl();
-            final TrainingProgramPlanRepository trainingProgramRepo = new TrainingProgramPlanRepositoryImpl();
+            final TrainingProgramRepository trainingProgramRepo = new TrainingProgramRepositoryImpl();
             final BmiRepository bmirepo = new BmiRepository();
 
 		    // Services

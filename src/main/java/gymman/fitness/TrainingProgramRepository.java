@@ -9,7 +9,7 @@ import gymman.common.Repository;
  * Interface to offer query operations on {@link TrainingProgram} repository.
  *
  */
-public interface TrainingProgramPlanRepository extends Repository<TrainingProgram> {
+public interface TrainingProgramRepository extends Repository<TrainingProgram> {
 
     /**
      * Search a training program by the key.

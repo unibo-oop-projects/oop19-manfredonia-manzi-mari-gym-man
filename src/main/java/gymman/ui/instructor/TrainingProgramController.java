@@ -12,7 +12,7 @@ import gymman.fitness.DateUtils;
 import gymman.fitness.Exercise;
 import gymman.fitness.Goal;
 import gymman.fitness.TrainingProgram;
-import gymman.fitness.TrainingProgramPlanRepository;
+import gymman.fitness.TrainingProgramRepository;
 import gymman.ui.Controller;
 import gymman.ui.navigation.NavigationService;
 import javafx.fxml.FXML;
@@ -34,7 +34,7 @@ public class TrainingProgramController implements Controller {
     /** navigation service. */
     private final NavigationService nav;
     /** repository of all the training programs. */
-    private final TrainingProgramPlanRepository programsRepo;
+    private final TrainingProgramRepository programsRepo;
     /** service of authentication. */
     private final AuthService authService;
 
@@ -64,7 +64,7 @@ public class TrainingProgramController implements Controller {
      */
     public TrainingProgramController(
             final NavigationService nav,
-            final TrainingProgramPlanRepository programsRepo,
+            final TrainingProgramRepository programsRepo,
             final AuthService auth
     ) {
         this.nav = nav;
