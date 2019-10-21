@@ -36,6 +36,7 @@ public final class DateUtils {
    public static long daysBetweenLocalDates(final LocalDate date1, final LocalDate date2) {
        final Date fromDate = DateUtils.convertToDateViaInstant(date1);
        final Date toDate =  DateUtils.convertToDateViaInstant(date2);
+
        return getDateDiff(fromDate, toDate, TimeUnit.DAYS);
    }
 
@@ -48,7 +49,7 @@ public final class DateUtils {
      * @return date
      */
     public static Date convertToDateViaInstant(final LocalDate dateToConvert) {
-        return java.util.Date.from(
+        return Date.from(
                 dateToConvert.atStartOfDay().atZone(ZoneId.systemDefault()).toInstant());
     }
 
@@ -100,12 +101,8 @@ public final class DateUtils {
      * @throws ParseException
      *
      */
-    public static Date parseDateFromString(final String date) {
-        try {
-            return new SimpleDateFormat("yyyy-MM-dd").parse(date);
-        } catch (ParseException error) {
-            return null;
-        }
+    public static Date parseDateFromString(final String date) throws ParseException {
+         return new SimpleDateFormat("yyyy-MM-dd").parse(date);
     }
 
     /**
@@ -116,8 +113,7 @@ public final class DateUtils {
      * @return LocalDate : the new date
      */
     public static LocalDate addDays(final LocalDate date, final long daysToAdd) {
-        final LocalDate nextDate  =  date.plusDays(daysToAdd);
-        return nextDate;
+        return date.plusDays(daysToAdd);
     }
 
 

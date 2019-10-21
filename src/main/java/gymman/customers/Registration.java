@@ -12,29 +12,25 @@ import java.util.TimeZone;
 import gymman.common.BaseEntity;
 import lombok.Builder;
 import lombok.Getter;
-import lombok.Setter;
 
-// TODO: Auto-generated Javadoc
 /**
  * The Class RegistrationImpl.
  */
 public final class Registration extends BaseEntity {
 
-    @Getter @Setter private String username;
+    @Getter private String idClient;
 
-    @Getter @Setter private String idClient;
+    @Getter private String idSubscription;
 
-    @Getter @Setter private String idSubscription;
+    @Getter private SubscriptionType type;
 
-    @Getter @Setter private SubscriptionType type;
+    @Getter private LocalDate signingDate;
 
-    @Getter @Setter private LocalDate signingDate;
+    @Getter private int duration;
 
-    @Getter @Setter private int duration;
+    @Getter private double discount;
 
-    @Getter @Setter private double discount;
-
-    @Getter @Setter private List<AdditionalService> additionalService = new ArrayList<>();
+    @Getter private List<AdditionalService> additionalService = new ArrayList<>();
 
     /**
      * Instantiates a new registration.
@@ -46,14 +42,13 @@ public final class Registration extends BaseEntity {
     /**
      * Build the registration using Lombok.
      *
-     * @param id the id of registration
+     * @param id the id of the registration
      * @param idClient the idClient of the registration
      * @param type the subscription type of the registration
      * @param signingDate the date when the registration starts
      * @param duration the duration of the registration
      * @param discount the discount of the registration
      * @param additionalService the additionalService of the registration
-     * @param username the userName of customer to which it is associated the registration
      *
      * @throws InvalidValueException the InvalidValueException throw if there is a not valid value
      *
@@ -67,8 +62,7 @@ public final class Registration extends BaseEntity {
         final LocalDate signingDate,
         final int duration,
         final double discount,
-        final List<AdditionalService> additionalService,
-        final String username
+        final List<AdditionalService> additionalService
     ) throws InvalidValueException {
         final Registration registration  = new Registration();
 
@@ -92,7 +86,6 @@ public final class Registration extends BaseEntity {
         if (additionalService != null) {
             registration.additionalService = additionalService;
         }
-        registration.username = username;
 
         return registration;
     }

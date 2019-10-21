@@ -8,111 +8,32 @@ import java.util.Locale;
 import gymman.common.BaseEntity;
 import lombok.Builder;
 import lombok.Getter;
-import lombok.Setter;
 
-// TODO: Auto-generated Javadoc
 /**
  * The Class CostumerImpl.
  */
 public final class Customer extends BaseEntity {
 
-
-    public enum Gender {M,F }
-
     /**
-     * Gets the username.
-     *
-     * @return the username
+     * The Class Gender.
      */
-    @Getter /**
-  * Sets the username.
-  *
-  * @param username the new username
-  */
- @Setter private String username;
+    public enum Gender { M, F}
 
-    /**
-     * Gets the firstname.
-     *
-     * @return the firstname
-     */
-    @Getter
- /**
-  * Sets the firstname.
-  *
-  * @param firstname the new firstname
-  */
- @Setter private String firstname;
+    @Getter private String username;
 
-    /**
-     * Gets the lastname.
-     *
-     * @return the lastname
-     */
-    @Getter
- /**
-  * Sets the lastname.
-  *
-  * @param lastname the new lastname
-  */
- @Setter private String lastname;
+    @Getter private String firstname;
 
- @Getter @Setter private Gender gender;
+    @Getter private String lastname;
 
+    @Getter private Gender gender;
 
-    /**
-     * Gets the fiscal code.
-     *
-     * @return the fiscal code
-     */
-    @Getter
- /**
-  * Sets the fiscal code.
-  *
-  * @param fiscalCode the new fiscal code
-  */
+    @Getter private String fiscalCode;
 
+    @Getter private LocalDate birthdate;
 
- @Setter private String fiscalCode;
+    @Getter private String email;
 
-    /**
-     * Gets the birthdate.
-     *
-     * @return the birthdate
-     */
-    @Getter
- /**
-  * Sets the birthdate.
-  *
-  * @param birthdate the new birthdate
-  */
- @Setter private LocalDate birthdate;
-
-    /**
-     * Gets the email.
-     *
-     * @return the email
-     */
-    @Getter
- /**
-  * Sets the email.
-  *
-  * @param email the new email
-  */
- @Setter private String email;
-
-    /**
-     * Gets the telephone number.
-     *
-     * @return the telephone number
-     */
-    @Getter
- /**
-  * Sets the telephone number.
-  *
-  * @param telephoneNumber the new telephone number
-  */
- @Setter private String telephoneNumber;
+    @Getter private String telephoneNumber;
 
     /**
      * Instantiates a new customer.
@@ -122,9 +43,21 @@ public final class Customer extends BaseEntity {
     }
 
     /**
-     * To string.
+     * Build the registration using Lombok.
      *
-     * @return the java.lang. string
+     * @param id the id of customer
+     * @param firstname the firstName of the customer
+     * @param lastname the lastName  of the customer
+     * @param gender the gender of the customer
+     * @param birthdate the birth date of the customer
+     * @param fiscalCode the fiscalCode of the customer
+     * @param email the email of the customer
+     * @param telephoneNumber the telephone number of the customer
+     * @param username the userName of the customer
+     *
+     * @throws InvalidValueException the InvalidValueException throw if there is a not valid value
+     *
+     * @return the new customer
      */
     @Builder
     public static Customer of(
@@ -181,14 +114,14 @@ public final class Customer extends BaseEntity {
      * @return true, if is name valid
      */
     public static boolean isNameValid(final String name) {
-        return name.trim().matches("[a-zA-Z]*");
+        return name.trim().matches("[a-zA-Z \\s]*");
     }
 
     /**
-     * Checks if is birthdate valid.
+     * Checks if birth date is properly formated.
      *
      * @param date the date
-     * @return true, if is birthdate valid
+     * @return true, if birth date is properly formated
      */
     public static boolean isBirthdateValid(final String date) {
         final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
@@ -202,40 +135,40 @@ public final class Customer extends BaseEntity {
     }
 
     /**
-     * Checks if is birthdate valid.
+     * Checks if birth date is valid.
      *
      * @param date the date
-     * @return true, if is birthdate valid
+     * @return true, if birth date is valid
      */
     public static boolean isBirthdateValid(final LocalDate date) {
         return date.isBefore(LocalDate.now()) && date.getYear() >= 1900;
     }
 
     /**
-     * Checks if is fiscalcode valid.
+     * Checks if is fiscal code valid.
      *
-     * @param fiscalcode the fiscalcode
-     * @return true, if is fiscalcode valid
+     * @param fiscalcode the fiscal code
+     * @return true, if fiscal code is valid
      */
     public static boolean isFiscalcodeValid(final String fiscalcode) {
         return fiscalcode.trim().matches("[a-zA-Z]{6}\\d\\d[a-zA-Z]\\d\\d[a-zA-Z]\\d\\d\\d[a-zA-Z]");
     }
 
     /**
-     * Checks if is email valid.
+     * Checks if email is valid.
      *
      * @param email the email
-     * @return true, if is email valid
+     * @return true, if email is valid
      */
     public static boolean isEmailValid(final String email) {
         return email.trim().matches("[a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,4}");
     }
 
     /**
-     * Checks if is telephone number valid.
+     * Checks if telephone number is valid.
      *
      * @param telephoneNumber the telephone number
-     * @return true, if is telephone number valid
+     * @return true, if telephone number is valid
      */
     public static boolean isTelephoneNumberValid(final String telephoneNumber) {
         return telephoneNumber.trim().matches("[0-9]{10}");

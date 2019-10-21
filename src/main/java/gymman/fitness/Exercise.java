@@ -14,7 +14,7 @@ public final class Exercise {
     /** Exercise category. **/
     @Getter @Setter private Category category;
     /** Exercise execution metric. It can be with timer or with repetitions **/
-    @Getter @Setter private Metric executionMetric;
+    @Getter @Setter private AbstractMetric executionMetric;
 
     /**
      * Class to implement an exercise builder. Controlling if all the informations
@@ -27,7 +27,7 @@ public final class Exercise {
         /** Exercise category. **/
         private Category category;
         /** Exercise execution metric. It can be with timer or with repetitions **/
-        private Metric executionMode;
+        private AbstractMetric executionMode;
 
         @Override
         public ExerciseBuilder name(final String name) {
@@ -42,7 +42,7 @@ public final class Exercise {
         }
 
         @Override
-        public ExerciseBuilder executionMetric(final Metric executionMetric) {
+        public ExerciseBuilder executionMetric(final AbstractMetric executionMetric) {
             this.executionMode = executionMetric;
             return this;
         }

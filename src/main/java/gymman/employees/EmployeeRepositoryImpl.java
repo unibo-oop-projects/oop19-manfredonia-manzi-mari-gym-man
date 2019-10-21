@@ -3,9 +3,9 @@ package gymman.employees;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
-
 import gymman.common.DuplicateEntityException;
 import gymman.common.MemoryRepository;
+import gymman.common.SearchUtils;
 
 public class EmployeeRepositoryImpl extends MemoryRepository<Employee> implements EmployeeRepository {
 
@@ -28,7 +28,7 @@ public class EmployeeRepositoryImpl extends MemoryRepository<Employee> implement
     @Override
     public List<Employee> searchByName(String name) {
         return this.items.stream()
-            .filter(e -> (e.getFirstname() + " " + e.getLastname()).contains(name))
+            .filter(e -> SearchUtils.containsAllWordsCaseInsensitive(e.getFirstname() + " " + e.getLastname(), name))
             .collect(Collectors.toList());
     }
 

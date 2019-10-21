@@ -40,7 +40,10 @@ public class NavigationServiceImpl implements NavigationService {
             // Stack is empty, can go on without issues.
         }
 
-        this.stack.push(page);
+        if (page.canNavigateBackTo()) {
+        	this.stack.push(page);
+        }
+
         this.pageChangeHandlers.stream().forEach(h -> h.handle(page));
     }
 

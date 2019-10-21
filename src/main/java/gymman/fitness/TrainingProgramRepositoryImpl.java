@@ -12,7 +12,7 @@ import gymman.common.MemoryRepository;
  * repository.
  *
  */
-public class TrainingProgramPlanRepositoryImpl extends MemoryRepository<TrainingProgram> implements TrainingProgramPlanRepository {
+public class TrainingProgramRepositoryImpl extends MemoryRepository<TrainingProgram> implements TrainingProgramRepository {
 
    @Override
    public final Optional<TrainingProgram> getByUsername(final String username) {

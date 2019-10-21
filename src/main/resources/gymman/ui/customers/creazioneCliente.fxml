@@ -17,25 +17,25 @@
                   <VBox spacing="8.0">
                      <children>
                         <Label text="Nome" />
-                        <TextField fx:id="txfFirstName" onKeyReleased="#onTextChange" styleClass=".text-field" />
+                        <TextField fx:id="txfFirstName" onKeyReleased="#onTextChange" />
                      </children>
                   </VBox>
                   <VBox spacing="8.0">
                      <children>
                         <Label text="Data di nascita" />
-                        <TextField fx:id="txfBirthdate" onKeyReleased="#onTextChange" promptText="gg/mm/aaaa" styleClass=".text-field" />
+                        <TextField fx:id="txfBirthdate" onKeyReleased="#onTextChange" promptText="gg/mm/aaaa" />
                      </children>
                   </VBox>
                   <VBox spacing="8.0">
                      <children>
                         <Label text="Email" />
-                        <TextField fx:id="txfEmail" onKeyReleased="#onTextChange" styleClass=".text-field" />
+                        <TextField fx:id="txfEmail" onKeyReleased="#onTextChange" />
                      </children>
                   </VBox>
                   <VBox spacing="8.0">
                      <children>
                         <Label text="Nome utente" />
-                        <TextField fx:id="txfUsername" onKeyReleased="#onTextChange" styleClass=".text-field" />
+                        <TextField fx:id="txfUsername" onKeyReleased="#onTextChange" />
                      </children>
                   </VBox>
                </children>
@@ -45,7 +45,7 @@
                   <VBox spacing="8.0">
                      <children>
                         <Label text="Cognome" />
-                        <TextField fx:id="txfLastName" onKeyReleased="#onTextChange" styleClass=".text-field" />
+                        <TextField fx:id="txfLastName" onKeyReleased="#onTextChange" />
                      </children>
                   </VBox>
                   <VBox spacing="8.0">
@@ -57,13 +57,13 @@
                   <VBox spacing="8.0">
                      <children>
                         <Label text="Codice fiscale" />
-                        <TextField fx:id="txfFiscalCode" onKeyReleased="#onTextChange" styleClass=".text-field" />
+                        <TextField fx:id="txfFiscalCode" onKeyReleased="#onTextChange" />
                      </children>
                   </VBox>
                   <VBox spacing="8.0">
                      <children>
                         <Label text="Telefono" />
-                        <TextField fx:id="txfTelephoneNumber" onKeyReleased="#onTextChange" styleClass=".text-field" />
+                        <TextField fx:id="txfTelephoneNumber" onKeyReleased="#onTextChange" />
                      </children>
                   </VBox>
                   <HBox>

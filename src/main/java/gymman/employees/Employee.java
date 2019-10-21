@@ -73,7 +73,7 @@ public class Employee extends BaseEntity {
     public static boolean isValidName(String name) {
         return name != null
             && !name.trim().isEmpty()
-            && name.matches("^[a-zA-Zèéòàùì']+$");
+            && name.matches("^[a-zA-Zèéòàùì' ]+$");
     }
 
     public static boolean isValidPhone(String phone) {

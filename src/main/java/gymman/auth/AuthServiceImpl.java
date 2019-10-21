@@ -94,6 +94,18 @@ public class AuthServiceImpl implements AuthService {
 	}
 
 	@Override
+	public boolean userHasPermission(String permissionId) {
+		if (!this.isLoggedIn()) {
+			return false;
+		}
+
+		return this.getUserPermissions().stream()
+			.filter(e -> e.getName().equals(permissionId))
+			.findFirst()
+			.isPresent();
+	}
+
+	@Override
 	public void registerPermission(Permission permission) {
 		this.permissions.add(permission);
 	}

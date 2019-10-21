@@ -3,7 +3,6 @@ package gymman.ui.instructor;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-
 import gymman.auth.AuthService;
 import gymman.auth.NotLoggedInException;
 import gymman.auth.Permission;
@@ -12,7 +11,7 @@ import gymman.common.DuplicateEntityException;
 import gymman.fitness.DateUtils;
 import gymman.fitness.Exercise;
 import gymman.fitness.TrainingProgram;
-import gymman.fitness.TrainingProgramPlanRepository;
+import gymman.fitness.TrainingProgramRepository;
 import gymman.ui.ButtonsCellFactory;
 import gymman.ui.navigation.NavigationService;
 import javafx.collections.FXCollections;
@@ -61,7 +60,7 @@ public class EditTrainingProgramController extends AbstractModifyProgramControll
      */
     public EditTrainingProgramController(
             final NavigationService nav,
-            final TrainingProgramPlanRepository trainingProgramRepo,
+            final TrainingProgramRepository trainingProgramRepo,
             final AuthService auth
     ) {
         super(nav, trainingProgramRepo);
@@ -86,7 +85,6 @@ public class EditTrainingProgramController extends AbstractModifyProgramControll
 
         nameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
         categoryCol.setCellValueFactory(new PropertyValueFactory<>("category"));
-       // typeCol.setCellValueFactory(new PropertyValueFactory<>("type"));
         metricCol.setCellValueFactory(new PropertyValueFactory<>("executionMetric"));
 
         ButtonsCellFactory<Exercise> buttonsFactory = new ButtonsCellFactory<>(0, 0);
@@ -124,7 +122,7 @@ public class EditTrainingProgramController extends AbstractModifyProgramControll
         if (this.getCustomer() != null) {
             this.setTrainingProgram(this.getTrainingProgramRepo().getByUsername(getCustomer().getUsername()).get());
         } else {
-            this.getNav().navigate("instructor");
+            this.getNav().navigate("page_instructor");
         }
 
         fromDateP.setValue(DateUtils.convertToLocalDateViaInstant(trainingProgram.getValidFrom()));
@@ -171,12 +169,12 @@ public class EditTrainingProgramController extends AbstractModifyProgramControll
                 this.getTrainingProgramRepo().add(tp);
             } else if (alert.getResult().equals(ButtonType.NO)) {
                 resetExerciseFields();
-                this.getNav().navigate("instructor");
+                this.getNav().navigate("page_instructor");
             }
         }
 
         resetExerciseFields();
-        this.getNav().navigate("instructor");
+        this.getNav().navigate("page_instructor");
     }
 
 }

@@ -4,7 +4,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThat;
 import static org.hamcrest.CoreMatchers.*;
-
+import java.text.ParseException;
 import java.time.LocalDate;
 
 import org.junit.Before;
@@ -13,23 +13,27 @@ import org.junit.Test;
 import gymman.common.DuplicateEntityException;
 import gymman.customers.Customer;
 import gymman.customers.InvalidValueException;
+import gymman.employees.Employee;
+
 /**
  * Class to test the {@link TrainingProgram} repository.
  *
  */
 public class TrainingProgramRepositoryTest {
-    /** All training program repository. */
-    TrainingProgramPlanRepository programsRepo = new TrainingProgramPlanRepositoryImpl();
-    /** Training programs. */
-    TrainingProgram manziPlan, ricardoPlan;
+        /** All training program repository. */
+        TrainingProgramRepository programsRepo = new TrainingProgramRepositoryImpl();
+        /** Training programs. */
+        TrainingProgram manziPlan, ricardoPlan;
 
-    /**
-     * Set up the necessary variables that have to be tested.
-     * @throws InvalidValueException invalid parameters
-     * @throws DuplicateEntityException duplicate entity
-     */
-    @Before
-    public void setUp() throws InvalidValueException, DuplicateEntityException {
+        /**
+         * Set up the necessary variables that have to be tested.
+         * 
+         * @throws InvalidValueException    invalid parameters
+         * @throws DuplicateEntityException duplicate entity
+         * @throws ParseException
+         */
+        @Before
+        public void setUp() throws InvalidValueException, DuplicateEntityException, ParseException {
 
         final Customer customerI = Customer.builder().firstname("Matteo").lastname("Manzi")
                 .username("manzi").fiscalCode("MNZMTT95E22C573O")
@@ -42,15 +46,15 @@ public class TrainingProgramRepositoryTest {
                 .telephoneNumber("3317426961").build();
 
         final Exercise ex1 = new Exercise.ExerciseBuilder().name("first")
-                .executionMetric(ExecutionMetric.withTimer(10, 10))
+                .executionMetric(new MetricWithTimer(10, 10))
                 .category(Category.FULL_BODY).buildExercise();
 
         final Exercise ex2 = new Exercise.ExerciseBuilder().name("second")
-                .executionMetric(ExecutionMetric.withTimer(10, 10))
+                .executionMetric(new MetricWithTimer(10, 10))
                 .category(Category.FULL_BODY).buildExercise();
 
         final Exercise ex3 = new Exercise.ExerciseBuilder().name("third")
-                .executionMetric(ExecutionMetric.withTimer(10, 10))
+                .executionMetric(new MetricWithTimer(10, 10))
                 .category(Category.FULL_BODY).buildExercise();
 
 
@@ -59,13 +63,35 @@ public class TrainingProgramRepositoryTest {
                 .customer(customerI).goal(Goal.BUILD_MUSCLE)
                 .periodValidationFrom(DateUtils.parseDateFromString("2019-04-04"))
                 .periodValidationTo(DateUtils.parseDateFromString("2019-05-05"))
-                .addNewExercise(ex1).addNewExercise(ex2).buildTrainingProgramPlan();
+                .tutor(Employee.builder()
+                		.firstname("Admin")
+                		.lastname("Admin")
+                		.username("superadmin")
+                		.fiscalCode("ABCDEF99A67E123K")
+                		.birthdate(LocalDate.of(1990, 1, 1))
+                		.address("abc")
+                		.phone("+39 123 456 7890")
+                		.build())
+                .buildTrainingProgramPlan();
+        manziPlan.addNewExercise(ex1);
+        manziPlan.addNewExercise(ex2);
 
         ricardoPlan = new TrainingProgram.TrainingProgramBuilder()
                 .customer(customerII).goal(Goal.BUILD_MUSCLE)
                 .periodValidationFrom(DateUtils.parseDateFromString("2019-04-04"))
                 .periodValidationTo(DateUtils.parseDateFromString("2019-05-05"))
-                .addNewExercise(ex2).addNewExercise(ex3).buildTrainingProgramPlan();
+                .tutor(Employee.builder()
+                		.firstname("Admin")
+                		.lastname("Admin")
+                		.username("superadmin")
+                		.fiscalCode("ABCDEF99A67E123K")
+                		.birthdate(LocalDate.of(1990, 1, 1))
+                		.address("abc")
+                		.phone("+39 123 456 7890")
+                		.build())
+                .buildTrainingProgramPlan();
+         ricardoPlan.addNewExercise(ex2);
+         ricardoPlan.addNewExercise(ex3);
 
          programsRepo.add(ricardoPlan);
          programsRepo.add(manziPlan);
@@ -121,11 +147,11 @@ public class TrainingProgramRepositoryTest {
 
 
        this.manziPlan.addNewExercise(new Exercise.ExerciseBuilder().name("third")
-               .executionMetric(ExecutionMetric.withTimer(10, 10))
+               .executionMetric(new MetricWithTimer(10, 10))
                .category(Category.FULL_BODY).buildExercise());
 
        this.ricardoPlan.addNewExercise(new Exercise.ExerciseBuilder().name("third")
-                                   .executionMetric(ExecutionMetric.withTimer(10, 10))
+                                   .executionMetric(new MetricWithTimer(10, 10))
                                    .category(Category.FULL_BODY).buildExercise());
 
        assertEquals("manziPlan has 2 exercise", this.manziPlan.getExercises().size(), 2);
@@ -157,13 +183,16 @@ public class TrainingProgramRepositoryTest {
 
     }
 
-    /**
-     * Test adding two training programs for the same customer.
-     * @throws DuplicateEntityException duplicate entity
-     * @throws InvalidValueException invalid parameters
-     */
-    @Test(expected = DuplicateEntityException.class)
-    public void addTwoProgramsForSameCustomerTest() throws InvalidValueException, DuplicateEntityException{
+        /**
+         * Test adding two training programs for the same customer.
+         * 
+         * @throws DuplicateEntityException duplicate entity
+         * @throws InvalidValueException    invalid parameters
+         * @throws ParseException
+         */
+        @Test(expected = DuplicateEntityException.class)
+        public void addTwoProgramsForSameCustomerTest()
+                        throws InvalidValueException, DuplicateEntityException, ParseException {
        final Customer customer1 = Customer.builder().firstname("Matteo").lastname("Manzi")
                .username("manzi").fiscalCode("MNZMTT95E22C573O")
                .birthdate(LocalDate.of(1995, 05, 22)).email("ad@gmail.com")
@@ -173,6 +202,15 @@ public class TrainingProgramRepositoryTest {
                .customer(customer1).goal(Goal.BUILD_MUSCLE)
                .periodValidationFrom(DateUtils.parseDateFromString("2019-04-04"))
                .periodValidationTo(DateUtils.parseDateFromString("2019-05-05"))
+               .tutor(Employee.builder()
+               		.firstname("Admin")
+               		.lastname("Admin")
+               		.username("superadmin")
+               		.fiscalCode("ABCDEF99A67E123K")
+               		.birthdate(LocalDate.of(1990, 1, 1))
+               		.address("abc")
+               		.phone("+39 123 456 7890")
+               		.build())
                .buildTrainingProgramPlan());
 
     }
@@ -202,7 +240,7 @@ public class TrainingProgramRepositoryTest {
     @Test(expected = IllegalStateException.class)
     public void addingSameExerciseTest() {
         this.manziPlan.addNewExercise(new Exercise.ExerciseBuilder().name("first")
-               .executionMetric(ExecutionMetric.withTimer(10, 10))
+               .executionMetric(new MetricWithTimer(10, 10))
                .category(Category.FULL_BODY).buildExercise());
     }
 

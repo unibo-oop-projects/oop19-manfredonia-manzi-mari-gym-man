@@ -35,10 +35,9 @@ public class RolesController implements Controller {
 
     private ObservableList<Role> listData = FXCollections.observableArrayList();
 
-    private final Permission PERM_VIEW_ROLES = new PermissionImpl("view_roles", "Can open roles page");
-    private final Permission PERM_ADD_ROLE = new PermissionImpl("add_role", "Can add new roles");
+    private static final Permission PERM_ROLE_ADD = new PermissionImpl("role_add", "Può aggiungere nuovi ruoli");
 
-    private final Alert alertDelete = new Alert(AlertType.CONFIRMATION, "Do you really want to delete this role?");
+    private final Alert alertDelete = new Alert(AlertType.CONFIRMATION, "Vuoi davvero cancellare questo ruolo?");
 
     public RolesController(
         RoleRepository roleRepo,
@@ -48,8 +47,7 @@ public class RolesController implements Controller {
         this.roleRepo = roleRepo;
         this.nav = nav;
 
-        auth.registerPermission(PERM_VIEW_ROLES);
-        auth.registerPermission(PERM_ADD_ROLE);
+        auth.registerPermission(PERM_ROLE_ADD);
     }
 
     @FXML
@@ -66,7 +64,7 @@ public class RolesController implements Controller {
 
         buttonsFactory.addButton("Edit", role -> {
             this.nav.getNavParams().set("role", role);
-            this.nav.navigate("new_role");
+            this.nav.navigate("page_role_edit");
         });
 
         buttonsFactory.addButton("Delete", role -> {
@@ -98,7 +96,7 @@ public class RolesController implements Controller {
 
     @FXML
     public void onNewRoleClicked() {
-        this.nav.navigate("new_role");
+        this.nav.navigate("page_role_edit");
     }
 
     private void refreshList() {

@@ -63,7 +63,7 @@
                   <VBox spacing="8.0">
                      <children>
                         <Label text="Servizi aggiuntivi" />
-                        <SelectableList fx:id="lstAdditionalService" prefHeight="95.0" prefWidth="438.0" />
+                        <SelectableList fx:id="lstAdditionalService" onMousePressed="#onTextChange" prefHeight="95.0" prefWidth="438.0" />
                      </children>
                   </VBox>
                   <HBox>

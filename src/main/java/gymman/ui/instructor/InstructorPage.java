@@ -18,7 +18,7 @@ public class InstructorPage extends AbstractPage {
 
     @Override
     public final String getId() {
-        return "instructor";
+        return "page_instructor";
     }
 
     @Override

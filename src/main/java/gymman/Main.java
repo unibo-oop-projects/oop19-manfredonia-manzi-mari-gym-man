@@ -1,8 +1,10 @@
 package gymman;
 
 import java.time.LocalDate;
+import java.util.HashSet;
 import gymman.auth.AuthService;
 import gymman.auth.AuthServiceImpl;
+import gymman.auth.Role;
 import gymman.auth.RoleRepository;
 import gymman.auth.RoleRepositoryImpl;
 import gymman.auth.User;
@@ -13,16 +15,19 @@ import gymman.customers.AdditionalServiceRepositoryImpl;
 import gymman.customers.Customer;
 import gymman.customers.CustomerRepository;
 import gymman.customers.CustomerRepositoryImpl;
+import gymman.customers.Registration;
 import gymman.customers.RegistrationRepository;
 import gymman.customers.RegistrationRepositoryImpl;
+import gymman.customers.SubscriptionType;
 import gymman.customers.SubscriptionTypeRepository;
 import gymman.customers.SubscriptionTypeRepositoryImpl;
+import gymman.customers.Customer.Gender;
 import gymman.employees.Employee;
 import gymman.employees.EmployeeRepository;
 import gymman.employees.EmployeeRepositoryImpl;
 import gymman.employees.EmployeeService;
-import gymman.fitness.TrainingProgramPlanRepository;
-import gymman.fitness.TrainingProgramPlanRepositoryImpl;
+import gymman.fitness.TrainingProgramRepository;
+import gymman.fitness.TrainingProgramRepositoryImpl;
 import gymman.infoclient.BmiRepository;
 import gymman.tool.ToolRepository;
 import gymman.ui.Controller;
@@ -103,38 +108,8 @@ public class Main extends Application {
             final SubscriptionTypeRepository subscriptionTypeRepo = new SubscriptionTypeRepositoryImpl();
             final ToolRepository toolrepository = new ToolRepository();
             final AdditionalServiceRepository serviceRepo = new AdditionalServiceRepositoryImpl();
-            final TrainingProgramPlanRepository trainingProgramRepo = new TrainingProgramPlanRepositoryImpl();
+            final TrainingProgramRepository trainingProgramRepo = new TrainingProgramRepositoryImpl();
             final BmiRepository bmirepo = new BmiRepository();
-
-            Customer mario = Customer.builder()
-                    .firstname("Mario")
-                    .lastname("Rossi")
-                    .username("ma")
-                    .fiscalCode("RSSMRA80A01H199L")
-                    .birthdate(LocalDate.of(1980, 1, 1))
-                    .email("ma@gmail.com")
-                    .telephoneNumber("3312468247")
-                    .build();
-            customerRepo.add(mario);
-
-			userRepo.add(User.builder()
-				.username("superadmin")
-				.password("admin123")
-				.build());
-
-			employeeRepo.add(Employee.builder()
-				.firstname("Admin")
-				.lastname("Admins")
-				.username("superadmin")
-				.fiscalCode("ABCDEF99A67E123K")
-				.birthdate(LocalDate.of(1990, 1, 1))
-				.address("abcasd")
-				.phone("3317426961")
-				.build());
-
-
-
-
 
 		    // Services
 		    final NavigationService navService = new NavigationServiceImpl();
@@ -177,9 +152,53 @@ public class Main extends Application {
 			editEmployee.setController(editEmployeeCtrl);
 			navService.registerPage(editEmployee);
 
-		    //Customer
-		    final Page customer = new CustomerPage();
-            final Controller customerCtrl = new CustomerController(customerRepo, navService, authService);
+            Customer.CustomerBuilder customerBuilder = Customer.builder()
+                .firstname("Matteo")
+                .lastname("Manzi")
+                .fiscalCode("MNZMTT95E22C573O")
+                .gender(Gender.M)
+                .birthdate(LocalDate.of(1995, 05, 22))
+                .email("ad@gmail.com")
+                .telephoneNumber("3317426961")
+                .username("ad");
+            customerRepo.add(customerBuilder.build());
+
+            customerBuilder = Customer.builder()
+                .firstname("daniele")
+                .lastname("Manfredonia")
+                .gender(Gender.M)
+                .fiscalCode("MNZMTT84E22C573O")
+                .birthdate(LocalDate.of(1995, 05, 22))
+                .email("da@gmail.com")
+                .telephoneNumber("3317426966")
+                .username("da");
+            customerRepo.add(customerBuilder.build());
+
+            Customer c = Customer.builder()
+                .firstname("Mario")
+                .lastname("Rossi")
+                .username("mRed")
+                .gender(Gender.M)
+                .fiscalCode("RSSMRA80A01H199L")
+                .birthdate(LocalDate.of(1980, 1, 1))
+                .email("mariorossi@gmail.com")
+                .telephoneNumber("3312468247")
+                .build();
+            customerRepo.add(c);
+            SubscriptionType s = SubscriptionType.builder().name("sala pesi").description("tirare su pesi").unitPrice(10).build();
+            subscriptionTypeRepo.add(s);
+            Registration r = Registration.builder()
+                .idClient(c.getId())
+                .type(s)
+                .signingDate(LocalDate.of(2020, 01, 01))
+                .duration(4)
+                .discount(10)
+                .additionalService(null).build();
+            registrationRepo.add(r);
+
+            //Customer
+            final Page customer = new CustomerPage();
+            final Controller customerCtrl = new CustomerController(customerRepo, navService, authService, registrationRepo);
             customer.setController(customerCtrl);
             navService.registerPage(customer);
 
@@ -245,7 +264,7 @@ public class Main extends Application {
 
             // Compile TrainingProgram form
             final Page compileTrainingProgram = new CompileTrainingProgramPage();
-            final Controller compileTrainingCtrl = new CompileTrainingProgramController(navService, trainingProgramRepo, authService, employeeRepo);
+            final Controller compileTrainingCtrl = new CompileTrainingProgramController(navService, trainingProgramRepo, authService);
             compileTrainingProgram.setController(compileTrainingCtrl);
             navService.registerPage(compileTrainingProgram);
 
@@ -291,6 +310,26 @@ public class Main extends Application {
             primaryStage.setMinWidth(WINDOW_WIDTH_MIN);
             primaryStage.setMinHeight(WINDOW_HEIGHT_MIN);
             primaryStage.setScene(scene);
+
+            // Super admin
+            roleRepo.add(Role.builder()
+                .name("super_admin")
+                .permissions(new HashSet<>(authService.getRegisteredPermissions()))
+                .build());
+            userRepo.add(User.builder()
+				.username("superadmin")
+                .password("admin123")
+                .role("super_admin")
+				.build());
+			employeeRepo.add(Employee.builder()
+				.firstname("Admin")
+				.lastname("Admin")
+				.username("superadmin")
+				.fiscalCode("ABCDEF99A67E123K")
+				.birthdate(LocalDate.of(1990, 1, 1))
+				.address("abc")
+				.phone("+39 123 456 7890")
+				.build());
 
             primaryStage.show();
             appController.onDisplay();

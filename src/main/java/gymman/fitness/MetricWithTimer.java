@@ -9,7 +9,13 @@ import lombok.Setter;
  * It consists in one exercise that can be executed
  * in sets for an amount of time.
  */
-public class MetricWithTimer extends Metric {
+public class MetricWithTimer extends AbstractMetric {
+
+
+    /** maximum seconds allowed for a set. **/
+    private static final int MAX_SEC_ALLOWED = 300;
+    /** minimum seconds allowed for a set. **/
+    private static final int MIN_SEC_ALLOWED = 3;
 
     /** time of the set execution. */
     @Getter @Setter private int seconds;
@@ -21,10 +27,15 @@ public class MetricWithTimer extends Metric {
      * @param nrSets : number of sets
      * @param sec : timer of each set
      */
-    public MetricWithTimer(final int nrSets, final int sec) {
+    public MetricWithTimer(final int nrSets, final int seconds) {
         super(nrSets);
+
+		if (seconds < MIN_SEC_ALLOWED || seconds > MAX_SEC_ALLOWED) {
+			throw new IllegalArgumentException("Illegal seconds value");
+		}
+        this.seconds = seconds;
         this.setMetricType(MetricType.METRIC_WITH_TIMER);
-        this.seconds = sec;
+
     }
 
 }

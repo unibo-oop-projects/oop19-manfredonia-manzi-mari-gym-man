@@ -1,6 +1,5 @@
 package gymman.customers;
 
-// TODO: Auto-generated Javadoc
 /**
  * The Class InvalidValueException.
  */

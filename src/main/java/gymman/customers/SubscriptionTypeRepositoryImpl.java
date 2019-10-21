@@ -9,12 +9,21 @@ import java.util.stream.Collectors;
 import gymman.common.DuplicateEntityException;
 import gymman.common.MemoryRepository;
 
-public class SubscriptionTypeRepositoryImpl extends MemoryRepository<SubscriptionType> implements SubscriptionTypeRepository {
+/**
+ * The Class SubscriptionTypeRepositoryImpl.
+ */
+public final class SubscriptionTypeRepositoryImpl extends MemoryRepository<SubscriptionType> implements SubscriptionTypeRepository {
 
+    /**
+     * Instantiates a new SubscriptionTypeRepositoryImpl.
+     */
     public SubscriptionTypeRepositoryImpl() {
         super();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void add(final SubscriptionType subscription) throws DuplicateEntityException {
         final Optional<SubscriptionType> existing = this.items.stream()
@@ -26,6 +35,9 @@ public class SubscriptionTypeRepositoryImpl extends MemoryRepository<Subscriptio
         super.add(subscription);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Optional<SubscriptionType> getByName(final String name) {
          return this.items.stream()
@@ -33,6 +45,9 @@ public class SubscriptionTypeRepositoryImpl extends MemoryRepository<Subscriptio
                  .findFirst();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public boolean hasName(final String name) {
         return this.items.stream()
@@ -40,11 +55,17 @@ public class SubscriptionTypeRepositoryImpl extends MemoryRepository<Subscriptio
                 .findFirst().isPresent();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Collection<SubscriptionType> getItems() {
         return this.items;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public List<SubscriptionType> searchByName(final String name) {
         return this.items.stream()

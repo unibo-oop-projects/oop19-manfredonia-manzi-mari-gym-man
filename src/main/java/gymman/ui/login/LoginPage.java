@@ -21,4 +21,9 @@ public class LoginPage extends AbstractPage {
     public boolean hasMenuEntry() {
         return false;
     }
+
+    @Override
+    public boolean canNavigateBackTo() {
+    	return false;
+    }
 }
