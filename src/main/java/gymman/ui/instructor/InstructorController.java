@@ -1,5 +1,6 @@
 package gymman.ui.instructor;
 
+import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import gymman.auth.AuthService;
@@ -149,9 +150,9 @@ public class InstructorController implements Controller {
     private void showCustomerCard(final Customer customer) {
        if (customer != null) {
 
-            // FIXME
-            /* if (this.registrationRepo.getByUsername(customer.getUsername()).isPresent()) {
-                final Registration customerReg = this.registrationRepo.getByUsername(customer.getUsername()).get();
+             if (this.registrationRepo.getByIdClient(customer.getUsername()).size()>0) {
+             	final List<Registration> regList = this.registrationRepo.getByIdClient(customer.getUsername());
+                final Registration customerReg = regList.get(regList.size()-1);
 
                 this.cardNameLabel .setText(customer.getFirstname() + " " + customer.getLastname());
                 this.birthdayLabel.setText(customer.getBirthdate().toString());
@@ -160,7 +161,7 @@ public class InstructorController implements Controller {
                 this.signInLabel.setText(customerReg.getSigningDate().toString());
                 this.emailLabel.setText(customer.getEmail());
                 this.leftPane.setVisible(true);
-            } */
+            }
         } else {
             throw new NullPointerException("Customer has not membership saved.");
         }
@@ -171,14 +172,15 @@ public class InstructorController implements Controller {
 
         if (customer != null) {
             // FIXME
-            /* if (this.registrationRepo.getByUsername(customer.getUsername()).isPresent()) {
-                final Registration customerReg = this.registrationRepo.getByUsername(customer.getUsername()).get();
+             if (this.registrationRepo.getByIdClient(customer.getUsername()).size()>0) {
+              	final List<Registration> regList = this.registrationRepo.getByIdClient(customer.getUsername());
+                final Registration customerReg = regList.get(regList.size()-1);
 
                 this.nav.getNavParams().set("customer", customer);
                 this.nav.getNavParams().set("type", customerReg.getType().getName());
                 this.nav.getNavParams().set("sinceDate", customerReg.getSigningDate());
                 this.nav.getNavParams().set("duration", customerReg.getDuration());
-            } */
+            }
         } else {
             throw new IllegalArgumentException();
         }
