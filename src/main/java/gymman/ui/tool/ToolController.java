@@ -117,9 +117,9 @@ public class ToolController implements Controller {
     @Override
     public void onDisplay() {
         this.listTool.setAll(this.toolRepo.getAll());
-       /* if(!this.authService.userHasPermission(createTool)) {
+        if(!this.authService.userHasPermission(createTool)) {
             this.btnNewTool.setDisable(true);
-            }*/
+            }
     }
 
     /**

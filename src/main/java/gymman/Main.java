@@ -124,13 +124,14 @@ public class Main extends Application {
 
 			employeeRepo.add(Employee.builder()
 				.firstname("Admin")
-				.lastname("Admin")
+				.lastname("Admins")
 				.username("superadmin")
 				.fiscalCode("ABCDEF99A67E123K")
 				.birthdate(LocalDate.of(1990, 1, 1))
-				.address("abc")
-				.phone("+39 123 456 7890")
+				.address("abcasd")
+				.phone("3317426961")
 				.build());
+
 
 
 

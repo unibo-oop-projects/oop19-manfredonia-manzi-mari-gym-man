@@ -13,104 +13,13 @@ import lombok.Setter;
 public final class Tool extends BaseEntity {
 
 
-    /**
-     * Gets the name.
-     *
-     * @return the name
-     */
+    @Getter @Setter private String name;
 
-    /**
-     * Gets the name.
-     *
-     * @return the name
-     */
-    @Getter /**
-  * Sets the name.
-  *
-  * @param name the new name
-  */
+    @Getter @Setter private String desc;
 
- /**
-  * Sets the name.
-  *
-  * @param name the new name
-  */
- @Setter private String name;
+    @Getter @Setter private String numseriale;
 
-    /**
-     * Gets the desc.
-     *
-     * @return the desc
-     */
-
-    /**
-     * Gets the desc.
-     *
-     * @return the desc
-     */
-    @Getter
- /**
-  * Sets the desc.
-  *
-  * @param desc the new desc
-  */
-
- /**
-  * Sets the desc.
-  *
-  * @param desc the new desc
-  */
- @Setter private String desc;
-
-    /**
-     * Gets the numseriale.
-     *
-     * @return the numseriale
-     */
-
-    /**
-     * Gets the numseriale.
-     *
-     * @return the numseriale
-     */
-    @Getter
- /**
-  * Sets the numseriale.
-  *
-  * @param numseriale the new numseriale
-  */
-
- /**
-  * Sets the numseriale.
-  *
-  * @param numseriale the new numseriale
-  */
- @Setter private String numseriale;
-
-    /**
-     * Gets the maintenance.
-     *
-     * @return the maintenance
-     */
-
-    /**
-     * Gets the maintenance.
-     *
-     * @return the maintenance
-     */
-    @Getter
- /**
-  * Sets the maintenance.
-  *
-  * @param maintenance the new maintenance
-  */
-
- /**
-  * Sets the maintenance.
-  *
-  * @param maintenance the new maintenance
-  */
- @Setter private Integer maintenance;
+    @Getter @Setter private Integer maintenance;
 
     /**
      * Instantiates a new Tool.

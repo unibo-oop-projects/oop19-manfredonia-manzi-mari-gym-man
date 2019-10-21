@@ -75,7 +75,10 @@ public class NewToolController implements Controller{
             this.txtdescrizione.setText(tool.getDesc());
             this.txtmanutenzione.setText(tool.getMaintenance().toString());
             this.txtnumserie.setText(tool.getNumseriale());
+        }else {
+        	clearAll();
         }
+
     }
 
     /**
@@ -97,9 +100,10 @@ public class NewToolController implements Controller{
                        toolBuilder.id(tool.get().getId());
                    }
                try {
+            	    clearAll();
                     this.toolRepositoryImpl.add(toolBuilder.build());
                     this.nav.backOr("page_tool_list");
-                    clearAll();
+
                 } catch (DuplicateEntityException e) {
                     alert = new Alert(AlertType.WARNING,"Esiste già un Attrezzo con questo Nome - Seriale",ButtonType.OK);
                     alert.showAndWait();
