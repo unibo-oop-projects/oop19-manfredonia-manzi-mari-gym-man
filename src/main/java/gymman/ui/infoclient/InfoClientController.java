@@ -21,7 +21,6 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.GridPane;
 
-// TODO: Auto-generated Javadoc
 /**
  * The Class InfoClientController.
  */
@@ -157,8 +156,8 @@ public class InfoClientController implements Controller {
      */
     public void initialize() {}
 
-    /* (non-Javadoc)
-     * @see gymman.ui.Controller#onDisplay()
+    /*
+     * Set all value on label
      */
     @Override
     public void onDisplay() {
@@ -259,7 +258,7 @@ public class InfoClientController implements Controller {
    }
 
     /**
-     * Styleclear.
+     * Styleclear all label.
      */
     private void styleclear() {
         this.lblBmi1.setStyle("");
@@ -286,7 +285,7 @@ public class InfoClientController implements Controller {
     }
 
     /**
-     * View scheda.
+     * View scheda customer
      */
     @FXML
     public void viewScheda() {

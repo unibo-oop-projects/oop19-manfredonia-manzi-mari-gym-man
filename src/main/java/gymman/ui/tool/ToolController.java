@@ -1,6 +1,3 @@
-/*
- *
- */
 package gymman.ui.tool;
 
 import java.util.Locale;
@@ -25,7 +22,6 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Alert.AlertType;
 
-// TODO: Auto-generated Javadoc
 /**
  * The Class ToolController.
  */
@@ -118,15 +114,12 @@ public class ToolController implements Controller {
         this.lstTools.setItems(this.listTool);
     }
 
-    /* (non-Javadoc)
-     * @see gymman.ui.Controller#onDisplay()
-     */
     @Override
     public void onDisplay() {
         this.listTool.setAll(this.toolRepo.getAll());
-       /* if(!this.authService.userHasPermission(createTool)) {
+        if(!this.authService.userHasPermission(createTool)) {
             this.btnNewTool.setDisable(true);
-            }*/
+            }
     }
 
     /**

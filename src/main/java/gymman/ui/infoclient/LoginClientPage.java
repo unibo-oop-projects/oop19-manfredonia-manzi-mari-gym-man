@@ -14,25 +14,16 @@ public class LoginClientPage extends AbstractPage {
         super(LoginClientPage.class.getResource("loginUtente.fxml"));
     }
 
-   /*
-    * @see gymman.ui.AbstractPage#getId()
-    */
    @Override
     public String getId() {
         return "page_customer_login";
     }
 
-   /* (non-Javadoc)
-    * @see gymman.ui.AbstractPage#getTitle()
-    */
    @Override
     public String getTitle() {
         return "Login Cliente";
     }
 
-   /* (non-Javadoc)
-    * @see gymman.ui.AbstractPage#hasMenuEntry()
-    */
    @Override
     public boolean hasMenuEntry() {
         return true;
