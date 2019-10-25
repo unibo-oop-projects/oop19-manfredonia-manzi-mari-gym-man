@@ -12,20 +12,19 @@ import gymman.auth.UserRepository;
 import gymman.auth.UserRepositoryImpl;
 import gymman.customers.AdditionalServiceRepository;
 import gymman.customers.AdditionalServiceRepositoryImpl;
-import gymman.customers.Customer;
 import gymman.customers.CustomerRepository;
 import gymman.customers.CustomerRepositoryImpl;
-import gymman.customers.Registration;
 import gymman.customers.RegistrationRepository;
 import gymman.customers.RegistrationRepositoryImpl;
-import gymman.customers.SubscriptionType;
 import gymman.customers.SubscriptionTypeRepository;
 import gymman.customers.SubscriptionTypeRepositoryImpl;
-import gymman.customers.Customer.Gender;
+import gymman.employees.CalendarService;
 import gymman.employees.Employee;
 import gymman.employees.EmployeeRepository;
 import gymman.employees.EmployeeRepositoryImpl;
 import gymman.employees.EmployeeService;
+import gymman.employees.WorkShiftRepository;
+import gymman.employees.WorkShiftRepositoryImpl;
 import gymman.fitness.TrainingProgramRepository;
 import gymman.fitness.TrainingProgramRepositoryImpl;
 import gymman.infoclient.BmiRepository;
@@ -53,8 +52,12 @@ import gymman.ui.dashboard.DashboardController;
 import gymman.ui.dashboard.DashboardPage;
 import gymman.ui.employees.EditEmployeeController;
 import gymman.ui.employees.EditEmployeePage;
+import gymman.ui.employees.EditWorkShiftController;
+import gymman.ui.employees.EditWorkShiftPage;
 import gymman.ui.employees.EmployeesController;
 import gymman.ui.employees.EmployeesPage;
+import gymman.ui.employees.ShiftCalendarController;
+import gymman.ui.employees.ShiftCalendarPage;
 import gymman.ui.infoclient.BMIController;
 import gymman.ui.infoclient.BMIPage;
 import gymman.ui.infoclient.InfoClientController;
@@ -104,6 +107,7 @@ public class Main extends Application {
             final RoleRepository roleRepo = new RoleRepositoryImpl();
             final EmployeeRepository employeeRepo = new EmployeeRepositoryImpl();
             final CustomerRepository customerRepo = new CustomerRepositoryImpl();
+            final WorkShiftRepository workshiftRepo = new WorkShiftRepositoryImpl();
             final RegistrationRepository registrationRepo = new RegistrationRepositoryImpl();
             final SubscriptionTypeRepository subscriptionTypeRepo = new SubscriptionTypeRepositoryImpl();
             final ToolRepository toolrepository = new ToolRepository();
@@ -115,6 +119,7 @@ public class Main extends Application {
 		    final NavigationService navService = new NavigationServiceImpl();
 			final AuthService authService = new AuthServiceImpl(userRepo, roleRepo);
 			final EmployeeService employeeService = new EmployeeService(userRepo, employeeRepo, roleRepo);
+			final CalendarService calendarService = new CalendarService(workshiftRepo);
 
 			// Login
 			final Page login = new LoginPage();
@@ -152,52 +157,20 @@ public class Main extends Application {
 			editEmployee.setController(editEmployeeCtrl);
 			navService.registerPage(editEmployee);
 
-            Customer.CustomerBuilder customerBuilder = Customer.builder()
-                .firstname("Matteo")
-                .lastname("Manzi")
-                .fiscalCode("MNZMTT95E22C573O")
-                .gender(Gender.M)
-                .birthdate(LocalDate.of(1995, 05, 22))
-                .email("ad@gmail.com")
-                .telephoneNumber("3317426961")
-                .username("ad");
-            customerRepo.add(customerBuilder.build());
+			// Shifts Calendar
+			final Page shiftCalendar = new ShiftCalendarPage();
+			final Controller shiftCalendarCtrl = new ShiftCalendarController(calendarService, navService, employeeRepo);
+			shiftCalendar.setController(shiftCalendarCtrl);
+            navService.registerPage(shiftCalendar);
+            
+            // Edit work shift
+            final Page editWorkShift = new EditWorkShiftPage();
+            final Controller editWorkShiftCtrl = new EditWorkShiftController(authService, navService, workshiftRepo, employeeRepo);
+            editWorkShift.setController(editWorkShiftCtrl);
+            navService.registerPage(editWorkShift);
 
-            customerBuilder = Customer.builder()
-                .firstname("daniele")
-                .lastname("Manfredonia")
-                .gender(Gender.M)
-                .fiscalCode("MNZMTT84E22C573O")
-                .birthdate(LocalDate.of(1995, 05, 22))
-                .email("da@gmail.com")
-                .telephoneNumber("3317426966")
-                .username("da");
-            customerRepo.add(customerBuilder.build());
-
-            Customer c = Customer.builder()
-                .firstname("Mario")
-                .lastname("Rossi")
-                .username("mRed")
-                .gender(Gender.M)
-                .fiscalCode("RSSMRA80A01H199L")
-                .birthdate(LocalDate.of(1980, 1, 1))
-                .email("mariorossi@gmail.com")
-                .telephoneNumber("3312468247")
-                .build();
-            customerRepo.add(c);
-            SubscriptionType s = SubscriptionType.builder().name("sala pesi").description("tirare su pesi").unitPrice(10).build();
-            subscriptionTypeRepo.add(s);
-            Registration r = Registration.builder()
-                .idClient(c.getId())
-                .type(s)
-                .signingDate(LocalDate.of(2020, 01, 01))
-                .duration(4)
-                .discount(10)
-                .additionalService(null).build();
-            registrationRepo.add(r);
-
-            //Customer
-            final Page customer = new CustomerPage();
+		    //Customer
+		    final Page customer = new CustomerPage();
             final Controller customerCtrl = new CustomerController(customerRepo, navService, authService, registrationRepo);
             customer.setController(customerCtrl);
             navService.registerPage(customer);
@@ -329,7 +302,7 @@ public class Main extends Application {
 				.birthdate(LocalDate.of(1990, 1, 1))
 				.address("abc")
 				.phone("+39 123 456 7890")
-				.build());
+                .build());
 
             primaryStage.show();
             appController.onDisplay();
