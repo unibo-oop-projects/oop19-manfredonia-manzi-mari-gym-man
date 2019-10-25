@@ -6,7 +6,6 @@ import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -17,6 +16,7 @@ import static org.hamcrest.CoreMatchers.*;
 
 public class CalendarServiceTest {
 
+    WorkShiftRepository repo;
     CalendarService cal;
     WorkShift w1;
     WorkShift w2;
@@ -25,7 +25,7 @@ public class CalendarServiceTest {
 
     @Before
     public void setUp() throws DuplicateEntityException {
-        WorkShiftRepository repo = new WorkShiftRepositoryImpl();
+        repo = new WorkShiftRepositoryImpl();
 
         this.w1 = WorkShift.builder()
             .employeeId("abc")
@@ -62,9 +62,7 @@ public class CalendarServiceTest {
 
     @Test
     public void testCanGetCalendar() {
-        List<CalendarDay> days = this.cal.getCalendar(LocalDate.of(2019, 9, 10))
-            .limit(10)
-            .collect(Collectors.toList());
+        List<CalendarDay> days = this.cal.getCalendar(LocalDate.of(2019, 9, 10), 10);
 
         CalendarDay testDay = days.stream().filter(e -> e.getDate().equals(w3.getDate().get())).findFirst().get();
 
@@ -73,15 +71,40 @@ public class CalendarServiceTest {
 
     @Test
     public void testCanGetCalendarForEmployee() {
-        Employee empl = Employee.builder().id("abc").build();
+        Employee empl = Employee.builder()
+                .id("abc")
+                .username("pippo")
+                .firstname("pippo")
+                .lastname("foo")
+                .fiscalCode("aaaaaa00a00a000a")
+                .build();
 
-        List<CalendarDay> days = this.cal.getCalendarForEmployee(empl, LocalDate.of(2019, 9, 10))
-            .limit(10)
-            .collect(Collectors.toList());
+        List<CalendarDay> days = this.cal.getCalendarForEmployee(empl, LocalDate.of(2019, 9, 10), 10);
 
         CalendarDay testDay = days.stream().filter(e -> e.getDate().equals(w3.getDate().get())).findFirst().get();
 
         assertThat(testDay.getShifts(), hasItems(w1, w3));
         assertThat(testDay.getShifts(), not(hasItems(w4)));
+    }
+
+    @Test(expected=RuntimeException.class)
+    public void testErrorWhenAddingOverlappingShiftForSameEmployee() {
+        WorkShift s1 = WorkShift.builder()
+            .employeeId("abc")
+            .weekDay(DayOfWeek.MONDAY)
+            .weekDay(DayOfWeek.THURSDAY)
+            .timeStart(LocalTime.of(8, 0))
+            .timeEnd(LocalTime.of(13, 0))
+            .build();
+        
+        WorkShift s2 = WorkShift.builder()
+            .employeeId("abc")
+            .weekDay(DayOfWeek.MONDAY)
+            .timeStart(LocalTime.of(9, 0))
+            .timeEnd(LocalTime.of(11, 0))
+            .build();
+        
+        repo.add(s1);
+        repo.add(s2);
     }
 }

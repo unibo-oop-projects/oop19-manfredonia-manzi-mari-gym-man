@@ -1,9 +1,10 @@
 package gymman.employees;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
+import java.util.stream.IntStream;
 
 public class CalendarService {
     private WorkShiftRepository shiftRepo;
@@ -12,19 +13,22 @@ public class CalendarService {
         this.shiftRepo = shiftRepo;
     }
 
-    public Stream<CalendarDay> getCalendar(LocalDate start) {
-        return this.getCalendarFiltered(start, (w) -> true);
+    public List<CalendarDay> getCalendar(LocalDate start, int days) {
+        return this.getCalendarFiltered(start, days, (w) -> true);
     }
 
-    public Stream<CalendarDay> getCalendarForEmployee(Employee employee, LocalDate start) {
-        return this.getCalendarFiltered(
-            start,
-            w -> w.getEmployeeId().equals(employee.getId())
-        );
+    public List<CalendarDay> getWeekCalendar(LocalDate start) {
+        return this.getCalendarFiltered(start, 7, (w) -> true);
     }
 
-    private Stream<CalendarDay> getCalendarFiltered(LocalDate start, Predicate<? super WorkShift> filter) {
-        return Stream.iterate(start, d -> d.plusDays(1))
+    public List<CalendarDay> getCalendarForEmployee(Employee employee, LocalDate start, int days) {
+        return this.getCalendarFiltered(start, days,
+                w -> w.getEmployeeId().equals(employee.getId()));
+    }
+
+    private List<CalendarDay> getCalendarFiltered(LocalDate start, int days, Predicate<? super WorkShift> filter) {
+        return IntStream.range(0, days)
+            .mapToObj(e -> start.plusDays(e))
             .map(d ->
                 CalendarDay.builder()
                     .date(d)
@@ -34,6 +38,7 @@ public class CalendarService {
                             .collect(Collectors.toList())
                     )
                     .build()
-            );
+            )
+            .collect(Collectors.toList());
     }
 }

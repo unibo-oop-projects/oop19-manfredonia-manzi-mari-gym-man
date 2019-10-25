@@ -15,7 +15,7 @@ public class ShiftCalendarPage extends AbstractPage {
 
     @Override
     public String getTitle() {
-        return "Shifts Calendar";
+        return "Calendario turni";
     }
 
     @Override

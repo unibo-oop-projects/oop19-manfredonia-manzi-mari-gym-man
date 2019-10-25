@@ -5,8 +5,8 @@ import java.util.List;
 public class CalendarFactory {
     private CalendarFactory() {}
 
-    public static CalendarView week(List<CalendarEntry> entries) {
-        CalendarView week = new WeekView();
+    public static WeekView week(List<CalendarEntry> entries) {
+        WeekView week = new WeekView();
         week.setEntries(entries);
         return week;
     }

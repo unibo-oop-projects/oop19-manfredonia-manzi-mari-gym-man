@@ -1,115 +1,148 @@
 package gymman.ui.calendar;
 
-import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.TemporalAccessor;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
-import java.util.stream.Collectors;
-import java.util.stream.IntStream;
-
-import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.control.Label;
-import javafx.scene.layout.AnchorPane;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.Border;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.Pane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.VBox;
 
-public final class WeekView extends AnchorPane implements CalendarView {
+public final class WeekView extends ScrollPane implements CalendarView {
 
-    @FXML private GridPane calendar;
-    @FXML private ColumnConstraints colTimes;
-
-    private FXMLLoader loader;
-    private DateTimeFormatter timeFormatter = DateTimeFormatter.ISO_TIME;
-    private DateTimeFormatter dateFormatter = DateTimeFormatter.ISO_DATE;
-
-    private List<CalendarEntry> entries;
+    private List<CalendarEntry> entries = new ArrayList<>();
+    private final int NUM_COLS = 8;
+    private final int NUM_ROWS = 25;
+    private final DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private final DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm");
 
     public WeekView() {
-        this.loader = new FXMLLoader(getClass().getResource("WeekView.fxml"));
-        loader.setRoot(this);
-        loader.setController(this);
-
-        try {
-            loader.load();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+        getStylesheets().add(WeekView.class.getResource("WeekView.css").toExternalForm());
+        getStyleClass().add(".calendar-week-view");
+        setFitToHeight(true);
+        setFitToWidth(true);
     }
 
     @Override
     public void setEntries(List<CalendarEntry> entries) {
         this.entries = entries;
-        this.refreshDates();
         this.refresh();
     }
 
     @Override
-    public Pane getView() {
-        return this.loader.getRoot();
-    }
-
-    @Override
     public void refresh() {
-        this.entries.stream()
-            .sorted((a, b) -> a.getTime().compareTo(b.getTime()))
-            .forEach(e -> this.calendar.add(e.getView(), e.getDate().getDayOfWeek().getValue(), e.getTime().getHour()));
+        getChildren().clear();
+        setContent(buildGrid());
     }
 
-    public void initialize() {
-        List<Pane> timeCells = IntStream.range(0, 24).mapToObj(i -> LocalTime.of(i, 0))
-            .map(e -> this.buildTimeCell(e)).collect(Collectors.toList());
+    private GridPane buildGrid() {
+        GridPane grid = new GridPane();
+        Map<Coords, HBox> cells = new HashMap<>();
 
-        int idx = 1;
-        for (Pane cell : timeCells) {
-            this.calendar.add(cell, 0, idx);
-            idx += 1;
+        grid.setPrefSize(GridPane.REMAINING, GridPane.REMAINING);
+        
+        for (int i = 0; i <= NUM_COLS; i++) {
+            ColumnConstraints constraint = new ColumnConstraints();
+            constraint.setPercentWidth(100 / NUM_COLS);
+            constraint.setMinWidth(100);
+            grid.getColumnConstraints().add(constraint);
+        }
+        for (int i = 0; i <= NUM_ROWS; i++) {
+            RowConstraints constraint = new RowConstraints();
+            constraint.setMinHeight(50);
+            constraint.setPrefHeight(100);
+            grid.getRowConstraints().add(constraint);
         }
 
-        /*for (int x = 1; x <= 7; x++) {
-            for (int j = 1; j <= 24; j++) {
-                this.calendar.add(this.buildEmptyCell(), x, j);
+        LocalDate startDate = getStartDate();
+        LocalTime startTime = LocalTime.of(0, 0);
+
+        for (int i = 1; i < NUM_COLS; i++) {
+            grid.add(buildDateCell(startDate.plusDays(i), dateFormatter, Pos.BOTTOM_CENTER), i, 0);
+        }
+
+        for (int i = 1; i < NUM_ROWS; i++) {
+            grid.add(buildDateCell(startTime.plusHours(i), timeFormatter, Pos.CENTER_RIGHT), 0, i);
+        }
+
+        for (int x = 1; x < NUM_COLS; x++) {
+            for (int y = 1; y < NUM_ROWS; y++) {
+                HBox cell = emptyCell();
+                cells.put(new Coords(x, y), cell);
+                grid.add(cell, x, y);
             }
-        }*/
-    }
-
-    private void refreshDates() {
-        Optional<LocalDate> startDate = this.entries.stream()
-            .sorted((a, b) -> a.getDate().compareTo(b.getDate()))
-            .map(e -> e.getDate())
-            .findFirst();
-        
-        if (!startDate.isPresent()) {
-            return;
         }
-        
-        List<Pane> dateCells = IntStream.range(0, 6).mapToObj(i -> startDate.get().plusDays(i))
-            .map(e -> this.buildDateCell(e)).collect(Collectors.toList());
 
-        int idx = 1;
-        for (Pane cell : dateCells) {
-            this.calendar.add(cell, idx, 1);
-            idx += 1;
+        for (CalendarEntry entry : this.entries) {
+            entry.setPadding(new Insets(4));
+            entry.setMinWidth(40);
+            cells.get(new Coords(entry.getDate().getDayOfWeek().getValue(), entry.getTime().getHour()))
+                    .getChildren()
+                    .add(entry);
         }
+
+        return grid;
     }
 
-    private Pane buildEmptyCell() {
-        return new VBox();
+    private LocalDate getStartDate() {
+        Optional<LocalDate> fromEntries = this.entries.stream()
+                .map(e -> e.getDate())
+                .min((a,b) -> a.compareTo(b));
+        
+        if (!fromEntries.isPresent()) {
+            return LocalDate.now();
+        }
+
+        return fromEntries.get();
     }
 
-    private Pane buildTimeCell(LocalTime time) {
-        Pane cell = this.buildEmptyCell();
-        cell.getChildren().add(new Label(time.format(this.timeFormatter)));
-        return cell;
+    private VBox buildDateCell(TemporalAccessor date, DateTimeFormatter formatter, Pos labelPosition) {
+        VBox box = new VBox();
+        box.getStyleClass().add("calendar-cell");
+        box.setAlignment(labelPosition);
+        box.getChildren().add(new Label(formatter.format(date)));
+        return box;
     }
 
-    private Pane buildDateCell(LocalDate date) {
-        Pane cell = this.buildEmptyCell();
-        cell.getChildren().add(new Label(date.format(this.dateFormatter)));
-        return cell;
+    private HBox emptyCell() {
+        HBox box = new HBox();
+        box.getStyleClass().add("calendar-cell");
+        return box;
+    }
+
+    private class Coords {
+        public Integer x;
+        public Integer y;
+
+        public Coords(int x, int y) {
+            this.x = x;
+            this.y = y;
+        }
+
+        @Override
+        public int hashCode() {
+            return 17 + (31 * x) + (31 * y);
+        }
+
+        @Override
+        public boolean equals(Object other) {
+            if (!Coords.class.isInstance(other)) {
+                return false;
+            }
+            Coords otherCoords = Coords.class.cast(other);
+            return x == otherCoords.x && y == otherCoords.y;
+        }
     }
 }

@@ -18,10 +18,13 @@ import gymman.customers.RegistrationRepository;
 import gymman.customers.RegistrationRepositoryImpl;
 import gymman.customers.SubscriptionTypeRepository;
 import gymman.customers.SubscriptionTypeRepositoryImpl;
+import gymman.employees.CalendarService;
 import gymman.employees.Employee;
 import gymman.employees.EmployeeRepository;
 import gymman.employees.EmployeeRepositoryImpl;
 import gymman.employees.EmployeeService;
+import gymman.employees.WorkShiftRepository;
+import gymman.employees.WorkShiftRepositoryImpl;
 import gymman.fitness.TrainingProgramPlanRepository;
 import gymman.fitness.TrainingProgramPlanRepositoryImpl;
 import gymman.infoclient.BmiRepository;
@@ -49,8 +52,12 @@ import gymman.ui.dashboard.DashboardController;
 import gymman.ui.dashboard.DashboardPage;
 import gymman.ui.employees.EditEmployeeController;
 import gymman.ui.employees.EditEmployeePage;
+import gymman.ui.employees.EditWorkShiftController;
+import gymman.ui.employees.EditWorkShiftPage;
 import gymman.ui.employees.EmployeesController;
 import gymman.ui.employees.EmployeesPage;
+import gymman.ui.employees.ShiftCalendarController;
+import gymman.ui.employees.ShiftCalendarPage;
 import gymman.ui.infoclient.BMIController;
 import gymman.ui.infoclient.BMIPage;
 import gymman.ui.infoclient.InfoClientController;
@@ -100,6 +107,7 @@ public class Main extends Application {
             final RoleRepository roleRepo = new RoleRepositoryImpl();
             final EmployeeRepository employeeRepo = new EmployeeRepositoryImpl();
             final CustomerRepository customerRepo = new CustomerRepositoryImpl();
+            final WorkShiftRepository workshiftRepo = new WorkShiftRepositoryImpl();
             final RegistrationRepository registrationRepo = new RegistrationRepositoryImpl();
             final SubscriptionTypeRepository subscriptionTypeRepo = new SubscriptionTypeRepositoryImpl();
             final ToolRepository toolrepository = new ToolRepository();
@@ -111,6 +119,7 @@ public class Main extends Application {
 		    final NavigationService navService = new NavigationServiceImpl();
 			final AuthService authService = new AuthServiceImpl(userRepo, roleRepo);
 			final EmployeeService employeeService = new EmployeeService(userRepo, employeeRepo, roleRepo);
+			final CalendarService calendarService = new CalendarService(workshiftRepo);
 
 			// Login
 			final Page login = new LoginPage();
@@ -150,9 +159,15 @@ public class Main extends Application {
 
 			// Shifts Calendar
 			final Page shiftCalendar = new ShiftCalendarPage();
-			final Controller shiftCalendarCtrl = new ShiftCalendarController(calendarService);
+			final Controller shiftCalendarCtrl = new ShiftCalendarController(calendarService, navService, employeeRepo);
 			shiftCalendar.setController(shiftCalendarCtrl);
-			navService.registerPage(shiftCalendar);
+            navService.registerPage(shiftCalendar);
+            
+            // Edit work shift
+            final Page editWorkShift = new EditWorkShiftPage();
+            final Controller editWorkShiftCtrl = new EditWorkShiftController(authService, navService, workshiftRepo, employeeRepo);
+            editWorkShift.setController(editWorkShiftCtrl);
+            navService.registerPage(editWorkShift);
 
 		    //Customer
 		    final Page customer = new CustomerPage();
@@ -284,6 +299,21 @@ public class Main extends Application {
 				.lastname("Admin")
 				.username("superadmin")
 				.fiscalCode("ABCDEF99A67E123K")
+				.birthdate(LocalDate.of(1990, 1, 1))
+				.address("abc")
+				.phone("+39 123 456 7890")
+                .build());
+            
+            userRepo.add(User.builder()
+				.username("danman")
+                .password("danielecane")
+                .role("super_admin")
+				.build());
+			employeeRepo.add(Employee.builder()
+				.firstname("Daniele")
+				.lastname("Manfredonia")
+				.username("danman")
+				.fiscalCode("DANMAN99A67E123K")
 				.birthdate(LocalDate.of(1990, 1, 1))
 				.address("abc")
 				.phone("+39 123 456 7890")

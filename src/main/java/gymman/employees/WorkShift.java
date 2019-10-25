@@ -15,11 +15,11 @@ import lombok.Singular;
 
 public class WorkShift extends BaseEntity {
     @Getter private String employeeId;
-    @Getter private Set<DayOfWeek> weekDays = new HashSet<>();
-    @Getter private Optional<LocalDate> date = Optional.empty();
+    @Getter private Set<DayOfWeek> weekDays;
+    @Getter private Optional<LocalDate> date;
     @Getter private LocalTime timeStart;
     @Getter private LocalTime timeEnd;
-    @Getter private String comment = "";
+    @Getter private String comment;
 
     private WorkShift() {}
 
@@ -44,6 +44,9 @@ public class WorkShift extends BaseEntity {
         }
 
         shift.employeeId = employeeId;
+        shift.weekDays = new HashSet<>();
+        shift.date = Optional.empty();
+        shift.comment = "";
 
         if (!weekDays.isEmpty() && date != null) {
             throw new InvalidTimeException("Cannot set both weekDay and date");
@@ -67,8 +70,11 @@ public class WorkShift extends BaseEntity {
 
         shift.timeStart = timeStart;
         shift.timeEnd = timeEnd;
-        shift.comment = comment;
 
+        if (comment != null) {
+            shift.comment = comment;
+        }
+        
         return shift;
     }
 }
