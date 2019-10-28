@@ -78,6 +78,12 @@ public class EditWorkShiftController implements Controller {
         final Object shiftObj = this.nav.getNavParams().get("workshift");
         if (shiftObj != null && WorkShift.class.isInstance(shiftObj)) {
             final WorkShift shift = WorkShift.class.cast(shiftObj);
+            this.shift = Optional.of(shift);
+
+            Employee employee = this.employeeRepo.get(shift.getEmployeeId()).get();
+
+            this.lstEmployee.getItems().add(employee);
+            this.lstEmployee.getSelectionModel().select(employee);
 
             this.radRecurring.setSelected(shift.isRecurring());
             this.radOneTime.setSelected(!shift.isRecurring());
