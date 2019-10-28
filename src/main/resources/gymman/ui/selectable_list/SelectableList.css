@@ -1,5 +1,18 @@
+.item {
+    -fx-background-color: #ffffff;
+    -fx-padding: 8;
+}
+
+.item:odd {
+    -fx-background-color: #dedede;
+}
+
 .item .item__button--remove {
     visibility: hidden;
+}
+
+.item__button {
+    -fx-cursor: hand;
 }
 
 .item--selected {
@@ -14,8 +27,4 @@
 
 .item__button__icon:hover {
     -fx-fill: #ff0000;
-}
-
-.list-selected .item {
-    -fx-background-color: rgb(205, 255, 200);
 }
