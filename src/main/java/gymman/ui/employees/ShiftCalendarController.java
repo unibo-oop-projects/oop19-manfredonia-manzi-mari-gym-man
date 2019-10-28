@@ -3,7 +3,6 @@ package gymman.ui.employees;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -18,6 +17,7 @@ import gymman.ui.calendar.CalendarFactory;
 import gymman.ui.calendar.WeekView;
 import gymman.ui.navigation.NavigationService;
 import javafx.fxml.FXML;
+import javafx.scene.Cursor;
 import javafx.scene.layout.BorderPane;
 
 public class ShiftCalendarController implements Controller {
@@ -55,6 +55,7 @@ public class ShiftCalendarController implements Controller {
     }
     
     public void btnNewShiftClicked() {
+        this.navService.getNavParams().remove("workshift");
         this.navService.navigate("page_workshift_edit");
     }
 
@@ -67,6 +68,13 @@ public class ShiftCalendarController implements Controller {
                             LocalTime.of(hour, 0),
                             employee.getName());
                 })
+                .peek(e -> e.setCursor(Cursor.HAND))
+                .peek(e -> e.setOnMouseClicked(o -> onCalendarEntryClick(shift)))
                 .collect(Collectors.toList());
+    }
+
+    private void onCalendarEntryClick(WorkShift shift) {
+        this.navService.getNavParams().set("workshift", shift);
+        this.navService.navigate("page_workshift_edit");
     }
 }

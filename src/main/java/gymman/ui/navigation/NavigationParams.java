@@ -21,4 +21,8 @@ public class NavigationParams {
     public Object getWithoutRemoving(String key) {
         return this.items.get(key);
     }
+
+    public void remove(String key) {
+        this.items.remove(key);
+    }
 }
