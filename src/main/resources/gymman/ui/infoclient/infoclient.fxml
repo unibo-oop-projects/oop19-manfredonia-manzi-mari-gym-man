@@ -11,9 +11,10 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="457.0" prefWidth="919.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="817.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <VBox alignment="CENTER" prefHeight="407.0" prefWidth="738.0" spacing="8.0">
          <children>
@@ -21,7 +22,10 @@
                <children>
                   <VBox alignment="TOP_CENTER">
                      <children>
-                        <Label text="DATI PERSONALI" />
+                        <Label text="DATI PERSONALI">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font></Label>
                         <GridPane fx:id="grdGraphBmi2" alignment="TOP_RIGHT" prefHeight="118.0" prefWidth="340.0">
                            <columnConstraints>
                               <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="179.0" minWidth="10.0" prefWidth="100.0" />
@@ -53,7 +57,10 @@
                      <children>
                         <VBox alignment="TOP_CENTER" prefWidth="100.0">
                            <children>
-                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="SCHEDA TECNICA" />
+                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="SCHEDA TECNICA">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font></Text>
                            </children>
                         </VBox>
                         <GridPane fx:id="grdGraphBmi21" alignment="TOP_CENTER">
@@ -68,9 +75,6 @@
                            </rowConstraints>
                            <children>
                               <Label fx:id="lblBmi111" text="Attività:" GridPane.rowIndex="1" />
-                              <Label fx:id="lblBmi321" text="Tutor:" />
-                              <Label fx:id="lblDate1" text="Data" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                              <Label fx:id="lblNameTutor" text="NomeTutor" GridPane.columnIndex="1" />
                               <Button fx:id="btnScheda" mnemonicParsing="false" onAction="#viewScheda" text="Visiona Scheda" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                            </children>
                         </GridPane>
@@ -78,7 +82,10 @@
                   </VBox>
                   <VBox alignment="TOP_CENTER" prefHeight="126.0" prefWidth="269.0" spacing="10.0">
                      <children>
-                        <Text fx:id="lblTitoloBMI" strokeType="OUTSIDE" strokeWidth="0.0" text="CALCOLO BMI" />
+                        <Text fx:id="lblTitoloBMI" strokeType="OUTSIDE" strokeWidth="0.0" text="CALCOLO BMI">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font></Text>
                         <GridPane fx:id="grdGraphBmi211" alignment="TOP_CENTER">
                            <columnConstraints>
                               <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="179.0" minWidth="10.0" prefWidth="108.0" />
@@ -96,7 +103,10 @@
                               <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Il tuo BMI " GridPane.rowIndex="2" />
                               <Label fx:id="lblWeight" text="Kg" GridPane.columnIndex="1" />
                               <Label fx:id="lblHeight" text="Altezza" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                              <Label fx:id="lblBMI" text="BMI" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                              <Label fx:id="lblBMI" text="BMI" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                 <font>
+                                    <Font name="System Bold Italic" size="12.0" />
+                                 </font></Label>
                               <Button fx:id="btnUpdates" mnemonicParsing="false" onAction="#Updates" text="Aggiorna Dati" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                            </children>
                         </GridPane>
@@ -111,7 +121,10 @@
                <children>
                   <VBox alignment="TOP_CENTER">
                      <children>
-                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="ABBONAMENTI" />
+                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="ABBONAMENTI">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font></Text>
                         <GridPane fx:id="grdGraphBmi1" alignment="TOP_CENTER">
                            <columnConstraints>
                               <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -146,7 +159,10 @@
                   </VBox>
                   <VBox alignment="TOP_CENTER" prefHeight="167.0" prefWidth="387.0">
                      <children>
-                        <Text fx:id="lblTitoloBMI2" strokeType="OUTSIDE" strokeWidth="0.0" text="LEGENDA BMI" />
+                        <Text fx:id="lblTitoloBMI2" strokeType="OUTSIDE" strokeWidth="0.0" text="LEGENDA BMI">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font></Text>
                         <GridPane fx:id="grdGraphBmi" alignment="TOP_RIGHT">
                           <columnConstraints>
                             <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="183.0" minWidth="10.0" prefWidth="162.0" />
