@@ -1,24 +1,24 @@
 package gymman.fitness;
 
 /**
- * Interface to offer the basic functionalities to edit a {@link TrainingProgram}.
+ * Interface to offer the basic functionalities to edit a TrainingProgram.
  *
  */
 public interface EditableTrainingProgram {
 
 
     /**
-     * Method to add a new {@link Exercise} to the set.
+     * Method to add a new Exercise to the set.
      *
      * @param newExercise : exercise
-     * @throws {@link IllegalStateException} if the exercise name already exists
+     * @throws  IllegalStateException if the exercise name already exists
      *
      */
      void addNewExercise(Exercise newExercise);
 
 
     /**
-     * Method to remove by the exercise name an {@link Exercise} from the set.
+     * Method to remove by the exercise name an Exercise from the set.
      *
      * @param name : exercise name
      *

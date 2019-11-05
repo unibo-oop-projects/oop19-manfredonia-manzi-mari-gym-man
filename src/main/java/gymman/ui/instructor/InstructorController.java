@@ -9,7 +9,6 @@ import gymman.auth.PermissionImpl;
 import gymman.customers.Customer;
 import gymman.customers.CustomerRepository;
 import gymman.customers.RegistrationRepository;
-import gymman.fitness.TrainingProgram;
 import gymman.ui.Controller;
 import gymman.ui.navigation.NavigationService;
 import javafx.collections.FXCollections;
@@ -29,7 +28,7 @@ import javafx.scene.layout.Pane;
  * Class to implement the instructor controller. There is the customers
  * table and the customer card. Everyone has the permission to see these
  * informations. In this interface, the user that has the permissions,
- * can go the {@link Customer}'s {@link TrainingProgram} page or can decide
+ * can go the Customer's  TrainingProgram page or can decide
  * to create a new one.
  *
  */
@@ -170,7 +169,6 @@ public class InstructorController implements Controller {
     private void passDataToController(final Customer customer) {
 
         if (customer != null) {
-            // FIXME
              if (this.registrationRepo.getByIdClient(customer.getUsername()).size()>0) {
               	final List<Registration> regList = this.registrationRepo.getByIdClient(customer.getUsername());
                 final Registration customerReg = regList.get(regList.size()-1);

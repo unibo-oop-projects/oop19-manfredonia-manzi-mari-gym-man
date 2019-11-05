@@ -28,7 +28,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
- * Class used to edit an {@link TrainingProgram}.
+ * Class used to edit anTrainingProgram.
  */
 public class EditTrainingProgramController extends AbstractModifyProgramController {
 

@@ -21,9 +21,10 @@ public abstract class AbstractMetric {
     @Getter @Setter private MetricType metricType;
 
     /**
-     * Constructor creating a Metric and
-     * setting the number of sets.
+     * Constructor
      * @param nrSets : number of sets of the metric
+     *
+     * @throw IllegalArgumentException
      */
     public AbstractMetric(final int nrSets) {
     	if (nrSets < MIN_SETS || nrSets > MAX_SETS) {

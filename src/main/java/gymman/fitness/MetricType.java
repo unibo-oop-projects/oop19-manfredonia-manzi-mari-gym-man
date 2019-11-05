@@ -1,6 +1,7 @@
 package gymman.fitness;
 
 /**
+ *
  * Enumeration of all Metric Types.
  *
  */

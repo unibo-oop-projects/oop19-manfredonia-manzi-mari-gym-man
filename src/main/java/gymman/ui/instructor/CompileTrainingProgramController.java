@@ -3,7 +3,6 @@ package gymman.ui.instructor;
 import gymman.auth.AuthService;
 import gymman.common.DuplicateEntityException;
 import gymman.fitness.DateUtils;
-import gymman.fitness.Exercise;
 import gymman.fitness.TrainingProgram;
 import gymman.fitness.TrainingProgramRepository;
 import gymman.ui.navigation.NavigationService;
@@ -13,7 +12,7 @@ import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonType;
 
 /**
- * Class used to create a new {@link TrainingProgram}. The new training
+ * Class used to create a new TrainingProgram. The new training
  * program should contain at least one exercise.
  *
  */
@@ -22,7 +21,7 @@ public class CompileTrainingProgramController extends AbstractModifyProgramContr
     private final AuthService authService;
 
     /**
-     * Constructor of {@link CompileTrainingProgramController}.
+     * Constructor of CompileTrainingProgramController.
      * @param nav : the navigation service, used to controllers communication
      * @param tProgramRepo : all training programs repository
      * @param auth : authentication service to control the user permissions
@@ -44,9 +43,9 @@ public class CompileTrainingProgramController extends AbstractModifyProgramContr
 
 
     /**
-     * Method to save to the {@link TrainingProgramRepository} the new
-     * {@link TrainingProgram}. The training program will not be saved if
-     * there isn't at least one {@link Exercise}. After saving the new program,
+     * Method to save to the TrainingProgramRepository the new
+     * TrainingProgram. The training program will not be saved if
+     * there isn't at least one Exercise. After saving the new program,
      * it will turn back to the instructor interface.
      *
      * @throws DuplicateEntityException : if the training program already exist
