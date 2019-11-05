@@ -21,7 +21,7 @@ import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 /**
- * The Class SubscriptionController.
+ * The Class SubscriptionController implements the controller that manages subscriptions.
  */
 public final class SubscriptionController implements Controller {
 
@@ -68,8 +68,8 @@ public final class SubscriptionController implements Controller {
     /** The permission to delete a subscription. */
     private final Permission deleteSubscription = new PermissionImpl("subscription_delete", "Cancellazione abbonamento");
 
-    /** The values with which fill in the table. */
-    private final ObservableList<SubscriptionType> values = FXCollections.observableArrayList();
+    /** The list of subscriptions with which fill in the table. */
+    private final ObservableList<SubscriptionType> subscriptionList = FXCollections.observableArrayList();
 
 
 
@@ -94,7 +94,7 @@ public final class SubscriptionController implements Controller {
 
 
     /**
-     * Initialize table.
+     * Method that initializes the table of subscriptions and adds buttons.
      */
     @FXML
     private void initialize() {
@@ -107,7 +107,7 @@ public final class SubscriptionController implements Controller {
         final ButtonsCellFactory<SubscriptionType> buttonsFactory = new ButtonsCellFactory<>(4, 4);
 
         buttonsFactory.addButton("Modifica",
-                //this.authService.userHasPermission(createSubscription),
+                this.authService.userHasPermission(createSubscription),
                 subscription -> {
             this.navService.getNavParams().set("subscription", subscription);
             this.navService.navigate("page_subscription_creation");
@@ -115,7 +115,7 @@ public final class SubscriptionController implements Controller {
 
         buttonsFactory.addButton(
                 "Elimina",
-                //this.authService.userHasPermission(deleteSubscription),
+                this.authService.userHasPermission(deleteSubscription),
                 subscription -> {
                     final Alert alertDelete = new Alert(AlertType.CONFIRMATION, "Sicuro di voler eliminare questo abbonamento?", ButtonType.YES, ButtonType.NO);
                     alertDelete.showAndWait();
@@ -127,24 +127,25 @@ public final class SubscriptionController implements Controller {
 
         buttonsCol.setCellFactory(buttonsFactory.getFactory());
 
-        subscriptionTable.setItems(values);
+        subscriptionTable.setItems(subscriptionList);
     }
 
     /**
-     * Method to search a subscription called when text changed.
+     * Method to search a subscription called when a new character
+     * is typed.
      */
     @FXML
     private void onSearchTextChanged() {
         final String text = this.txtSearch.getText().toLowerCase();
         if (this.txtSearch.getText().trim().isEmpty()) {
-            this.values.setAll(this.subscriptionRepo.getAll());
+            this.subscriptionList.setAll(this.subscriptionRepo.getAll());
             return;
         }
-        this.values.setAll(this.subscriptionRepo.searchByName(text));
+        this.subscriptionList.setAll(this.subscriptionRepo.searchByName(text));
     }
 
     /**
-     * Navigate in subscription creation page.
+     * Method to open the page to create a new subscription.
      */
     @FXML
     private void handleNewSubscription() {
@@ -152,13 +153,13 @@ public final class SubscriptionController implements Controller {
     }
 
     /**
-     * On display.
+     * {@inheritDoc}
      */
     @Override
     public void onDisplay() {
-       /*if(!this.authService.userHasPermission(createSubscription)) {
+       if (!this.authService.userHasPermission(createSubscription)) {
           this.btnCreate.setDisable(true);
-       }*/
-       this.values.setAll(this.subscriptionRepo.getItems());
+       }
+       this.subscriptionList.setAll(this.subscriptionRepo.getItems());
     }
 }

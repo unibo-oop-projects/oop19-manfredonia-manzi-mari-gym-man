@@ -24,6 +24,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
+import javafx.scene.control.TextFormatter;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.Pane;
 import static gymman.ui.FormHelper.getTextTrimmed;
@@ -32,7 +33,8 @@ import static gymman.ui.FormHelper.isFilledOut;
 
 
 /**
- * The Class CreateCustomerController.
+ * The Class CreateCustomerController implements the controller
+ * that create a new customer or modify an existing customer.
  */
 public final class CreateCustomerController implements Controller {
 
@@ -110,8 +112,24 @@ public final class CreateCustomerController implements Controller {
             this.checkFunctions.put("txfBirthdate", Customer::isBirthdateValid);
         }
 
+
     /**
-     * Creates new customer.
+     * Method to restrict text field for telephone number with only integer number in input.
+     */
+    public void initialize() {
+        this.txfTelephoneNumber.setTextFormatter(new TextFormatter<String>((TextFormatter.Change change) -> {
+            final String newText = change.getControlNewText();
+            if (newText.matches("[0-9]*")){
+                return change;
+            }
+
+            return null;
+        }));
+    }
+
+    /**
+     * Method to create new customer if only each field are compiled correctly.
+     * This method can also modify an existing customer.
      */
     @FXML
     private void create() {
@@ -134,22 +152,18 @@ public final class CreateCustomerController implements Controller {
                 this.customerRepo.add(customerBuilder.build());
                 clearForm();
                 this.navService.back();
-            }
-            catch (InvalidValueException e) {
+            } catch (InvalidValueException e) {
                 new Alert(AlertType.ERROR, e.getMessage(), ButtonType.OK).showAndWait();
-            }
-            catch (DateTimeParseException e) {
+            } catch (DateTimeParseException e) {
                 new Alert(AlertType.ERROR, "Inserito valore non valido nel campo data di nascita", ButtonType.OK).showAndWait();
-            }
-            catch (DuplicateEntityException e) {
+            } catch (DuplicateEntityException e) {
                 new Alert(AlertType.WARNING, "Cliente già presente").showAndWait();
-                }
-
+            }
         }
     }
 
     /**
-     * Clear form.
+     * Method to clear the form.
      */
     private void clearForm() {
         this.txfFirstName.clear();
@@ -163,7 +177,7 @@ public final class CreateCustomerController implements Controller {
     }
 
     /**
-     * Deselect form.
+     * Method to deselect the fields of form.
      */
     private void deselectAllfields() {
         this.txfFirstName.setStyle("");
@@ -176,7 +190,9 @@ public final class CreateCustomerController implements Controller {
     }
 
     /**
-     * On combo box change.
+     * Method that enable and disable the button to create if it is not selected
+     * a value for gender.
+     * This method is called when combo box change value.
      */
     @FXML
     private void onComboBoxChange() {
@@ -184,7 +200,11 @@ public final class CreateCustomerController implements Controller {
     }
 
     /**
-     * On text change.
+     * Method that enable and disable the button to create if all fields
+     * are compiled and highlights the fields that it are not correctly compiled.
+     * Therefore it is not possible to press the button when all fields are not
+     * compiled.
+     * This method is called when a field change value.
      *
      * @param event the event
      */
@@ -201,7 +221,7 @@ public final class CreateCustomerController implements Controller {
     }
 
     /**
-     * Method to set the information of customer to modify when this page is opened up.
+     * {@inheritDoc}
      */
     @Override
     public void onDisplay() {
@@ -210,6 +230,14 @@ public final class CreateCustomerController implements Controller {
         this.deselectAllfields();
         this.clearForm();
         this.cmbGender.setItems(FXCollections.observableArrayList(Gender.M, Gender.F));
+        this.setCustomerInfoToModify();
+    }
+
+    /**
+     * Method to compile all fields with the customer's information to modify
+     * if it is present.
+     */
+    private void setCustomerInfoToModify() {
         final Object customerObj = this.navService.getNavParams().get("customer");
         if (customerObj != null && Customer.class.isInstance(customerObj)) {
             final Customer customer = Customer.class.cast(customerObj);
@@ -224,5 +252,4 @@ public final class CreateCustomerController implements Controller {
             this.txfBirthdate.setText(customer.getBirthdate().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
         }
     }
-
 }

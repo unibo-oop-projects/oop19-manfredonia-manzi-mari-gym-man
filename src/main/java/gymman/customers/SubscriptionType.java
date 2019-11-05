@@ -5,7 +5,7 @@ import lombok.Builder;
 import lombok.Getter;
 
 /**
- * The Class SubscriptionType.
+ * The Class SubscriptionType implements the concept of subscription to which a customer can sign up.
  */
 public final class SubscriptionType extends BaseEntity {
 
@@ -34,7 +34,7 @@ public final class SubscriptionType extends BaseEntity {
      * @return the new subscription
      */
     @Builder
-    public static SubscriptionType of(
+    private static SubscriptionType of(
         final String id,
         final String name,
         final String description,

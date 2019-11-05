@@ -6,14 +6,14 @@ import lombok.Getter;
 
 
 /**
- * The Class AdditionalService.
+ * The Class AdditionalService implements the concept of additional service.
  */
 
 public final class AdditionalService extends BaseEntity {
 
     @Getter private String name;
 
-    @Getter private String IdClient;
+    @Getter private String idClient;
 
     @Getter private String description;
 

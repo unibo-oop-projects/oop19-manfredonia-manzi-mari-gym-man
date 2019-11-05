@@ -7,7 +7,6 @@ import gymman.auth.Permission;
 import gymman.auth.PermissionImpl;
 import gymman.customers.Customer;
 import gymman.customers.CustomerRepository;
-import gymman.customers.Registration;
 import gymman.customers.RegistrationRepository;
 import gymman.fitness.TrainingProgram;
 import gymman.ui.Controller;
@@ -199,8 +198,8 @@ public class InstructorController implements Controller {
         }
 
         this.myCustomerList.setAll(Stream.of(this.customerRepo.searchByUserName(text).stream(),
-                this.customerRepo.searchByFirstName(text).stream(),
-                this.customerRepo.searchByLastName(text).stream()).flatMap(e -> e).distinct().collect(Collectors.toList()));
+        		this.customerRepo.searchByName(text).stream()).flatMap(e -> e).distinct().collect(Collectors.toList()));
+
     }
 
     /**

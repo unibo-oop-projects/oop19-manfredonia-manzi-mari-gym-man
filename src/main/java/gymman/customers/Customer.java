@@ -10,14 +10,14 @@ import lombok.Builder;
 import lombok.Getter;
 
 /**
- * The Class CostumerImpl.
+ * The Class CostumerImpl implements the concept of customer who goes to gym.
  */
 public final class Customer extends BaseEntity {
 
     /**
      * The Class Gender.
      */
-    public enum Gender { M, F}
+    public enum Gender { M, F }
 
     @Getter private String username;
 
@@ -55,12 +55,10 @@ public final class Customer extends BaseEntity {
      * @param telephoneNumber the telephone number of the customer
      * @param username the userName of the customer
      *
-     * @throws InvalidValueException the InvalidValueException throw if there is a not valid value
-     *
      * @return the new customer
      */
     @Builder
-    public static Customer of(
+    private static Customer of(
         final String id,
         final String firstname,
         final String lastname,
@@ -70,7 +68,7 @@ public final class Customer extends BaseEntity {
         final String email,
         final String telephoneNumber,
         final String username
-    ) throws InvalidValueException {
+    ) {
         final Customer customer  = new Customer();
 
         if (id != null) {
@@ -114,7 +112,7 @@ public final class Customer extends BaseEntity {
      * @return true, if is name valid
      */
     public static boolean isNameValid(final String name) {
-        return name.trim().matches("[a-zA-Z \\s]*");
+        return name.trim().matches("^[a-zA-Zèéòàùì' ]+$");
     }
 
     /**
@@ -141,7 +139,8 @@ public final class Customer extends BaseEntity {
      * @return true, if birth date is valid
      */
     public static boolean isBirthdateValid(final LocalDate date) {
-        return date.isBefore(LocalDate.now()) && date.getYear() >= 1900;
+    	final int lowerAgeLimit = 1900;
+        return date.isBefore(LocalDate.now()) && date.getYear() >= lowerAgeLimit;
     }
 
     /**
