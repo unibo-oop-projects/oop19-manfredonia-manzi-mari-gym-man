@@ -28,7 +28,7 @@ public class WorkShift extends BaseEntity {
     }
 
     @Builder
-    public static WorkShift of(
+    private static WorkShift of(
         String id,
         @NonNull String employeeId,
         @Singular Set<DayOfWeek> weekDays,

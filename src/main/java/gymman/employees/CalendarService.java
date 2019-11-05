@@ -6,9 +6,17 @@ import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
+/**
+ * Manager for the calendar. Handles getting the formatted calendar and filtering.
+ */
 public class CalendarService {
     private WorkShiftRepository shiftRepo;
-
+    
+    /**
+     * CalendarService constructor
+     * 
+     * @param shiftRepo ShiftRepository dependency
+     */
     public CalendarService(WorkShiftRepository shiftRepo) {
         this.shiftRepo = shiftRepo;
     }
