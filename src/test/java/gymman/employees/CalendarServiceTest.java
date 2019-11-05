@@ -86,25 +86,4 @@ public class CalendarServiceTest {
         assertThat(testDay.getShifts(), hasItems(w1, w3));
         assertThat(testDay.getShifts(), not(hasItems(w4)));
     }
-
-    @Test(expected=RuntimeException.class)
-    public void testErrorWhenAddingOverlappingShiftForSameEmployee() {
-        WorkShift s1 = WorkShift.builder()
-            .employeeId("abc")
-            .weekDay(DayOfWeek.MONDAY)
-            .weekDay(DayOfWeek.THURSDAY)
-            .timeStart(LocalTime.of(8, 0))
-            .timeEnd(LocalTime.of(13, 0))
-            .build();
-        
-        WorkShift s2 = WorkShift.builder()
-            .employeeId("abc")
-            .weekDay(DayOfWeek.MONDAY)
-            .timeStart(LocalTime.of(9, 0))
-            .timeEnd(LocalTime.of(11, 0))
-            .build();
-        
-        repo.add(s1);
-        repo.add(s2);
-    }
 }
