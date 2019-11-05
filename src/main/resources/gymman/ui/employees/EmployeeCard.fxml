@@ -20,8 +20,8 @@
       <Label fx:id="txtAddress" text="" />
       <HBox alignment="BOTTOM_CENTER" spacing="16.0" VBox.vgrow="ALWAYS">
          <children>
-            <Button fx:id="btnEdit" mnemonicParsing="false" onMouseClicked="#btnEditClicked" text="Edit" />
-            <Button fx:id="btnDelete" mnemonicParsing="false" onMouseClicked="#btnDeleteClicked" text="Delete" />
+            <Button fx:id="btnEdit" mnemonicParsing="false" onMouseClicked="#btnEditClicked" text="Modifica" />
+            <Button fx:id="btnDelete" mnemonicParsing="false" onMouseClicked="#btnDeleteClicked" text="Elimina" />
          </children>
       </HBox>
    </children>

@@ -32,7 +32,7 @@ public class AdditionalServicePage extends AbstractPage {
      */
     @Override
     public String getTitle() {
-        return "Additional service list";
+        return "Servizi aggiuntivi";
     }
 
     /**

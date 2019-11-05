@@ -283,6 +283,7 @@ public class Main extends Application {
             primaryStage.setMinWidth(WINDOW_WIDTH_MIN);
             primaryStage.setMinHeight(WINDOW_HEIGHT_MIN);
             primaryStage.setScene(scene);
+            primaryStage.setTitle("GymMan");
 
             // Super admin
             roleRepo.add(Role.builder()

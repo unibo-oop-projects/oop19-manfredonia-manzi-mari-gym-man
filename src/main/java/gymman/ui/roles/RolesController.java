@@ -62,12 +62,12 @@ public class RolesController implements Controller {
 
         final ButtonsCellFactory<Role> buttonsFactory = new ButtonsCellFactory<>(4, 4);
 
-        buttonsFactory.addButton("Edit", role -> {
+        buttonsFactory.addButton("Modifica", role -> {
             this.nav.getNavParams().set("role", role);
             this.nav.navigate("page_role_edit");
         });
 
-        buttonsFactory.addButton("Delete", role -> {
+        buttonsFactory.addButton("Elimina", role -> {
             Optional<ButtonType> res = this.alertDelete.showAndWait();
             if (res.isPresent() && res.get() == ButtonType.OK) {
                 this.roleRepo.remove(role);

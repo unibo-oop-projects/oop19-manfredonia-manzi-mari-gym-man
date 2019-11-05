@@ -14,7 +14,7 @@ public class EmployeesPage extends AbstractPage {
 
     @Override
     public String getTitle() {
-        return "Employees";
+        return "Staff";
     }
 
     @Override

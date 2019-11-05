@@ -8,6 +8,7 @@ import gymman.auth.Permission;
 import gymman.auth.PermissionImpl;
 import gymman.customers.Customer;
 import gymman.customers.CustomerRepository;
+import gymman.customers.Registration;
 import gymman.customers.RegistrationRepository;
 import gymman.ui.Controller;
 import gymman.ui.navigation.NavigationService;
@@ -103,7 +104,6 @@ public class InstructorController implements Controller {
         birthdayCol.setCellValueFactory(new PropertyValueFactory<>("birthdate"));
 
         attachListenerToRows();
-        this.leftPane.setVisible(false);
         this.myCustomerList.setAll(this.customerRepo.getAll());
         this.customersTable.setItems(this.myCustomerList);
     }
@@ -122,7 +122,7 @@ public class InstructorController implements Controller {
          * program icon.
          */
         this.programIcon.setVisible(this.authService.userHasPermission(viewInfoBox));
-
+        this.leftPane.setVisible(this.authService.userHasPermission(viewInfoBox));
         this.myCustomerList.setAll(this.customerRepo.getItems());
     }
 
@@ -140,7 +140,6 @@ public class InstructorController implements Controller {
         });
     }
 
-
     /*
      * Method to upload the customer card. If the customer has no
      * registration saved, throw NullPointerException.
@@ -152,7 +151,7 @@ public class InstructorController implements Controller {
              	final List<Registration> regList = this.registrationRepo.getByIdClient(customer.getUsername());
                 final Registration customerReg = regList.get(regList.size()-1);
 
-                this.cardNameLabel .setText(customer.getFirstname() + " " + customer.getLastname());
+                this.cardNameLabel.setText(customer.getFirstname() + " " + customer.getLastname());
                 this.birthdayLabel.setText(customer.getBirthdate().toString());
                 this.durationLabel.setText(customerReg.getDuration() + " days");
                 this.typeLabel.setText(customerReg.getType().getName());

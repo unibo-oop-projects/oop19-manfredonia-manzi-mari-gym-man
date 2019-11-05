@@ -155,9 +155,7 @@ public final class ServiceController implements Controller {
      */
     @Override
     public void onDisplay() {
-        if (!this.authService.userHasPermission(createService)) {
-            this.btnCreate.setDisable(true);
-        }
+        this.btnCreate.setDisable(!this.authService.userHasPermission(createService));
         this.serviceList.setAll(this.serviceRepo.getList());
     }
 

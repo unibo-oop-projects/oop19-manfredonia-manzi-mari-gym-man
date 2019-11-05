@@ -17,9 +17,6 @@ import javafx.scene.control.ButtonType;
  *
  */
 public class CompileTrainingProgramController extends AbstractModifyProgramController {
-    /** authentication service to control user permissions */
-    private final AuthService authService;
-
     /**
      * Constructor of CompileTrainingProgramController.
      * @param nav : the navigation service, used to controllers communication
@@ -32,7 +29,6 @@ public class CompileTrainingProgramController extends AbstractModifyProgramContr
             final AuthService auth
     ) {
         super(nav, tProgramRepo);
-        this.authService = auth;
     }
 
     @Override

@@ -157,9 +157,7 @@ public final class SubscriptionController implements Controller {
      */
     @Override
     public void onDisplay() {
-       if (!this.authService.userHasPermission(createSubscription)) {
-          this.btnCreate.setDisable(true);
-       }
-       this.subscriptionList.setAll(this.subscriptionRepo.getItems());
+        this.btnCreate.setDisable(!this.authService.userHasPermission(createSubscription));
+        this.subscriptionList.setAll(this.subscriptionRepo.getItems());
     }
 }

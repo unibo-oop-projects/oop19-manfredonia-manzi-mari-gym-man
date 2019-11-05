@@ -15,7 +15,7 @@
          <children>
             <VBox spacing="4.0">
                <children>
-                  <Label text="Name" />
+                  <Label text="Nome" />
                   <TextField fx:id="txtName" maxWidth="300.0" />
                </children>
                <padding>
@@ -24,7 +24,7 @@
             </VBox>
             <VBox spacing="4.0">
                <children>
-                  <Label text="Description" />
+                  <Label text="Descrizione" />
                   <TextArea fx:id="txtDescription" minHeight="60.0" />
                </children>
                <padding>
@@ -33,7 +33,7 @@
             </VBox>
             <VBox spacing="4.0">
                <children>
-                  <Label text="Permissions" />
+                  <Label text="Permessi" />
                   <SelectableList fx:id="lstPermissions" minHeight="200.0" maxWidth="550.0" />
                </children>
                <padding>
@@ -45,7 +45,7 @@
                   <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
                </padding>
                <children>
-                  <Button fx:id="btnSave" alignment="BOTTOM_RIGHT" mnemonicParsing="false" onMouseClicked="#onSaveClicked" text="Save" />
+                  <Button fx:id="btnSave" alignment="BOTTOM_RIGHT" mnemonicParsing="false" onMouseClicked="#onSaveClicked" text="Salva" />
                </children>
             </VBox>
          </children>

@@ -31,7 +31,7 @@ public class SubscriptionPage extends AbstractPage {
      */
     @Override
     public String getTitle() {
-        return "subscription list";
+        return "Abbonamenti";
     }
 
     /**

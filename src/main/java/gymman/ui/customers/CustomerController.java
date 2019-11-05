@@ -224,9 +224,7 @@ public final class CustomerController implements Controller {
      */
     @Override
     public void onDisplay() {
-        if (!this.authService.userHasPermission(createCustomer)) {
-            this.btnCreate.setDisable(true);
-        }
+        this.btnCreate.setDisable(!this.authService.userHasPermission(createCustomer));
         this.customerList.setAll(this.customerRepo.getItems());
         this.navService.getNavParams().get("customer");
     }

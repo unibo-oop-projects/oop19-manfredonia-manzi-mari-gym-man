@@ -86,6 +86,8 @@ public class AppController implements Controller {
     }
 
     private void populateMenu() {
+        this.sideMenu.getChildren().clear();
+        
         this.menuEntries.stream()
             .filter(e -> this.authService.userHasPermission(e))
             .map(e -> this.navService.findById(e))

@@ -23,7 +23,7 @@ public class InstructorPage extends AbstractPage {
 
     @Override
     public final String getTitle() {
-        return "Instructor";
+        return "Istruttore";
     }
 
     @Override

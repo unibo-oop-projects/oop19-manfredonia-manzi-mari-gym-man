@@ -30,7 +30,7 @@ public class RegistrationPage extends AbstractPage {
      */
     @Override
     public String getTitle() {
-        return "Registrations list";
+        return "Iscrizioni";
     }
 
     /**

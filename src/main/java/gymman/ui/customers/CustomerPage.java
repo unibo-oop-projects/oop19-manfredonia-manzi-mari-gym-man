@@ -31,7 +31,7 @@ public class CustomerPage extends AbstractPage {
      */
     @Override
     public String getTitle() {
-        return "Customers list";
+        return "Clienti";
     }
 
     /**
