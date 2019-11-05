@@ -6,7 +6,7 @@ import gymman.common.DuplicateEntityException;
 import gymman.common.MemoryRepository;
 
 /**
- * Class to create a {@link TrainingProgram} repository.
+ * Class to create a TrainingProgram repository.
  * Offer basic functionalities to search the training program and
  * to add the new ones if they hadn't been already added to the
  * repository.

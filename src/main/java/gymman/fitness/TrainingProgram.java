@@ -13,7 +13,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
- * Class to create a new TrainingProgram extending {@link BaseEntity} class.
+ * Class to create a new TrainingProgram extending  BaseEntity class.
  * Offering the possibility to add and remove exercises from the training program.
  *
  */
@@ -36,8 +36,8 @@ public final class TrainingProgram extends BaseEntity implements EditableTrainin
     @Getter @Setter private Set<Exercise> exercises;
 
     /**
-     * Class to implement the {@link ProgramBuilder} interface.
-     * Check if all the informations to create a new {@link TrainingProgram}
+     * Class to implement the  ProgramBuilder interface.
+     * Check if all the informations to create a new TrainingProgram
      * have been full-filled.
      *
      */

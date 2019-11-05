@@ -15,9 +15,9 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
 
 /**
- * Class to create the {@link Exercise} controller. It will upload the exercises.
+ * Class to create the Exercise controller. It will upload the exercises.
  * to the training program interface. Offers methods to be called by
- * {@link TrainingProgramContoller} for uploading all the exercises to the view.
+ * TrainingProgramContoller for uploading all the exercises to the view.
  *
  */
 public class ExerciseController implements Controller {
@@ -36,12 +36,12 @@ public class ExerciseController implements Controller {
 
 
     /**
-     * Method to be called by {@link TrainingProgramController}.
-     * It is used to upload the {@link Exercise} info into the container.
+     * Method to be called by TrainingProgramController.
+     * It is used to upload the Exercise info into the container.
      * The container will be loaded by reading an FXML file.
      *
      * @param exercise : exercise that have to be uploaded to the view
-     * @return {@link AnchorPane} that is the container of the exercise.
+     * @return AnchorPane that is the container of the exercise.
      */
     public AnchorPane loadExercises(final Exercise exercise) {
         try {

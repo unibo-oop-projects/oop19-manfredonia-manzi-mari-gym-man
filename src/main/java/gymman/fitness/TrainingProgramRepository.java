@@ -6,7 +6,7 @@ import gymman.common.Repository;
 
 /**
  *
- * Interface to offer query operations on {@link TrainingProgram} repository.
+ * Interface to offer query operations on TrainingProgram repository.
  *
  */
 public interface TrainingProgramRepository extends Repository<TrainingProgram> {
@@ -20,8 +20,8 @@ public interface TrainingProgramRepository extends Repository<TrainingProgram> {
     Optional<TrainingProgram> getByUsername(String username);
 
     /**
-     * Search in {@link TrainingProgramPlanReposity} if the
-     * {@link TrainingProgram}'s key exists.
+     * Search in TrainingProgramPlanReposity if the
+     * TrainingProgram's key exists.
      *
      * @param username : the key
      * @return true, if key exists

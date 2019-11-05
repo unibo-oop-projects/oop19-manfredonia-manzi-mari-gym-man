@@ -184,7 +184,7 @@ public abstract class AbstractModifyProgramController implements Controller {
             DateUtils.daysBetweenLocalDates(this.fromDateP.getValue(), this.toDateP.getValue()) < MIN_VALIDATION_DAYS ||                /* program validation period lower than minimum */
             DateUtils.daysBetweenLocalDates(this.fromDateP.getValue(), this.toDateP.getValue()) > Long.valueOf(subscriptionDuration)) { /* program validation period longer than membership */
 
-           this.highlight(this.fromDateP);
+            this.highlight(this.fromDateP);
             this.highlight(this.toDateP);
             Alert alert = new Alert(AlertType.WARNING, "Il periodo di validità della scheda non specificato o specificato non corretamente.", ButtonType.OK);
             alert.showAndWait();
@@ -386,7 +386,7 @@ public abstract class AbstractModifyProgramController implements Controller {
      * Return the goal from the user
      * goal box selection.
      * @param goal denomination
-     * @return {@link Goal}
+     * @return  Goal
      */
     protected Goal getGoal(final String goal) {
         return Arrays.asList(Goal.values()).stream().filter(g -> g.toString().equals(goal)).findFirst().get();

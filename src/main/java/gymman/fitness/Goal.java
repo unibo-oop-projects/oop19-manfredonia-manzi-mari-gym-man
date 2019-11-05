@@ -1,6 +1,7 @@
 package gymman.fitness;
 
 /**
+ *
  * All the goals that can be added in one
  * training program.
  *

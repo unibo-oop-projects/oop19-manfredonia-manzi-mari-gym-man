@@ -4,7 +4,7 @@ import gymman.ui.AbstractPage;
 
 /**
  *
- * Class used to create the page to edit an existing {@link TrainingProgram}.
+ * Class used to create the page to edit an existing TrainingProgram.
  *
  */
 public class EditTrainingProgramPage extends AbstractPage {

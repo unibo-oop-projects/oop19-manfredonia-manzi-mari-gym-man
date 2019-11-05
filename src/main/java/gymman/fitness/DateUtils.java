@@ -12,6 +12,7 @@ import java.util.concurrent.TimeUnit;
  * Date utility class to offer operations with dates.
  *
  */
+
 //final, because it's not supposed to be subclassed
 public final class DateUtils {
 

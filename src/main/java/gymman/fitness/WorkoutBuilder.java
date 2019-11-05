@@ -32,7 +32,7 @@ public interface WorkoutBuilder {
 
     /**
      * Method to build the new Exercise after verifying all the information.
-     * @return the created {@link Exercise}
+     * @return the created Exercise
      */
      Exercise buildExercise();
 }

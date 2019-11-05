@@ -3,11 +3,10 @@ package gymman.fitness;
 import java.util.Date;
 import gymman.customers.Customer;
 import gymman.employees.Employee;
-import gymman.fitness.TrainingProgram.TrainingProgramBuilder;
 
 /**
  *
- * Builder interface of the {@link TrainingProgramBuilder}.
+ * Builder interface of the  TrainingProgramBuilder.
  * Offers the methods to create a new TrainingProgram
  */
 

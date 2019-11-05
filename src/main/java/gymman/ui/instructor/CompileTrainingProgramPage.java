@@ -9,7 +9,7 @@ import gymman.ui.AbstractPage;
 public class CompileTrainingProgramPage extends AbstractPage {
 
     /**
-     * Constructor to create the  Compiling new {@link TrainingProgram} interface.
+     * Constructor to create the  Compiling new TrainingProgram interface.
      * Get resources from the FXML file.
      */
     public CompileTrainingProgramPage() {
