@@ -10,7 +10,7 @@ import gymman.common.DuplicateEntityException;
 import gymman.common.MemoryRepository;
 
 /**
- * The Class SubscriptionTypeRepositoryImpl.
+ * The Class SubscriptionTypeRepositoryImpl represent the repository for subscriptions.
  */
 public final class SubscriptionTypeRepositoryImpl extends MemoryRepository<SubscriptionType> implements SubscriptionTypeRepository {
 

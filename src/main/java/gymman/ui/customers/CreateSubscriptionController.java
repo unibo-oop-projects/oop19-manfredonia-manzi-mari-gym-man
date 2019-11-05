@@ -3,7 +3,6 @@ package gymman.ui.customers;
 import java.util.Optional;
 
 import gymman.common.DuplicateEntityException;
-import gymman.customers.InvalidValueException;
 import gymman.customers.SubscriptionType;
 import gymman.customers.SubscriptionTypeRepository;
 import gymman.ui.Controller;
@@ -22,7 +21,8 @@ import static gymman.ui.FormHelper.isFilledOut;;
 
 
 /**
- * The Class CreateSubscriptionController.
+ * The Class CreateSubscriptionController implements the controller
+ * that create a new subscription or modify an existing subscription.
  */
 public final class CreateSubscriptionController implements Controller {
 
@@ -70,9 +70,9 @@ public final class CreateSubscriptionController implements Controller {
         }
 
     /**
-     * Initialize.
+     * Method to restrict text field for price with only numerical values in input.
      */
-    private void initialize() {
+    public void initialize() {
         this.txfUnitPrice.setTextFormatter(new TextFormatter<String>((TextFormatter.Change change) -> {
             final String newText = change.getControlNewText();
             if (newText.matches("^\\d{0,2}+[\\.]{0,1}\\d{0,2}$")) {
@@ -85,12 +85,11 @@ public final class CreateSubscriptionController implements Controller {
     }
 
     /**
-     * Method to create the subscription.
-     *
-     * @throws InvalidValueException the invalid value exception
+     * Method to create the new subscription if only each field are compiled correctly.
+     * This method can also modify an existing subscription.
      */
     @FXML
-    private void create() throws InvalidValueException {
+    private void create() {
         this.deselectAllfields();
         final Alert alert = new Alert(AlertType.CONFIRMATION, "Creare l'abbonamento?", ButtonType.YES, ButtonType.NO);
         alert.showAndWait();
@@ -115,7 +114,7 @@ public final class CreateSubscriptionController implements Controller {
     }
 
     /**
-     * Method to deselect wrong field.
+     * Method to deselect the fields of form.
      */
     private void deselectAllfields() {
         this.txfUsername.setStyle("");
@@ -124,7 +123,7 @@ public final class CreateSubscriptionController implements Controller {
     }
 
     /**
-     * Method to clear form.
+     * Method to clear the form.
      */
     private void clearForm() {
         this.txfUsername.clear();
@@ -133,7 +132,8 @@ public final class CreateSubscriptionController implements Controller {
     }
 
     /**
-     * Method to search a subscription called when text changed.
+     * Method that enable and disable the button to create if all fields
+     * are compiled.
      */
     @FXML
     private void onTextChange() {
@@ -141,13 +141,26 @@ public final class CreateSubscriptionController implements Controller {
     }
 
     /**
-     * Method to set the information of subscription to modify when this page is opened up.
+     * {@inheritDoc}
      */
     @Override
     public void onDisplay() {
         this.subscription = Optional.empty();
         this.btnCreate.setDisable(true);
+
         this.clearForm();
+
+        this.deselectAllfields();
+
+        this.setSubscriptionInfoToModify();
+
+    }
+
+    /**
+     * Method to compile all fields with the information of subscription
+     * to modify if it is present.
+     */
+    private void setSubscriptionInfoToModify() {
         final Object subscriptionObj = this.navService.getNavParams().get("subscription");
         if (subscriptionObj != null && SubscriptionType.class.isInstance(subscriptionObj)) {
             final SubscriptionType subscription = SubscriptionType.class.cast(subscriptionObj);

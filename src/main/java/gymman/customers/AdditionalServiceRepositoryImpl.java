@@ -10,7 +10,7 @@ import gymman.common.MemoryRepository;
 
 
 /**
- * The Class AdditionalServiceRepositoryImpl.
+ * The Class AdditionalServiceRepositoryImpl represent the repository for additional services.
  */
 public class AdditionalServiceRepositoryImpl extends MemoryRepository<AdditionalService> implements AdditionalServiceRepository {
 
@@ -22,10 +22,7 @@ public class AdditionalServiceRepositoryImpl extends MemoryRepository<Additional
     }
 
     /**
-     * Adds the additional service.
-     *
-     * @param addService the additional service to add
-     * @throws DuplicateEntityException the duplicate entity exception throw if there is an additional service with the same name
+     * {@inheritDoc}
      */
     @Override
     public void add(final AdditionalService addService) throws DuplicateEntityException {
@@ -39,10 +36,7 @@ public class AdditionalServiceRepositoryImpl extends MemoryRepository<Additional
     }
 
     /**
-     * Gets the by name.
-     *
-     * @param name the name
-     * @return the by name
+     * {@inheritDoc}
      */
     @Override
     public Optional<AdditionalService> getByName(final String name) {
@@ -52,9 +46,7 @@ public class AdditionalServiceRepositoryImpl extends MemoryRepository<Additional
     }
 
     /**
-     * Gets the list.
-     *
-     * @return the list
+     * {@inheritDoc}
      */
     @Override
     public List<AdditionalService> getList() {
@@ -62,10 +54,7 @@ public class AdditionalServiceRepositoryImpl extends MemoryRepository<Additional
     }
 
     /**
-     * Checks for name.
-     *
-     * @param name the name
-     * @return true, if successful
+     * {@inheritDoc}
      */
     @Override
     public boolean hasName(final String name) {
@@ -75,10 +64,7 @@ public class AdditionalServiceRepositoryImpl extends MemoryRepository<Additional
     }
 
     /**
-     * Search by name.
-     *
-     * @param name the name
-     * @return the list
+     * {@inheritDoc}
      */
     @Override
     public List<AdditionalService> searchByName(final String name) {
@@ -87,10 +73,13 @@ public class AdditionalServiceRepositoryImpl extends MemoryRepository<Additional
                 .collect(Collectors.toList());
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public List<AdditionalService> getByIdClient(String IDclient) {
+    public List<AdditionalService> getByIdClient(String idClient) {
         return this.items.stream()
-                .filter(e -> e.getIdClient().equals(IDclient)).collect(Collectors.toList());
+                .filter(e -> e.getIdClient().equals(idClient)).collect(Collectors.toList());
     }
 
 }

@@ -27,10 +27,13 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;
 
-import static gymman.ui.FormHelper.*;
+import static gymman.ui.FormHelper.getTextTrimmed;
+import static gymman.ui.FormHelper.isBlank;
 
 /**
- * The Class CreateRegistrationController.
+ * The Class CreateRegistrationController implements
+ * the controller that create a new registration or modify
+ * an existing registration.
  */
 public final class CreateRegistrationController implements Controller {
 
@@ -75,25 +78,25 @@ public final class CreateRegistrationController implements Controller {
     @FXML
     private TextField labelForPrice;
 
-    /** The txf discount. */
+    /** The text field for discount. */
     @FXML
     private TextField txfDiscount;
 
-    /** The dtp start day. */
+    /** The date picker for start day. */
     @FXML
     private DatePicker dtpStartDay;
 
-    /** The cmb subscription. */
+    /** The combo box for subscription. */
     @FXML
     private ComboBox<SubscriptionType> cmbSubscription;
 
-    /** The lst additional service. */
+    /** The select table list for additional service. */
     @FXML
     private SelectableList<AdditionalService> lstAdditionalService;
 
 
     /**
-     * Instantiates a new creates the registration controller.
+     * Instantiates a new registration controller.
      *
      * @param customerRepo the customer repository
      * @param subscriptionRepo the subscription repository
@@ -116,7 +119,8 @@ public final class CreateRegistrationController implements Controller {
     }
 
     /**
-     * Initialize.
+     * Method to restrict text field for duration with only integer number in input
+     * and text field for discount with only numerical values between 0 and 100 in input.
      */
     public void initialize() {
         this.txfDuration.setTextFormatter(new TextFormatter<String>((TextFormatter.Change change) -> {
@@ -140,7 +144,8 @@ public final class CreateRegistrationController implements Controller {
 
 
     /**
-     * Creates the.
+     * Method to create the new registration if only each field are compiled correctly.
+     * This method can also modify an existing registration.
      */
     public void create() {
         this.deselectAllfields();
@@ -181,7 +186,7 @@ public final class CreateRegistrationController implements Controller {
     }
 
     /**
-     * Clear all.
+     * Method to clear the form.
      */
     private void clearForm() {
         this.txfDuration.clear();
@@ -192,7 +197,7 @@ public final class CreateRegistrationController implements Controller {
    }
 
     /**
-     * Deselect all fields.
+     * Method to deselect the fields of form.
      */
     private void deselectAllfields() {
         this.txfDiscount.setText("");
@@ -214,7 +219,8 @@ public final class CreateRegistrationController implements Controller {
     }
 
     /**
-     * On text change.
+     * Method that enable and disable the button to create if all fields
+     *  are compiled.
      */
     @FXML
     private void onTextChange() {
@@ -223,7 +229,7 @@ public final class CreateRegistrationController implements Controller {
 
 
     /**
-     * Method to set the information of customer and information of registration to modify when this page is opened up.
+     * {@inheritDoc}
      */
     @Override
     public void onDisplay() {
@@ -234,6 +240,17 @@ public final class CreateRegistrationController implements Controller {
         this.cmbSubscription.
             setItems(FXCollections.observableArrayList(this.subscriptionRepo.getAll()));
 
+        this.setCustomerInfo();
+
+        this.setRegistrationInfoToModify();
+
+        this.navService.getNavParams().set("customer", customer.get());
+    }
+
+    /**
+     * Method to compile all fields with the customer's information.
+     */
+    private void setCustomerInfo() {
         final Object customerObj = this.navService.getNavParams().get("customer");
         if (customerObj != null && Customer.class.isInstance(customerObj)) {
             final Customer customer = Customer.class.cast(customerObj);
@@ -241,7 +258,14 @@ public final class CreateRegistrationController implements Controller {
             this.lbCustomer.setText(customer.getFirstname() + " " + customer.getLastname());
             this.lbBirthDate.setText(customer.getBirthdate().toString());
         }
+    }
 
+
+    /**
+     * Method to compile all fields with the information of registration to modify
+     * if it is present.
+     */
+    private void setRegistrationInfoToModify() {
         final Object registrationObj = this.navService.getNavParams().get("registration");
         if (registrationObj != null && Registration.class.isInstance(registrationObj)) {
             final Registration registration = Registration.class.cast(registrationObj);
@@ -256,7 +280,8 @@ public final class CreateRegistrationController implements Controller {
             this.lstAdditionalService.setItems(this.serviceRepo.getAll());
             this.lstAdditionalService.setSelected(registration.getAdditionalService());
         }
-        this.navService.getNavParams().set("customer", customer.get());
     }
+
+
 
 }

@@ -6,7 +6,6 @@ import java.util.Optional;
 
 import gymman.common.Repository;
 
-// TODO: Auto-generated Javadoc
 /**
  * The Interface SubscriptionTypeRepository.
  */

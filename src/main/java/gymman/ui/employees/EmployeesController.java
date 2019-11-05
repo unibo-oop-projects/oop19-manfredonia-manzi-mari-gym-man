@@ -68,7 +68,7 @@ public class EmployeesController implements Controller {
     @FXML
     public void onSearchTextChanged() {
         final String text = this.txtSearch.getText();
-        if (text.trim().isEmpty()) {
+        if (text.isEmpty()) {
             this.listData.setAll(this.employeeRepo.getAll());
             return;
         }

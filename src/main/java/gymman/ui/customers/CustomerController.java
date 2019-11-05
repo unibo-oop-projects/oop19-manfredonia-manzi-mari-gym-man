@@ -29,7 +29,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 /**
- * The Class CustomerController.
+ * The Class CustomerController implements the controller that manages customers.
  */
 public final class CustomerController implements Controller {
 
@@ -104,8 +104,8 @@ public final class CustomerController implements Controller {
 
 
 
-    /** The values with which fill in the table. */
-    private final ObservableList<Customer> values = FXCollections.observableArrayList();
+    /** The list of customers with which fill in the table. */
+    private final ObservableList<Customer> customerList = FXCollections.observableArrayList();
 
     /**
      * Instantiates a new customer controller.
@@ -131,7 +131,9 @@ public final class CustomerController implements Controller {
         }
 
     /**
-     * Initialize.
+     * Method that initializes the table of customers and adds the buttons
+     * to create new registrations, to edit customers,
+     * to delete customers and to show the registrations about a customer.
      */
     @FXML
     private void initialize() {
@@ -176,7 +178,7 @@ public final class CustomerController implements Controller {
         });
 
         buttonsFactory.addButton("Elimina",
-                //this.authService.userHasPermission(deleteCustomer),
+                this.authService.userHasPermission(deleteCustomer),
                 customer -> {
                     final Alert alertDelete = new Alert(AlertType.CONFIRMATION, "Sicuro di voler eliminare questo cliente", ButtonType.YES, ButtonType.NO);
                     alertDelete.showAndWait();
@@ -190,27 +192,27 @@ public final class CustomerController implements Controller {
         });
 
         buttonsCol.setCellFactory(buttonsFactory.getFactory());
-        customerTable.setItems(values);
+        customerTable.setItems(customerList);
     }
 
     /**
-     * Method to filter table when search text changed.
+     * Method to search by user name or name a customer called when a new character
+     * is typed.
      */
     @FXML
     private void onSearchTextChanged() {
         final String text = this.txtSearch.getText().toLowerCase(Locale.getDefault());
         if (text.trim().isEmpty()) {
-            this.values.setAll(this.customerRepo.getAll());
+            this.customerList.setAll(this.customerRepo.getAll());
             return;
         }
-        this.values.setAll(Stream.of(this.customerRepo.searchByUserName(text).stream(),
-                this.customerRepo.searchByFirstName(text).stream(),
-                this.customerRepo.searchByLastName(text).stream()).flatMap(e -> e).distinct().collect(Collectors.toList()));
+        this.customerList.setAll(Stream.of(this.customerRepo.searchByUserName(text).stream(),
+                this.customerRepo.searchByName(text).stream()).flatMap(e -> e).distinct().collect(Collectors.toList()));
 
     }
 
     /**
-     * Navigate in customer creation page.
+     * Method to open the page to create a new customer.
      */
     @FXML
     private void handleNewCustomer() {
@@ -218,14 +220,14 @@ public final class CustomerController implements Controller {
     }
 
     /**
-     * On display.
+     * {@inheritDoc}
      */
     @Override
     public void onDisplay() {
-        if(!this.authService.userHasPermission(createCustomer)) {
+        if (!this.authService.userHasPermission(createCustomer)) {
             this.btnCreate.setDisable(true);
         }
-        this.values.setAll(this.customerRepo.getItems());
+        this.customerList.setAll(this.customerRepo.getItems());
         this.navService.getNavParams().get("customer");
     }
 

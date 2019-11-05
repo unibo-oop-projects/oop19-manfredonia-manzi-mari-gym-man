@@ -50,18 +50,10 @@ public interface CustomerRepository extends Repository<Customer> {
     List<Customer> searchByUserName(String userName);
 
     /**
-     * Search by first name.
+     * Search by name.
      *
-     * @param firstName the first name
-     * @return the list of customers that match by this first name
+     * @param name the name
+     * @return the list of customers that match by this name
      */
-    List<Customer> searchByFirstName(String firstName);
-
-    /**
-     * Search by last name.
-     *
-     * @param lastName the last name
-     * @return the list of customers that match by this last name
-     */
-    List<Customer> searchByLastName(String lastName);
+    List<Customer> searchByName(String name);
 }
