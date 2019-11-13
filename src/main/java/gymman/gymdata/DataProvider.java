@@ -5,8 +5,11 @@ import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 
 import gymman.auth.AuthService;
+import gymman.auth.Permission;
+import gymman.auth.PermissionImpl;
 import gymman.auth.Role;
 import gymman.auth.RoleRepository;
 import gymman.auth.User;
@@ -254,6 +257,19 @@ public final class DataProvider {
 	}
 
 	public void uploadAuthenticationData(AuthService authService, UserRepository userRepo, RoleRepository roleRepo) {
+		Set<Permission> tutorPermissions = new HashSet<Permission>();
+		tutorPermissions.add(new PermissionImpl("view_info_box", "Vedi le view card dei clienti."));
+		tutorPermissions.add(new PermissionImpl("page_dashboard", "Vedi la pagina dashboard."));
+		tutorPermissions.add(new PermissionImpl("page_trainingProgram", "Vedi le schede d'allenamento."));
+		tutorPermissions.add(new PermissionImpl("editTrainingProgram", "Modifica training program."));
+		tutorPermissions.add(new PermissionImpl("page_shift_calendar", "Vedi calendar."));
+		tutorPermissions.add(new PermissionImpl("page_instructor", "Pagina instruttore."));
+		tutorPermissions.add(new PermissionImpl("compile_program", "Compila nuova scheda d'allenamento."));
+		tutorPermissions.add(new PermissionImpl("editProgram", "Modifica training program"));
+		tutorPermissions.add(new PermissionImpl("view_info_box", "Vedi detagli cliente"));
+		tutorPermissions.add(new PermissionImpl("page_bmi", "Vedi BMI cliente"));
+		tutorPermissions.add(new PermissionImpl("page_compileTrainingProgram", "Training program page."));
+		tutorPermissions.add(new PermissionImpl("page_workshift_edit", "Modifica workshift"));
 
 		roleRepo.add(Role.builder()
                 .name("super_admin")
@@ -262,7 +278,7 @@ public final class DataProvider {
 
 		roleRepo.add(Role.builder()
                 .name("instructor")
-                .permissions(new HashSet<>(authService.getRegisteredPermissions()))
+                .permissions(tutorPermissions)
                 .build());
 
          userRepo.add(User.builder()
