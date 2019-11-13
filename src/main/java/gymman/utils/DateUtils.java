@@ -1,4 +1,4 @@
-package gymman.fitness;
+package gymman.utils;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -89,7 +89,7 @@ public final class DateUtils {
      *
      */
     public static String parseDateToString(final Date date) {
-        return new SimpleDateFormat("MM/dd/yyyy").format(date);
+        return new SimpleDateFormat("dd/MM/yyyy").format(date);
     }
 
     /**

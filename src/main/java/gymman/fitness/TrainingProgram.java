@@ -9,6 +9,7 @@ import java.util.Set;
 import gymman.common.BaseEntity;
 import gymman.customers.Customer;
 import gymman.employees.Employee;
+import gymman.utils.DateUtils;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -52,12 +53,12 @@ public final class TrainingProgram extends BaseEntity implements EditableTrainin
         private Date validTo;
         /** Goal of training programs. **/
         private Goal programGoal;
-        /** Tutor to follow the customer workout **/
+        /** Tutor to follow the customer workout. **/
         private Employee tutor;
 
 
         @Override
-        public TrainingProgramBuilder customer(final Customer customer) {
+		public final TrainingProgramBuilder customer(final Customer customer) {
             this.customer = customer;
             this.key = customer.getUsername();
             return this;

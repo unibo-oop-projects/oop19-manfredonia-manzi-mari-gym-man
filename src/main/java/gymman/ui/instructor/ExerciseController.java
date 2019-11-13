@@ -85,9 +85,11 @@ public class ExerciseController implements Controller {
         this.metricLabel.setText(exercise.getExecutionMetric().getMetricType().toString());
     }
 
-    @Override
-    public void onDisplay() {
 
-    }
+	@Override
+	public void onDisplay() {
+		// TODO Auto-generated method stub
+
+	}
 
 }

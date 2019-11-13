@@ -8,11 +8,11 @@ package gymman.fitness;
  */
 public enum Goal {
 
-    GAIN_STRENGTH("gain_strength"),
-    INCREASE_MUSCLE_SIZE("increase_muscle_size"),
-    DEFENITION("defenition"),
-    SLIMMING("slimming"),
-    BUILD_MUSCLE("build_muscle");
+    GAIN_STRENGTH("Gain strength"),
+    INCREASE_MUSCLE_SIZE("Increase muscle size"),
+    DEFENITION("Definition"),
+    SLIMMING("Slimming"),
+    BUILD_MUSCLE("Build muscle");
 
     /** goal denomination. */
     private final String goal;

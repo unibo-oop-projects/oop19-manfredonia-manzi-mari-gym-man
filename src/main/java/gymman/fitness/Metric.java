@@ -9,7 +9,7 @@ import lombok.Setter;
  *        1- with timer
  *        2- with repetitions
  */
-public abstract class AbstractMetric {
+public abstract class Metric {
     /** minimum sets for an exercise. **/
     private static final int MIN_SETS = 1;
     /** maximum sets for an exercise. **/
@@ -21,13 +21,13 @@ public abstract class AbstractMetric {
     @Getter @Setter private MetricType metricType;
 
     /**
-     * Constructor
+     * Constructor.
      * @param nrSets : number of sets of the metric
      *
      * @throw IllegalArgumentException
      */
-    public AbstractMetric(final int nrSets) {
-    	if (nrSets < MIN_SETS || nrSets > MAX_SETS) {
+    public Metric(final int nrSets) {
+        if (nrSets < MIN_SETS || nrSets > MAX_SETS) {
              throw new IllegalArgumentException("Illegal sets or repetitions value");
         }
         this.sets = nrSets;

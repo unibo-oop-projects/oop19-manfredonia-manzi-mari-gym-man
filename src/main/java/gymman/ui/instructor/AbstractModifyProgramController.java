@@ -8,16 +8,16 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import gymman.customers.Customer;
 import gymman.fitness.Category;
-import gymman.fitness.DateUtils;
 import gymman.fitness.Exercise;
 import gymman.fitness.Goal;
-import gymman.fitness.AbstractMetric;
+import gymman.fitness.Metric;
 import gymman.fitness.MetricType;
 import gymman.fitness.MetricWithRepetitions;
 import gymman.fitness.MetricWithTimer;
 import gymman.fitness.TrainingProgramRepository;
 import gymman.ui.Controller;
 import gymman.ui.navigation.NavigationService;
+import gymman.utils.DateUtils;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -41,7 +41,7 @@ public abstract class AbstractModifyProgramController implements Controller {
     /** navigation service to make possible the controllers communication. */
     @Getter @Setter private NavigationService nav;
     /** repository of all training programs. */
-    @Getter @Setter private TrainingProgramRepository trainingProgramRepo;
+    @Getter @Setter private TrainingProgramRepository programRepo;
 
     /** minimum days to consider a training program valid. */
     private static final int MIN_VALIDATION_DAYS = 1;
@@ -55,22 +55,31 @@ public abstract class AbstractModifyProgramController implements Controller {
     private static final int MAX_SETS = 50;
     /** minimum repetitions for  a set. */
     private static final int MAX_REPETITIONS = 50;
+    /** minimum repetitions for  a set. */
     private static final int MIN_REPETITIONS = 1;
-    private static int subscriptionDuration = 0;
+    /** subscription duration. */
+    private int subscriptionDuration = 0;
 
+    /** Empty string to set label style to default. */
     private static final String EMPTY_STRING = "";
+    /** Combo was not selected. */
+    private static final String NOT_SELECTED = "none";
+    /** The metric type selected (with timer). **/
     private static final String WITH_TIMER = "with timer";
+    /** The metric type selected (with repetitions). **/
     private static final String WITH_REPETITIONS = "with repetitions";
 
-
+    /** Local date is the beginning of the subscription */
     @Getter @Setter private LocalDate sinceDate;
+    /** Customer that has or will have the training program compiled. **/
     @Getter @Setter private Customer customer;
+    /** Exercise list after adding or removing from the instructor interface.  **/
     @Getter private List<Exercise> allExercises = new ArrayList<>();
 
     /** view Combo boxes. */
     @FXML protected ComboBox<String> goalCombo, categoryCombo, typeCombo, metricCombo;
     /** view labels. */
-    @FXML protected Label nameLabel, contactLabel, typeLabel, instructorLabel, durationLabel, secondsLabel, repetitionLabel, exSizeLabel;
+    @FXML protected Label nameLabel, contactLabel, typeLabel, instructorLabel, durationLabel, secondsLabel, repetitionsLabel, exSizeLabel;
     /** view text fields. */
     @FXML protected TextField exerciseTextField, secondsField, repetitionsField, setsField;
     /** view date pickers. */
@@ -81,9 +90,9 @@ public abstract class AbstractModifyProgramController implements Controller {
      * @param nav : navigation service
      * @param trainingProgramRepo : training programs repository
      */
-    public AbstractModifyProgramController(final NavigationService nav, final TrainingProgramRepository trainingProgramRepo) {
+    public AbstractModifyProgramController(final NavigationService nav, final TrainingProgramRepository programRepository) {
         this.nav = nav;
-        this.trainingProgramRepo = trainingProgramRepo;
+        this.programRepo = programRepository;
     }
 
 
@@ -140,7 +149,7 @@ public abstract class AbstractModifyProgramController implements Controller {
         if (!areExerciseFieldsSelected()) {
             /* Show alert. View fields not completed correctly */
         } else {
-            final AbstractMetric exerciseMetric;
+            Metric exerciseMetric;
             if (getSelectedMetric().equals(WITH_TIMER)) {
                 exerciseMetric = new MetricWithTimer(
                         Integer.valueOf(this.setsField.getText()),
@@ -150,12 +159,12 @@ public abstract class AbstractModifyProgramController implements Controller {
                         Integer.valueOf(this.setsField.getText()),
                         Integer.valueOf(this.repetitionsField.getText()));
             }
-            final Exercise ex = new Exercise.ExerciseBuilder()
+            final Exercise exercise = new Exercise.ExerciseBuilder()
                     .name(this.exerciseTextField.getText())
                     .executionMetric(exerciseMetric)
                     .category(getCategory(this.categoryCombo.getValue()))
                     .buildExercise();
-            this.allExercises.add(ex);
+            this.allExercises.add(exercise);
             this.exSizeLabel.setText(Integer.toString(this.allExercises.size()));
             resetExerciseFields();
         }
@@ -205,12 +214,12 @@ public abstract class AbstractModifyProgramController implements Controller {
         if (this.metricCombo.getValue() != null && this.metricCombo.getValue().equals(WITH_TIMER)) {
             this.secondsLabel.setVisible(true);
             this.secondsField.setDisable(false);
-            this.repetitionLabel.setVisible(false);
+            this.repetitionsLabel.setVisible(false);
             this.repetitionsField.setDisable(true);
         } else {
             this.secondsLabel.setVisible(false);
             this.secondsField.setDisable(true);
-            this.repetitionLabel.setVisible(true);
+            this.repetitionsLabel.setVisible(true);
             this.repetitionsField.setDisable(false);
         }
     }
@@ -240,7 +249,7 @@ public abstract class AbstractModifyProgramController implements Controller {
         if (this.metricCombo.getValue() != null) {
             return this.metricCombo.getValue();
         } else {
-            return "none";
+            return NOT_SELECTED;
         }
     }
 
@@ -321,9 +330,9 @@ public abstract class AbstractModifyProgramController implements Controller {
             this.highlight(this.secondsField);
             error += " timer \n";
             tmp = false;
-        }else {
-            if(getSelectedMetric().equals(WITH_TIMER) && (Integer.valueOf(this.secondsField.getText()) < MIN_SEC_ALLOWED ||
-                Integer.valueOf(this.secondsField.getText()) > MAX_SEC_ALLOWED)) {
+        } else {
+            if (getSelectedMetric().equals(WITH_TIMER) && (Integer.valueOf(this.secondsField.getText()) < MIN_SEC_ALLOWED
+            	   || Integer.valueOf(this.secondsField.getText()) > MAX_SEC_ALLOWED)) {
                 this.highlight(this.secondsField);
                 error += " secondi non corretti \n";
                 tmp = false;
@@ -334,9 +343,9 @@ public abstract class AbstractModifyProgramController implements Controller {
             this.highlight(this.repetitionsField);
             error += " repitizioni \n";
             tmp = false;
-        }else {
-            if(getSelectedMetric().equals(WITH_REPETITIONS) && (Integer.valueOf(this.repetitionsField.getText()) < MIN_REPETITIONS ||
-                    Integer.valueOf(this.repetitionsField.getText()) > MAX_REPETITIONS)) {
+        } else {
+            if (getSelectedMetric().equals(WITH_REPETITIONS) && (Integer.valueOf(this.repetitionsField.getText()) < MIN_REPETITIONS
+            		|| Integer.valueOf(this.repetitionsField.getText()) > MAX_REPETITIONS)) {
                 this.highlight(this.repetitionsField);
                 error += " repitizioni non corretti \n";
                 tmp = false;
@@ -348,9 +357,9 @@ public abstract class AbstractModifyProgramController implements Controller {
             this.highlight(this.setsField);
             error += " set \n";
             tmp = false;
-        }else {
-            if(Integer.valueOf(this.setsField.getText()) < MIN_SETS ||
-                    Integer.valueOf(this.setsField.getText()) > MAX_SETS) {
+        } else {
+            if (Integer.valueOf(this.setsField.getText()) < MIN_SETS
+            		|| Integer.valueOf(this.setsField.getText()) > MAX_SETS) {
                 this.highlight(this.setsField);
                 error += " sets non corretti \n";
                 tmp = false;
@@ -393,6 +402,7 @@ public abstract class AbstractModifyProgramController implements Controller {
     }
 
     private void setDefaultStyle() {
+    	this.nameLabel.setStyle(EMPTY_STRING);
         this.fromDateP.setStyle(EMPTY_STRING);
         this.toDateP.setStyle(EMPTY_STRING);
         this.goalCombo.setStyle(EMPTY_STRING);
@@ -429,10 +439,10 @@ public abstract class AbstractModifyProgramController implements Controller {
 
         this.repetitionsField.setText(EMPTY_STRING);
         this.repetitionsField.setDisable(false);
-        this.repetitionLabel.setVisible(true);
+        this.repetitionsLabel.setVisible(true);
     }
 
-    private static boolean isNumeric(String strNum) {
+    private static boolean isNumeric(final String strNum) {
         return strNum.matches("-?\\d+(\\.\\d+)?");
     }
 

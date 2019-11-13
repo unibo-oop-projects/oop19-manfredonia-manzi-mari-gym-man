@@ -1,7 +1,6 @@
 package gymman.fitness;
 
 import lombok.Getter;
-import lombok.Setter;
 
 /**
  * Class to create a new Exercise with all necessary informations.
@@ -10,11 +9,11 @@ import lombok.Setter;
  */
 public final class Exercise {
     /** Exercise name. **/
-    @Getter @Setter private String name;
+    @Getter private String name;
     /** Exercise category. **/
-    @Getter @Setter private Category category;
+    @Getter private Category category;
     /** Exercise execution metric. It can be with timer or with repetitions **/
-    @Getter @Setter private AbstractMetric executionMetric;
+    @Getter private Metric executionMetric;
 
     /**
      * Class to implement an exercise builder. Controlling if all the informations
@@ -27,7 +26,7 @@ public final class Exercise {
         /** Exercise category. **/
         private Category category;
         /** Exercise execution metric. It can be with timer or with repetitions **/
-        private AbstractMetric executionMode;
+        private Metric executionMode;
 
         @Override
         public ExerciseBuilder name(final String name) {
@@ -42,7 +41,7 @@ public final class Exercise {
         }
 
         @Override
-        public ExerciseBuilder executionMetric(final AbstractMetric executionMetric) {
+        public ExerciseBuilder executionMetric(final Metric executionMetric) {
             this.executionMode = executionMetric;
             return this;
         }

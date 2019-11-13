@@ -14,6 +14,7 @@ import gymman.common.DuplicateEntityException;
 import gymman.customers.Customer;
 import gymman.customers.InvalidValueException;
 import gymman.employees.Employee;
+import gymman.utils.DateUtils;
 
 /**
  * Class to test the {@link TrainingProgram} repository.
@@ -27,7 +28,7 @@ public class TrainingProgramRepositoryTest {
 
         /**
          * Set up the necessary variables that have to be tested.
-         * 
+         *
          * @throws InvalidValueException    invalid parameters
          * @throws DuplicateEntityException duplicate entity
          * @throws ParseException
@@ -185,7 +186,7 @@ public class TrainingProgramRepositoryTest {
 
         /**
          * Test adding two training programs for the same customer.
-         * 
+         *
          * @throws DuplicateEntityException duplicate entity
          * @throws InvalidValueException    invalid parameters
          * @throws ParseException

@@ -49,11 +49,6 @@ public class ExerciseTest {
         assertNotNull("Exercise initalized", exercise);
         assertEquals("Exercise category is cardio", exercise.getCategory(), Category.CARDIO);
         assertEquals("Exercise name is HelloExercise", exercise.getName(), "HelloExercise");
-
-        exercise.setName("abs2");
-        assertEquals("Exercise name is abs2 now", exercise.getName(), "abs2");
-
-        exercise.setCategory(Category.CORE);
     }
 
 }

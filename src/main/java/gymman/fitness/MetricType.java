@@ -6,11 +6,13 @@ package gymman.fitness;
  *
  */
 public enum MetricType {
+	/** Metric type with timer. */
     METRIC_WITH_TIMER("with timer"),
+    /** Metric type with set-rep */
     METRIC_WITH_REPETITIONS("with repetitions");
 
-	/** Type denomination of metric. */
-    private String type;
+    /** Type denomination of metric. */
+    private final String type;
 
     MetricType(final String type) {
         this.type = type;

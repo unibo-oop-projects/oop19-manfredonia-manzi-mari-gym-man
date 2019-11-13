@@ -1,4 +1,4 @@
-#customer-container{
+#customer-container, #programIcon:hover{
 	-fx-background-color: #D7DBDD;
 	-fx-hgap: 10px;
     -fx-padding: 3px;
@@ -11,12 +11,6 @@
     -fx-border-color: #85929E;
     -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.8), 10, 0, 0, 0);
 }
-	
-
-#table-details{
-
-}
-
 
 
 

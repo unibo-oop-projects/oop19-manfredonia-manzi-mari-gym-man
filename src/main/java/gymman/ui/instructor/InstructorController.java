@@ -47,7 +47,7 @@ public class InstructorController implements Controller {
 
 
     /** pane of the customer card. To be hidden if no row has been selected */
-    @FXML private Pane leftPane;
+    @FXML private Pane rightPane;
     /** interface labels. */
     @FXML private Label emailLabel, birthdayLabel, durationLabel, signInLabel, typeLabel, cardNameLabel;
     /** Customer table. Each row represents a customer */
@@ -57,17 +57,17 @@ public class InstructorController implements Controller {
     /**  icon that if clicked, changes the interface to Training Program . */
     @FXML private ImageView programIcon;
     /** Surname interface column. */
-    @FXML private  TableColumn<Customer, String> surnameCol = new TableColumn<>("Cognome");
+    @FXML private TableColumn<Customer, String> surnameCol = new TableColumn<>("Cognome");
     /** Name interface column. */
-    @FXML private  TableColumn<Customer, String> nameCol = new TableColumn<>("Nome");
+    @FXML private TableColumn<Customer, String> nameCol = new TableColumn<>("Nome");
     /** CoficeFiscale interface column. */
-    @FXML private  TableColumn<Customer, String> codiceFiscaleCol = new TableColumn<>("CF");
+    @FXML private TableColumn<Customer, String> codiceFiscaleCol = new TableColumn<>("CF");
     /** Contact interface column. */
-    @FXML private  TableColumn<Customer, String> telephoneCol = new TableColumn<>("Telefono");
+    @FXML private TableColumn<Customer, String> telephoneCol = new TableColumn<>("Telefono");
     /** Birthday interface column. */
-    @FXML private  TableColumn<Customer, String> birthdayCol = new TableColumn<>("Nato il");
+    @FXML private TableColumn<Customer, String> birthdayCol = new TableColumn<>("Nato il");
 
-    /** permission to view all the customers list. **/
+    /** Permission to view all the customers list. **/
     private final Permission viewInfoBox = new PermissionImpl("view_info_box", "Vedi le view card dei clienti");
 
     /**
@@ -104,7 +104,7 @@ public class InstructorController implements Controller {
         birthdayCol.setCellValueFactory(new PropertyValueFactory<>("birthdate"));
 
         attachListenerToRows();
-        this.leftPane.setVisible(false);
+        this.rightPane.setVisible(false);
         this.myCustomerList.setAll(this.customerRepo.getAll());
         this.customersTable.setItems(this.myCustomerList);
     }
@@ -117,13 +117,12 @@ public class InstructorController implements Controller {
     @Override
     public void onDisplay() {
 
-        /* Check if user has the permission to see
+        /*
+         * Check if user has the permission to see
          * customer training program.
-         * If he hasn't the permission, hide training
-         * program icon.
+         *
          */
         this.programIcon.setVisible(this.authService.userHasPermission(viewInfoBox));
-
         this.myCustomerList.setAll(this.customerRepo.getItems());
     }
 
@@ -145,13 +144,15 @@ public class InstructorController implements Controller {
     /*
      * Method to upload the customer card. If the customer has no
      * registration saved, throw NullPointerException.
+     *
      */
     private void showCustomerCard(final Customer customer) {
+        this.rightPane.setVisible(this.authService.userHasPermission(viewInfoBox));
        if (customer != null) {
 
-             if (this.registrationRepo.getByIdClient(customer.getUsername()).size()>0) {
-             	final List<Registration> regList = this.registrationRepo.getByIdClient(customer.getUsername());
-                final Registration customerReg = regList.get(regList.size()-1);
+             if (this.registrationRepo.getByIdClient(customer.getUsername()).size() > 0) {
+                final List<Registration> regList = this.registrationRepo.getByIdClient(customer.getUsername());
+                final Registration customerReg = regList.get(regList.size() - 1);
 
                 this.cardNameLabel .setText(customer.getFirstname() + " " + customer.getLastname());
                 this.birthdayLabel.setText(customer.getBirthdate().toString());
@@ -159,7 +160,7 @@ public class InstructorController implements Controller {
                 this.typeLabel.setText(customerReg.getType().getName());
                 this.signInLabel.setText(customerReg.getSigningDate().toString());
                 this.emailLabel.setText(customer.getEmail());
-                this.leftPane.setVisible(true);
+                this.rightPane.setVisible(true);
             }
         } else {
             throw new NullPointerException("Customer has not membership saved.");
@@ -170,9 +171,9 @@ public class InstructorController implements Controller {
     private void passDataToController(final Customer customer) {
 
         if (customer != null) {
-             if (this.registrationRepo.getByIdClient(customer.getUsername()).size()>0) {
+             if (this.registrationRepo.getByIdClient(customer.getUsername()).size() > 0) {
               	final List<Registration> regList = this.registrationRepo.getByIdClient(customer.getUsername());
-                final Registration customerReg = regList.get(regList.size()-1);
+                final Registration customerReg = regList.get(regList.size() - 1);
 
                 this.nav.getNavParams().set("customer", customer);
                 this.nav.getNavParams().set("type", customerReg.getType().getName());

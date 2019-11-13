@@ -8,13 +8,12 @@ import gymman.auth.AuthService;
 import gymman.auth.Permission;
 import gymman.auth.PermissionImpl;
 import gymman.customers.Customer;
-import gymman.fitness.DateUtils;
 import gymman.fitness.Exercise;
-import gymman.fitness.Goal;
 import gymman.fitness.TrainingProgram;
 import gymman.fitness.TrainingProgramRepository;
 import gymman.ui.Controller;
 import gymman.ui.navigation.NavigationService;
+import gymman.utils.DateUtils;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
@@ -60,7 +59,7 @@ public class TrainingProgramController implements Controller {
      * Constructor to create the TrainingProgram Controller.
      * @param nav : the navigation service passed to all controllers
      * @param programsRepo : the repository of all training programs
-     *
+     *@param auth : authentication service
      */
     public TrainingProgramController(
             final NavigationService nav,
@@ -81,9 +80,9 @@ public class TrainingProgramController implements Controller {
         /* Check if user has the permission to edit the training program.
          * If he hasn't the permission, hide edit icon.
          */
-        if(this.authService.userHasPermission(editProgram)) {
+        if (this.authService.userHasPermission(editProgram)) {
             this.editIcon.setVisible(true);
-        }else {
+        } else {
             this.editIcon.setVisible(false);
         }
 
@@ -112,33 +111,36 @@ public class TrainingProgramController implements Controller {
 
             /* check if the customer has a training program
              * upload the data or ask the instructor to compile a new one */
-            if (!hasTrainingProgram(customer.getUsername()) ) {
+            if (!hasTrainingProgram(customer.getUsername())) {
                 /* Check if user has the permission to compile a new training
                  * customer program.
                  * If user hasn't the permission, turn back to instructor interface.
                  */
-                if(this.authService.userHasPermission(compileProgram)) {
+                if (this.authService.userHasPermission(compileProgram)) {
                     askToCompileProgram();
-                }else {
+                } else {
                     this.nav.navigate("page_instructor");
                 }
             } else {
                  /* Customer has the training program. Going to upload all the data to the view */
                 final TrainingProgram program = getTrainingProgramPlanOf(customer.getUsername()).get();
-                final Goal goal = program.getGoal();
+                final String goal = program.getGoal().toString();
                 final String validFrom = DateUtils.parseDateToString(program.getValidFrom());
                 final String validTo = DateUtils.parseDateToString(program.getValidTo());
-                final String tutor = program.getTutor().getFirstname() + program.getTutor().getLastname();
+                final String programDuration = String.valueOf(DateUtils.daysBetweenDates(program.getValidFrom(), program.getValidTo()));
+                final String tutor = program.getTutor().getFirstname() + " "+ program.getTutor().getLastname();
 
                 this.customerName.setText(customer.getFirstname() + " " + customer.getLastname());
                 this.contactLabel.setText(customer.getTelephoneNumber());
                 this.cfLabel.setText(customer.getFiscalCode());
                 this.typeLabel.setText(type);
-                this.durationLabel.setText(duration.toString() + " giorni");
-                this.goalLabel.setText(goal.toString());
+                this.durationLabel.setText(programDuration + " giorni");
+                this.goalLabel.setText(goal);
                 this.validFromLabel.setText(validFrom);
                 this.validToLabel.setText(validTo);
+
                 this.instructorLabel.setText(tutor);
+
             }
             /* Clean the exercise container if there is any exercise,
              * and upload the new ones. */

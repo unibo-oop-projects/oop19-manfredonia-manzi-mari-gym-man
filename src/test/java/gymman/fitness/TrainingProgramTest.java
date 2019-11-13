@@ -3,6 +3,7 @@ package gymman.fitness;
 import gymman.customers.Customer;
 import gymman.customers.InvalidValueException;
 import gymman.employees.Employee;
+import gymman.utils.DateUtils;
 
 import static org.junit.Assert.*;
 import java.text.ParseException;
@@ -107,7 +108,7 @@ public class TrainingProgramTest {
 
         /**
          * Method to test the training program validation period.
-         * 
+         *
          * @throws ParseException
          * @throws {@link         IllegalStateException}
          */
