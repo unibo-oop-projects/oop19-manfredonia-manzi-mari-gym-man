@@ -14,13 +14,11 @@ import lombok.Builder;
 import lombok.Getter;
 
 /**
- * The Class RegistrationImpl.
+ * The Class RegistrationImpl implements the concept of registration.
  */
 public final class Registration extends BaseEntity {
 
     @Getter private String idClient;
-
-    @Getter private String idSubscription;
 
     @Getter private SubscriptionType type;
 
@@ -50,12 +48,10 @@ public final class Registration extends BaseEntity {
      * @param discount the discount of the registration
      * @param additionalService the additionalService of the registration
      *
-     * @throws InvalidValueException the InvalidValueException throw if there is a not valid value
-     *
      * @return the new registration
      */
     @Builder
-    public static Registration of(
+    private static Registration of(
         final String id,
         final String idClient,
         final SubscriptionType type,
@@ -63,7 +59,7 @@ public final class Registration extends BaseEntity {
         final int duration,
         final double discount,
         final List<AdditionalService> additionalService
-    ) throws InvalidValueException {
+    ) {
         final Registration registration  = new Registration();
 
         if (id != null) {
@@ -112,7 +108,7 @@ public final class Registration extends BaseEntity {
     }
 
     /**
-     * Checks if  discount is valid.
+     * Checks if discount is valid.
      *
      * @param discount the discount
      * @return true, if discount is valid

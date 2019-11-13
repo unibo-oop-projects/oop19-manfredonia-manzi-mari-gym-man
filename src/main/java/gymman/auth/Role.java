@@ -8,31 +8,51 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.Singular;
 
+/**
+ * A Role is basically a collection of Permission. Roles can be assigned to users.
+ */
 public class Role extends BaseEntity {
 	@Getter private String name;
 	@Getter private String description;
-	@Singular Set<Permission> permissions;
+	@Singular private Set<Permission> permissions;
 
 	private Role() { }
 
+	/**
+	 * Checks if the role contains the specified permission
+	 * 
+	 * @param permission
+	 * @return true if the role contains the specified permission, false otherwise
+	 */
 	public boolean hasPermission(final Permission permission) {
 		return this.permissions.contains(permission);
 	}
 
+	/**
+	 * Add a permission to the role
+	 * 
+	 * @param permission
+	 */
 	public void addPermission(final Permission permission) {
 		this.permissions.add(permission);
 	}
 
+	/**
+	 * Remove a permission from the role
+	 * 
+	 * @param permission
+	 */
 	public void removePermission(final Permission permission) {
 		this.permissions.remove(permission);
 	}
 
+	/**
+	 * Get all permissions of this role
+	 * 
+	 * @return A Set of Permission
+	 */
 	public Set<Permission> getPermissions() {
 		return new HashSet<Permission>(this.permissions);
-	}
-
-	public int getPermissionsCount() {
-		return this.permissions.size();
 	}
 
 	@Override
@@ -41,7 +61,7 @@ public class Role extends BaseEntity {
 	}
 
 	@Builder
-	public static Role of(
+	private static Role of(
 		String id,
 		String name,
 		String description,

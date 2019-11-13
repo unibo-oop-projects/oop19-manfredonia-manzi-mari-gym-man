@@ -2,7 +2,6 @@ package gymman.ui.customers;
 
 import gymman.ui.AbstractPage;
 
-// TODO: Auto-generated Javadoc
 /**
  * The Class RegistrationPage.
  */
@@ -31,7 +30,7 @@ public class RegistrationPage extends AbstractPage {
      */
     @Override
     public String getTitle() {
-        return "Registrations list";
+        return "Iscrizioni";
     }
 
     /**

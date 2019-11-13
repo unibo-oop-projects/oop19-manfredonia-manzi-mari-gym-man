@@ -155,7 +155,7 @@
                   <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
                </padding>
                <children>
-                  <Button fx:id="btnSave" alignment="BOTTOM_RIGHT" disable="true" mnemonicParsing="false" onMouseClicked="#onSaveClicked" text="Save" />
+                  <Button fx:id="btnSave" alignment="BOTTOM_RIGHT" disable="true" mnemonicParsing="false" onMouseClicked="#onSaveClicked" text="Salva" />
                </children>
             </VBox>
          </children>

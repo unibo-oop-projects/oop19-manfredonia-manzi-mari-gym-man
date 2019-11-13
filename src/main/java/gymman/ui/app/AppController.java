@@ -31,6 +31,7 @@ public class AppController implements Controller {
     private final List<String> menuEntries = Arrays.asList(
         "page_dashboard",
         "page_employee_list",
+        "page_shift_calendar",
         "page_instructor",
         "page_customers_list",
         "page_subscription_list",
@@ -85,6 +86,8 @@ public class AppController implements Controller {
     }
 
     private void populateMenu() {
+        this.sideMenu.getChildren().clear();
+        
         this.menuEntries.stream()
             .filter(e -> this.authService.userHasPermission(e))
             .map(e -> this.navService.findById(e))

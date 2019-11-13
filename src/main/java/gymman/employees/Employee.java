@@ -17,8 +17,33 @@ public class Employee extends BaseEntity {
 
     private Employee() { }
 
+    public String getName() {
+        return this.firstname + " " + this.lastname;
+    }
+
+    public static boolean isValidUsername(String username) {
+        return username != null
+            && !username.trim().isEmpty();
+    }
+
+    public static boolean isValidName(String name) {
+        return name != null
+            && !name.trim().isEmpty()
+            && name.matches("^[a-zA-Zèéòàùì' ]+$");
+    }
+
+    public static boolean isValidPhone(String phone) {
+        return phone != null
+            && phone.matches("^\\+{0,1}([0-9]+ *)+$");
+    }
+
+    public static boolean isValidFiscalCode(String code) {
+        return code != null
+            && code.toUpperCase(Locale.ITALIAN).matches("^[A-Z]{6}\\d{2}[A-Z]\\d{2}[A-Z]\\d{3}[A-Z]$");
+    }
+
     @Builder
-    public static Employee of(
+    private static Employee of(
         String id,
         String username,
         String firstname,
@@ -63,26 +88,5 @@ public class Employee extends BaseEntity {
         employee.phone = phone;
 
         return employee;
-    }
-
-    public static boolean isValidUsername(String username) {
-        return username != null
-            && !username.trim().isEmpty();
-    }
-
-    public static boolean isValidName(String name) {
-        return name != null
-            && !name.trim().isEmpty()
-            && name.matches("^[a-zA-Zèéòàùì' ]+$");
-    }
-
-    public static boolean isValidPhone(String phone) {
-        return phone != null
-            && phone.matches("^\\+{0,1}([0-9]+ *)+$");
-    }
-
-    public static boolean isValidFiscalCode(String code) {
-        return code != null
-            && code.toUpperCase(Locale.ITALIAN).matches("^[A-Z]{6}\\d{2}[A-Z]\\d{2}[A-Z]\\d{3}[A-Z]$");
     }
 }

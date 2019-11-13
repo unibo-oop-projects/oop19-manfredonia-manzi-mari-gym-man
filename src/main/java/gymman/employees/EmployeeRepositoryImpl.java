@@ -1,12 +1,11 @@
 package gymman.employees;
 
-import java.util.Arrays;
 import java.util.List;
-import java.util.Locale;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import gymman.common.DuplicateEntityException;
 import gymman.common.MemoryRepository;
+import gymman.common.SearchUtils;
 
 public class EmployeeRepositoryImpl extends MemoryRepository<Employee> implements EmployeeRepository {
 
@@ -29,7 +28,7 @@ public class EmployeeRepositoryImpl extends MemoryRepository<Employee> implement
     @Override
     public List<Employee> searchByName(String name) {
         return this.items.stream()
-            .filter(e -> contains(lowercase(e.getFirstname() + " " + e.getLastname()), lowercase(name)))
+            .filter(e -> SearchUtils.containsAllWordsCaseInsensitive(e.getFirstname() + " " + e.getLastname(), name))
             .collect(Collectors.toList());
     }
 
@@ -38,15 +37,5 @@ public class EmployeeRepositoryImpl extends MemoryRepository<Employee> implement
         return this.items.stream()
             .filter(e -> e.getUsername().equals(username))
             .findFirst();
-    }
-
-    private static String lowercase(String str) {
-        return str.toLowerCase(Locale.getDefault());
-    }
-
-    private static boolean contains(String haystack, String needle) {
-        return Arrays.asList(needle.split(" ")).stream()
-                .map(e -> haystack.contains(e))
-                .reduce(false, (prev, n) -> prev = prev || n);
     }
 }

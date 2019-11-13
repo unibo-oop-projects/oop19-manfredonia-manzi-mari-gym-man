@@ -21,7 +21,7 @@ import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 /**
- * The Class ServiceController.
+ * The Class ServiceController implements the controller that manages additional services.
  */
 public final class ServiceController implements Controller {
 
@@ -68,8 +68,8 @@ public final class ServiceController implements Controller {
     /** The permission to delete an additional service. */
     private final Permission deleteService = new PermissionImpl("service_delete", "Cancellazione servizio aggiuntivo");
 
-    /** The values with which fill in the table. */
-    private final ObservableList<AdditionalService> values = FXCollections.observableArrayList();
+    /** The list of additional services with which fill in the table. */
+    private final ObservableList<AdditionalService> serviceList = FXCollections.observableArrayList();
 
     /**
      * Instantiates a new additional service controller.
@@ -91,7 +91,8 @@ public final class ServiceController implements Controller {
     }
 
     /**
-     * Initialize table.
+     * Method that initializes the table of additional services and adds buttons
+     * to edit and delete additional services.
      */
     @FXML
     private void initialize() {
@@ -104,14 +105,14 @@ public final class ServiceController implements Controller {
         final ButtonsCellFactory<AdditionalService> buttonsFactory = new ButtonsCellFactory<>(4, 4);
 
         buttonsFactory.addButton("Modifica",
-                //this.authService.userHasPermission(createService),
+                this.authService.userHasPermission(createService),
                 addService -> {
             this.navService.getNavParams().set("addService", addService);
             this.navService.navigate("page_additionalService_creation");
         });
 
         buttonsFactory.addButton("Elimina",
-                //this.authService.userHasPermission(deleteService),
+                this.authService.userHasPermission(deleteService),
                 service -> {
                     final Alert alertDelete = new Alert(AlertType.CONFIRMATION, "Sicuro di voler eliminare questo servizio?", ButtonType.YES, ButtonType.NO);
                     alertDelete.showAndWait();
@@ -123,24 +124,25 @@ public final class ServiceController implements Controller {
 
         buttonsCol.setCellFactory(buttonsFactory.getFactory());
 
-        serviceTable.setItems(values);
+        serviceTable.setItems(serviceList);
     }
 
     /**
-     * Method to search an additional service called when text changed.
+     * Method to search an additional service called when a new character
+     * is typed.
      */
     @FXML
     private void onSearchTextChanged() {
         final String text = this.txfSearch.getText().toLowerCase();
         if (text.trim().isEmpty()) {
-            this.values.setAll(this.serviceRepo.getAll());
+            this.serviceList.setAll(this.serviceRepo.getAll());
             return;
         }
-        this.values.setAll(this.serviceRepo.searchByName(text));
+        this.serviceList.setAll(this.serviceRepo.searchByName(text));
     }
 
     /**
-     * Navigate in subscription creation page.
+     * Method to open the page to create a new additional service.
      */
     @FXML
     private void handleNewService() {
@@ -149,14 +151,12 @@ public final class ServiceController implements Controller {
 
 
     /**
-     * On display.
+     * {@inheritDoc}
      */
     @Override
     public void onDisplay() {
-        /*if(!this.authService.userHasPermission(createService)) {
-            this.btnCreate.setDisable(true);
-        }*/
-        this.values.setAll(this.serviceRepo.getList());
+        this.btnCreate.setDisable(!this.authService.userHasPermission(createService));
+        this.serviceList.setAll(this.serviceRepo.getList());
     }
 
 }

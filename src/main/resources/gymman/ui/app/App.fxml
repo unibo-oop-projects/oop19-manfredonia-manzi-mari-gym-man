@@ -15,7 +15,7 @@
    <children>
       <HBox layoutX="520.0" layoutY="393.0" prefHeight="100.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <AnchorPane prefWidth="300.0" styleClass="side-bar" HBox.hgrow="NEVER">
+            <AnchorPane prefWidth="300.0" minWidth="250.0" styleClass="side-bar" HBox.hgrow="NEVER">
                <children>
                   <Label alignment="CENTER" contentDisplay="CENTER" layoutX="80.0" layoutY="56.0" prefHeight="39.0" prefWidth="141.0" text="GymMan" AnchorPane.leftAnchor="8.0" AnchorPane.rightAnchor="8.0" AnchorPane.topAnchor="32.0">
                      <font>

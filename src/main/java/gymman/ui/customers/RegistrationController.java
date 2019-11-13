@@ -26,7 +26,8 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.VBox;
 
 /**
- * The Class RegistrationController.
+ * The Class RegistrationController implements the controller
+ * that manages registrations about a customer.
  */
 public final class RegistrationController implements Controller {
 
@@ -45,6 +46,10 @@ public final class RegistrationController implements Controller {
     /** The column for buttons. */
     @FXML
     private TableColumn<Registration, Void> buttonsCol;
+
+    /** The label for signing date. */
+    @FXML
+    private Label lbSigninDate;
 
     /** The label for duration. */
     @FXML
@@ -77,8 +82,8 @@ public final class RegistrationController implements Controller {
     /** The permission to delete registration. */
     private final Permission deleteRegistration = new PermissionImpl("registration_delete", "elimina una iscrizione");
 
-    /** The values with which fill in the table. */
-    private final ObservableList<Registration> values = FXCollections.observableArrayList();
+    /** The list of registrations with which fill in the table. */
+    private final ObservableList<Registration> registrationList = FXCollections.observableArrayList();
 
     private Customer customer;
 
@@ -103,7 +108,8 @@ public final class RegistrationController implements Controller {
         }
 
     /**
-     * Initialize table.
+     * Method that initialize the table of registrations and adds buttons
+     * to edit and to delete registrations.
      */
     @FXML
     private void initialize() {
@@ -116,7 +122,7 @@ public final class RegistrationController implements Controller {
         final ButtonsCellFactory<Registration> buttonsFactory = new ButtonsCellFactory<>(4, 4);
 
         buttonsFactory.addButton("Modifica",
-               // this.authService.userHasPermission(editRegistration),
+        this.authService.userHasPermission(editRegistration),
                 registration -> {
             this.navService.getNavParams().set("registration", registration);
             this.navService.getNavParams().set("customer", customer);
@@ -125,7 +131,7 @@ public final class RegistrationController implements Controller {
 
 
         buttonsFactory.addButton("Elimina",
-                //this.authService.userHasPermission(deleteRegistration),
+                this.authService.userHasPermission(deleteRegistration),
                 registration -> {
                     final Alert alertDelete = new Alert(AlertType.CONFIRMATION, "Sicuro di voler eliminare questa iscrizione?", ButtonType.YES, ButtonType.NO);
                     alertDelete.showAndWait();
@@ -136,7 +142,7 @@ public final class RegistrationController implements Controller {
         });
 
         buttonsCol.setCellFactory(buttonsFactory.getFactory());
-        registrationTable.setItems(values);
+        registrationTable.setItems(registrationList);
     }
 
     /**
@@ -147,6 +153,7 @@ public final class RegistrationController implements Controller {
         this.vboxService.getChildren().clear();
         final Registration registration = this.registrationTable.getSelectionModel().getSelectedItem();
         if (registration != null) {
+            this.lbSigninDate.setText(registration.getSigningDate() .format(DateTimeFormatter.ofPattern("dd/MM/YYYY")).toString());
             this.lbDuration.setText(String.valueOf(registration.getDuration()));
             this.lbPrice.setText(String.valueOf(new BigDecimal(registration.getPrice()).setScale(2, BigDecimal.ROUND_UP).doubleValue()));
             this.lbDiscount.setText(String.valueOf(registration.getDiscount() + " %"));
@@ -159,7 +166,7 @@ public final class RegistrationController implements Controller {
     }
 
     /**
-     * On display.
+     * {@inheritDoc}
      */
     @Override
     public void onDisplay() {
@@ -167,7 +174,7 @@ public final class RegistrationController implements Controller {
         final Object customerObj = this.navService.getNavParams().get("customer");
         if (customerObj != null && Customer.class.isInstance(customerObj)) {
             customer = Customer.class.cast(customerObj);
-            this.values.setAll(this.registrationRepo.getByIdClient(customer.getId()));
+            this.registrationList.setAll(this.registrationRepo.getByIdClient(customer.getId()));
         }
    }
 }

@@ -16,104 +16,13 @@ import lombok.Setter;
  */
 public final class Bmi extends BaseEntity{
 
-    /**
-     * Gets the customerid.
-     *
-     * @return the customerid
-     */
+	@Getter  @Setter private String customerid;
 
-    /**
-     * Gets the customerid.
-     *
-     * @return the customerid
-     */
-    @Getter /**
-  * Sets the customerid.
-  *
-  * @param customerid the new customerid
-  */
+    @Getter @Setter private Double weight;
 
- /**
-  * Sets the customerid.
-  *
-  * @param customerid the new customerid
-  */
- @Setter private String customerid;
+    @Getter @Setter private Double height;
 
-    /**
-     * Gets the weight.
-     *
-     * @return the weight
-     */
-
-    /**
-     * Gets the weight.
-     *
-     * @return the weight
-     */
-    @Getter
- /**
-  * Sets the weight.
-  *
-  * @param weight the new weight
-  */
-
- /**
-  * Sets the weight.
-  *
-  * @param weight the new weight
-  */
- @Setter private Double weight;
-
-    /**
-     * Gets the height.
-     *
-     * @return the height
-     */
-
-    /**
-     * Gets the height.
-     *
-     * @return the height
-     */
-    @Getter
- /**
-  * Sets the height.
-  *
-  * @param height the new height
-  */
-
- /**
-  * Sets the height.
-  *
-  * @param height the new height
-  */
- @Setter private Double height;
-
-    /**
-     * Gets the date.
-     *
-     * @return the date
-     */
-
-    /**
-     * Gets the date.
-     *
-     * @return the date
-     */
-    @Getter
- /**
-  * Sets the date.
-  *
-  * @param date the new date
-  */
-
- /**
-  * Sets the date.
-  *
-  * @param date the new date
-  */
- @Setter private LocalDateTime date;
+    @Getter @Setter private LocalDateTime date;
 
     /**
      * Instantiates a new bmi.

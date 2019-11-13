@@ -1,16 +1,13 @@
 package gymman.employees;
 
-import static org.junit.Assert.*;
-import static org.mockito.Mockito.doAnswer;
-
+import static org.hamcrest.CoreMatchers.hasItem;
+import static org.hamcrest.CoreMatchers.hasItems;
+import static org.hamcrest.CoreMatchers.is;
+import static org.junit.Assert.assertThat;
 import java.util.Optional;
-
 import org.junit.Before;
 import org.junit.Test;
-
 import gymman.common.DuplicateEntityException;
-
-import static org.hamcrest.CoreMatchers.*;
 
 public class EmployeeRepositoryTest {
 
@@ -49,11 +46,13 @@ public class EmployeeRepositoryTest {
         this.repo.add(empl);
         this.repo.add(empl2);
 
-        assertThat(this.repo.searchByName("pip").contains(empl), is(true));
-        assertThat(this.repo.searchByName("fo").contains(empl), is(true));
-        assertThat(this.repo.searchByName("ar").contains(empl2), is(true));
-        assertThat(this.repo.searchByName("pluto b").contains(empl2), is(true));
-        assertThat(this.repo.searchByName("foo pi").contains(empl), is(true));
+        assertThat(this.repo.searchByName("pip"), hasItem(empl));
+        assertThat(this.repo.searchByName("fo"), hasItem(empl));
+        assertThat(this.repo.searchByName("ar"), hasItem(empl2));
+        assertThat(this.repo.searchByName("pluto b"), hasItem(empl2));
+        assertThat(this.repo.searchByName("foo pi"), hasItem(empl));
+        assertThat(this.repo.searchByName("p"), hasItems(empl, empl2));
+        assertThat(this.repo.searchByName("pippo pluto").isEmpty(), is(true));
         assertThat(
             this.repo.searchByName("p").contains(empl)
             && this.repo.searchByName("p").contains(empl2),
@@ -64,7 +63,7 @@ public class EmployeeRepositoryTest {
     @Test
     public void testGetByUsernameReturnsEmptyOptionalWhenNotFound() {
         Optional<Employee> employee = this.repo.getByUsername("pippo");
-        
+
         assertThat(employee.isPresent(), is(false));
     }
 
@@ -74,7 +73,7 @@ public class EmployeeRepositoryTest {
         this.repo.add(empl);
 
         Optional<Employee> res = this.repo.getByUsername(empl.getUsername());
-        
+
         assertThat(res.isPresent(), is(true));
         assertThat(res.get(), is(empl));
     }

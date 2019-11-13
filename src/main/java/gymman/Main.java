@@ -14,9 +14,13 @@ import gymman.customers.RegistrationRepository;
 import gymman.customers.RegistrationRepositoryImpl;
 import gymman.customers.SubscriptionTypeRepository;
 import gymman.customers.SubscriptionTypeRepositoryImpl;
+
+import gymman.employees.CalendarService;
 import gymman.employees.EmployeeRepository;
 import gymman.employees.EmployeeRepositoryImpl;
 import gymman.employees.EmployeeService;
+import gymman.employees.WorkShiftRepository;
+import gymman.employees.WorkShiftRepositoryImpl;
 import gymman.fitness.TrainingProgramRepository;
 import gymman.fitness.TrainingProgramRepositoryImpl;
 import gymman.gymdata.DataProvider;
@@ -44,6 +48,7 @@ public class Main extends Application {
             final RoleRepository roleRepo = new RoleRepositoryImpl();
             final EmployeeRepository employeeRepo = new EmployeeRepositoryImpl();
             final CustomerRepository customerRepo = new CustomerRepositoryImpl();
+            final WorkShiftRepository workshiftRepo = new WorkShiftRepositoryImpl();
             final RegistrationRepository registrationRepo = new RegistrationRepositoryImpl();
             final SubscriptionTypeRepository subscriptionTypeRepo = new SubscriptionTypeRepositoryImpl();
             final ToolRepository toolRepo = new ToolRepository();
@@ -55,7 +60,7 @@ public class Main extends Application {
 		    final NavigationService navService = new NavigationServiceImpl();
 			AuthService authService = new AuthServiceImpl(userRepo, roleRepo);
 			final EmployeeService employeeService = new EmployeeService(userRepo, employeeRepo, roleRepo);
-
+			final CalendarService calendarService = new CalendarService(workshiftRepo);
 
             new DataProvider().uploadData(customerRepo, trainingProgramRepo, employeeRepo,subscriptionTypeRepo, registrationRepo);
 			ViewProvider.uploadViews(roleRepo, employeeRepo, employeeService, customerRepo, trainingProgramRepo,registrationRepo,
@@ -76,6 +81,7 @@ public class Main extends Application {
             primaryStage.setTitle("GymMan");
 
             new DataProvider().uploadAuthenticationData(authService, userRepo, roleRepo);
+
 
             primaryStage.show();
             appController.onDisplay();

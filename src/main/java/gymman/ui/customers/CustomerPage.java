@@ -2,7 +2,6 @@ package gymman.ui.customers;
 
 import gymman.ui.AbstractPage;
 
-// TODO: Auto-generated Javadoc
 /**
  * The Class CustomerPage.
  */
@@ -32,7 +31,7 @@ public class CustomerPage extends AbstractPage {
      */
     @Override
     public String getTitle() {
-        return "Customers list";
+        return "Clienti";
     }
 
     /**

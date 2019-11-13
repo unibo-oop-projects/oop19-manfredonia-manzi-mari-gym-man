@@ -16,7 +16,7 @@ public class RoleTest {
 
 	@Test
 	public void testShouldNotHavePermissionsOnCreation() {
-		assertTrue(this.role.getPermissionsCount() == 0);
+		assertTrue(this.role.getPermissions().isEmpty());
 	}
 
 	@Test
@@ -27,12 +27,12 @@ public class RoleTest {
 		this.role.addPermission(perm1);
 		assertTrue(this.role.hasPermission(perm1));
 		assertTrue(this.role.getPermissions().contains(perm1));
-		assertThat(this.role.getPermissionsCount(), is(1));
+		assertThat(this.role.getPermissions().size(), is(1));
 
 		this.role.addPermission(perm2);
 		assertTrue(this.role.hasPermission(perm2));
 		assertTrue(this.role.getPermissions().contains(perm2));
-		assertThat(this.role.getPermissionsCount(), is(2));
+		assertThat(this.role.getPermissions().size(), is(2));
 	}
 
 	@Test
@@ -45,6 +45,6 @@ public class RoleTest {
 		this.role.removePermission(perm1);
 		assertFalse(this.role.hasPermission(perm1));
 		assertFalse(this.role.getPermissions().contains(perm1));
-		assertThat(this.role.getPermissionsCount(), is(0));
+		assertThat(this.role.getPermissions().size(), is(0));
 	}
 }

@@ -5,7 +5,6 @@ import gymman.common.DuplicateEntityException;
 import gymman.customers.AdditionalService;
 import gymman.customers.AdditionalServiceRepository;
 import gymman.ui.Controller;
-import static gymman.ui.FormHelper.*;
 import gymman.ui.navigation.NavigationService;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -17,33 +16,38 @@ import javafx.scene.control.TextFormatter;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.layout.Pane;
 
+import static gymman.ui.FormHelper.getTextTrimmed;
+import static gymman.ui.FormHelper.isFilledOut;
+
 /**
- * The Class CreateServiceController.
+ * The Class CreateServiceController implements the controller
+ * that create a new additional service or modify an existing
+ * additional service..
  */
 public final class CreateServiceController implements Controller {
 
-    /** The add service repo. */
+    /** The additional service repository. */
     private final AdditionalServiceRepository addServiceRepo;
 
-    /** The nav service. */
+    /** The navigation service. */
     private final NavigationService navService;
 
     /** The service. */
     private Optional<AdditionalService> service = Optional.empty();
 
-    /** The txf name. */
+    /** The text field for name. */
     @FXML
     private TextField txfName;
 
-    /** The txa description. */
+    /** The text area for description. */
     @FXML
     private TextArea txaDescription;
 
-    /** The txf price. */
+    /** The text field for price. */
     @FXML
     private TextField txfPrice;
 
-    /** The btn create. */
+    /** The button to create. */
     @FXML
     private Button btnCreate;
 
@@ -52,10 +56,10 @@ public final class CreateServiceController implements Controller {
     private Pane form;
 
     /**
-     * Instantiates a new creates the service controller.
+     * Instantiates a new additional service controller.
      *
-     * @param addServiceRepo the add service repo
-     * @param navService the nav service
+     * @param addServiceRepo the additional service repository
+     * @param navService the navigation service
      */
     public CreateServiceController(final AdditionalServiceRepository addServiceRepo, final NavigationService navService) {
         this.addServiceRepo = addServiceRepo;
@@ -63,36 +67,9 @@ public final class CreateServiceController implements Controller {
     }
 
     /**
-     * Gets the name.
-     *
-     * @return the name
+     * Method to restrict text field for price with only numerical values in input.
      */
-    private String getName() {
-        return this.txfName.getText();
-    }
-
-    /**
-     * Gets the description.
-     *
-     * @return the description
-     */
-    private String getDescription() {
-        return this.txaDescription.getText();
-    }
-
-    /**
-     * Gets the price.
-     *
-     * @return the price
-     */
-    private String getPrice() {
-        return this.txfPrice.getText().trim();
-    }
-
-    /**
-     * Initialize.
-     */
-    private void initialize() {
+    public void initialize() {
         this.txfPrice.setTextFormatter(new TextFormatter<String>((TextFormatter.Change change) -> {
             final String newText = change.getControlNewText();
             if (newText.matches("^\\d{0,2}+[\\.]{0,1}\\d{0,2}$")) {
@@ -104,7 +81,8 @@ public final class CreateServiceController implements Controller {
     }
 
     /**
-     * Creates the service.
+     * Method to create the new additional service if only each field are compiled correctly.
+     * This method can also modify an existing additional service.
      */
     @FXML
     private void createService() {
@@ -135,7 +113,7 @@ public final class CreateServiceController implements Controller {
     }
 
     /**
-     * Clear all.
+     * Method to clear the form.
      */
     private void clearForm() {
         this.txfName.clear();
@@ -144,7 +122,7 @@ public final class CreateServiceController implements Controller {
     }
 
     /**
-     * Deselect all fields.
+     * Method to deselect the fields of form.
      */
     private void deselectAllfields() {
         this.txfName.setStyle("");
@@ -152,8 +130,10 @@ public final class CreateServiceController implements Controller {
         this.txfPrice.setStyle("");
     }
 
+
     /**
-     * On text change.
+     * Method that enable and disable the button to create if all fields
+     * are compiled.
      */
     @FXML
     private void onTextChange() {
@@ -161,14 +141,26 @@ public final class CreateServiceController implements Controller {
     }
 
     /**
-     * Method to set the information of additional service to modify when this page is opened up.
+     * {@inheritDoc}
      */
     @Override
     public void onDisplay() {
         this.service = Optional.empty();
         this.btnCreate.setDisable(true);
+
         this.deselectAllfields();
+
         this.clearForm();
+
+        this.setServiceInfoToModify();
+
+    }
+
+    /**
+     * Method to compile all fields with the information of additional service
+     * to modify if it is present.
+     */
+    private void setServiceInfoToModify() {
         final Object addServiceObj = this.navService.getNavParams().get("addService");
         if (addServiceObj != null && AdditionalService.class.isInstance(addServiceObj)) {
             final AdditionalService service = AdditionalService.class.cast(addServiceObj);
@@ -177,7 +169,6 @@ public final class CreateServiceController implements Controller {
             this.txaDescription.setText(service.getDescription());
             this.txfPrice.setText(String.valueOf(service.getPrice()));
         }
-
     }
 
 }

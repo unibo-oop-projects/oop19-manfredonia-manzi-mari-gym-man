@@ -1,23 +1,22 @@
 package gymman.ui.selectable_list;
 
-import java.io.IOException;
-
-import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
+import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
+import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView;
 import javafx.scene.control.Label;
+import javafx.scene.control.Tooltip;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
 
 public class ListItem<T> extends AnchorPane {
 
     public enum State {
-        DESELECTED,
-        SELECTED
+        DESELECTED, SELECTED
     }
 
-    @FXML private Label label;
-    @FXML private Pane btnSelect;
-    @FXML private Pane btnRemove;
+    private Label label;
+    private Pane btnSelect;
+    private Pane btnRemove;
 
     private State state;
     private T item;
@@ -25,18 +24,44 @@ public class ListItem<T> extends AnchorPane {
     private SelectionChangeHandler<T> onRemoveHandler;
 
     public ListItem(final T item, final State state) {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("ListItem.fxml"));
-        loader.setRoot(this);
-        loader.setController(this);
-
-        try {
-            loader.load();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-
         this.item = item;
         this.state = state;
+
+        getStyleClass().add("item");
+
+        this.label = new Label(item.toString());
+        
+        this.label.setMaxWidth(360);
+        this.label.setEllipsisString("...");
+        Tooltip tooltip = new Tooltip(item.toString());
+        this.label.setTooltip(tooltip);
+        setTopAnchor(this.label, 0.0);
+        setBottomAnchor(this.label, 0.0);
+        setLeftAnchor(this.label, 0.0);
+
+        this.btnSelect = new StackPane(new FontAwesomeIconView(FontAwesomeIcon.PLUS));
+        this.btnSelect.getStyleClass().add("item__button");
+        this.btnSelect.getStyleClass().add("item__button--select");
+        this.btnSelect.setPrefWidth(20.0);
+        this.btnSelect.setPrefHeight(20.0);
+        this.btnSelect.setOnMouseClicked(e -> this.onItemSelected());
+        setTopAnchor(this.btnSelect, 0.0);
+        setBottomAnchor(this.btnSelect, 0.0);
+        setRightAnchor(this.btnSelect, 0.0);
+
+        this.btnRemove = new StackPane(new FontAwesomeIconView(FontAwesomeIcon.MINUS));
+        this.btnRemove.getStyleClass().add("item__button");
+        this.btnRemove.getStyleClass().add("item__button--remove");
+        this.btnRemove.setPrefWidth(20.0);
+        this.btnRemove.setPrefHeight(20.0);
+        this.btnRemove.setOnMouseClicked(e -> this.onItemRemoved());
+        setTopAnchor(this.btnRemove, 0.0);
+        setBottomAnchor(this.btnRemove, 0.0);
+        setRightAnchor(this.btnRemove, 0.0);
+        
+        getChildren().add(this.label);
+        getChildren().add(this.btnSelect);
+        getChildren().add(this.btnRemove);
 
         switch (state) {
             case DESELECTED:
@@ -45,8 +70,6 @@ public class ListItem<T> extends AnchorPane {
             case SELECTED:
                 this.select();
         }
-
-        this.label.setText(item.toString());
     }
 
     public State getCurrentState() {
@@ -79,13 +102,11 @@ public class ListItem<T> extends AnchorPane {
 
     }
 
-    @FXML
     private void onItemSelected() {
         this.onSelectHandler.handle(this);
         this.select();
     }
 
-    @FXML
     private void onItemRemoved() {
         this.onRemoveHandler.handle(this);
         this.remove();

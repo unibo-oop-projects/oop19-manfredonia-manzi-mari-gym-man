@@ -21,7 +21,6 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.GridPane;
 
-// TODO: Auto-generated Javadoc
 /**
  * The Class InfoClientController.
  */
@@ -105,9 +104,6 @@ public class InfoClientController implements Controller {
     /** The lbl bmi 12. */
     @FXML private Label lblBmi12;
 
-    /** The lbl name tutor. */
-    @FXML private Label lblNameTutor;
-
     /** The service table. */
     @FXML private TableView<AdditionalService> serviceTable;
 
@@ -157,8 +153,8 @@ public class InfoClientController implements Controller {
      */
     public void initialize() {}
 
-    /* (non-Javadoc)
-     * @see gymman.ui.Controller#onDisplay()
+    /*
+     * Set all value on label
      */
     @Override
     public void onDisplay() {
@@ -174,7 +170,7 @@ public class InfoClientController implements Controller {
             this.lblFiscalCode.setText(cust.getFiscalCode().toString());
             this.lblDate.setText(cust.getBirthdate().toString());
             this.lblNameSurname.setText(cust.getFirstname().toString() + " " + cust.getLastname().toString());
-            //String id = cust.getId();
+
             // SECONDO SETTORE CALCOLO BMI
             final Optional<Bmi> bmis = this.bmirepo.getByCustomerId(cust.getId()).stream()
                     .sorted((a,b) -> b.getDate().compareTo(a.getDate()))
@@ -190,7 +186,7 @@ public class InfoClientController implements Controller {
            }
            // TERZO SETTORE ABBONAMENTI
            final Optional<Registration> regis = this.regiRepo.getByIdClient(cust.getId()).stream().findFirst();
-           //this.btnScheda.setDisable(true);
+
            if(regis.isPresent()) {
                this.lblDurataAbb.setText(String.valueOf(regis.get().getDuration()));
                this.lblDataAbb.setText(regis.get().getSigningDate().plusDays(regis.get().getDuration()*30).toString());
@@ -259,7 +255,7 @@ public class InfoClientController implements Controller {
    }
 
     /**
-     * Styleclear.
+     * Styleclear all label.
      */
     private void styleclear() {
         this.lblBmi1.setStyle("");
@@ -286,18 +282,16 @@ public class InfoClientController implements Controller {
     }
 
     /**
-     * View scheda.
+     * View scheda customer
      */
     @FXML
     public void viewScheda() {
-        // FIXME getByIdClient() ritorna una lista. Modificare di conseguenza
-        
-        /* final Registration customerReg = this.regiRepo.getByIdClient(customer.get().getId());
+        final Registration customerReg = this.regiRepo.getByIdClient(customer.get().getId()).get(0);
         this.nav.getNavParams().set("customer", customer.get());
         this.nav.getNavParams().set("type", customerReg.getType().getName());
         this.nav.getNavParams().set("sinceDate", customerReg.getSigningDate());
         this.nav.getNavParams().set("duration", customerReg.getDuration());
-        this.nav.navigate("page_trainingProgram"); */
+        this.nav.navigate("page_trainingProgram");
 
     }
 }

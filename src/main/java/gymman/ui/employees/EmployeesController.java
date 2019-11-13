@@ -35,7 +35,7 @@ public class EmployeesController implements Controller {
     private static final Permission PERM_EMPLOYEE_EDIT = new PermissionImpl("employee_edit", "Può modificare gli impiegati");
     private static final Permission PERM_EMPLOYEE_DELETE = new PermissionImpl("employee_delete", "Può cancellare impiegati");
 
-    private final Alert alertDelete = new Alert(AlertType.CONFIRMATION, "Do you really want to delete this employee?");
+    private final Alert alertDelete = new Alert(AlertType.CONFIRMATION, "Vuoi davvero eliminare questo dipendente?");
 
     private final ObservableList<Employee> listData = FXCollections.observableArrayList();
 
@@ -68,7 +68,7 @@ public class EmployeesController implements Controller {
     @FXML
     public void onSearchTextChanged() {
         final String text = this.txtSearch.getText();
-        if (text.trim().isEmpty()) {
+        if (text.isEmpty()) {
             this.listData.setAll(this.employeeRepo.getAll());
             return;
         }

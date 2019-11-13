@@ -7,7 +7,7 @@ import gymman.common.DuplicateEntityException;
 import gymman.common.MemoryRepository;
 
 /**
- * The Class RegistrationRepositoryImpl.
+ * The Class RegistrationRepositoryImpl represent the repository for registrations.
  */
 public final class RegistrationRepositoryImpl extends MemoryRepository<Registration> implements RegistrationRepository {
 

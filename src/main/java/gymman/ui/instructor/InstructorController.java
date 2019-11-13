@@ -105,6 +105,7 @@ public class InstructorController implements Controller {
 
         attachListenerToRows();
         this.rightPane.setVisible(false);
+
         this.myCustomerList.setAll(this.customerRepo.getAll());
         this.customersTable.setItems(this.myCustomerList);
     }
@@ -123,6 +124,7 @@ public class InstructorController implements Controller {
          *
          */
         this.programIcon.setVisible(this.authService.userHasPermission(viewInfoBox));
+        this.rightPane.setVisible(this.authService.userHasPermission(viewInfoBox));
         this.myCustomerList.setAll(this.customerRepo.getItems());
     }
 
@@ -140,7 +142,6 @@ public class InstructorController implements Controller {
         });
     }
 
-
     /*
      * Method to upload the customer card. If the customer has no
      * registration saved, throw NullPointerException.
@@ -154,7 +155,7 @@ public class InstructorController implements Controller {
                 final List<Registration> regList = this.registrationRepo.getByIdClient(customer.getUsername());
                 final Registration customerReg = regList.get(regList.size() - 1);
 
-                this.cardNameLabel .setText(customer.getFirstname() + " " + customer.getLastname());
+                this.cardNameLabel.setText(customer.getFirstname() + " " + customer.getLastname());
                 this.birthdayLabel.setText(customer.getBirthdate().toString());
                 this.durationLabel.setText(customerReg.getDuration() + " days");
                 this.typeLabel.setText(customerReg.getType().getName());
@@ -171,7 +172,11 @@ public class InstructorController implements Controller {
     private void passDataToController(final Customer customer) {
 
         if (customer != null) {
+<<<<<<< HEAD
              if (this.registrationRepo.getByIdClient(customer.getUsername()).size() > 0) {
+=======
+             if (this.registrationRepo.getByIdClient(customer.getUsername()).size()>0) {
+>>>>>>> origin/develop
               	final List<Registration> regList = this.registrationRepo.getByIdClient(customer.getUsername());
                 final Registration customerReg = regList.get(regList.size() - 1);
 
@@ -200,8 +205,8 @@ public class InstructorController implements Controller {
         }
 
         this.myCustomerList.setAll(Stream.of(this.customerRepo.searchByUserName(text).stream(),
-                this.customerRepo.searchByFirstName(text).stream(),
-                this.customerRepo.searchByLastName(text).stream()).flatMap(e -> e).distinct().collect(Collectors.toList()));
+        		this.customerRepo.searchByName(text).stream()).flatMap(e -> e).distinct().collect(Collectors.toList()));
+
     }
 
     /**
