@@ -47,14 +47,16 @@ public class TrainingProgramController implements Controller {
     @FXML private ImageView editIcon;
     /** alert window. */
     private final Alert noProgramAlert  = new Alert(AlertType.WARNING,
-                                                             "Questo cliente non ha una scheda d'allenamento.\n"
-                                                           + "Vorresti compilare una nuova ?!",
-                                                            ButtonType.YES, ButtonType.NO);
+    												"Questo cliente non ha una scheda d'allenamento.\n Vorresti compilare una nuova ?!",
+                                                     ButtonType.YES, ButtonType.NO);
 
     /** permission to compile a new training program. **/
     private final Permission compileProgram = new PermissionImpl("compile_program", "Compile una nuova scheda d'allenamento");
     /** permission to edit an existing training program. **/
     private final Permission editProgram = new PermissionImpl("editProgram", "Modifica una scheda d'allenamento");
+
+    private boolean canEdit = false;
+
     /**
      * Constructor to create the TrainingProgram Controller.
      * @param nav : the navigation service passed to all controllers
@@ -94,7 +96,12 @@ public class TrainingProgramController implements Controller {
      */
     @FXML
     public void editTrainingProgram() {
-        this.nav.navigate("editTrainingProgram");
+    	if(canTutorEdit()) {
+            this.nav.navigate("editTrainingProgram");
+    	}else {
+    		final Alert alert = new Alert(AlertType.INFORMATION, "Non hai i permessi per modificare questa scheda d'allenamento", ButtonType.OK);
+            alert.showAndWait();
+    	}
     }
 
     private void uploadCustomerDataToView() {
@@ -128,7 +135,7 @@ public class TrainingProgramController implements Controller {
                 final String validFrom = DateUtils.parseDateToString(program.getValidFrom());
                 final String validTo = DateUtils.parseDateToString(program.getValidTo());
                 final String programDuration = String.valueOf(DateUtils.daysBetweenDates(program.getValidFrom(), program.getValidTo()));
-                final String tutor = program.getTutor().getFirstname() + " "+ program.getTutor().getLastname();
+                final String tutor = program.getTutor().getFirstname() + " " + program.getTutor().getLastname();
 
                 this.customerName.setText(customer.getFirstname() + " " + customer.getLastname());
                 this.contactLabel.setText(customer.getTelephoneNumber());
@@ -138,12 +145,21 @@ public class TrainingProgramController implements Controller {
                 this.goalLabel.setText(goal);
                 this.validFromLabel.setText(validFrom);
                 this.validToLabel.setText(validTo);
-
                 this.instructorLabel.setText(tutor);
 
+                /* Controll if the user loged in as Employee has the permission to
+                 * modifiy this training program. */
+                if(program.getTutor().getUsername() == authService.getLoggedInUser().getUsername()) {
+                	this.canEdit = true;
+                }else {
+                	this.canEdit = false;
+                }
+
             }
+
             /* Clean the exercise container if there is any exercise,
-             * and upload the new ones. */
+             * and upload the new ones.
+             * */
             if (this.exContainer.getChildren().size() > 0) {
                 this.exContainer.getChildren().removeAll(this.exContainer.getChildren());
             }
@@ -188,6 +204,10 @@ public class TrainingProgramController implements Controller {
         } else {
             return new HashSet<>();
         }
+    }
+
+    private boolean canTutorEdit() {
+    	return this.canEdit;
     }
 
 }

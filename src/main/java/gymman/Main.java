@@ -14,7 +14,6 @@ import gymman.customers.RegistrationRepository;
 import gymman.customers.RegistrationRepositoryImpl;
 import gymman.customers.SubscriptionTypeRepository;
 import gymman.customers.SubscriptionTypeRepositoryImpl;
-
 import gymman.employees.CalendarService;
 import gymman.employees.EmployeeRepository;
 import gymman.employees.EmployeeRepositoryImpl;
@@ -63,9 +62,10 @@ public class Main extends Application {
 			final CalendarService calendarService = new CalendarService(workshiftRepo);
 
             new DataProvider().uploadData(customerRepo, trainingProgramRepo, employeeRepo,subscriptionTypeRepo, registrationRepo);
-			ViewProvider.uploadViews(roleRepo, employeeRepo, employeeService, customerRepo, trainingProgramRepo,registrationRepo,
-					     subscriptionTypeRepo, navService, serviceRepo, bmiRepo, toolRepo, authService);
 
+			ViewProvider.uploadViews(roleRepo, employeeRepo, employeeService, customerRepo, trainingProgramRepo,
+					                 registrationRepo, subscriptionTypeRepo, navService, serviceRepo, bmiRepo,
+					                 toolRepo, workshiftRepo, calendarService,authService);
 
             final FXMLLoader loader = new FXMLLoader(getClass().getResource("ui/app/App.fxml"));
 			final AppController appController = new AppController(navService, authService);
@@ -81,7 +81,6 @@ public class Main extends Application {
             primaryStage.setTitle("GymMan");
 
             new DataProvider().uploadAuthenticationData(authService, userRepo, roleRepo);
-
 
             primaryStage.show();
             appController.onDisplay();

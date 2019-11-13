@@ -5,8 +5,6 @@ import java.util.List;
 import java.util.Set;
 import gymman.auth.AuthService;
 import gymman.auth.NotLoggedInException;
-import gymman.auth.Permission;
-import gymman.auth.PermissionImpl;
 import gymman.common.DuplicateEntityException;
 import gymman.employees.Employee;
 import gymman.employees.EmployeeRepository;
@@ -55,8 +53,6 @@ public class EditTrainingProgramController extends AbstractModifyProgramControll
     /** Button to save the edits made to the training program. **/
     @FXML private Button saveButton;
 
-    /** Permission to be added to the user with the role as instructor/tutor. **/
-    private final Permission editProgram = new PermissionImpl("edit_program", "Modifica la scheda dell'allenamento");
 
     /**
      * Constructor of the edit page controller.
@@ -73,7 +69,6 @@ public class EditTrainingProgramController extends AbstractModifyProgramControll
     ) {
         super(nav, trainingProgramRepo);
         this.authService = auth;
-        this.authService.registerPermission(editProgram);
         this.employeeRepo = employees;
     }
 
@@ -159,13 +154,11 @@ public class EditTrainingProgramController extends AbstractModifyProgramControll
         saveButton.setVisible(true);
 
         if (!areInfoFieldsSelected()) {
-            // Information fields not completed correctly.
-        } else {
-            /*Alert alert = new Alert(AlertType.CONFIRMATION, "Confermi questa scheda d'allenamento ?", ButtonType.YES, ButtonType.NO);
-            alert.showAndWait();
-            if (alert.getResult().equals(ButtonType.YES)) {*/
 
-                final TrainingProgram program = new TrainingProgram.TrainingProgramBuilder()
+        	// Information fields not completed correctly.
+
+        } else {
+        	final TrainingProgram program = new TrainingProgram.TrainingProgramBuilder()
                         .tutor(trainingProgram.getTutor())
                         .customer(getCustomer())
                         .goal(this.getGoal(this.goalCombo.getValue().toString()))
@@ -176,10 +169,9 @@ public class EditTrainingProgramController extends AbstractModifyProgramControll
                 getAllExercises().forEach((exercise) -> program.addNewExercise(exercise));
                 getAllExercises().removeAll(getAllExercises());
                 this.getProgramRepo().add(program);
-            /*} else if (alert.getResult().equals(ButtonType.NO)) {*/
+
                 resetExerciseFields();
-            //   this.getNav().navigate("page_instructor");
-           // }
+
         }
 
         resetExerciseFields();

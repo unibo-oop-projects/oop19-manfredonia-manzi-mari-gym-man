@@ -6,8 +6,10 @@ import gymman.customers.AdditionalServiceRepository;
 import gymman.customers.CustomerRepository;
 import gymman.customers.RegistrationRepository;
 import gymman.customers.SubscriptionTypeRepository;
+import gymman.employees.CalendarService;
 import gymman.employees.EmployeeRepository;
 import gymman.employees.EmployeeService;
+import gymman.employees.WorkShiftRepository;
 import gymman.fitness.TrainingProgramRepository;
 import gymman.infoclient.BmiRepository;
 import gymman.tool.ToolRepository;
@@ -31,10 +33,19 @@ import gymman.ui.customers.SubscriptionController;
 import gymman.ui.customers.SubscriptionPage;
 import gymman.ui.dashboard.DashboardController;
 import gymman.ui.dashboard.DashboardPage;
-import gymman.ui.employees.EditEmployeeController;
+import gymman.ui.employees.*;
 import gymman.ui.employees.EditEmployeePage;
+import gymman.ui.employees.EditWorkShiftController;
+import gymman.ui.employees.EditWorkShiftPage;
 import gymman.ui.employees.EmployeesController;
 import gymman.ui.employees.EmployeesPage;
+import gymman.ui.employees.ShiftCalendarController;
+import gymman.ui.infoclient.BMIController;
+import gymman.ui.infoclient.BMIPage;
+import gymman.ui.infoclient.InfoClientController;
+import gymman.ui.infoclient.InfoClientPage;
+import gymman.ui.infoclient.LoginClientController;
+import gymman.ui.infoclient.LoginClientPage;
 import gymman.ui.instructor.CompileTrainingProgramController;
 import gymman.ui.instructor.CompileTrainingProgramPage;
 import gymman.ui.instructor.EditTrainingProgramController;
@@ -52,6 +63,8 @@ import gymman.ui.roles.RolesController;
 import gymman.ui.roles.RolesPage;
 import gymman.ui.tool.NewToolController;
 import gymman.ui.tool.NewToolPage;
+import gymman.ui.tool.ToolController;
+import gymman.ui.tool.ToolPage;
 
 public final class ViewProvider {
 
@@ -59,12 +72,12 @@ public final class ViewProvider {
 
 	}
 
-
 	public static void uploadViews(RoleRepository roleRepo, EmployeeRepository employeeRepo,
 			EmployeeService employeeService, CustomerRepository customerRepo,
 			TrainingProgramRepository trainingProgramRepo, RegistrationRepository registrationRepo,
 			SubscriptionTypeRepository subscriptionTypeRepo, NavigationService navService,
 			AdditionalServiceRepository serviceRepo, BmiRepository bmiRepo, ToolRepository toolRepo,
+			WorkShiftRepository workshiftRepo, CalendarService calendarService,
 			AuthService authService) {
 		// Login
 		final Page login = new LoginPage();
@@ -90,7 +103,7 @@ public final class ViewProvider {
 		newRole.setController(newRoleCtrl);
 		navService.registerPage(newRole);
 
-					// Employees
+		// Employees
 		final Page employees = new EmployeesPage();
 		final Controller employeesCtrl = new EmployeesController(employeeRepo, navService, authService);
 		employees.setController(employeesCtrl);
@@ -102,6 +115,18 @@ public final class ViewProvider {
 				roleRepo);
 		editEmployee.setController(editEmployeeCtrl);
 		navService.registerPage(editEmployee);
+
+	    // Shifts Calendar
+		final Page shiftCalendar = new ShiftCalendarPage();
+		final Controller shiftCalendarCtrl = new ShiftCalendarController(calendarService, navService, employeeRepo);
+		shiftCalendar.setController(shiftCalendarCtrl);
+		navService.registerPage(shiftCalendar);
+
+		 // Edit work shift
+		 final Page editWorkShift = new EditWorkShiftPage();
+		 final Controller editWorkShiftCtrl = new EditWorkShiftController(authService, navService, workshiftRepo, employeeRepo);
+		 editWorkShift.setController(editWorkShiftCtrl);
+		 navService.registerPage(editWorkShift);
 
 		// Customer
 		final Page customer = new CustomerPage();
@@ -182,7 +207,7 @@ public final class ViewProvider {
 		editTrainingProgram.setController(editTrainingCtrl);
 		navService.registerPage(editTrainingProgram);
 
-		/* // SearchTools
+		// SearchTools
 		final Page searchtool = new ToolPage();
 		final Controller searchtoolCtrl = new ToolController(toolRepo, navService, authService);
 		searchtool.setController(searchtoolCtrl);
@@ -204,7 +229,8 @@ public final class ViewProvider {
 		final Page BMIClient = new BMIPage();
 		final Controller BMICtrl = new BMIController(bmiRepo, navService);
 		BMIClient.setController(BMICtrl);
-		navService.registerPage(BMIClient); */
+		navService.registerPage(BMIClient);
+
 
 	}
 }

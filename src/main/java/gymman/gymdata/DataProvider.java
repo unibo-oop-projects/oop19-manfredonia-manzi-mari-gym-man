@@ -40,9 +40,6 @@ public final class DataProvider {
 	private final  Map<String, Employee> employeeMap = new HashMap<>();
 
 
-	public DataProvider() {
-	}
-
 	public void uploadData(Repository<Customer> customers, Repository<TrainingProgram> trainingPrograms,
 			Repository<Employee> employees, Repository<SubscriptionType> subscriptions,
 			Repository<Registration> registrations) throws InvalidValueException, ParseException {
@@ -65,7 +62,7 @@ public final class DataProvider {
         registrationRepo.add(Registration.builder()
                 .idClient("matteo")
                 .type(salaPesi)
-                .signingDate(LocalDate.of(2019, 11, 20))
+                .signingDate(LocalDate.of(2019, 11, 22))
                 .duration(30)
                 .discount(10)
                 .additionalService(null)
@@ -74,7 +71,7 @@ public final class DataProvider {
         registrationRepo.add(Registration.builder()
                 .idClient("daniele")
                 .type(calisthenics)
-                .signingDate(LocalDate.of(2019, 11, 20))
+                .signingDate(LocalDate.of(2019, 11, 22))
                 .duration(60)
                 .discount(20)
                 .additionalService(null)
@@ -83,7 +80,16 @@ public final class DataProvider {
         registrationRepo.add(Registration.builder()
                 .idClient("mario")
                 .type(corpoLibero)
-                .signingDate(LocalDate.of(2019, 11, 20))
+                .signingDate(LocalDate.of(2019, 11, 22))
+                .duration(45)
+                .discount(15)
+                .additionalService(null)
+                .build());
+
+        registrationRepo.add(Registration.builder()
+                .idClient("sokol")
+                .type(corpoLibero)
+                .signingDate(LocalDate.of(2019, 11, 22))
                 .duration(45)
                 .discount(15)
                 .additionalService(null)
@@ -125,9 +131,21 @@ public final class DataProvider {
                 .telephoneNumber("3312468247").build();
 		customerMap.put("mario", mario);
 
+		final Customer sokol = Customer.builder()
+                .firstname("Sokol")
+                .lastname("Guri")
+                .username("sokol")
+                .gender(Gender.M)
+                .fiscalCode("SSSMRA80A01H199L")
+                .birthdate(LocalDate.of(1980, 1, 1))
+                .email("sokol@gmail.com")
+                .telephoneNumber("3812468247").build();
+		customerMap.put("sokol", sokol);
+
         customerRepo.add(matteo);
         customerRepo.add(daniele);
         customerRepo.add(mario);
+        customerRepo.add(sokol);
 	}
 
 	private void provideTraingProgramData(Repository<TrainingProgram> trainingRepo ) throws InvalidValueException, ParseException {
@@ -215,7 +233,7 @@ public final class DataProvider {
 				.username("tutor")
 				.fiscalCode("ABCDEF00A67E123K")
 				.birthdate(LocalDate.of(1990, 1, 1))
-				.address("abc")
+				.address("via Boscone")
 				.phone("+39 123 456 7890")
 				.build();
         employeeMap.put("totti", instructorT);
@@ -226,7 +244,7 @@ public final class DataProvider {
 				.username("admin")
 				.fiscalCode("ABCDEF99A67E123K")
 				.birthdate(LocalDate.of(1990, 1, 1))
-				.address("abc")
+				.address("via Manzzi")
 				.phone("+39 123 456 7890")
 				.build();
         employeeMap.put("admin", instructorT);
@@ -259,8 +277,6 @@ public final class DataProvider {
 	                .role("instructor")
 					.build());
 	}
-
-
 
 
 	private  Customer getCustomerByUsername(String username, Map<String, Customer> customerMap) {

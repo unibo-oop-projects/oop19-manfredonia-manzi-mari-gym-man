@@ -52,10 +52,7 @@ public class CompileTrainingProgramController extends AbstractModifyProgramContr
 
 
     /**
-<<<<<<< HEAD
      *
-=======
->>>>>>> origin/develop
      * Method to save to the TrainingProgramRepository the new
      * TrainingProgram. The training program will not be saved if
      * there isn't at least one Exercise. After saving the new program,
@@ -98,7 +95,7 @@ public class CompileTrainingProgramController extends AbstractModifyProgramContr
                 } else if (alert.getResult().equals(ButtonType.NO)) {
                        resetExerciseFields();
                       this.getNav().navigate("page_instructor");
-                   }
+                  }
             }
         }
 

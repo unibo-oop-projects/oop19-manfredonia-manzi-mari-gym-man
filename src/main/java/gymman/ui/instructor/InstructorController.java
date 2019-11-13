@@ -117,14 +117,13 @@ public class InstructorController implements Controller {
      */
     @Override
     public void onDisplay() {
-
         /*
          * Check if user has the permission to see
          * customer training program.
-         *
          */
+    	this.programIcon.setVisible(false);
+        this.rightPane.setVisible(false);
         this.programIcon.setVisible(this.authService.userHasPermission(viewInfoBox));
-        this.rightPane.setVisible(this.authService.userHasPermission(viewInfoBox));
         this.myCustomerList.setAll(this.customerRepo.getItems());
     }
 
@@ -134,6 +133,8 @@ public class InstructorController implements Controller {
             final TableRow<Customer> row = new TableRow<>();
             row.setOnMouseClicked((event) -> {
                 if (!row.isEmpty() && event.getButton() == MouseButton.PRIMARY) {
+                    this.programIcon.setVisible(this.authService.userHasPermission(viewInfoBox));
+                    this.rightPane.setVisible(this.authService.userHasPermission(viewInfoBox));
                     passDataToController(row.getItem());
                     showCustomerCard(row.getItem());
                 }
@@ -172,11 +173,7 @@ public class InstructorController implements Controller {
     private void passDataToController(final Customer customer) {
 
         if (customer != null) {
-<<<<<<< HEAD
              if (this.registrationRepo.getByIdClient(customer.getUsername()).size() > 0) {
-=======
-             if (this.registrationRepo.getByIdClient(customer.getUsername()).size()>0) {
->>>>>>> origin/develop
               	final List<Registration> regList = this.registrationRepo.getByIdClient(customer.getUsername());
                 final Registration customerReg = regList.get(regList.size() - 1);
 
