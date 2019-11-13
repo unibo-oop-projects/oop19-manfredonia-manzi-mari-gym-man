@@ -61,7 +61,8 @@ public class Main extends Application {
 			final EmployeeService employeeService = new EmployeeService(userRepo, employeeRepo, roleRepo);
 			final CalendarService calendarService = new CalendarService(workshiftRepo);
 
-            new DataProvider().uploadData(customerRepo, trainingProgramRepo, employeeRepo,subscriptionTypeRepo, registrationRepo);
+            new DataProvider().uploadData(customerRepo, trainingProgramRepo, employeeRepo,subscriptionTypeRepo,
+            		                       serviceRepo, registrationRepo);
 
 			ViewProvider.uploadViews(roleRepo, employeeRepo, employeeService, customerRepo, trainingProgramRepo,
 					                 registrationRepo, subscriptionTypeRepo, navService, serviceRepo, bmiRepo,

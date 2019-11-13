@@ -16,6 +16,7 @@ import gymman.auth.User;
 import gymman.auth.UserRepository;
 import gymman.common.DuplicateEntityException;
 import gymman.common.Repository;
+import gymman.customers.AdditionalService;
 import gymman.customers.Customer;
 import gymman.customers.Customer.Gender;
 import gymman.customers.InvalidValueException;
@@ -44,11 +45,12 @@ public final class DataProvider {
 
 
 	public void uploadData(Repository<Customer> customers, Repository<TrainingProgram> trainingPrograms,
-			Repository<Employee> employees, Repository<SubscriptionType> subscriptions,
+			Repository<Employee> employees, Repository<SubscriptionType> subscriptions, Repository<AdditionalService> serviceRepo,
 			Repository<Registration> registrations) throws InvalidValueException, ParseException {
 		provideEmployeeData(employees);
 		provideCustomerData(customers);
 		provideTraingProgramData(trainingPrograms);
+		provideAdditionalServiceData(serviceRepo);
 		provideSubscriptionData(subscriptions, registrations);
 	}
 
@@ -256,6 +258,16 @@ public final class DataProvider {
 		employeeRepo.add(instructorT);
 	}
 
+	private void provideAdditionalServiceData(Repository<AdditionalService> serviceRepo) {
+		AdditionalService saunaService   = AdditionalService.builder().id("01").name("Sauna").description("Sauna").price(100).build();
+		AdditionalService piscinaService = AdditionalService.builder().id("02").name("Piscina").description("Piscina").price(20).build();
+		AdditionalService freeBarService = AdditionalService.builder().id("03").name("Free bar").description("Free bar").price(100).build();
+
+		serviceRepo.add(saunaService);
+		serviceRepo.add(piscinaService);
+		serviceRepo.add(freeBarService);
+	}
+
 	public void uploadAuthenticationData(AuthService authService, UserRepository userRepo, RoleRepository roleRepo) {
 		Set<Permission> tutorPermissions = new HashSet<Permission>();
 		tutorPermissions.add(new PermissionImpl("view_info_box", "Vedi le view card dei clienti."));
@@ -293,6 +305,7 @@ public final class DataProvider {
 	                .role("instructor")
 					.build());
 	}
+
 
 
 	private  Customer getCustomerByUsername(String username, Map<String, Customer> customerMap) {
