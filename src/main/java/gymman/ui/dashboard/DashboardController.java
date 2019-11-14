@@ -35,7 +35,7 @@ public class DashboardController implements Controller {
 
         String msg;
         try {
-            msg = String.format("Ciao %s, scegli un'attività dal menù.",
+            msg = String.format("Ciao %s, scegli una pagina dal menu.",
                     this.employee.getFirstname());
             this.lblHello.setText(msg);
         } catch (NotLoggedInException e) {

@@ -41,8 +41,8 @@
             <Label id="codicefiscaleLabel" fx:id="cfLabel" font="$x2" layoutX="89.0" layoutY="73.0" prefHeight="20.0" prefWidth="232.0" text="" textFill="$x1" />
             <Text fill="$x1" font="$x2" layoutX="54.0" layoutY="63.0" scaleX="1.0" scaleY="1.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Tel :" wrappingWidth="68.0" />
             <Label fx:id="contactLabel" font="$x2" layoutX="89.0" layoutY="50.0" prefHeight="21.0" prefWidth="115.0" text="" textFill="$x1" />
-            <Text fill="$x1" font="$x2" layoutX="527.0" layoutY="64.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Durata del program :" />
-            <Label fx:id="durationLabel" font="$x2" layoutX="657.0" layoutY="61.0" prefHeight="21.0" prefWidth="100.0" text="" textFill="$x1" />
+            <Text fill="$x1" font="$x2" layoutX="527.0" layoutY="64.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Durata del programa :" />
+            <Label fx:id="durationLabel" font="$x2" layoutX="657.0" layoutY="51.0" prefHeight="21.0" prefWidth="100.0" text="" textFill="$x1" />
             <Text fill="$x1" font="$x2" layoutX="54.0" layoutY="135.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Tipo abbonamento :" />
             <Label fx:id="typeLabel" font="$x2" layoutX="175.0" layoutY="120.0" prefHeight="20.0" prefWidth="153.6" text="" textFill="$x1" />
             <Text fill="$x1" font="$x2" layoutX="54.0" layoutY="114.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Goal :" wrappingWidth="68.0" />
@@ -53,7 +53,7 @@
             <Text fill="$x1" font="$x2" layoutX="527.0" layoutY="128.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Istruttore :" wrappingWidth="68.0" />
             <Label fx:id="instructorLabel" font="$x2" layoutX="595.0" layoutY="113.0" prefHeight="21.0" prefWidth="198.0" text="" textFill="$x1" />
             <Text fill="#212426" font="$x2" layoutX="527.0" layoutY="108.0" scaleX="1.0" scaleY="1.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Al :" wrappingWidth="0.0" />
-            <ImageView fx:id="editIcon" fitHeight="31.0" fitWidth="31.0" layoutX="765.0" layoutY="16.0" onMouseClicked="#editTrainingProgram" pickOnBounds="true" preserveRatio="true">
+            <ImageView fx:id="editIcon" fitHeight="31.0" fitWidth="31.0" layoutX="742.0" layoutY="16.0" onMouseClicked="#editTrainingProgram" pickOnBounds="true" preserveRatio="true">
               <effect>
                 <Lighting>
                   <bumpInput>
@@ -68,7 +68,7 @@
                 <Image url="@images/icons/icons8-edit-80.png" />
               </image>
             </ImageView>
-            <Label layoutX="332.0" layoutY="150.0" text="Lista degli esercizi">
+            <Label layoutX="332.0" layoutY="163.0" text="Lista degli esercizi">
               <font>
                 <Font name="System Bold Italic" size="15.0" />
               </font>

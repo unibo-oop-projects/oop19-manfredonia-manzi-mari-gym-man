@@ -67,7 +67,7 @@ public final class DataProvider {
         registrationRepo.add(Registration.builder()
                 .idClient("matteo")
                 .type(salaPesi)
-                .signingDate(LocalDate.of(2019, 11, 22))
+                .signingDate(LocalDate.of(2019, 11, 15))
                 .duration(30)
                 .discount(10)
                 .additionalService(null)
@@ -76,7 +76,7 @@ public final class DataProvider {
         registrationRepo.add(Registration.builder()
                 .idClient("daniele")
                 .type(calisthenics)
-                .signingDate(LocalDate.of(2019, 11, 22))
+                .signingDate(LocalDate.of(2019, 11, 15))
                 .duration(60)
                 .discount(20)
                 .additionalService(null)
@@ -85,7 +85,7 @@ public final class DataProvider {
         registrationRepo.add(Registration.builder()
                 .idClient("mario")
                 .type(corpoLibero)
-                .signingDate(LocalDate.of(2019, 11, 22))
+                .signingDate(LocalDate.of(2019, 11, 15))
                 .duration(45)
                 .discount(15)
                 .additionalService(null)
@@ -94,7 +94,16 @@ public final class DataProvider {
         registrationRepo.add(Registration.builder()
                 .idClient("sokol")
                 .type(corpoLibero)
-                .signingDate(LocalDate.of(2019, 11, 22))
+                .signingDate(LocalDate.of(2019, 11, 15))
+                .duration(45)
+                .discount(15)
+                .additionalService(null)
+                .build());
+
+        registrationRepo.add(Registration.builder()
+                .idClient("alberto")
+                .type(corpoLibero)
+                .signingDate(LocalDate.of(2019, 11, 15))
                 .duration(45)
                 .discount(15)
                 .additionalService(null)
@@ -147,10 +156,23 @@ public final class DataProvider {
                 .telephoneNumber("3812468247").build();
 		customerMap.put("sokol", sokol);
 
+
+		final Customer alberto = Customer.builder()
+                .firstname("Alberto")
+                .lastname("Mori")
+                .fiscalCode("ALZMTT95E22C573O")
+                .gender(Gender.M)
+                .birthdate(LocalDate.of(1995, 05, 22))
+                .email("matteo@gmail.com")
+                .telephoneNumber("3317426961")
+                .username("alberto").build();
+        customerMap.put("alberto", alberto);
+
         customerRepo.add(matteo);
         customerRepo.add(daniele);
         customerRepo.add(mario);
         customerRepo.add(sokol);
+        customerRepo.add(alberto);
 	}
 
 	private void provideTraingProgramData(Repository<TrainingProgram> trainingRepo ) throws InvalidValueException, ParseException {
@@ -159,24 +181,24 @@ public final class DataProvider {
 				.customer(getCustomerByUsername("matteo", customerMap))
 				.tutor(getEmployeeByUsername("totti", employeeMap))
 				.goal(Goal.BUILD_MUSCLE)
-				.periodValidationFrom(DateUtils.parseDateFromString("2019-11-10"))
-				.periodValidationTo(DateUtils.parseDateFromString("2019-11-20"))
+				.periodValidationFrom(DateUtils.parseDateFromString("2019-11-20"))
+				.periodValidationTo(DateUtils.parseDateFromString("2019-11-25"))
 				.buildTrainingProgramPlan();
 
 		final TrainingProgram danielesProgram = new TrainingProgram.TrainingProgramBuilder()
 				.customer(getCustomerByUsername("daniele", customerMap))
 				.tutor(getEmployeeByUsername("totti", employeeMap))
 				.goal(Goal.BUILD_MUSCLE)
-				.periodValidationFrom(DateUtils.parseDateFromString("2019-11-10"))
-				.periodValidationTo(DateUtils.parseDateFromString("2019-11-20"))
+				.periodValidationFrom(DateUtils.parseDateFromString("2019-11-21"))
+				.periodValidationTo(DateUtils.parseDateFromString("2019-11-26"))
 				.buildTrainingProgramPlan();
 
 		final TrainingProgram mariosProgram = new TrainingProgram.TrainingProgramBuilder()
 				.customer(getCustomerByUsername("mario", customerMap))
 				.tutor(getEmployeeByUsername("totti", employeeMap))
 				.goal(Goal.BUILD_MUSCLE)
-				.periodValidationFrom(DateUtils.parseDateFromString("2019-11-10"))
-				.periodValidationTo(DateUtils.parseDateFromString("2019-11-20"))
+				.periodValidationFrom(DateUtils.parseDateFromString("2019-11-22"))
+				.periodValidationTo(DateUtils.parseDateFromString("2019-11-27"))
 				.buildTrainingProgramPlan();
 
         matteosProgram.addNewExercise(new Exercise.ExerciseBuilder().category(Category.CARDIO)
