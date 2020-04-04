@@ -24,6 +24,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.TextAlignment;
 
 /**
  * The Class RegistrationController implements the controller
@@ -160,7 +161,12 @@ public final class RegistrationController implements Controller {
 
             if (this.vboxService.getChildren().isEmpty() && !registration.getAdditionalService().isEmpty()) {
                 registration.getAdditionalService().stream()
-                .forEach(c -> this.vboxService.getChildren().add(new Label(" " + c.getName() + " " + String.valueOf(c.getPrice()))));
+                .forEach(c -> {
+                	final Label labelService = new Label(" " + c.getName() + " " + String.valueOf(c.getPrice()));
+                	labelService.setWrapText(true);
+                	labelService.setTextAlignment(TextAlignment.JUSTIFY);
+                	this.vboxService.getChildren().add(labelService);
+                });
             }
         }
     }

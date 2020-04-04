@@ -15,9 +15,7 @@ public class AddRegistrationPage extends AbstractPage {
     }
 
     /**
-     * Gets the id.
-     *
-     * @return the id
+     * {@inheritDoc}
      */
     @Override
     public String getId() {
@@ -25,19 +23,15 @@ public class AddRegistrationPage extends AbstractPage {
     }
 
     /**
-     * Gets the title.
-     *
-     * @return the title
+     * {@inheritDoc}
      */
     @Override
     public String getTitle() {
-        return "Create registration";
+        return "Crea iscrizione";
     }
 
     /**
-     * Checks for menu entry.
-     *
-     * @return true, if successful
+     * {@inheritDoc}
      */
     @Override
     public boolean hasMenuEntry() {

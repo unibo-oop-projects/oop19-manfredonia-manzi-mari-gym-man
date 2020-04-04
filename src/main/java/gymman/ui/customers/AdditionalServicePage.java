@@ -16,9 +16,7 @@ public class AdditionalServicePage extends AbstractPage {
     }
 
     /**
-     * Gets the id.
-     *
-     * @return the id
+     * {@inheritDoc}
      */
     @Override
     public String getId() {
@@ -26,19 +24,15 @@ public class AdditionalServicePage extends AbstractPage {
     }
 
     /**
-     * Gets the title.
-     *
-     * @return the title
+     * {@inheritDoc}
      */
     @Override
     public String getTitle() {
-        return "Servizi aggiuntivi";
+        return "Lista di servizi aggiuntivi";
     }
 
     /**
-     * Checks for menu entry.
-     *
-     * @return true, if successful
+     * {@inheritDoc}
      */
     @Override
     public boolean hasMenuEntry() {
