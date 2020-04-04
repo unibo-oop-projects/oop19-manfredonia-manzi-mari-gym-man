@@ -115,6 +115,7 @@ public class Main extends Application {
             final TrainingProgramRepository trainingProgramRepo = new TrainingProgramRepositoryImpl();
             final BmiRepository bmirepo = new BmiRepository();
 
+
 		    // Services
 		    final NavigationService navService = new NavigationServiceImpl();
 			final AuthService authService = new AuthServiceImpl(userRepo, roleRepo);
@@ -162,7 +163,7 @@ public class Main extends Application {
 			final Controller shiftCalendarCtrl = new ShiftCalendarController(calendarService, navService, employeeRepo);
 			shiftCalendar.setController(shiftCalendarCtrl);
             navService.registerPage(shiftCalendar);
-            
+
             // Edit work shift
             final Page editWorkShift = new EditWorkShiftPage();
             final Controller editWorkShiftCtrl = new EditWorkShiftController(authService, navService, workshiftRepo, employeeRepo);
