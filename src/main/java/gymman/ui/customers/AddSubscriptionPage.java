@@ -27,7 +27,7 @@ public class AddSubscriptionPage extends AbstractPage {
      */
     @Override
     public String getTitle() {
-        return "Create subscription";
+        return "Crea una tipologia di abbonamento";
     }
 
     /**

@@ -1,6 +1,7 @@
 package gymman;
 
 import java.time.LocalDate;
+import java.util.Arrays;
 import java.util.HashSet;
 import gymman.auth.AuthService;
 import gymman.auth.AuthServiceImpl;
@@ -10,12 +11,17 @@ import gymman.auth.RoleRepositoryImpl;
 import gymman.auth.User;
 import gymman.auth.UserRepository;
 import gymman.auth.UserRepositoryImpl;
+import gymman.customers.AdditionalService;
 import gymman.customers.AdditionalServiceRepository;
 import gymman.customers.AdditionalServiceRepositoryImpl;
+import gymman.customers.Customer;
+import gymman.customers.Customer.Gender;
 import gymman.customers.CustomerRepository;
 import gymman.customers.CustomerRepositoryImpl;
+import gymman.customers.Registration;
 import gymman.customers.RegistrationRepository;
 import gymman.customers.RegistrationRepositoryImpl;
+import gymman.customers.SubscriptionType;
 import gymman.customers.SubscriptionTypeRepository;
 import gymman.customers.SubscriptionTypeRepositoryImpl;
 import gymman.employees.CalendarService;
@@ -162,7 +168,7 @@ public class Main extends Application {
 			final Controller shiftCalendarCtrl = new ShiftCalendarController(calendarService, navService, employeeRepo);
 			shiftCalendar.setController(shiftCalendarCtrl);
             navService.registerPage(shiftCalendar);
-            
+
             // Edit work shift
             final Page editWorkShift = new EditWorkShiftPage();
             final Controller editWorkShiftCtrl = new EditWorkShiftController(authService, navService, workshiftRepo, employeeRepo);
@@ -304,6 +310,211 @@ public class Main extends Application {
 				.address("abc")
 				.phone("+39 123 456 7890")
                 .build());
+
+			// customer
+			final Customer manfredonia = Customer.builder()
+					.firstname("Daniele")
+					.lastname("Manfredonia")
+					.username("dManfre")
+					.gender(Gender.M)
+					.birthdate(LocalDate.of(1998, 7, 10))
+					.email("danimanfre@gmail.com")
+					.telephoneNumber("3476589236")
+					.fiscalCode("DNLMNF10F34M455F")
+					.build();
+
+			final Customer mari = Customer.builder()
+					.firstname("Mattia")
+					.lastname("Mari")
+					.username("mMari")
+					.gender(Gender.M)
+					.birthdate(LocalDate.of(1996, 4, 9))
+					.email("mattimari@gmail.com")
+					.telephoneNumber("3317538295")
+					.fiscalCode("MTAMRI53F86S315I")
+					.build();
+
+			final Customer manzi = Customer.builder()
+					.firstname("Matteo")
+					.lastname("Manzi")
+					.username("mManzi")
+					.gender(Gender.M)
+					.birthdate(LocalDate.of(1995, 5, 22))
+					.email("matteomanz@gmail.com")
+					.telephoneNumber("3476589236")
+					.fiscalCode("MTOMAN34F67F325F")
+					.build();
+
+			final Customer guri = Customer.builder()
+					.firstname("Sokol")
+					.lastname("Guri")
+					.username("sGuri")
+					.gender(Gender.M)
+					.birthdate(LocalDate.of(1997, 5, 12))
+					.email("sokolguri@gmail.com")
+					.telephoneNumber("3475939485")
+					.fiscalCode("SKLGRI39F75H374G")
+					.build();
+
+			final Customer vavusotto = Customer.builder()
+					.firstname("Matteo")
+					.lastname("Vavusotto")
+					.username("mVavu")
+					.gender(Gender.M)
+					.birthdate(LocalDate.of(1996, 10, 20))
+					.email("matteovavu@gmail.com")
+					.telephoneNumber("3338537491")
+					.fiscalCode("MTTVVS48K42H665V")
+					.build();
+
+			final Customer morigi = Customer.builder()
+					.firstname("Tommaso")
+					.lastname("Morigi")
+					.username("tMor")
+					.gender(Gender.M)
+					.birthdate(LocalDate.of(1998, 2, 8))
+					.email("tommasomoro@gmail.com")
+					.telephoneNumber("3297583268")
+					.fiscalCode("TMSMRG48D84S234D")
+					.build();
+
+			customerRepo.add(manfredonia);
+			customerRepo.add(mari);
+			customerRepo.add(manzi);
+			customerRepo.add(guri);
+			customerRepo.add(vavusotto);
+			customerRepo.add(morigi);
+
+			// subscription
+			final SubscriptionType salaPesi = SubscriptionType.builder()
+					.name("sala pesi")
+					.description("sollevare più pesi possibile per aumentare la massa muscolare.")
+					.unitPrice(12)
+					.build();
+
+			final SubscriptionType yoga = SubscriptionType.builder()
+					.name("yoga")
+					.description("una disciplina per il corpo, la mente e l’anima che serve a farci vivere meglio.")
+					.unitPrice(6)
+					.build();
+
+			final SubscriptionType pilates = SubscriptionType.builder()
+					.name("pilates")
+					.description("metodo di allenamento che insegna a prendere coscienza del proprio corpo,"
+							+ " per rafforzarlo, correggere la postura "
+							+ "e migliorare la fluidità e la precisione dei movimenti.")
+					.unitPrice(10)
+					.build();
+
+			final SubscriptionType spinning = SubscriptionType.builder()
+					.name("spinning")
+					.description("Gli allenamenti di spinning sono finalizzati principalmente"
+							+ " ad allenare la resistenza generale ma,"
+							+ " basandosi sulle variazioni di ritmo e sulle ripetute,"
+							+ " richiedendo quindi un dispendio energetico considerevole.")
+					.unitPrice(9)
+					.build();
+
+			subscriptionTypeRepo.add(salaPesi);
+			subscriptionTypeRepo.add(yoga);
+			subscriptionTypeRepo.add(pilates);
+			subscriptionTypeRepo.add(spinning);
+
+			// additional service
+			final AdditionalService sauna = AdditionalService.builder()
+					.name("sauna")
+					.description("contribuisce a migliorare ricambio e metabolismo."
+							+ " La sauna disintossica in profondità e, quindi,"
+							+ " rende la pelle luminosa e trasparente "
+							+ "ed i tessuti maggiormente elastici.")
+					.price(4)
+					.build();
+
+			final AdditionalService nuotoLibero = AdditionalService.builder()
+			.name("nuoto libero")
+			.description("sport completo che sollecita l’insieme "
+					+ "dei muscoli del corpo e che sviluppa la resistenza.")
+			.price(3)
+			.build();
+
+			final AdditionalService bibiteIllimitate = AdditionalService.builder()
+					.name("bibite illimitate")
+					.description("servizio che offre un numero"
+							+ "illimitato di bevande che sono necessarie"
+							+ "a manterenere il corpo idratato")
+					.price(10)
+					.build();
+
+			final AdditionalService sedutaMassaggi = AdditionalService.builder()
+					.name("seduta di massaggi")
+					.description("servizio che garantisce due sedute di"
+							+ "massaggi a settimana nelle giornate che preferisci.")
+					.price(10)
+					.build();
+
+			serviceRepo.add(sauna);
+			serviceRepo.add(nuotoLibero);
+			serviceRepo.add(bibiteIllimitate);
+			serviceRepo.add(sedutaMassaggi);
+
+			// registration
+			registrationRepo.add(Registration.builder()
+					.idClient(manfredonia.getId())
+					.duration(6)
+					.type(salaPesi)
+					.discount(20)
+					.additionalService(Arrays.asList(sauna,bibiteIllimitate))
+					.signingDate(LocalDate.of(2021, 01, 01))
+					.build());
+
+			registrationRepo.add(Registration.builder()
+					.idClient(manzi.getId())
+					.duration(2)
+					.type(yoga)
+					.discount(5)
+					.additionalService(Arrays.asList(nuotoLibero,bibiteIllimitate))
+					.signingDate(LocalDate.of(2021, 01, 03))
+					.build());
+
+			registrationRepo.add(Registration.builder()
+					.idClient(mari.getId())
+					.duration(1)
+					.type(salaPesi)
+					.discount(0)
+					.additionalService(Arrays.asList(sedutaMassaggi))
+					.signingDate(LocalDate.of(2021, 01, 03))
+					.build());
+
+			registrationRepo.add(Registration.builder()
+					.idClient(guri.getId())
+					.duration(12)
+					.type(pilates)
+					.discount(5)
+					.additionalService(null)
+					.signingDate(LocalDate.of(2021, 01, 28))
+					.build());
+
+			registrationRepo.add(Registration.builder()
+					.idClient(guri.getId())
+					.duration(3)
+					.type(spinning)
+					.discount(50)
+					.additionalService(Arrays.asList(bibiteIllimitate))
+					.signingDate(LocalDate.of(2021, 01, 01))
+					.build());
+
+			registrationRepo.add(Registration.builder()
+					.idClient(vavusotto.getId())
+					.duration(7)
+					.type(yoga)
+					.discount(30)
+					.additionalService(Arrays.asList(sauna,sedutaMassaggi))
+					.signingDate(LocalDate.of(2021, 01, 03))
+					.build());
+
+
+
+
 
             primaryStage.show();
             appController.onDisplay();

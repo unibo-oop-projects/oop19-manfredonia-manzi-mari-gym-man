@@ -2,6 +2,7 @@ package gymman.ui.customers;
 
 import gymman.ui.AbstractPage;
 
+// TODO: Auto-generated Javadoc
 /**
  * The Class AddServicePage.
  */
@@ -15,9 +16,7 @@ public class AddServicePage extends AbstractPage {
     }
 
     /**
-     * Gets the id.
-     *
-     * @return the id
+     * {@inheritDoc}
      */
     @Override
     public String getId() {
@@ -25,19 +24,15 @@ public class AddServicePage extends AbstractPage {
     }
 
     /**
-     * Gets the title.
-     *
-     * @return the title
+     * {@inheritDoc}
      */
     @Override
     public String getTitle() {
-        return "Create additional service";
+        return "Crea un servizio aggiuntivo";
     }
 
     /**
-     * Checks for menu entry.
-     *
-     * @return true, if successful
+     * {@inheritDoc}
      */
     @Override
     public boolean hasMenuEntry() {

@@ -8,16 +8,14 @@ import gymman.ui.AbstractPage;
 public class AddCustomerPage extends AbstractPage {
 
     /**
-     * Instantiates a new adds the customer page.
+     * Instantiates a new customer service page.
      */
     public AddCustomerPage() {
         super(AddCustomerPage.class.getResource("creazioneCliente.fxml"));
     }
 
     /**
-     * Gets the id.
-     *
-     * @return the id
+     * {@inheritDoc}
      */
     @Override
     public String getId() {
@@ -25,19 +23,15 @@ public class AddCustomerPage extends AbstractPage {
     }
 
     /**
-     * Gets the title.
-     *
-     * @return the title
+     * {@inheritDoc}
      */
     @Override
     public String getTitle() {
-        return "Create customer";
+        return "Crea cliente";
     }
 
     /**
-     * Checks for menu entry.
-     *
-     * @return true, if successful
+     * {@inheritDoc}
      */
     @Override
     public boolean hasMenuEntry() {
