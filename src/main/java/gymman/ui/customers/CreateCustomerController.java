@@ -10,6 +10,7 @@ import java.util.Optional;
 import java.util.function.Function;
 
 import gymman.common.DuplicateEntityException;
+import gymman.common.IdGenerator;
 import gymman.customers.Customer;
 import gymman.customers.Customer.Gender;
 import gymman.customers.CustomerRepository;
@@ -86,6 +87,10 @@ public final class CreateCustomerController implements Controller {
     @FXML
     private TextField txfBirthdate;
 
+    /** The text field password. */
+    @FXML
+    private TextField txfPassword;
+
     /** The button to create. */
     @FXML
     private Button btnCreate;
@@ -142,7 +147,7 @@ public final class CreateCustomerController implements Controller {
                         .lastname(getTextTrimmed(this.txfLastName).toLowerCase(Locale.getDefault()))
                         .gender(this.cmbGender.getValue())
                         .fiscalCode(getTextTrimmed(this.txfFiscalCode).toUpperCase(Locale.getDefault()))
-                        .birthdate(LocalDate.parse(getTextTrimmed(this.txfBirthdate), DateTimeFormatter.ofPattern("dd/MM/yyyy")))
+                        .birthdate(LocalDate.parse(getTextTrimmed(this.txfBirthdate), DateTimeFormatter.ofPattern("d/M/yyyy")))
                         .email(getTextTrimmed(this.txfEmail).toLowerCase(Locale.getDefault()))
                         .telephoneNumber(getTextTrimmed(this.txfTelephoneNumber))
                         .username(getTextTrimmed(this.txfUsername));
@@ -250,6 +255,10 @@ public final class CreateCustomerController implements Controller {
             this.txfTelephoneNumber.setText(customer.getTelephoneNumber());
             this.txfUsername.setText(customer.getUsername());
             this.txfBirthdate.setText(customer.getBirthdate().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+            this.txfPassword.setDisable(true);
+        } else {
+        	this.txfPassword.setText(IdGenerator.generate());
+        	this.txfPassword.setDisable(false);
         }
     }
 }

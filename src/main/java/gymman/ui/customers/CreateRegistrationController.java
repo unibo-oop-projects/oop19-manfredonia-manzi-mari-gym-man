@@ -152,36 +152,33 @@ public final class CreateRegistrationController implements Controller {
         if (isBlank(this.txfDiscount)) {
             this.txfDiscount.setText("0");
         }
-        final Alert alertConfirmation = new Alert(AlertType.CONFIRMATION, "confermare iscrizione", ButtonType.YES, ButtonType.NO);
-        alertConfirmation.showAndWait();
-        if (alertConfirmation.getResult().equals(ButtonType.YES)) {
-            try {
-                final Registration.RegistrationBuilder registrationBuilder = Registration.builder()
-                        .type(this.cmbSubscription.getValue())
-                        .idClient(customer.get().getId())
-                        .signingDate(this.dtpStartDay.getValue())
-                        .discount(Double.valueOf(getTextTrimmed(this.txfDiscount)))
-                        .duration(Integer.valueOf(getTextTrimmed(this.txfDuration)))
-                        .additionalService(this.lstAdditionalService.getSelectedItems());
-                if (this.registration.isPresent()) {
-                    registrationBuilder.id(this.registration.get().getId());
-                }
-                final Registration newRegistration = registrationBuilder.build();
-                final Alert confirmPrice = new Alert(AlertType.INFORMATION, "Costo abbonamento" + " "
-                                        + new BigDecimal(newRegistration.getPrice()).setScale(2, BigDecimal.ROUND_UP)
-                                        .doubleValue() + "€" + "\nConfermare?", ButtonType.YES, ButtonType.NO);
-                confirmPrice.showAndWait();
-                if (confirmPrice.getResult().equals(ButtonType.YES)) {
-                    this.registrationRepo.add(newRegistration);
-                }
-                this.clearForm();
-                this.deselectAllfields();
-                this.navService.back();
-            } catch (DuplicateEntityException e) {
-                new Alert(AlertType.WARNING, "Registrazione già eseguita", ButtonType.OK).showAndWait();
-            } catch (InvalidValueException e) {
-                new Alert(AlertType.ERROR, e.getMessage(), ButtonType.OK).showAndWait();
+
+        try {
+            final Registration.RegistrationBuilder registrationBuilder = Registration.builder()
+                    .type(this.cmbSubscription.getValue())
+                    .idClient(customer.get().getId())
+                    .signingDate(this.dtpStartDay.getValue())
+                    .discount(Double.valueOf(getTextTrimmed(this.txfDiscount)))
+                    .duration(Integer.valueOf(getTextTrimmed(this.txfDuration)))
+                    .additionalService(this.lstAdditionalService.getSelectedItems());
+            if (this.registration.isPresent()) {
+                registrationBuilder.id(this.registration.get().getId());
             }
+            final Registration newRegistration = registrationBuilder.build();
+            final Alert confirmPrice = new Alert(AlertType.INFORMATION, "Costo abbonamento" + " "
+                                    + new BigDecimal(newRegistration.getPrice()).setScale(2, BigDecimal.ROUND_UP)
+                                    .doubleValue() + "€" + "\nConfermare?", ButtonType.YES, ButtonType.NO);
+            confirmPrice.showAndWait();
+            if (confirmPrice.getResult().equals(ButtonType.YES)) {
+                this.registrationRepo.add(newRegistration);
+            }
+            this.clearForm();
+            this.deselectAllfields();
+            this.navService.back();
+        } catch (DuplicateEntityException e) {
+            new Alert(AlertType.WARNING, "Registrazione già eseguita", ButtonType.OK).showAndWait();
+        } catch (InvalidValueException e) {
+            new Alert(AlertType.ERROR, e.getMessage(), ButtonType.OK).showAndWait();
         }
     }
 

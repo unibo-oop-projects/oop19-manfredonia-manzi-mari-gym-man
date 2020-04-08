@@ -12,7 +12,7 @@ import lombok.Getter;
 /**
  * The Class CostumerImpl implements the concept of customer who goes to gym.
  */
-public final class Customer extends BaseEntity {
+public final class Customer extends BaseEntity{
 
     /**
      * The Class Gender.
@@ -122,7 +122,7 @@ public final class Customer extends BaseEntity {
      * @return true, if birth date is properly formated
      */
     public static boolean isBirthdateValid(final String date) {
-        final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("d/M/yyyy");
 
         try {
             final LocalDate parsed = LocalDate.parse(date.trim(), formatter);

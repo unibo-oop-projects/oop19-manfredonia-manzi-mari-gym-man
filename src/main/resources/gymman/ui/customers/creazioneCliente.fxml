@@ -81,9 +81,27 @@
                   </VBox>
                </children>
             </HBox>
-            <HBox>
+            <HBox spacing="16.0">
                <children>
-                  <Button fx:id="btnCreate" defaultButton="true" disable="true" mnemonicParsing="false" onAction="#create" text="Crea" />
+                  <VBox spacing="8.0">
+                     <children>
+                        <Label text="Password" />
+                        <TextField fx:id="txfPassword" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <HBox alignment="BOTTOM_RIGHT">
+               <children>
+                  <VBox spacing="8.0">
+                     <children>
+                        <Button fx:id="btnCreate" defaultButton="true" mnemonicParsing="false" onAction="#create" prefWidth="40.0" text="Crea">
+                           <VBox.margin>
+                              <Insets top="24.0" />
+                           </VBox.margin>
+                        </Button>
+                     </children>
+                  </VBox>
                </children>
             </HBox>
          </children>
