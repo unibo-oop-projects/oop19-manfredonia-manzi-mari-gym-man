@@ -27,8 +27,8 @@ public class NewToolController implements Controller{
     /** The btncrea. */
     @FXML private Button btncrea;
 
-    /** The txtnumserie. */
-    @FXML private TextField txtname, txtmanutenzione, txtnumserie;
+    /** The txtidentificativo. */
+    @FXML private TextField txtname, txtmanutenzione, txtidentificativo;
 
     /** The txtdescrizione. */
     @FXML private TextArea txtdescrizione;
@@ -41,6 +41,7 @@ public class NewToolController implements Controller{
 
     /** The tool. */
     private Optional<Tool> tool = Optional.empty();
+
 
     /**
      * Instantiates a new new tool controller.
@@ -74,7 +75,7 @@ public class NewToolController implements Controller{
             this.txtname.setText(tool.getName());
             this.txtdescrizione.setText(tool.getDesc());
             this.txtmanutenzione.setText(tool.getMaintenance().toString());
-            this.txtnumserie.setText(tool.getNumseriale());
+            this.txtidentificativo.setText(tool.getNumseriale());
         }else {
         	clearAll();
         }
@@ -91,11 +92,11 @@ public class NewToolController implements Controller{
             Alert alert = new Alert(AlertType.CONFIRMATION, "Creare l'attrezzo?", ButtonType.YES,ButtonType.NO);
             alert.showAndWait();
             if(alert.getResult()==ButtonType.YES) {
-                   final Tool.ToolBuilder toolBuilder = Tool.builder()
-                           .name(this.txtname.getText().toLowerCase(Locale.getDefault()).trim())
-                           .desc(this.txtdescrizione.getText().trim())
-                           .numseriale(this.txtnumserie.getText().toUpperCase(Locale.getDefault()).trim())
-                           .maintenance(Integer.valueOf(this.txtmanutenzione.getText()));
+        		final Tool.ToolBuilder toolBuilder = Tool.builder()
+                          .name(this.txtname.getText().toLowerCase(Locale.getDefault()).trim())
+                          .desc(this.txtdescrizione.getText().trim())
+                          .numseriale(this.txtidentificativo.getText().toUpperCase(Locale.getDefault()).trim())
+                          .maintenance(Integer.valueOf(this.txtmanutenzione.getText()));
                    if(this.tool.isPresent()) {
                        toolBuilder.id(tool.get().getId());
                    }
@@ -110,10 +111,6 @@ public class NewToolController implements Controller{
                 } catch (NumberFormatException e) {
                     alert = new Alert(AlertType.WARNING,"Valore Manutenzione Errato",ButtonType.OK);
                     alert.showAndWait();
-                } catch (InvalidValueException e) {
-                    alert = new Alert(AlertType.WARNING,"Nome Inserito Errato",ButtonType.OK);
-                    alert.showAndWait();
-
                 }
             }
         }
@@ -134,11 +131,11 @@ public class NewToolController implements Controller{
             error += "- Nome \n";
             test = true;
         }
-        if (this.txtdescrizione.getText().trim().length() == 0) {
+        /*if (this.txtdescrizione.getText().trim().length() == 0) {
             this.highlight(this.txtdescrizione);
             error += "- Descrizione \n";
             test = true;
-        }
+        }*/
         if(!this.txtmanutenzione.getText().trim().matches("[0-9]+(\\[0-9]+){0,1}")
             || Integer.valueOf(this.txtmanutenzione.getText()) > 12
             || Integer.valueOf(this.txtmanutenzione.getText()) < 0
@@ -147,8 +144,8 @@ public class NewToolController implements Controller{
             error += "- Periodo manutenzione \n";
             test = true;
         }
-        if(this.txtnumserie.getText().trim().length()== 0) {
-            this.highlight(this.txtnumserie);
+        if(this.txtidentificativo.getText().trim().length()== 0) {
+            this.highlight(this.txtidentificativo);
             error += "- Seriale \n";
             test = true;
         }
@@ -167,7 +164,7 @@ public class NewToolController implements Controller{
         this.txtname.clear();
         this.txtdescrizione.clear();
         this.txtmanutenzione.clear();
-        this.txtnumserie.clear();
+        this.txtidentificativo.clear();
         initialize();
     }
 
@@ -178,7 +175,7 @@ public class NewToolController implements Controller{
         this.txtname.setStyle("");
         this.txtdescrizione.setStyle("");
         this.txtmanutenzione.setStyle("");
-        this.txtnumserie.setStyle("");
+        this.txtidentificativo.setStyle("");
     }
 
     /**

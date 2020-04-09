@@ -61,9 +61,6 @@ public final class Tool extends BaseEntity {
         if(isEmptyValue(name)) {
             throw new InvalidValueException("nome");
         }
-        if(isEmptyValue(desc)) {
-            throw new InvalidValueException("desc");
-        }
         if(isEmptyValue(numseriale)) {
             throw new InvalidValueException("numseriale");
         }
