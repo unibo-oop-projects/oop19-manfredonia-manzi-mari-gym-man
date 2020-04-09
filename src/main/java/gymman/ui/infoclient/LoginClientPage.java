@@ -28,4 +28,8 @@ public class LoginClientPage extends AbstractPage {
     public boolean hasMenuEntry() {
         return true;
     }
+   @Override
+   public boolean canNavigateBackTo() {
+   	return true;
+   }
 }

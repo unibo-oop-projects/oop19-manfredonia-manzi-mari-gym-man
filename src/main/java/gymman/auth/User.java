@@ -19,7 +19,7 @@ public class User extends BaseEntity {
 
 	/**
 	 * Check if the provided plaintext password is correct
-	 * 
+	 *
 	 * @param password Plaintext password
 	 * @return true if the password matches, false otherwise
 	 */
@@ -35,7 +35,7 @@ public class User extends BaseEntity {
 	/**
 	 * Utility method that checks if a password is formally valid, that is if a certain
 	 * length is reached.
-	 * 
+	 *
 	 * @param password Plaintext password
 	 * @return true if the password is valid, false otherwise
 	 */
@@ -47,7 +47,7 @@ public class User extends BaseEntity {
 
 	/**
 	 * Utility method that hashes an input string
-	 * 
+	 *
 	 * @param password
 	 * @return Hashed version of the input
 	 */
