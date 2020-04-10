@@ -153,9 +153,11 @@ public class InstructorController implements Controller {
 
                 this.cardNameLabel.setText(customer.getFirstname() + " " + customer.getLastname());
                 this.birthdayLabel.setText(customer.getBirthdate().toString());
-                this.durationLabel.setText(customerReg.getDuration() + " days");
                 this.typeLabel.setText(customerReg.getType().getName());
-                this.signInLabel.setText(customerReg.getSigningDate().toString());
+
+                // FIXME
+//                this.durationLabel.setText(customerReg.getDuration() + " days");
+//                this.signInLabel.setText(customerReg.getSigningDate().toString());
                 this.emailLabel.setText(customer.getEmail());
                 this.leftPane.setVisible(true);
             }
@@ -174,8 +176,10 @@ public class InstructorController implements Controller {
 
                 this.nav.getNavParams().set("customer", customer);
                 this.nav.getNavParams().set("type", customerReg.getType().getName());
-                this.nav.getNavParams().set("sinceDate", customerReg.getSigningDate());
-                this.nav.getNavParams().set("duration", customerReg.getDuration());
+
+                // FIXME
+//                this.nav.getNavParams().set("sinceDate", customerReg.getSigningDate());
+//                this.nav.getNavParams().set("duration", customerReg.getDuration());
             }
         } else {
             throw new IllegalArgumentException();

@@ -187,11 +187,13 @@ public class InfoClientController implements Controller {
            // TERZO SETTORE ABBONAMENTI
            final Optional<Registration> regis = this.regiRepo.getByIdClient(cust.getId()).stream().findFirst();
 
-           if(regis.isPresent()) {
-               this.lblDurataAbb.setText(String.valueOf(regis.get().getDuration()));
-               this.lblDataAbb.setText(regis.get().getSigningDate().plusDays(regis.get().getDuration()*30).toString());
-               this.lblTipologiaAbb.setText(regis.get().getType().getName().toString());
-           }
+           // FIXME
+//           if(regis.isPresent()) {
+//               this.lblDurataAbb.setText(String.valueOf(regis.get().getDuration()));
+//               this.lblDataAbb.setText(regis.get().getSigningDate().plusDays(regis.get().getDuration()*30).toString());
+//               this.lblTipologiaAbb.setText(regis.get().getType().getName().toString());
+//           }
+
            final ObservableList<AdditionalService> values = FXCollections.observableArrayList(this.serviceRepo.getByIdClient(cust.getId()));
            if(!values.isEmpty()) {
                nameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
@@ -289,8 +291,11 @@ public class InfoClientController implements Controller {
         final Registration customerReg = this.regiRepo.getByIdClient(customer.get().getId()).get(0);
         this.nav.getNavParams().set("customer", customer.get());
         this.nav.getNavParams().set("type", customerReg.getType().getName());
-        this.nav.getNavParams().set("sinceDate", customerReg.getSigningDate());
-        this.nav.getNavParams().set("duration", customerReg.getDuration());
+
+        // FIXME
+//        this.nav.getNavParams().set("sinceDate", customerReg.getSigningDate());
+//        this.nav.getNavParams().set("duration", customerReg.getDuration());
+
         this.nav.navigate("page_trainingProgram");
 
     }
