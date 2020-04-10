@@ -8,8 +8,6 @@ import gymman.auth.AuthServiceImpl;
 import gymman.auth.Role;
 import gymman.auth.RoleRepository;
 import gymman.auth.RoleRepositoryImpl;
-import gymman.auth.User;
-import gymman.auth.UserRepository;
 import gymman.customers.AdditionalService;
 import gymman.customers.AdditionalServiceRepository;
 import gymman.customers.AdditionalServiceRepositoryImpl;
@@ -96,8 +94,10 @@ import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
 public class Main extends Application {
-    public static final int WINDOW_WIDTH_MIN = 1200;
-    public static final int WINDOW_HEIGHT_MIN = 800;
+    public static final int WINDOW_WIDTH_MIN = 800;
+    public static final int WINDOW_HEIGHT_MIN = 600;
+    public static final int WINDOW_WIDTH_INITIAL = 1300;
+    public static final int WINDOW_HEIGHT_INITIAL = 850;
 
     @Override
     public void init() {
@@ -262,7 +262,7 @@ public class Main extends Application {
             infoclient.setController(infoclientCtrl);
             navService.registerPage(infoclient);
 
-            // InfoClient
+            // Customer Login
             final Page loginClient = new LoginClientPage();
             final Controller loginClientCtrl = new LoginClientController(customerRepo, navService);
             loginClient.setController(loginClientCtrl);
@@ -283,8 +283,10 @@ public class Main extends Application {
 
             final Scene scene = new Scene(root, WINDOW_WIDTH_MIN, WINDOW_HEIGHT_MIN);
 
-            primaryStage.setMinWidth(WINDOW_WIDTH_MIN);
             primaryStage.setMinHeight(WINDOW_HEIGHT_MIN);
+            primaryStage.setMinWidth(WINDOW_WIDTH_MIN);
+            primaryStage.setHeight(WINDOW_HEIGHT_INITIAL);
+            primaryStage.setWidth(WINDOW_WIDTH_INITIAL);
             primaryStage.setScene(scene);
             primaryStage.setTitle("GymMan");
 
