@@ -151,16 +151,16 @@ public final class CreateCustomerController implements Controller {
                         .email(getTextTrimmed(this.txfEmail).toLowerCase(Locale.getDefault()))
                         .telephoneNumber(getTextTrimmed(this.txfTelephoneNumber))
                         .username(getTextTrimmed(this.txfUsername));
-            if (this.customer.isPresent()) {
-                customerBuilder.id(this.customer.get().getId());
-                if(!this.txfPassword.getText().isEmpty()) {
-                    System.out.println(this.customer.get().getPassword() + "modificando la pass");
+
+                if (this.customer.isPresent()) {
+                    customerBuilder.id(this.customer.get().getId());
                     customerBuilder.passwordHash(this.customer.get().getPassword());
                 }
-            } else if(!this.txfPassword.getText().isEmpty()) {
-                System.out.println(this.txfPassword.getText());
-                customerBuilder.password(this.txfPassword.getText());
-            }
+
+                if(!this.txfPassword.getText().isEmpty()) {
+                    customerBuilder.password(this.txfPassword.getText());
+                }
+
                 this.customerRepo.add(customerBuilder.build());
                 clearForm();
                 this.navService.back();
