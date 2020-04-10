@@ -2,13 +2,16 @@ package gymman.ui.customers;
 
 import java.math.BigDecimal;
 import java.time.format.DateTimeFormatter;
+
 import gymman.auth.AuthService;
 import gymman.auth.Permission;
 import gymman.auth.PermissionImpl;
 import gymman.customers.Customer;
+import gymman.customers.NumberedRegistration;
 import gymman.customers.Registration;
 import gymman.customers.RegistrationRepository;
 import gymman.customers.SubscriptionType;
+import gymman.customers.TermRegistration;
 import gymman.ui.ButtonsCellFactory;
 import gymman.ui.Controller;
 import gymman.ui.navigation.NavigationService;
@@ -17,11 +20,12 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableColumn.CellDataFeatures;
 import javafx.scene.control.TableView;
-import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.TextAlignment;
@@ -63,6 +67,15 @@ public final class RegistrationController implements Controller {
     /** The label for discount. */
     @FXML
     private Label lbDiscount;
+
+    @FXML
+    private Label lbTypeRegistration;
+
+    @FXML
+    private Label lbDurationCount;
+
+    @FXML
+    private Label lbDateEntries;
 
     /** The box for additional services. */
     @FXML
@@ -117,8 +130,7 @@ public final class RegistrationController implements Controller {
         subscriptionCol.setCellValueFactory(new PropertyValueFactory<>("type"));
 
         lastDayCol.setCellValueFactory(cellData ->
-                        new SimpleStringProperty(cellData.getValue().getSigningDate().plusMonths(cellData.getValue().getDuration())
-                                .format(DateTimeFormatter.ofPattern("dd/MM/YYYY")).toString()));
+                        new SimpleStringProperty(setColumnValue(cellData)));
 
         final ButtonsCellFactory<Registration> buttonsFactory = new ButtonsCellFactory<>(4, 4);
 
@@ -146,6 +158,18 @@ public final class RegistrationController implements Controller {
         registrationTable.setItems(registrationList);
     }
 
+    private String setColumnValue(CellDataFeatures<Registration, String> cellData) {
+    	if(TermRegistration.class.isInstance(cellData.getValue())) {
+    		TermRegistration cellDataTerm = TermRegistration.class.cast(cellData.getValue());
+    		return cellDataTerm.getSigningDate().plusMonths(cellDataTerm.getDuration())
+                    .format(DateTimeFormatter.ofPattern("dd/MM/YYYY")).toString();
+    	}
+
+    	NumberedRegistration cellDataNumbered = NumberedRegistration.class.cast(cellData.getValue());
+    	return String.valueOf(cellDataNumbered.getMaxEntries()-cellDataNumbered.getEntriesCount());
+
+    }
+
     /**
      * Sets the information of registration when a cell is selected.
      */
@@ -154,8 +178,22 @@ public final class RegistrationController implements Controller {
         this.vboxService.getChildren().clear();
         final Registration registration = this.registrationTable.getSelectionModel().getSelectedItem();
         if (registration != null) {
-            this.lbSigninDate.setText(registration.getSigningDate() .format(DateTimeFormatter.ofPattern("dd/MM/YYYY")).toString());
-            this.lbDuration.setText(String.valueOf(registration.getDuration()));
+        	if (TermRegistration.class.isInstance(registration)) {
+        		this.lbTypeRegistration.setText("A tempo");
+        		final TermRegistration termRegistration = TermRegistration.class.cast(registration);
+        		this.lbDateEntries.setText("Data di inizio");
+        		this.lbDurationCount.setText("Durata(mesi)");
+        		this.lbSigninDate.setText(termRegistration.getSigningDate().format(DateTimeFormatter.ofPattern("d/M/YYYY")).toString());
+                this.lbDuration.setText(String.valueOf(termRegistration.getDuration()));
+        	} else {
+        		final NumberedRegistration numberedRegistration = NumberedRegistration.class.cast(registration);
+        		this.lbTypeRegistration.setText("A scalare");
+        		this.lbDateEntries.setText("Ingressi totali");
+        		this.lbDurationCount.setText("Ingressi effettuati");
+        		this.lbSigninDate.setText(String.valueOf(numberedRegistration.getMaxEntries()));
+        		this.lbDuration.setText(String.valueOf(numberedRegistration.getEntriesCount()));
+        	}
+
             this.lbPrice.setText(String.valueOf(new BigDecimal(registration.getPrice()).setScale(2, BigDecimal.ROUND_UP).doubleValue()));
             this.lbDiscount.setText(String.valueOf(registration.getDiscount() + " %"));
 
@@ -176,11 +214,21 @@ public final class RegistrationController implements Controller {
      */
     @Override
     public void onDisplay() {
-        this.vboxService.getChildren().clear();
+        this.clearField();
         final Object customerObj = this.navService.getNavParams().get("customer");
         if (customerObj != null && Customer.class.isInstance(customerObj)) {
             customer = Customer.class.cast(customerObj);
             this.registrationList.setAll(this.registrationRepo.getByIdClient(customer.getId()));
         }
    }
+
+	private void clearField() {
+		this.vboxService.getChildren().clear();
+		this.lbDiscount.setText("");
+		this.lbPrice.setText("");
+		this.lbTypeRegistration.setText("");
+		this.lbDuration.setText("");
+		this.lbSigninDate.setText("");
+
+	}
 }
