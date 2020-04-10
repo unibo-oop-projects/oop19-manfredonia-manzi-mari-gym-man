@@ -18,12 +18,13 @@ import gymman.customers.Customer;
 import gymman.customers.Customer.Gender;
 import gymman.customers.CustomerRepository;
 import gymman.customers.CustomerRepositoryImpl;
-import gymman.customers.Registration;
+import gymman.customers.NumberedRegistration;
 import gymman.customers.RegistrationRepository;
 import gymman.customers.RegistrationRepositoryImpl;
 import gymman.customers.SubscriptionType;
 import gymman.customers.SubscriptionTypeRepository;
 import gymman.customers.SubscriptionTypeRepositoryImpl;
+import gymman.customers.TermRegistration;
 import gymman.employees.CalendarService;
 import gymman.employees.Employee;
 import gymman.employees.EmployeeRepository;
@@ -459,7 +460,7 @@ public class Main extends Application {
 			serviceRepo.add(sedutaMassaggi);
 
 			// registration
-			registrationRepo.add(Registration.builder()
+			registrationRepo.add(TermRegistration.builder()
 					.idClient(manfredonia.getId())
 					.duration(6)
 					.type(salaPesi)
@@ -468,7 +469,7 @@ public class Main extends Application {
 					.signingDate(LocalDate.of(2021, 01, 01))
 					.build());
 
-			registrationRepo.add(Registration.builder()
+			registrationRepo.add(TermRegistration.builder()
 					.idClient(manzi.getId())
 					.duration(2)
 					.type(yoga)
@@ -477,7 +478,7 @@ public class Main extends Application {
 					.signingDate(LocalDate.of(2021, 01, 03))
 					.build());
 
-			registrationRepo.add(Registration.builder()
+			registrationRepo.add(TermRegistration.builder()
 					.idClient(mari.getId())
 					.duration(1)
 					.type(salaPesi)
@@ -486,7 +487,7 @@ public class Main extends Application {
 					.signingDate(LocalDate.of(2021, 01, 03))
 					.build());
 
-			registrationRepo.add(Registration.builder()
+			registrationRepo.add(TermRegistration.builder()
 					.idClient(guri.getId())
 					.duration(12)
 					.type(pilates)
@@ -495,7 +496,7 @@ public class Main extends Application {
 					.signingDate(LocalDate.of(2021, 01, 28))
 					.build());
 
-			registrationRepo.add(Registration.builder()
+			registrationRepo.add(TermRegistration.builder()
 					.idClient(guri.getId())
 					.duration(3)
 					.type(spinning)
@@ -504,13 +505,37 @@ public class Main extends Application {
 					.signingDate(LocalDate.of(2021, 01, 01))
 					.build());
 
-			registrationRepo.add(Registration.builder()
+			registrationRepo.add(TermRegistration.builder()
 					.idClient(vavusotto.getId())
 					.duration(7)
 					.type(yoga)
 					.discount(30)
 					.additionalService(Arrays.asList(sauna,sedutaMassaggi))
 					.signingDate(LocalDate.of(2021, 01, 03))
+					.build());
+
+			registrationRepo.add(NumberedRegistration.builder()
+					.idClient(manfredonia.getId())
+					.maxEntries(20)
+					.type(salaPesi)
+					.discount(20)
+					.additionalService(Arrays.asList(sauna))
+					.build());
+
+			registrationRepo.add(NumberedRegistration.builder()
+					.idClient(manzi.getId())
+					.maxEntries(15)
+					.type(yoga)
+					.discount(20)
+					.additionalService(Arrays.asList(bibiteIllimitate))
+					.build());
+
+			registrationRepo.add(NumberedRegistration.builder()
+					.idClient(mari.getId())
+					.maxEntries(50)
+					.type(pilates)
+					.discount(8)
+					.additionalService(Arrays.asList(nuotoLibero))
 					.build());
 
 
