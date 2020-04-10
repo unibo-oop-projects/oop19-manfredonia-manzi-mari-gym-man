@@ -5,21 +5,21 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.Locale;
 
-import gymman.common.BaseEntity;
+import com.google.common.hash.HashCode;
+
+import gymman.auth.User;
 import lombok.Builder;
 import lombok.Getter;
 
 /**
  * The Class CostumerImpl implements the concept of customer who goes to gym.
  */
-public final class Customer extends BaseEntity {
+public final class Customer extends User {
 
     /**
      * The Class Gender.
      */
     public enum Gender { M, F }
-
-    @Getter private String username;
 
     @Getter private String firstname;
 
@@ -67,7 +67,10 @@ public final class Customer extends BaseEntity {
         final String fiscalCode,
         final String email,
         final String telephoneNumber,
-        final String username
+        final String role,
+        final String username,
+        final String password,
+        final HashCode passwordHash
     ) {
         final Customer customer  = new Customer();
 
@@ -79,6 +82,10 @@ public final class Customer extends BaseEntity {
         }
         if (!isNameValid(lastname)) {
             throw new InvalidValueException("cognome");
+        }
+
+        if(password != null && !isValidPassword(password)) {
+            throw new InvalidValueException("password");
         }
 
         if (!isBirthdateValid(birthdate)) {
@@ -96,11 +103,20 @@ public final class Customer extends BaseEntity {
         customer.firstname = Character.toString(firstname.charAt(0)).toUpperCase(Locale.getDefault()) + firstname.substring(1);
         customer.lastname = Character.toString(lastname.charAt(0)).toUpperCase(Locale.getDefault()) + lastname.substring(1);
         customer.username = username;
+        customer.role = "CUSTOMER";
         customer.gender = gender;
         customer.birthdate = birthdate;
         customer.fiscalCode = fiscalCode;
         customer.email = email;
         customer.telephoneNumber = telephoneNumber;
+
+        if (password != null) {
+            customer.setPassword(password);
+        }
+
+        if (passwordHash != null) {
+            customer.password = HashCode.fromBytes(passwordHash.asBytes());
+        }
 
         return customer;
     }
@@ -122,7 +138,7 @@ public final class Customer extends BaseEntity {
      * @return true, if birth date is properly formated
      */
     public static boolean isBirthdateValid(final String date) {
-        final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("d/M/yyyy");
 
         try {
             final LocalDate parsed = LocalDate.parse(date.trim(), formatter);

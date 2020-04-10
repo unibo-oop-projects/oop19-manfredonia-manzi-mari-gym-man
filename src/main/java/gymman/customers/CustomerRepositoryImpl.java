@@ -27,13 +27,13 @@ public final class CustomerRepositoryImpl extends MemoryRepository<Customer> imp
      */
     @Override
     public void add(final Customer customer) throws DuplicateEntityException {
-        final Optional<Customer> existing = this.items.stream()
-                .filter(e -> e.getFiscalCode().equals(customer.getFiscalCode())
-                || e.getUsername().equals(customer.getUsername())
-                && !e.getId().equals(customer.getId()))
-                .findFirst();
-        if (existing.isPresent()) {
-            throw new DuplicateEntityException(customer.toString(), existing.toString());
+        final Optional<Customer> existingByFiscalCode = getByFiscalCode(customer.getFiscalCode());
+        final Optional<Customer> existingByUsername = getByUserName(customer.getUsername());
+        if (existingByFiscalCode.isPresent() && !existingByFiscalCode.get().getId().equals(customer.getId())) {
+            throw new DuplicateEntityException(customer.toString(), existingByFiscalCode.toString());
+        }
+        if (existingByUsername.isPresent() && !existingByUsername.get().getId().equals(customer.getId())) {
+            throw new DuplicateEntityException(customer.toString(), existingByUsername.toString());
         }
         super.add(customer);
     }

@@ -83,6 +83,16 @@
             </HBox>
             <HBox>
                <children>
+                  <VBox spacing="8.0">
+                     <children>
+                        <Label text="Password" />
+                        <TextField fx:id="txfPassword" onKeyReleased="#onTextChange" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <HBox alignment="BOTTOM_RIGHT">
+               <children>
                   <Button fx:id="btnCreate" defaultButton="true" disable="true" mnemonicParsing="false" onAction="#create" text="Crea" />
                </children>
             </HBox>
