@@ -4,22 +4,68 @@ import com.google.common.base.Charsets;
 import com.google.common.hash.HashCode;
 import com.google.common.hash.Hashing;
 import gymman.common.BaseEntity;
-import lombok.Builder;
 import lombok.Getter;
 
 /**
- * A User has a username, password and Role. It can login and logout from the system.
+ * A User represents any user of the system
  */
 public class User extends BaseEntity {
-	@Getter private String username;
-	@Getter private HashCode password;
-	@Getter private String role;
+	@Getter public String username;
+	@Getter public HashCode password;
+	@Getter public String role;
 
-	private User() { }
+	/**
+	 * Creates a blank user. Can be used when the child class uses the builder pattern
+	 */
+	public User() { }
+
+	/**
+	 * Creates a new user, without providing a password.
+	 * The entity id will be automatically generated
+	 *
+	 * @param username
+	 * @param role
+	 */
+	public User(final String username, final String role) {
+		this.username = username;
+		this.role = role;
+	}
+
+	/**
+	 * Creates a new user with the provided plaintext password.
+	 * The entity id will be automatically generated
+	 *
+	 * @param username
+	 * @param role
+	 * @param password
+	 */
+	public User(final String username, final String role, final String password) {
+		this(username, role);
+
+		if (!isValidPassword(password)) {
+			throw new IllegalArgumentException("La password deve contenere almeno 8 caratteri");
+		}
+
+		this.setPassword(password);
+	}
+
+	/**
+	 * Creates an existing user, with data ideally coming from a database
+	 *
+	 * @param username
+	 * @param role
+	 * @param id
+	 * @param passwordHash
+	 */
+	public User(final String username, final String role, final String id, final HashCode passwordHash) {
+		this(username, role);
+		this.id = id;
+		this.password = HashCode.fromBytes(passwordHash.asBytes());
+	}
 
 	/**
 	 * Check if the provided plaintext password is correct
-	 * 
+	 *
 	 * @param password Plaintext password
 	 * @return true if the password matches, false otherwise
 	 */
@@ -33,60 +79,33 @@ public class User extends BaseEntity {
 	}
 
 	/**
+	 * Sets the user password from plaintext
+	 * @param password Plaintext password
+	 */
+	protected void setPassword(final String password) {
+		this.password = getHash(password);
+	}
+
+	/**
 	 * Utility method that checks if a password is formally valid, that is if a certain
 	 * length is reached.
-	 * 
+	 *
 	 * @param password Plaintext password
 	 * @return true if the password is valid, false otherwise
 	 */
-	public static boolean isValidPassword(String password) {
+	public static boolean isValidPassword(final String password) {
 		return password != null
-			&& password.trim().length() > 0
+			&& password.trim().length() > 0 // password should not be blank
 			&& password.length() >= 8;
 	}
 
 	/**
 	 * Utility method that hashes an input string
-	 * 
+	 *
 	 * @param password
 	 * @return Hashed version of the input
 	 */
-	public static HashCode getHash(String password) {
+	public static HashCode getHash(final String password) {
 		return Hashing.sha256().hashString(password, Charsets.UTF_8);
-	}
-
-	private void setPassword(final String password) {
-		this.password = getHash(password);
-	}
-
-	@Builder
-	private static User of(
-		String id,
-		String username,
-		String password,
-		HashCode passwordHash,
-		String role
-	) {
-		final User user = new User();
-
-		if (id != null) {
-			user.id = id;
-		}
-
-		if (password != null) {
-			if (!isValidPassword(password)) {
-				throw new IllegalArgumentException("La password deve contenere almeno 8 caratteri");
-			}
-			user.setPassword(password);
-		}
-
-		if (passwordHash != null) {
-			user.password = HashCode.fromBytes(passwordHash.asBytes());
-		}
-
-		user.username = username;
-		user.role = role;
-
-		return user;
 	}
 }

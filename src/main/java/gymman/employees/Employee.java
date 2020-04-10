@@ -2,12 +2,14 @@ package gymman.employees;
 
 import java.time.LocalDate;
 import java.util.Locale;
-import gymman.common.BaseEntity;
+
+import com.google.common.hash.HashCode;
+
+import gymman.auth.User;
 import lombok.Builder;
 import lombok.Getter;
 
-public class Employee extends BaseEntity {
-    @Getter private String username;
+public class Employee extends User {
     @Getter private String firstname;
     @Getter private String lastname;
     @Getter private LocalDate birthdate;
@@ -15,7 +17,7 @@ public class Employee extends BaseEntity {
     @Getter private String address;
     @Getter private String phone;
 
-    private Employee() { }
+    private Employee() {}
 
     public String getName() {
         return this.firstname + " " + this.lastname;
@@ -46,12 +48,15 @@ public class Employee extends BaseEntity {
     private static Employee of(
         String id,
         String username,
+        String password,
+        HashCode passwordHash,
         String firstname,
         String lastname,
         LocalDate birthdate,
         String fiscalCode,
         String address,
-        String phone
+        String phone,
+        String role
     ) {
         Employee employee = new Employee();
 
@@ -62,6 +67,10 @@ public class Employee extends BaseEntity {
         if (!isValidUsername(username)) {
             throw new IllegalArgumentException("username");
         }
+
+        if (password != null && !isValidPassword(password)) {
+			throw new IllegalArgumentException("password");
+		}
 
         if (!isValidName(firstname)) {
             throw new IllegalArgumentException("firstname");
@@ -79,13 +88,29 @@ public class Employee extends BaseEntity {
             throw new IllegalArgumentException("fiscalCode");
         }
 
+        if (role == null) {
+            throw new IllegalArgumentException("role");
+        }
+
         employee.username = username;
         employee.firstname = firstname;
         employee.lastname = lastname;
         employee.birthdate = birthdate;
         employee.fiscalCode = fiscalCode;
         employee.address = address;
-        employee.phone = phone;
+        employee.role = role;
+
+        if (phone != null) {
+            employee.phone = phone;
+        }
+
+        if (password != null) {
+            employee.setPassword(password);
+        }
+
+        if (passwordHash != null) {
+            employee.password = HashCode.fromBytes(passwordHash.asBytes());
+        }
 
         return employee;
     }

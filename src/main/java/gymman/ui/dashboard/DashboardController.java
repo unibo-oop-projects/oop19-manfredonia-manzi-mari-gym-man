@@ -31,7 +31,7 @@ public class DashboardController implements Controller {
             return;
         }
 
-        this.employee = this.employeeRepo.getByUsername(this.auth.getLoggedInUser().getUsername()).get();
+        this.employee = this.employeeRepo.getEmployeeByUsername(this.auth.getLoggedInUser().getUsername()).get();
 
         String msg;
         try {

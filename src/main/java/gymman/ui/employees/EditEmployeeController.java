@@ -9,7 +9,7 @@ import gymman.auth.Role;
 import gymman.auth.RoleRepository;
 import gymman.common.DuplicateEntityException;
 import gymman.employees.Employee;
-import gymman.employees.EmployeeService;
+import gymman.employees.EmployeeRepository;
 import gymman.ui.Controller;
 import gymman.ui.navigation.NavigationService;
 import javafx.collections.FXCollections;
@@ -22,7 +22,7 @@ import javafx.scene.control.TextField;
 
 public class EditEmployeeController implements Controller {
     private final AuthService authService;
-    private final EmployeeService employeeService;
+    private final EmployeeRepository employeeRepo;
     private final NavigationService nav;
     private final RoleRepository roleRepo;
     private Optional<Employee> employee = Optional.empty();
@@ -42,12 +42,12 @@ public class EditEmployeeController implements Controller {
     private final DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     private Alert alertDuplicateEmployee = new Alert(AlertType.WARNING,
-            "Un impiegato con lo stesso username esiste già");
+            "Username già esistente");
 
-    public EditEmployeeController(AuthService auth, EmployeeService employeeService,
+    public EditEmployeeController(AuthService auth, EmployeeRepository employeeRepo,
             NavigationService nav, RoleRepository roleRepo) {
         this.authService = auth;
-        this.employeeService = employeeService;
+        this.employeeRepo = employeeRepo;
         this.nav = nav;
         this.roleRepo = roleRepo;
     }
@@ -62,7 +62,7 @@ public class EditEmployeeController implements Controller {
         final Object employeeObj = this.nav.getNavParams().get("employee");
         if (employeeObj != null && Employee.class.isInstance(employeeObj)) {
             final Employee employee = Employee.class.cast(employeeObj);
-            final Role role = this.employeeService.getRoleByEmployee(employee);
+            final Role role = this.roleRepo.getByName(employee.getRole()).orElse(null);
 
             this.employee = Optional.of(employee);
             this.txtUsername.setText(employee.getUsername());
@@ -94,14 +94,22 @@ public class EditEmployeeController implements Controller {
             .lastname(this.txtLastname.getText())
             .birthdate(LocalDate.parse(txtBirthdate.getText(), dateFormatter))
             .fiscalCode(this.txtFiscalCode.getText())
-            .address(this.txtAddress.getText()).phone(this.txtPhone.getText());
+            .address(this.txtAddress.getText()).phone(this.txtPhone.getText())
+            .role(this.cmbRole.getValue().getName());
 
         if (this.employee.isPresent()) {
             employeeBuilder.id(this.employee.get().getId());
+            employeeBuilder.passwordHash(this.employee.get().getPassword());
+        }
+
+        final String password = this.txtPassword.getText();
+
+        if (!password.isEmpty()) {
+            employeeBuilder.password(password);
         }
 
         try {
-            this.employeeService.addEmployee(employeeBuilder.build(), this.txtPassword.getText(), this.cmbRole.getValue());
+            this.employeeRepo.add(employeeBuilder.build());
             this.clearForm();
             this.nav.backOr("page_employee_list");
         } catch (DuplicateEntityException e) {

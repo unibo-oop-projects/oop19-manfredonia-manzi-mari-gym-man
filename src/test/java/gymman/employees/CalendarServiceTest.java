@@ -77,6 +77,7 @@ public class CalendarServiceTest {
                 .firstname("pippo")
                 .lastname("foo")
                 .fiscalCode("aaaaaa00a00a000a")
+                .role("ROLE_1")
                 .build();
 
         List<CalendarDay> days = this.cal.getCalendarForEmployee(empl, LocalDate.of(2019, 9, 10), 10);

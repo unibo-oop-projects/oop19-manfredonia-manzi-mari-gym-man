@@ -3,6 +3,8 @@ package gymman.employees;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
+
+import gymman.auth.User;
 import gymman.common.DuplicateEntityException;
 import gymman.common.MemoryRepository;
 import gymman.common.SearchUtils;
@@ -33,9 +35,36 @@ public class EmployeeRepositoryImpl extends MemoryRepository<Employee> implement
     }
 
     @Override
-    public Optional<Employee> getByUsername(String username) {
+    public Optional<Employee> getEmployeeByUsername(String username) {
         return this.items.stream()
             .filter(e -> e.getUsername().equals(username))
             .findFirst();
     }
+
+	@Override
+	public Optional<User> getUserByUsername(String username) {
+		Optional<Employee> employee = this.getEmployeeByUsername(username);
+
+		if (!employee.isPresent()) {
+			return Optional.empty();
+		}
+
+		return Optional.of(employee.get());
+	}
+
+	@Override
+	public boolean hasUsername(String username) {
+		return this.getUserByUsername(username).isPresent();
+	}
+
+	@Override
+	public Optional<User> getUserById(String id) {
+		Optional<Employee> employee = this.get(id);
+
+		if (!employee.isPresent()) {
+			return Optional.empty();
+		}
+
+		return Optional.of(employee.get());
+	}
 }

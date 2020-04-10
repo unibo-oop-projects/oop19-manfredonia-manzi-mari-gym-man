@@ -20,17 +20,8 @@ public class AuthServiceTest {
 
 	@Before
 	public void setUp() throws Exception {
-		user1 = User.builder().username("pippo")
-			.id("123")
-			.password("passpass")
-			.role("ROLE_1")
-			.build();
-
-		User user2 = User.builder().username("pluto")
-			.id("456")
-			.password("passpass")
-			.role("ROLE_2")
-			.build();
+		user1 = new User("pippo", "ROLE_1", "123", User.getHash("passpass"));
+		User user2 = new User("pippo", "ROLE_2", "456", User.getHash("passpass"));
 
 		Set<Permission> permissions1 = new HashSet<>(Arrays.asList(
 			new PermissionImpl("PERM_1", "foobar 1"),
@@ -50,13 +41,13 @@ public class AuthServiceTest {
 			.build();
 
 		UserRepository userRepo = Mockito.mock(UserRepository.class);
-		Mockito.when(userRepo.get("123")).thenReturn(Optional.of(user1));
+		Mockito.when(userRepo.getUserById("123")).thenReturn(Optional.of(user1));
 		Mockito.when(userRepo.hasUsername("pippo")).thenReturn(true);
-		Mockito.when(userRepo.getByUsername("pippo")).thenReturn(Optional.of(user1));
+		Mockito.when(userRepo.getUserByUsername("pippo")).thenReturn(Optional.of(user1));
 
-		Mockito.when(userRepo.get("456")).thenReturn(Optional.of(user2));
+		Mockito.when(userRepo.getUserById("456")).thenReturn(Optional.of(user2));
 		Mockito.when(userRepo.hasUsername("pluto")).thenReturn(true);
-		Mockito.when(userRepo.getByUsername("pluto")).thenReturn(Optional.of(user2));
+		Mockito.when(userRepo.getUserByUsername("pluto")).thenReturn(Optional.of(user2));
 
 		RoleRepository roleRepo = Mockito.mock(RoleRepository.class);
 		Mockito.when(roleRepo.getByName("ROLE_1")).thenReturn(Optional.of(role1));

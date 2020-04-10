@@ -10,7 +10,6 @@ import gymman.auth.RoleRepository;
 import gymman.auth.RoleRepositoryImpl;
 import gymman.auth.User;
 import gymman.auth.UserRepository;
-import gymman.auth.UserRepositoryImpl;
 import gymman.customers.AdditionalService;
 import gymman.customers.AdditionalServiceRepository;
 import gymman.customers.AdditionalServiceRepositoryImpl;
@@ -28,7 +27,6 @@ import gymman.employees.CalendarService;
 import gymman.employees.Employee;
 import gymman.employees.EmployeeRepository;
 import gymman.employees.EmployeeRepositoryImpl;
-import gymman.employees.EmployeeService;
 import gymman.employees.WorkShiftRepository;
 import gymman.employees.WorkShiftRepositoryImpl;
 import gymman.fitness.TrainingProgramRepository;
@@ -109,7 +107,6 @@ public class Main extends Application {
     public void start(final Stage primaryStage) {
         try {
             // Repositories
-            final UserRepository userRepo = new UserRepositoryImpl();
             final RoleRepository roleRepo = new RoleRepositoryImpl();
             final EmployeeRepository employeeRepo = new EmployeeRepositoryImpl();
             final CustomerRepository customerRepo = new CustomerRepositoryImpl();
@@ -121,11 +118,9 @@ public class Main extends Application {
             final TrainingProgramRepository trainingProgramRepo = new TrainingProgramRepositoryImpl();
             final BmiRepository bmirepo = new BmiRepository();
 
-
 		    // Services
 		    final NavigationService navService = new NavigationServiceImpl();
-			final AuthService authService = new AuthServiceImpl(userRepo, roleRepo);
-			final EmployeeService employeeService = new EmployeeService(userRepo, employeeRepo, roleRepo);
+			final AuthService authService = new AuthServiceImpl(employeeRepo, roleRepo);
 			final CalendarService calendarService = new CalendarService(workshiftRepo);
 
 			// Login
@@ -160,7 +155,7 @@ public class Main extends Application {
 
 			// Edit employee
 			final Page editEmployee = new EditEmployeePage();
-			final Controller editEmployeeCtrl = new EditEmployeeController(authService, employeeService, navService, roleRepo);
+			final Controller editEmployeeCtrl = new EditEmployeeController(authService, employeeRepo, navService, roleRepo);
 			editEmployee.setController(editEmployeeCtrl);
 			navService.registerPage(editEmployee);
 
@@ -297,15 +292,12 @@ public class Main extends Application {
                 .name("super_admin")
                 .permissions(new HashSet<>(authService.getRegisteredPermissions()))
                 .build());
-            userRepo.add(User.builder()
-				.username("superadmin")
-                .password("admin123")
-                .role("super_admin")
-				.build());
 			employeeRepo.add(Employee.builder()
 				.firstname("Admin")
 				.lastname("Admin")
 				.username("superadmin")
+				.password("admin123")
+				.role("super_admin")
 				.fiscalCode("ABCDEF99A67E123K")
 				.birthdate(LocalDate.of(1990, 1, 1))
 				.address("abc")

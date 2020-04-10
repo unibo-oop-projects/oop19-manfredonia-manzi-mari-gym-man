@@ -24,7 +24,7 @@ public class AuthServiceImpl implements AuthService {
 
 	@Override
 	public void login(final String username, final String password) {
-		Optional<User> user = this.userRepo.getByUsername(username);
+		Optional<User> user = this.userRepo.getUserByUsername(username);
 		if (!user.isPresent()) {
 			throw new LoginException(String.format("User '%s' not found", username));
 		}

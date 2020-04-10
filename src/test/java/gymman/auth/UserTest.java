@@ -15,7 +15,7 @@ public class UserTest {
 
 	@Test
 	public void testCanVerifyPassword() {
-		User user = User.builder().username("pippo").password("plutopluto").build();
+		User user = new User("pippo", "ROLE_1", "plutopluto");
 
 		assertThat(user.verifyPassword("plutopluto"), is(true));
 		assertThat(user.verifyPassword("paperino"), is(false));
@@ -23,19 +23,13 @@ public class UserTest {
 
 	@Test
 	public void testCanGetRole() {
-		User user = User.builder().username("pippo")
-			.password("plutopluto")
-			.role("role1")
-			.build();
+		User user = new User("pippo", "ROLE_1", "plutopluto");
 
-		assertThat(user.getRole(), is("role1"));
+		assertThat(user.getRole(), is("ROLE_1"));
 	}
 
 	@Test(expected=IllegalArgumentException.class)
 	public void testErrorOnInvalidPassword() {
-		User.builder()
-			.username("pippo")
-			.password("abc") // password is not long enough
-			.build();
+		User user = new User("pippo", "ROLE_1", "abc"); // password is not long enough
 	}
 }
