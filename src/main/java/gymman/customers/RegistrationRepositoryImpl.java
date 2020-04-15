@@ -26,19 +26,19 @@ public final class RegistrationRepositoryImpl extends MemoryRepository<Registrat
     @Override
     public void add(final Registration registration) throws DuplicateEntityException {
         final List<Registration> existing = this.items.stream()
-                .filter(e -> e.getClass().isInstance(TermRegistration.class) && e.getIdClient().equals(registration.getIdClient())
+                .filter(e -> e instanceof TermRegistration && e.getIdClient().equals(registration.getIdClient())
                 && !e.getId().equals(registration.getId()))
                 .map(e -> (TermRegistration) e)
                 .collect(Collectors.toList());
         List<Boolean> activeRegistration = Stream.of(false).collect(Collectors.toList());
-        if(registration.getClass().isInstance(TermRegistration.class)) {
+        if(registration instanceof TermRegistration) {
+            final TermRegistration termRegistration = TermRegistration.class.cast(registration);
         	activeRegistration = existing.stream()
                     .filter(e -> e.getType().equals(registration.getType()))
-                    .map(e -> e.isActive(((TermRegistration) registration).getSigningDate()))
+                    .map(e -> e.isActive(termRegistration.getSigningDate()))
                     .collect(Collectors.toList());
         }
-
-        if (!(existing instanceof NumberedRegistration) && activeRegistration.contains(true)) {
+        if (!(registration instanceof NumberedRegistration) && activeRegistration.contains(true)) {
             throw new DuplicateEntityException(registration.toString(), existing.toString());
         }
         super.add(registration);

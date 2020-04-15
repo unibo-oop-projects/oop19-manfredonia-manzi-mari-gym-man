@@ -10,6 +10,7 @@ import java.util.Optional;
 import java.util.function.Function;
 
 import gymman.common.DuplicateEntityException;
+import gymman.common.IdGenerator;
 import gymman.customers.Customer;
 import gymman.customers.Customer.Gender;
 import gymman.customers.CustomerRepository;
@@ -86,6 +87,9 @@ public final class CreateCustomerController implements Controller {
     @FXML
     private TextField txfBirthdate;
 
+    @FXML
+    private TextField txfPassword;
+
     /** The button to create. */
     @FXML
     private Button btnCreate;
@@ -110,6 +114,7 @@ public final class CreateCustomerController implements Controller {
             this.checkFunctions.put("txfEmail", Customer::isEmailValid);
             this.checkFunctions.put("txfTelephoneNumber", Customer::isTelephoneNumberValid);
             this.checkFunctions.put("txfBirthdate", Customer::isBirthdateValid);
+            this.checkFunctions.put("txfPassword", Customer::isValidPassword);
         }
 
 
@@ -142,13 +147,20 @@ public final class CreateCustomerController implements Controller {
                         .lastname(getTextTrimmed(this.txfLastName).toLowerCase(Locale.getDefault()))
                         .gender(this.cmbGender.getValue())
                         .fiscalCode(getTextTrimmed(this.txfFiscalCode).toUpperCase(Locale.getDefault()))
-                        .birthdate(LocalDate.parse(getTextTrimmed(this.txfBirthdate), DateTimeFormatter.ofPattern("dd/MM/yyyy")))
+                        .birthdate(LocalDate.parse(getTextTrimmed(this.txfBirthdate), DateTimeFormatter.ofPattern("d/M/yyyy")))
                         .email(getTextTrimmed(this.txfEmail).toLowerCase(Locale.getDefault()))
                         .telephoneNumber(getTextTrimmed(this.txfTelephoneNumber))
                         .username(getTextTrimmed(this.txfUsername));
-            if (this.customer.isPresent()) {
-                customerBuilder.id(this.customer.get().getId());
-            }
+
+                if (this.customer.isPresent()) {
+                    customerBuilder.id(this.customer.get().getId());
+                    customerBuilder.passwordHash(this.customer.get().getPassword());
+                }
+
+                if(!this.txfPassword.getText().isEmpty()) {
+                    customerBuilder.password(this.txfPassword.getText());
+                }
+
                 this.customerRepo.add(customerBuilder.build());
                 clearForm();
                 this.navService.back();
@@ -174,6 +186,7 @@ public final class CreateCustomerController implements Controller {
         this.txfTelephoneNumber.clear();
         this.txfUsername.clear();
         this.cmbGender.setValue(null);
+        this.txfPassword.clear();
     }
 
     /**
@@ -225,6 +238,7 @@ public final class CreateCustomerController implements Controller {
      */
     @Override
     public void onDisplay() {
+        System.out.println(txfPassword.getId()+"ciao");
         customer = Optional.empty();
         this.btnCreate.setDisable(true);
         this.deselectAllfields();
@@ -249,7 +263,10 @@ public final class CreateCustomerController implements Controller {
             this.txfEmail.setText(customer.getEmail());
             this.txfTelephoneNumber.setText(customer.getTelephoneNumber());
             this.txfUsername.setText(customer.getUsername());
+            this.txfPassword.setText("");
             this.txfBirthdate.setText(customer.getBirthdate().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+        } else {
+            this.txfPassword.setText(IdGenerator.generate());
         }
     }
 }

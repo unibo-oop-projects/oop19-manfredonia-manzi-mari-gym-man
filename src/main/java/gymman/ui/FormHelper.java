@@ -9,6 +9,8 @@ public class FormHelper {
     public static boolean isFilledOut(Node form) {
         return form.lookupAll("TextField").stream()
                 .filter(TextField.class::isInstance)
+                .filter(e -> !e.isDisabled())
+                .filter(e -> !e.getId().equals("txfPassword"))
                 .map(TextField.class::cast)
                 .map(e -> !e.getText().trim().isEmpty())
                 .reduce(true, (a, b) -> a = a && b);

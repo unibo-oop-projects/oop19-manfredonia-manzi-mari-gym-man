@@ -185,7 +185,9 @@ public final class CreateRegistrationController implements Controller {
     					.discount(Double.valueOf(getTextTrimmed(this.txfDiscount)))
                         .duration(Integer.valueOf(getTextTrimmed(this.txfDuration)))
                         .additionalService(this.lstAdditionalService.getSelectedItems());
+    			System.out.println(this.registration.isPresent());
     			if (this.registration.isPresent()) {
+    			    System.out.println("entro");
     				termRegistrationBuilder.id(this.registration.get().getId());
     			}
     			final Registration newRegistration = termRegistrationBuilder.build();
@@ -233,34 +235,6 @@ public final class CreateRegistrationController implements Controller {
         		}
         	}
     	}
-            /*try {
-                final Registration.RegistrationBuilder registrationBuilder = Registration.builder()
-                        .type(this.cmbSubscription.getValue())
-                        .idClient(customer.get().getId())
-                        .signingDate(this.dtpStartDay.getValue())
-                        .discount(Double.valueOf(getTextTrimmed(this.txfDiscount)))
-                        .duration(Integer.valueOf(getTextTrimmed(this.txfDuration)))
-                        .additionalService(this.lstAdditionalService.getSelectedItems());
-                if (this.registration.isPresent()) {
-                    registrationBuilder.id(this.registration.get().getId());
-                }
-                final Registration newRegistration = registrationBuilder.build();
-                final Alert confirmPrice = new Alert(AlertType.INFORMATION, "Costo abbonamento" + " "
-                                        + new BigDecimal(newRegistration.getPrice()).setScale(2, BigDecimal.ROUND_UP)
-                                        .doubleValue() + "€" + "\nConfermare?", ButtonType.YES, ButtonType.NO);
-                confirmPrice.showAndWait();
-                if (confirmPrice.getResult().equals(ButtonType.YES)) {
-                    this.registrationRepo.add(newRegistration);
-                }
-                this.clearForm();
-                this.deselectAllfields();
-                this.navService.back();
-            } catch (DuplicateEntityException e) {
-                new Alert(AlertType.WARNING, "Registrazione già eseguita", ButtonType.OK).showAndWait();
-            } catch (InvalidValueException e) {
-                new Alert(AlertType.ERROR, e.getMessage(), ButtonType.OK).showAndWait();
-            }
-        }*/
 
 
     /**
@@ -279,7 +253,7 @@ public final class CreateRegistrationController implements Controller {
      * Method to deselect the fields of form.
      */
     private void deselectAllfields() {
-        this.txfDiscount.setText("");
+        this.txfDiscount.setStyle("");
         this.txfDuration.setStyle("");
         this.dtpStartDay.setStyle("");
         this.cmbSubscription.setStyle("");
@@ -367,7 +341,8 @@ public final class CreateRegistrationController implements Controller {
     private void setRegistrationInfoToModify() {
         final Object registrationObj = this.navService.getNavParams().get("registration");
         if (registrationObj != null && Registration.class.isInstance(registrationObj)) {
-        	final Registration registration = Registration.class.cast(registrationObj);
+        	Registration registration = Registration.class.cast(registrationObj);
+            this.registration = Optional.of(Registration.class.cast(registrationObj));
         	this.lbCustomer.setText(this.customerRepo.get(registration.getIdClient()).get().getFirstname()
                     + " " + this.customerRepo.get(registration.getIdClient()).get().getLastname());
         	this.lbBirthDate.setText(this.customerRepo.get(registration.getIdClient()).get().getBirthdate().toString());
@@ -376,17 +351,18 @@ public final class CreateRegistrationController implements Controller {
             this.lstAdditionalService.setItems(this.serviceRepo.getAll());
             this.lstAdditionalService.setSelected(registration.getAdditionalService());
         	if(TermRegistration.class.isInstance(registrationObj)) {
-        		final TermRegistration termRegistration = TermRegistration.class.cast(registrationObj);
+        		registration = TermRegistration.class.cast(registrationObj);
 
                 this.termRadioButton.setSelected(true);
-                this.txfDuration.setText(String.valueOf(termRegistration.getDuration()));
-                this.txfDiscount.setText(String.valueOf(termRegistration.getDiscount()));
-                this.dtpStartDay.setValue(termRegistration.getSigningDate());
+                this.txfDuration.setText(String.valueOf(((TermRegistration) registration).getDuration()));
+                this.txfDiscount.setText(String.valueOf(registration.getDiscount()));
+                this.dtpStartDay.setValue(((TermRegistration) registration).getSigningDate());
         	} else if(NumberedRegistration.class.isInstance(registrationObj)) {
-        		final NumberedRegistration numberedRegistration = NumberedRegistration.class.cast(registrationObj);
+        	    registration = NumberedRegistration.class.cast(registrationObj);
+        	    this.registration = Optional.of(Registration.class.cast(registrationObj));
 
         		this.numberedRadioButton.setSelected(true);
-                this.txfEntries.setText(String.valueOf(numberedRegistration.getMaxEntries()));
+                this.txfEntries.setText(String.valueOf(((NumberedRegistration) registration).getMaxEntries()));
         	}
 
         }

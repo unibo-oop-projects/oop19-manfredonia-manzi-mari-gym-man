@@ -75,6 +75,9 @@ public final class RegistrationController implements Controller {
     private Label lbDurationCount;
 
     @FXML
+    private Label lbClient;
+
+    @FXML
     private Label lbDateEntries;
 
     /** The box for additional services. */
@@ -218,6 +221,7 @@ public final class RegistrationController implements Controller {
         final Object customerObj = this.navService.getNavParams().get("customer");
         if (customerObj != null && Customer.class.isInstance(customerObj)) {
             customer = Customer.class.cast(customerObj);
+            this.lbClient.setText(customer.getFirstname() + " " + customer.getLastname());
             this.registrationList.setAll(this.registrationRepo.getByIdClient(customer.getId()));
         }
    }

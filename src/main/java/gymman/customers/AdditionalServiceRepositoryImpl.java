@@ -73,13 +73,4 @@ public class AdditionalServiceRepositoryImpl extends MemoryRepository<Additional
                 .collect(Collectors.toList());
     }
 
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public List<AdditionalService> getByIdClient(String idClient) {
-        return this.items.stream()
-                .filter(e -> e.getIdClient().equals(idClient)).collect(Collectors.toList());
-    }
-
 }
