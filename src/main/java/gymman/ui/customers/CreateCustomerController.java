@@ -238,6 +238,7 @@ public final class CreateCustomerController implements Controller {
      */
     @Override
     public void onDisplay() {
+        System.out.println(txfPassword.getId()+"ciao");
         customer = Optional.empty();
         this.btnCreate.setDisable(true);
         this.deselectAllfields();
@@ -254,7 +255,6 @@ public final class CreateCustomerController implements Controller {
         final Object customerObj = this.navService.getNavParams().get("customer");
         if (customerObj != null && Customer.class.isInstance(customerObj)) {
             final Customer customer = Customer.class.cast(customerObj);
-            System.out.println(customer.getPassword());
             this.customer = Optional.of(customer);
             this.txfFirstName.setText(customer.getFirstname());
             this.txfLastName.setText(customer.getLastname());

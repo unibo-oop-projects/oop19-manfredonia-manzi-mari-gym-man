@@ -13,8 +13,6 @@ public final class AdditionalService extends BaseEntity {
 
     @Getter private String name;
 
-    @Getter private String idClient;
-
     @Getter private String description;
 
     @Getter private double price;

@@ -8,8 +8,6 @@ import gymman.auth.AuthServiceImpl;
 import gymman.auth.Role;
 import gymman.auth.RoleRepository;
 import gymman.auth.RoleRepositoryImpl;
-import gymman.auth.User;
-import gymman.auth.UserRepository;
 import gymman.customers.AdditionalService;
 import gymman.customers.AdditionalServiceRepository;
 import gymman.customers.AdditionalServiceRepositoryImpl;
