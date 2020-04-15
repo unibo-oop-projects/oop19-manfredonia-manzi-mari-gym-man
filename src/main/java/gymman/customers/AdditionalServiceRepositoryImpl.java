@@ -72,4 +72,5 @@ public class AdditionalServiceRepositoryImpl extends MemoryRepository<Additional
                 .filter(e -> e.getName().toLowerCase(Locale.getDefault()).contains(name.toLowerCase(Locale.getDefault())))
                 .collect(Collectors.toList());
     }
+
 }

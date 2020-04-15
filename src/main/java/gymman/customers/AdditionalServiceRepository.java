@@ -40,13 +40,4 @@ public interface AdditionalServiceRepository extends Repository<AdditionalServic
      * @return the list of additional services that match by this name.
      */
     List<AdditionalService> searchByName(String name);
-
-
-    /**
-     * Search by id.
-     *
-     * @param idClient the client id to look for
-     * @return the list of additional services that match by this id.
-     */
-    List<AdditionalService> getByIdClient(String idClient);
 }
