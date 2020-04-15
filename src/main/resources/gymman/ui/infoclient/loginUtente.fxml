@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="221.0" prefWidth="330.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="221.0" prefWidth="330.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <VBox maxHeight="-Infinity">
          <children>
@@ -26,12 +26,29 @@
                <children>
                   <VBox spacing="20.0">
                      <children>
-                        <Label fx:id="desclbl" text="Username" />
+                        <Label fx:id="lblUsername" text="Username" />
                      </children>
                   </VBox>
                   <VBox spacing="10.0">
                      <children>
                         <TextField fx:id="txtUserName" />
+                     </children>
+                  </VBox>
+               </children>
+               <padding>
+                  <Insets bottom="5.0" top="5.0" />
+               </padding>
+            </HBox>
+            <HBox spacing="10.0">
+               <children>
+                  <VBox spacing="20.0">
+                     <children>
+                        <Label fx:id="lblPassword" text="Password" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="10.0">
+                     <children>
+                        <TextField fx:id="txtPassword" />
                      </children>
                   </VBox>
                </children>

@@ -1,16 +1,20 @@
 package gymman.ui.infoclient;
 
 import java.math.BigDecimal;
+import java.time.format.DateTimeFormatter;
 import java.util.Optional;
-import gymman.customers.AdditionalService;
 import gymman.customers.AdditionalServiceRepository;
 import gymman.customers.Customer;
+import gymman.customers.NumberedRegistration;
 import gymman.customers.Registration;
 import gymman.customers.RegistrationRepository;
+import gymman.customers.SubscriptionType;
+import gymman.customers.TermRegistration;
 import gymman.infoclient.Bmi;
 import gymman.infoclient.BmiRepository;
 import gymman.ui.Controller;
 import gymman.ui.navigation.NavigationService;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -18,6 +22,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TableColumn.CellDataFeatures;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.GridPane;
 
@@ -54,10 +59,16 @@ public class InfoClientController implements Controller {
     @FXML private Label lblTipologiaAbb;
 
     /** The lbl data abb. */
-    @FXML private Label lblDataAbb;
+    @FXML private Label lblDurata;
+
+    /** The lbl data entrata abb. */
+    @FXML private Label lblDateEntrata;
 
     /** The lbl durata abb. */
-    @FXML private Label lblDurataAbb;
+    @FXML private Label lblDuratacont;
+
+    /** The lbl durata abb. */
+    @FXML private Label lblDataStart;
 
     /** The btn updates. */
     @FXML private Button btnUpdates;
@@ -67,6 +78,9 @@ public class InfoClientController implements Controller {
 
     /** The grd graph bmi. */
     @FXML private GridPane grdGraphBmi;
+
+    /** The grd graph service. */
+    @FXML private GridPane grdGraphService;
 
     /** The lbl bmi 1. */
     @FXML private Label lblBmi1;
@@ -105,19 +119,22 @@ public class InfoClientController implements Controller {
     @FXML private Label lblBmi12;
 
     /** The service table. */
-    @FXML private TableView<AdditionalService> serviceTable;
+    @FXML private TableView<Registration> Tlbservice;
 
     /** The name col. */
-    @FXML private TableColumn<AdditionalService, String> nameCol;
+    @FXML private TableColumn<Registration, SubscriptionType> nameCol;
 
     /** The description col. */
-    @FXML private TableColumn<AdditionalService, String> descriptionCol;
+    @FXML private TableColumn<Registration, String> descriptionCol;
 
     /** The bmirepo. */
     private final BmiRepository bmirepo;
 
     /** The customer. */
     private Optional<Customer> customer = Optional.empty();
+
+    /** The list of registrations with which fill in the table. */
+    private final ObservableList<Registration> registrationList = FXCollections.observableArrayList();
 
     /** The service repo. */
     private final AdditionalServiceRepository serviceRepo;
@@ -141,7 +158,7 @@ public class InfoClientController implements Controller {
             final RegistrationRepository regiRepo,
             final BmiRepository bmirepo,
             final NavigationService nav) {
-        this.serviceRepo=serviceRepo;
+        this.serviceRepo = serviceRepo;
         this.regiRepo = regiRepo;
         this.bmirepo = bmirepo;
         this.nav = nav;
@@ -151,8 +168,29 @@ public class InfoClientController implements Controller {
     /**
      * Initialize.
      */
-    public void initialize() {}
+    public void initialize() {
 
+        nameCol.setCellValueFactory(new PropertyValueFactory<>("type"));
+
+        descriptionCol.setCellValueFactory(cellData ->
+                        new SimpleStringProperty(setColumnValue(cellData)));
+
+        Tlbservice.setItems(registrationList);
+   //     nameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
+    //    descriptionCol.setCellValueFactory(new PropertyValueFactory<>("description"));
+    }
+
+    private String setColumnValue(CellDataFeatures<Registration, String> cellData) {
+        if(TermRegistration.class.isInstance(cellData.getValue())) {
+            TermRegistration cellDataTerm = TermRegistration.class.cast(cellData.getValue());
+            return cellDataTerm.getSigningDate().plusMonths(cellDataTerm.getDuration())
+                    .format(DateTimeFormatter.ofPattern("dd/MM/YYYY")).toString();
+        }
+
+        NumberedRegistration cellDataNumbered = NumberedRegistration.class.cast(cellData.getValue());
+        return String.valueOf(cellDataNumbered.getMaxEntries()-cellDataNumbered.getEntriesCount());
+
+    }
     /*
      * Set all value on label
      */
@@ -160,7 +198,7 @@ public class InfoClientController implements Controller {
     public void onDisplay() {
         clearAll();
         //PRIMO SETTORE DATI PERSONALI
-        this.customer = Optional.empty();
+       // this.customer = Optional.empty();
         final Object customerObj = this.nav.getNavParams().get("customer");
         if(customerObj != null && Customer.class.isInstance(customerObj)) {
             final Customer cust = Customer.class.cast(customerObj);
@@ -170,6 +208,9 @@ public class InfoClientController implements Controller {
             this.lblFiscalCode.setText(cust.getFiscalCode().toString());
             this.lblDate.setText(cust.getBirthdate().toString());
             this.lblNameSurname.setText(cust.getFirstname().toString() + " " + cust.getLastname().toString());
+
+            // Riempio la tabella
+            this.registrationList.setAll(this.regiRepo.getByIdClient(cust.getId()));
 
             // SECONDO SETTORE CALCOLO BMI
             final Optional<Bmi> bmis = this.bmirepo.getByCustomerId(cust.getId()).stream()
@@ -186,20 +227,8 @@ public class InfoClientController implements Controller {
            }
            // TERZO SETTORE ABBONAMENTI
            final Optional<Registration> regis = this.regiRepo.getByIdClient(cust.getId()).stream().findFirst();
-
-           // FIXME
-//           if(regis.isPresent()) {
-//               this.lblDurataAbb.setText(String.valueOf(regis.get().getDuration()));
-//               this.lblDataAbb.setText(regis.get().getSigningDate().plusDays(regis.get().getDuration()*30).toString());
-//               this.lblTipologiaAbb.setText(regis.get().getType().getName().toString());
-//           }
-
-           final ObservableList<AdditionalService> values = FXCollections.observableArrayList(this.serviceRepo.getByIdClient(cust.getId()));
-           if(!values.isEmpty()) {
-               nameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
-               descriptionCol.setCellValueFactory(new PropertyValueFactory<>("description"));
-           }
         }
+
     }
 
    /**
@@ -214,9 +243,11 @@ public class InfoClientController implements Controller {
        this.lblFiscalCode.setText("Codice Fiscale");
        this.lblNameSurname.setText("Nome Cognome");
        this.lblPhone.setText("Numero Tel.");
-       this.lblDataAbb.setText("Data Scadenza");
-       this.lblDurataAbb.setText("Durata");
-       this.lblTipologiaAbb.setText("Tipologia");
+       this.lblDateEntrata.setText("Data di inizio");
+       this.lblDuratacont.setText("Durata(mesi)");
+       this.lblTipologiaAbb.setText("");
+       this.lblDurata.setText("");
+       this.lblDataStart.setText("");
        initialize();
    }
 
@@ -275,6 +306,32 @@ public class InfoClientController implements Controller {
     }
 
     /**
+     * Sets the information of registration when a cell is selected.
+     */
+    @FXML
+    private void setInfo() {
+    final Registration registration = this.Tlbservice.getSelectionModel().getSelectedItem();
+
+    if (registration != null) {
+        if (TermRegistration.class.isInstance(registration)) {
+            this.lblTipologiaAbb.setText("A tempo");
+            final TermRegistration termRegistration = TermRegistration.class.cast(registration);
+            this.lblDateEntrata.setText("Data di inizio");
+            this.lblDuratacont.setText("Durata(mesi)");
+            this.lblDataStart.setText(termRegistration.getSigningDate().format(DateTimeFormatter.ofPattern("d/M/YYYY")).toString());
+            this.lblDurata.setText(String.valueOf(termRegistration.getDuration()));
+        } else {
+            final NumberedRegistration numberedRegistration = NumberedRegistration.class.cast(registration);
+            this.lblTipologiaAbb.setText("A scalare");
+            this.lblDateEntrata.setText("Ingressi totali");
+            this.lblDuratacont.setText("Ingressi effettuati");
+            this.lblDataStart.setText(String.valueOf(numberedRegistration.getMaxEntries()));
+            this.lblDurata.setText(String.valueOf(numberedRegistration.getEntriesCount()));
+        }
+    }
+}
+
+    /**
      * Updates.
      */
     @FXML
@@ -283,20 +340,4 @@ public class InfoClientController implements Controller {
         this.nav.navigate("page_bmi");
     }
 
-    /**
-     * View scheda customer
-     */
-    @FXML
-    public void viewScheda() {
-        final Registration customerReg = this.regiRepo.getByIdClient(customer.get().getId()).get(0);
-        this.nav.getNavParams().set("customer", customer.get());
-        this.nav.getNavParams().set("type", customerReg.getType().getName());
-
-        // FIXME
-//        this.nav.getNavParams().set("sinceDate", customerReg.getSigningDate());
-//        this.nav.getNavParams().set("duration", customerReg.getDuration());
-
-        this.nav.navigate("page_trainingProgram");
-
-    }
 }

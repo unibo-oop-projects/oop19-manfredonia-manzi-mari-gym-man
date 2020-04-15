@@ -22,7 +22,7 @@ public class LoginClientController implements Controller {
     @FXML private TextField txtUserName;
 
     /** The txt email. */
-    @FXML private TextField txtEmail;
+    @FXML private TextField txtPassword;
 
     /** The btnlogin. */
     @FXML private Button btnlogin;
