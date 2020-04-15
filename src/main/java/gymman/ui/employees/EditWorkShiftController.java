@@ -57,7 +57,7 @@ public class EditWorkShiftController implements Controller {
     private Map<DayOfWeek, CheckBox> days = new HashMap<>();
 
     private final DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-    private final DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm");
+    private final DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("H:mm");
 
     public EditWorkShiftController(
         AuthService auth,
@@ -87,10 +87,10 @@ public class EditWorkShiftController implements Controller {
 
             this.radRecurring.setSelected(shift.isRecurring());
             this.radOneTime.setSelected(!shift.isRecurring());
-            
+
             this.txtTimeStart.setText(timeFormatter.format(shift.getTimeStart()));
             this.txtTimeEnd.setText(timeFormatter.format(shift.getTimeEnd()));
-            
+
             this.txtComment.setText(shift.getComment());
 
             if (!shift.isRecurring()) {
@@ -98,7 +98,7 @@ public class EditWorkShiftController implements Controller {
             } else {
                 this.setSelectedDays(shift.getWeekDays());
             }
-            
+
         }
     }
 
@@ -116,7 +116,7 @@ public class EditWorkShiftController implements Controller {
             @Override
             public void updateItem(Employee item, boolean empty) {
                 super.updateItem(item, empty);
-                
+
                 if (empty) {
                     setText(null);
                     setGraphic(null);
@@ -133,7 +133,7 @@ public class EditWorkShiftController implements Controller {
         WorkShift.WorkShiftBuilder workShiftBuilder = WorkShift.builder()
                 .employeeId(this.lstEmployee.getSelectionModel().getSelectedItem().getId())
                 .comment(this.txtComment.getText());
-        
+
         if (this.lstEmployee.getSelectionModel().isEmpty()) {
             new Alert(AlertType.WARNING, "E' necessario selezionare un impiegato").showAndWait();
         }
@@ -164,16 +164,16 @@ public class EditWorkShiftController implements Controller {
             this.shiftRepo.add(workShiftBuilder.build());
             this.nav.backOr("page_shift_calendar");
         } catch (DuplicateEntityException e) {
-            
+
         }
-        
+
     }
 
     public void onFormInputChange() {
         boolean filledOut = lstEmployee.getSelectionModel().getSelectedItem() != null
                 && !isEmpty(txtTimeStart)
                 && !isEmpty(txtTimeEnd);
-        
+
         if (this.radOneTime.isSelected()) {
             filledOut = filledOut && dateOneTime.getValue() != null;
         }
@@ -197,7 +197,7 @@ public class EditWorkShiftController implements Controller {
 
         this.days.values().stream()
                 .forEach(e -> e.setSelected(false));
-        
+
         this.btnSave.setDisable(true);
     }
 
