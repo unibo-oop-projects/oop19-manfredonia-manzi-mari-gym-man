@@ -24,7 +24,7 @@ public final class WeekView extends ScrollPane implements CalendarView {
     private List<CalendarEntry> entries = new ArrayList<>();
     private final int NUM_COLS = 8;
     private final int NUM_ROWS = 25;
-    private final DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("d/MM/yyyy");
+    private final DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("E d/MM/yyyy");
     private final DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("H:mm");
 
     public WeekView() {
@@ -69,7 +69,7 @@ public final class WeekView extends ScrollPane implements CalendarView {
         LocalTime startTime = LocalTime.of(0, 0);
 
         for (int i = 1; i < NUM_COLS; i++) {
-            grid.add(buildDateCell(startDate.plusDays(i), dateFormatter, Pos.BOTTOM_CENTER), i, 0);
+            grid.add(buildDateCell(startDate.plusDays(i - 1), dateFormatter, Pos.BOTTOM_CENTER), i, 0);
         }
 
         for (int i = 1; i < NUM_ROWS; i++) {
@@ -101,7 +101,9 @@ public final class WeekView extends ScrollPane implements CalendarView {
                 .min((a,b) -> a.compareTo(b));
 
         if (!fromEntries.isPresent()) {
-            return LocalDate.now();
+            // return monday of the current week
+            LocalDate now = LocalDate.now();
+            return now.minusDays(now.getDayOfWeek().getValue() - 1);
         }
 
         return fromEntries.get();
