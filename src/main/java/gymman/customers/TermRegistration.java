@@ -74,6 +74,9 @@ public class TermRegistration extends Registration {
         return termRegistration;
     }
 
+    /**
+     * {@inheritDoc}
+     */
 	@Override
 	public boolean isActive(LocalDate date) {
 		final Calendar data = Calendar.getInstance(TimeZone.getTimeZone("Europe/Rome"), Locale.ITALY);
@@ -84,6 +87,9 @@ public class TermRegistration extends Registration {
         return data.after(d);
 	}
 
+	/**
+     * {@inheritDoc}
+     */
 	@Override
 	public double getPrice() {
 		return this.duration

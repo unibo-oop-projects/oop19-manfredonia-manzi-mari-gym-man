@@ -54,6 +54,8 @@ public final class Customer extends User {
      * @param email the email of the customer
      * @param telephoneNumber the telephone number of the customer
      * @param username the userName of the customer
+     * @param password the password of the customer
+     * @param passwordHash the password hash code
      *
      * @return the new customer
      */

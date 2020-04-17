@@ -182,4 +182,33 @@ public class RegistrationRepositoryTest {
                 .additionalService(null).build();
     }
 
+    @Test(expected = DuplicateEntityException.class)
+    public void testPreventAddingNumberedRegistrationWithSameSubscriptionType() throws DuplicateEntityException {
+        Customer customer = Customer.builder()
+                .firstname("Mario")
+                .lastname("Rossi")
+                .username("mRed")
+                .fiscalCode("RSSMRA80A01H199L")
+                .birthdate(LocalDate.of(1980, 1, 1))
+                .email("mariorossi@gmail.com")
+                .telephoneNumber("3312468247")
+                .build();
+        SubscriptionType subscription = SubscriptionType.builder().name("sala pesi").description("tirare su pesi").unitPrice(10).build();
+        NumberedRegistration registrationA = NumberedRegistration.builder()
+                .idClient(customer.getId())
+                .type(subscription)
+                .maxEntries(20)
+                .discount(0)
+                .additionalService(null)
+                .build();
+        NumberedRegistration registrationB = NumberedRegistration.builder()
+                .idClient(customer.getId())
+                .type(subscription)
+                .maxEntries(30)
+                .discount(50)
+                .additionalService(null)
+                .build();
+        this.repo.add(registrationA);
+        this.repo.add(registrationB);
+    }
 }

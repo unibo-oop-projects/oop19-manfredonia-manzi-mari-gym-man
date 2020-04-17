@@ -37,7 +37,8 @@ public class AppController implements Controller {
         "page_subscription_list",
         "page_additionalService_list",
         "page_tool_list",
-        "page_role_list"
+        "page_role_list",
+        "page_registration_entry"
     );
 
 	public AppController(
@@ -87,7 +88,7 @@ public class AppController implements Controller {
 
     private void populateMenu() {
         this.sideMenu.getChildren().clear();
-        
+
         this.menuEntries.stream()
             .filter(e -> this.authService.userHasPermission(e))
             .map(e -> this.navService.findById(e))

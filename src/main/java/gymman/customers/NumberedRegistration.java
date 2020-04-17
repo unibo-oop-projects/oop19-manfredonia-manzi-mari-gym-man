@@ -24,6 +24,8 @@ public class NumberedRegistration extends Registration {
      *
      * @param id the id of the registration
      * @param idClient the idClient of the registration
+     * @param maxEntries the number of entry
+     * @param entriesCount the count of entries
      * @param type the subscription type of the registration
      * @param discount the discount of the registration
      * @param additionalService the additionalService of the registration
@@ -63,16 +65,35 @@ public class NumberedRegistration extends Registration {
         return numberedRegistration;
     }
 
+    /**
+     * {@inheritDoc}
+     */
 	@Override
 	public boolean isActive(LocalDate date) {
 		return entriesCount == maxEntries;
 	}
 
+	/**
+     * {@inheritDoc}
+     */
 	@Override
 	public double getPrice() {
 		return this.maxEntries
                 * (this.additionalService.stream().mapToDouble(e -> e.getPrice()).sum() + this.type.getUnitPrice()
                         * (1 - this.getDiscount() / 100));
+	}
+
+	/** Method called every time customer use this subscription. */
+	public void addCountEntries() {
+	    this.entriesCount++;
+	}
+
+	/**
+     * {@inheritDoc}
+     */
+	@Override
+    public String toString() {
+	    return this.getType().getName();
 	}
 
 }

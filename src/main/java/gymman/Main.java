@@ -47,6 +47,8 @@ import gymman.ui.customers.CreateSubscriptionController;
 import gymman.ui.customers.CustomerController;
 import gymman.ui.customers.CustomerPage;
 import gymman.ui.customers.RegistrationController;
+import gymman.ui.customers.RegistrationEntryController;
+import gymman.ui.customers.RegistrationEntryPage;
 import gymman.ui.customers.RegistrationPage;
 import gymman.ui.customers.ServiceController;
 import gymman.ui.customers.SubscriptionController;
@@ -219,6 +221,12 @@ public class Main extends Application {
             final Controller createServiceCtrl = new CreateServiceController(serviceRepo, navService);
             addService.setController(createServiceCtrl);
             navService.registerPage(addService);
+
+            // New RegistrationEntry
+            final Page registrationEntry = new RegistrationEntryPage();
+            final Controller registrationEntryCtrl = new RegistrationEntryController(registrationRepo, customerRepo);
+            registrationEntry.setController(registrationEntryCtrl);
+            navService.registerPage(registrationEntry);
 
             // Instructor form
             final Page instructor = new InstructorPage();
