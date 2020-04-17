@@ -3,7 +3,6 @@ package gymman.ui.infoclient;
 import java.math.BigDecimal;
 import java.time.format.DateTimeFormatter;
 import java.util.Optional;
-import gymman.customers.AdditionalServiceRepository;
 import gymman.customers.Customer;
 import gymman.customers.NumberedRegistration;
 import gymman.customers.Registration;
@@ -136,9 +135,6 @@ public class InfoClientController implements Controller {
     /** The list of registrations with which fill in the table. */
     private final ObservableList<Registration> registrationList = FXCollections.observableArrayList();
 
-    /** The service repo. */
-    private final AdditionalServiceRepository serviceRepo;
-
     /** The regi repo. */
     private final RegistrationRepository regiRepo;
 
@@ -154,11 +150,9 @@ public class InfoClientController implements Controller {
      * @param nav the nav
      */
     public InfoClientController(
-            final AdditionalServiceRepository serviceRepo,
             final RegistrationRepository regiRepo,
             final BmiRepository bmirepo,
             final NavigationService nav) {
-        this.serviceRepo = serviceRepo;
         this.regiRepo = regiRepo;
         this.bmirepo = bmirepo;
         this.nav = nav;
@@ -225,8 +219,6 @@ public class InfoClientController implements Controller {
                final String valore = new BigDecimal(bmis.get().getBmicalc()).setScale(2,BigDecimal.ROUND_UP).toString();
                this.lblBMI.setText(valore + GetCalcBmi(Double.valueOf(valore)));
            }
-           // TERZO SETTORE ABBONAMENTI
-           final Optional<Registration> regis = this.regiRepo.getByIdClient(cust.getId()).stream().findFirst();
         }
 
     }

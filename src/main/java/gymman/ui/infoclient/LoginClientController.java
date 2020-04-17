@@ -77,7 +77,10 @@ public class LoginClientController implements Controller {
      * @return true, if successful
      */
     public boolean login() {
-        customer = custRepo.getAll().stream().filter(c -> c.getUsername().equals(this.txtUserName.getText().trim())).findFirst();
+        customer = custRepo.getAll().stream().filter(c -> c.getUsername().equals(this.txtUserName.getText().trim()))
+                                                .filter(c -> c.verifyPassword(this.txtPassword.getText().trim()))
+
+                .findFirst();
         return customer.isPresent();
     }
 }

@@ -258,7 +258,7 @@ public class Main extends Application {
 
             // InfoClient
             final Page infoclient = new InfoClientPage();
-            final Controller infoclientCtrl = new InfoClientController(serviceRepo, registrationRepo, bmirepo, navService);
+            final Controller infoclientCtrl = new InfoClientController(registrationRepo, bmirepo, navService);
             infoclient.setController(infoclientCtrl);
             navService.registerPage(infoclient);
 
@@ -312,6 +312,7 @@ public class Main extends Application {
 					.firstname("Daniele")
 					.lastname("Manfredonia")
 					.username("dManfre")
+	                .password("manfredonia123")
 					.gender(Gender.M)
 					.birthdate(LocalDate.of(1998, 7, 10))
 					.email("danimanfre@gmail.com")
@@ -323,6 +324,7 @@ public class Main extends Application {
 					.firstname("Mattia")
 					.lastname("Mari")
 					.username("mMari")
+	                .password("manzi123")
 					.gender(Gender.M)
 					.birthdate(LocalDate.of(1996, 4, 9))
 					.email("mattimari@gmail.com")
@@ -334,6 +336,7 @@ public class Main extends Application {
 					.firstname("Matteo")
 					.lastname("Manzi")
 					.username("mManzi")
+                    .password("manzi123")
 					.gender(Gender.M)
 					.birthdate(LocalDate.of(1995, 5, 22))
 					.email("matteomanz@gmail.com")
@@ -345,6 +348,7 @@ public class Main extends Application {
 					.firstname("Sokol")
 					.lastname("Guri")
 					.username("sGuri")
+					.password("manzi123")
 					.gender(Gender.M)
 					.birthdate(LocalDate.of(1997, 5, 12))
 					.email("sokolguri@gmail.com")
@@ -356,6 +360,7 @@ public class Main extends Application {
 					.firstname("Matteo")
 					.lastname("Vavusotto")
 					.username("mVavu")
+					.password("manzi123")
 					.gender(Gender.M)
 					.birthdate(LocalDate.of(1996, 10, 20))
 					.email("matteovavu@gmail.com")
@@ -367,6 +372,7 @@ public class Main extends Application {
 					.firstname("Tommaso")
 					.lastname("Morigi")
 					.username("tMor")
+	                .password("morigi123")
 					.gender(Gender.M)
 					.birthdate(LocalDate.of(1998, 2, 8))
 					.email("tommasomoro@gmail.com")
