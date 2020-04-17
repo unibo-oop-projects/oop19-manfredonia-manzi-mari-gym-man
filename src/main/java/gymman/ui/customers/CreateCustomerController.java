@@ -238,7 +238,6 @@ public final class CreateCustomerController implements Controller {
      */
     @Override
     public void onDisplay() {
-        System.out.println(txfPassword.getId()+"ciao");
         customer = Optional.empty();
         this.btnCreate.setDisable(true);
         this.deselectAllfields();
