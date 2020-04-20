@@ -32,7 +32,6 @@ public class AppController implements Controller {
         "page_dashboard",
         "page_employee_list",
         "page_shift_calendar",
-        "page_instructor",
         "page_customers_list",
         "page_subscription_list",
         "page_additionalService_list",

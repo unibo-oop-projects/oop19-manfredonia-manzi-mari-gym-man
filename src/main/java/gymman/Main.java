@@ -28,8 +28,6 @@ import gymman.employees.EmployeeRepository;
 import gymman.employees.EmployeeRepositoryImpl;
 import gymman.employees.WorkShiftRepository;
 import gymman.employees.WorkShiftRepositoryImpl;
-import gymman.fitness.TrainingProgramRepository;
-import gymman.fitness.TrainingProgramRepositoryImpl;
 import gymman.infoclient.BmiRepository;
 import gymman.tool.ToolRepository;
 import gymman.ui.Controller;
@@ -69,14 +67,6 @@ import gymman.ui.infoclient.InfoClientController;
 import gymman.ui.infoclient.InfoClientPage;
 import gymman.ui.infoclient.LoginClientController;
 import gymman.ui.infoclient.LoginClientPage;
-import gymman.ui.instructor.CompileTrainingProgramController;
-import gymman.ui.instructor.CompileTrainingProgramPage;
-import gymman.ui.instructor.EditTrainingProgramController;
-import gymman.ui.instructor.EditTrainingProgramPage;
-import gymman.ui.instructor.InstructorController;
-import gymman.ui.instructor.InstructorPage;
-import gymman.ui.instructor.TrainingProgramController;
-import gymman.ui.instructor.TrainingProgramPage;
 import gymman.ui.login.LoginController;
 import gymman.ui.login.LoginPage;
 import gymman.ui.navigation.NavigationService;
@@ -118,7 +108,6 @@ public class Main extends Application {
             final SubscriptionTypeRepository subscriptionTypeRepo = new SubscriptionTypeRepositoryImpl();
             final ToolRepository toolrepository = new ToolRepository();
             final AdditionalServiceRepository serviceRepo = new AdditionalServiceRepositoryImpl();
-            final TrainingProgramRepository trainingProgramRepo = new TrainingProgramRepositoryImpl();
             final BmiRepository bmirepo = new BmiRepository();
 
 		    // Services
@@ -228,35 +217,11 @@ public class Main extends Application {
             registrationEntry.setController(registrationEntryCtrl);
             navService.registerPage(registrationEntry);
 
-            // Instructor form
-            final Page instructor = new InstructorPage();
-            final Controller instructorCtrl = new InstructorController(navService, customerRepo, registrationRepo, authService);
-            instructor.setController(instructorCtrl);
-            navService.registerPage(instructor);
-
-            // TrainingProgram form
-            final Page trainingProgram = new TrainingProgramPage();
-            final Controller trainingProgramCtrl = new TrainingProgramController(navService, trainingProgramRepo, authService);
-            trainingProgram.setController(trainingProgramCtrl);
-            navService.registerPage(trainingProgram);
-
             // Tool
             final Page tool = new NewToolPage();
             final Controller toolCtrl = new NewToolController(toolrepository, navService);
             tool.setController(toolCtrl);
             navService.registerPage(tool);
-
-            // Compile TrainingProgram form
-            final Page compileTrainingProgram = new CompileTrainingProgramPage();
-            final Controller compileTrainingCtrl = new CompileTrainingProgramController(navService, trainingProgramRepo, authService);
-            compileTrainingProgram.setController(compileTrainingCtrl);
-            navService.registerPage(compileTrainingProgram);
-
-            // Edit TrainingProgram form
-            final Page editTrainingProgram = new EditTrainingProgramPage();
-            final Controller editTrainingCtrl = new EditTrainingProgramController(navService, trainingProgramRepo, authService);
-            editTrainingProgram.setController(editTrainingCtrl);
-            navService.registerPage(editTrainingProgram);
 
             // SearchTools
             final Page searchtool = new ToolPage();
@@ -545,9 +510,6 @@ public class Main extends Application {
 					.discount(8)
 					.additionalService(Arrays.asList(nuotoLibero))
 					.build());
-
-
-
 
 
             primaryStage.show();
