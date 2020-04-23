@@ -1,3 +1,6 @@
+/*
+ * 
+ */
 package gymman.infoclient;
 
 import java.time.LocalDate;
@@ -10,19 +13,60 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 
+// TODO: Auto-generated Javadoc
 /**
  * The Class for make a Bmi,
  * take the weight and height value and calculate the BMI .
  */
 public final class Bmi extends BaseEntity{
 
-	@Getter  @Setter private String customerid;
+	/**
+	 * Gets the customerid.
+	 *
+	 * @return the customerid
+	 */
+	@Getter  /**
+   * Sets the customerid.
+   *
+   * @param customerid the new customerid
+   */
+  @Setter private String customerid;
 
-    @Getter @Setter private Double weight;
+    /**
+     * Gets the weight.
+     *
+     * @return the weight
+     */
+    @Getter /**
+  * Sets the weight.
+  *
+  * @param weight the new weight
+  */
+ @Setter private Double weight;
 
-    @Getter @Setter private Double height;
+    /**
+     * Gets the height.
+     *
+     * @return the height
+     */
+    @Getter /**
+  * Sets the height.
+  *
+  * @param height the new height
+  */
+ @Setter private Double height;
 
-    @Getter @Setter private LocalDateTime date;
+    /**
+     * Gets the date.
+     *
+     * @return the date
+     */
+    @Getter /**
+  * Sets the date.
+  *
+  * @param date the new date
+  */
+ @Setter private LocalDateTime date;
 
     /**
      * Instantiates a new bmi.
@@ -45,6 +89,12 @@ public final class Bmi extends BaseEntity{
 
     /*
      * Build the Bmi
+     */
+    
+    /**
+     * To string.
+     *
+     * @return the java.lang. string
      */
     @Builder
     public static Bmi of(

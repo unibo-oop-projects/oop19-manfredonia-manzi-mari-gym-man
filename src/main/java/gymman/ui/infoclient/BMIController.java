@@ -106,7 +106,6 @@ public class BMIController implements Controller {
             alert.showAndWait();
             if(alert.getResult().equals(ButtonType.YES)) {
                 bmirepo.remove(bmi);
-                // System.out.println(lstBMI.getItems().get(0).getHeight().toString());
                 this.nav.getNavParams().set("customer", customer.get());
                 listbmi.remove(bmi);
                 lstBMI.refresh();

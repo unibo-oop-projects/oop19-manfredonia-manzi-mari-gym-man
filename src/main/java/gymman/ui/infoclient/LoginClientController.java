@@ -1,3 +1,6 @@
+/*
+ *
+ */
 package gymman.ui.infoclient;
 
 import java.util.Optional;
@@ -13,6 +16,7 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Alert.AlertType;
 
+// TODO: Auto-generated Javadoc
 /**
  * The Class LoginClientController.
  */
@@ -53,6 +57,9 @@ public class LoginClientController implements Controller {
     public void initialize() {
     }
 
+    /**
+     * On display.
+     */
     @Override
     public void onDisplay() {
     }
@@ -65,6 +72,7 @@ public class LoginClientController implements Controller {
         if(login()) {
             this.nav.getNavParams().set("customer", customer.get());
             this.nav.navigate("page_customer_info");
+            clear();
         }else{
             final Alert alert = new Alert(AlertType.WARNING, "Dati Immessi Errati", ButtonType.OK);
             alert.showAndWait();
@@ -79,8 +87,16 @@ public class LoginClientController implements Controller {
     public boolean login() {
         customer = custRepo.getAll().stream().filter(c -> c.getUsername().equals(this.txtUserName.getText().trim()))
                                                 .filter(c -> c.verifyPassword(this.txtPassword.getText().trim()))
-
                 .findFirst();
         return customer.isPresent();
+    }
+
+
+    /**
+     * Clear.
+     */
+    private void clear() {
+        this.txtUserName.clear();
+        this.txtPassword.clear();
     }
 }

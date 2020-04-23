@@ -54,25 +54,25 @@ public class InfoClientController implements Controller {
     /** The lbl BMI. */
     @FXML private Label lblBMI;
 
-    /** The lbl tipologia abb. */
+    /** The lbl subscription type. */
     @FXML private Label lblTipologiaAbb;
 
-    /** The lbl data abb. */
+    /** The lbl subscription date. */
     @FXML private Label lblDurata;
 
-    /** The lbl data entrata abb. */
+    /** The lbl entry date. */
     @FXML private Label lblDateEntrata;
 
-    /** The lbl durata abb. */
+    /** The lbl subscription duration. */
     @FXML private Label lblDuratacont;
 
-    /** The lbl durata abb. */
+    /** The lbl start duration. */
     @FXML private Label lblDataStart;
 
     /** The btn updates. */
     @FXML private Button btnUpdates;
 
-    /** The btn scheda. */
+    /** The btn card. */
     @FXML private Button btnScheda;
 
     /** The grd graph bmi. */

@@ -83,7 +83,7 @@ public class NewToolController implements Controller{
     }
 
     /**
-     * Creates the.
+     * Creates tool.
      *
      * @throws InvalidValueException the invalid value exception
      */
@@ -131,11 +131,6 @@ public class NewToolController implements Controller{
             error += "- Nome \n";
             test = true;
         }
-        /*if (this.txtdescrizione.getText().trim().length() == 0) {
-            this.highlight(this.txtdescrizione);
-            error += "- Descrizione \n";
-            test = true;
-        }*/
         if(!this.txtmanutenzione.getText().trim().matches("[0-9]+(\\[0-9]+){0,1}")
             || Integer.valueOf(this.txtmanutenzione.getText()) > 12
             || Integer.valueOf(this.txtmanutenzione.getText()) < 0
@@ -181,7 +176,6 @@ public class NewToolController implements Controller{
     /**
      * Highlight.
      *
-     * @param cont the cont
      */
     private void highlight(final Control cont) {
         cont.setStyle("-fx-border-color: red");
