@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -10,12 +9,11 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="885.0" prefWidth="1239.0" stylesheets="@App.css" xmlns="http://javafx.com/javafx/8.0.202-ea" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="885.0" prefWidth="1239.0" stylesheets="@App.css" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <HBox layoutX="520.0" layoutY="393.0" prefHeight="100.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <AnchorPane prefWidth="300.0" minWidth="250.0" styleClass="side-bar" HBox.hgrow="NEVER">
+            <AnchorPane minWidth="250.0" prefWidth="300.0" styleClass="side-bar" HBox.hgrow="NEVER">
                <children>
                   <Label alignment="CENTER" contentDisplay="CENTER" layoutX="80.0" layoutY="56.0" prefHeight="39.0" prefWidth="141.0" text="GymMan" AnchorPane.leftAnchor="8.0" AnchorPane.rightAnchor="8.0" AnchorPane.topAnchor="32.0">
                      <font>
@@ -38,7 +36,11 @@
                               <Font size="24.0" />
                            </font>
                         </Label>
-                        <FontAwesomeIconView glyphName="ARROW_LEFT" layoutX="26.0" layoutY="36.0" onMouseClicked="#onBackClicked" size="32" styleClass="back-button" AnchorPane.bottomAnchor="16.0" AnchorPane.leftAnchor="16.0" AnchorPane.topAnchor="16.0" />
+                        <Label layoutX="28.0" layoutY="16.0" onMouseClicked="#onBackClicked" styleClass="back-button" text="ᐸ" AnchorPane.bottomAnchor="16.0" AnchorPane.leftAnchor="28.0" AnchorPane.topAnchor="16.0">
+                        	<font>
+                        		<Font name="System Bold" size="32.0" />
+                        	</font>
+                        </Label>
                      </children>
                   </AnchorPane>
                </top>

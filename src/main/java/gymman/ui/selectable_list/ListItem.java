@@ -1,7 +1,5 @@
 package gymman.ui.selectable_list;
 
-import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
-import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView;
 import javafx.scene.control.Label;
 import javafx.scene.control.Tooltip;
 import javafx.scene.layout.AnchorPane;
@@ -30,7 +28,7 @@ public class ListItem<T> extends AnchorPane {
         getStyleClass().add("item");
 
         this.label = new Label(item.toString());
-        
+
         this.label.setMaxWidth(360);
         this.label.setEllipsisString("...");
         Tooltip tooltip = new Tooltip(item.toString());
@@ -39,7 +37,13 @@ public class ListItem<T> extends AnchorPane {
         setBottomAnchor(this.label, 0.0);
         setLeftAnchor(this.label, 0.0);
 
-        this.btnSelect = new StackPane(new FontAwesomeIconView(FontAwesomeIcon.PLUS));
+        Label plusIcon = new Label("+");
+        plusIcon.setStyle("-fx-font-weight: bold");
+
+        Label minusIcon = new Label("-");
+        minusIcon.setStyle("-fx-font-weight: bold");
+
+        this.btnSelect = new StackPane(plusIcon);
         this.btnSelect.getStyleClass().add("item__button");
         this.btnSelect.getStyleClass().add("item__button--select");
         this.btnSelect.setPrefWidth(20.0);
@@ -49,7 +53,7 @@ public class ListItem<T> extends AnchorPane {
         setBottomAnchor(this.btnSelect, 0.0);
         setRightAnchor(this.btnSelect, 0.0);
 
-        this.btnRemove = new StackPane(new FontAwesomeIconView(FontAwesomeIcon.MINUS));
+        this.btnRemove = new StackPane(minusIcon);
         this.btnRemove.getStyleClass().add("item__button");
         this.btnRemove.getStyleClass().add("item__button--remove");
         this.btnRemove.setPrefWidth(20.0);
@@ -58,7 +62,7 @@ public class ListItem<T> extends AnchorPane {
         setTopAnchor(this.btnRemove, 0.0);
         setBottomAnchor(this.btnRemove, 0.0);
         setRightAnchor(this.btnRemove, 0.0);
-        
+
         getChildren().add(this.label);
         getChildren().add(this.btnSelect);
         getChildren().add(this.btnRemove);
