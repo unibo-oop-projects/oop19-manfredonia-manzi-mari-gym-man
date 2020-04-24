@@ -45,10 +45,10 @@ public final class CreateCustomerController implements Controller {
     /** The navigation service. */
     private final NavigationService navService;
 
-    /** The optional customer to modify. */
+    /** The optional customer to modify if it is present. */
     private Optional<Customer> customer = Optional.empty();
 
-    /** The check functions. */
+    /** The function to check all fields. */
     private final Map<String, Function<String, Boolean>> checkFunctions = new HashMap<>();
 
     /** The text field first name. */
@@ -157,7 +157,7 @@ public final class CreateCustomerController implements Controller {
                     customerBuilder.passwordHash(this.customer.get().getPassword());
                 }
 
-                if(!this.txfPassword.getText().isEmpty()) {
+                if (!this.txfPassword.getText().isEmpty()) {
                     customerBuilder.password(this.txfPassword.getText());
                 }
 
@@ -190,7 +190,7 @@ public final class CreateCustomerController implements Controller {
     }
 
     /**
-     * Method to deselect the fields of form.
+     * Method to clear the fields of form.
      */
     private void deselectAllfields() {
         this.txfFirstName.setStyle("");

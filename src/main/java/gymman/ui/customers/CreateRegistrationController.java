@@ -1,5 +1,4 @@
 package gymman.ui.customers;
-
 import java.math.BigDecimal;
 import java.util.Optional;
 import gymman.common.DuplicateEntityException;
@@ -55,10 +54,10 @@ public final class CreateRegistrationController implements Controller {
     /** The navigation service. */
     private final NavigationService navService;
 
-    /** The customer. */
+    /** The selected customer. */
     private Optional<Customer> customer;
 
-    /** The registration. */
+    /** The registration to modify if it is present. */
     private Optional<Registration> registration = Optional.empty();
 
     /** The button create. */
@@ -134,8 +133,10 @@ public final class CreateRegistrationController implements Controller {
     }
 
     /**
-     * Method to restrict text field for duration with only integer number in input
-     * and text field for discount with only numerical values between 0 and 100 in input.
+     * Method to restrict text field for duration
+     *  and text field for entries with only integer
+     *  number in input and text field for discount
+     *   with only numerical values between 0 and 100 in input.
      */
     public void initialize() {
         this.txfDuration.setTextFormatter(new TextFormatter<String>((TextFormatter.Change change) -> {
@@ -168,29 +169,31 @@ public final class CreateRegistrationController implements Controller {
 
 
     /**
-     * Method to create the new registration if only each field are compiled correctly.
+     * Method to create the new registration if only each field
+     * are compiled correctly.
      * This method can also modify an existing registration.
+     * On the value selected in the radio button, will be created
+     * a term registration or numbered registration.
+     *
      */
     public void create() {
         this.deselectAllfields();
         if (isBlank(this.txfDiscount)) {
             this.txfDiscount.setText("0");
         }
-    	if (this.termRadioButton.isSelected()) {
-    		try {
-    			final TermRegistration.TermRegistrationBuilder termRegistrationBuilder = TermRegistration.builder()
-    					.type(this.cmbSubscription.getValue())
-    					.idClient(customer.get().getId())
-    					.signingDate(this.dtpStartDay.getValue())
-    					.discount(Double.valueOf(getTextTrimmed(this.txfDiscount)))
+        if (this.termRadioButton.isSelected()) {
+            try {
+                final TermRegistration.TermRegistrationBuilder termRegistrationBuilder = TermRegistration.builder()
+                        .type(this.cmbSubscription.getValue())
+                        .idClient(customer.get().getId())
+                        .signingDate(this.dtpStartDay.getValue())
+                        .discount(Double.valueOf(getTextTrimmed(this.txfDiscount)))
                         .duration(Integer.valueOf(getTextTrimmed(this.txfDuration)))
                         .additionalService(this.lstAdditionalService.getSelectedItems());
-    			System.out.println(this.registration.isPresent());
-    			if (this.registration.isPresent()) {
-    			    System.out.println("entro");
-    				termRegistrationBuilder.id(this.registration.get().getId());
-    			}
-    			final Registration newRegistration = termRegistrationBuilder.build();
+                if (this.registration.isPresent()) {
+                    termRegistrationBuilder.id(this.registration.get().getId());
+                }
+                final Registration newRegistration = termRegistrationBuilder.build();
                 final Alert confirmPrice = new Alert(AlertType.INFORMATION, "Costo abbonamento" + " "
                                         + new BigDecimal(newRegistration.getPrice()).setScale(2, BigDecimal.ROUND_UP)
                                         .doubleValue() + "€" + "\nConfermare?", ButtonType.YES, ButtonType.NO);
@@ -207,7 +210,7 @@ public final class CreateRegistrationController implements Controller {
                 new Alert(AlertType.ERROR, e.getMessage(), ButtonType.OK).showAndWait();
             }
         } else {
-        	try {
+            try {
         		final NumberedRegistration.NumberedRegistrationBuilder numberedRegistrationBuilder = NumberedRegistration.builder()
         				.type(this.cmbSubscription.getValue())
     					.idClient(customer.get().getId())
@@ -250,7 +253,7 @@ public final class CreateRegistrationController implements Controller {
    }
 
     /**
-     * Method to deselect the fields of form.
+     * Method to clear the fields of form.
      */
     private void deselectAllfields() {
         this.txfDiscount.setStyle("");
@@ -282,9 +285,13 @@ public final class CreateRegistrationController implements Controller {
         this.btnCreate.setDisable(!isFilledOut());
     }
 
+    /**
+     * Method that enable and disable fields if the radio button
+     * selected change.
+     */
     @FXML
     private void onSelectedChange() {
-    	if(this.termRadioButton.isSelected()) {
+    	if (this.termRadioButton.isSelected()) {
     		this.txfEntries.setDisable(true);
     		this.txfEntries.clear();
     		this.txfDuration.setDisable(false);
@@ -350,24 +357,22 @@ public final class CreateRegistrationController implements Controller {
             this.cmbSubscription.setValue(registration.getType());
             this.lstAdditionalService.setItems(this.serviceRepo.getAll());
             this.lstAdditionalService.setSelected(registration.getAdditionalService());
-        	if(TermRegistration.class.isInstance(registrationObj)) {
+
+        	if (TermRegistration.class.isInstance(registrationObj)) {
         		registration = TermRegistration.class.cast(registrationObj);
 
                 this.termRadioButton.setSelected(true);
                 this.txfDuration.setText(String.valueOf(((TermRegistration) registration).getDuration()));
                 this.txfDiscount.setText(String.valueOf(registration.getDiscount()));
                 this.dtpStartDay.setValue(((TermRegistration) registration).getSigningDate());
-        	} else if(NumberedRegistration.class.isInstance(registrationObj)) {
+
+        	} else if (NumberedRegistration.class.isInstance(registrationObj)) {
         	    registration = NumberedRegistration.class.cast(registrationObj);
         	    this.registration = Optional.of(Registration.class.cast(registrationObj));
 
         		this.numberedRadioButton.setSelected(true);
                 this.txfEntries.setText(String.valueOf(((NumberedRegistration) registration).getMaxEntries()));
         	}
-
         }
     }
-
-
-
 }

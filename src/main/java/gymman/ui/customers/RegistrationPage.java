@@ -6,6 +6,7 @@ import gymman.ui.AbstractPage;
  * The Class RegistrationPage.
  */
 public class RegistrationPage extends AbstractPage {
+
     /**
      * Instantiates a new registration page.
      */
@@ -14,9 +15,7 @@ public class RegistrationPage extends AbstractPage {
     }
 
     /**
-     * Gets the id.
-     *
-     * @return the id
+     * {@inheritDoc}
      */
     @Override
     public String getId() {
@@ -24,9 +23,7 @@ public class RegistrationPage extends AbstractPage {
     }
 
     /**
-     * Gets the title.
-     *
-     * @return the title
+     * {@inheritDoc}
      */
     @Override
     public String getTitle() {
@@ -34,9 +31,7 @@ public class RegistrationPage extends AbstractPage {
     }
 
     /**
-     * Checks for menu entry.
-     *
-     * @return true, if successful
+     * {@inheritDoc}
      */
     @Override
     public boolean hasMenuEntry() {

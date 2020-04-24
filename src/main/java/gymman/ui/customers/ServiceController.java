@@ -21,7 +21,7 @@ import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 /**
- * The Class ServiceController implements the controller that manages additional services.
+ * The Class ServiceController implements the controller that manage additional services.
  */
 public final class ServiceController implements Controller {
 

@@ -31,23 +31,26 @@ public final class RegistrationRepositoryImpl extends MemoryRepository<Registrat
                 .map(e -> (NumberedRegistration) e)
                 .filter(e -> e.getType().equals(registration.getType()) && !e.getId().equals(registration.getId()))
                 .collect(Collectors.toList());
+
         /* check if there is a term registration for this customer*/
         final List<Registration> termExisting = this.items.stream()
                 .filter(e -> e instanceof TermRegistration && e.getIdClient().equals(registration.getIdClient())
                 && !e.getId().equals(registration.getId()))
                 .map(e -> (TermRegistration) e)
                 .collect(Collectors.toList());
-        /* check if the registrations of the same type will still be active for the signing date of the new registration */
+
+        /* check if the registrations of the same type
+         * will still be active for the signing date of the new registration */
         List<Boolean> activeRegistration = Stream.of(false).collect(Collectors.toList());
-        if(registration instanceof TermRegistration) {
+        if (registration instanceof TermRegistration) {
             final TermRegistration termRegistration = TermRegistration.class.cast(registration);
-        	activeRegistration = termExisting.stream()
+            activeRegistration = termExisting.stream()
                     .filter(e -> e.getType().equals(registration.getType()))
                     .map(e -> e.isActive(termRegistration.getSigningDate()))
                     .collect(Collectors.toList());
         }
         if (!(registration instanceof NumberedRegistration) && activeRegistration.contains(true)
-                || (registration instanceof NumberedRegistration) && !numberedExisting.isEmpty() ) {
+                || (registration instanceof NumberedRegistration) && !numberedExisting.isEmpty()) {
             throw new DuplicateEntityException(registration.toString(), termExisting.toString());
         }
         super.add(registration);

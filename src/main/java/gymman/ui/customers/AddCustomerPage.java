@@ -8,7 +8,7 @@ import gymman.ui.AbstractPage;
 public class AddCustomerPage extends AbstractPage {
 
     /**
-     * Instantiates a new customer service page.
+     * Instantiates a new page to add customers.
      */
     public AddCustomerPage() {
         super(AddCustomerPage.class.getResource("creazioneCliente.fxml"));

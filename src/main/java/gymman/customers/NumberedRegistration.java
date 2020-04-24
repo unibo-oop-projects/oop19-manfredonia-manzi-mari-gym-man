@@ -6,13 +6,16 @@ import java.util.List;
 import lombok.Builder;
 import lombok.Getter;
 
-public class NumberedRegistration extends Registration {
+/**
+ * The Class NumberedRegistration implements the concept of registration with entries.
+ */
+public final class NumberedRegistration extends Registration {
 
-	@Getter private int maxEntries;
+    @Getter private int maxEntries;
 
-	@Getter private int entriesCount;
+    @Getter private int entriesCount;
 
-	/**
+    /**
      * Instantiates a new registration.
      */
     private NumberedRegistration() {
@@ -45,7 +48,7 @@ public class NumberedRegistration extends Registration {
         final NumberedRegistration numberedRegistration  = new NumberedRegistration();
 
         if (id != null) {
-        	numberedRegistration.id = id;
+            numberedRegistration.id = id;
         }
         if (!isDurationValid(maxEntries)) {
             throw new InvalidValueException("durata");
@@ -59,7 +62,7 @@ public class NumberedRegistration extends Registration {
         numberedRegistration.entriesCount = 0;
         numberedRegistration.discount = discount;
         if (additionalService != null) {
-        	numberedRegistration.additionalService = additionalService;
+            numberedRegistration.additionalService = additionalService;
         }
 
         return numberedRegistration;
@@ -68,32 +71,34 @@ public class NumberedRegistration extends Registration {
     /**
      * {@inheritDoc}
      */
-	@Override
-	public boolean isActive(LocalDate date) {
-		return entriesCount == maxEntries;
-	}
+    @Override
+    public boolean isActive(final LocalDate date) {
+        return entriesCount < maxEntries;
+    }
 
-	/**
+    /**
      * {@inheritDoc}
      */
-	@Override
-	public double getPrice() {
-		return this.maxEntries
+    @Override
+    public double getPrice() {
+        return this.maxEntries
                 * (this.additionalService.stream().mapToDouble(e -> e.getPrice()).sum() + this.type.getUnitPrice()
                         * (1 - this.getDiscount() / 100));
-	}
+    }
 
-	/** Method called every time customer use this subscription. */
-	public void addCountEntries() {
-	    this.entriesCount++;
-	}
+    /** Method called every time customer use this subscription. */
+    public void addCountEntries() {
+        this.entriesCount++;
+    }
 
-	/**
-     * {@inheritDoc}
+    /**
+     * To string.
+     *
+     * @return the string representation of the numbered registration.
      */
-	@Override
+    @Override
     public String toString() {
-	    return this.getType().getName();
-	}
+        return this.getType().getName();
+    }
 
 }

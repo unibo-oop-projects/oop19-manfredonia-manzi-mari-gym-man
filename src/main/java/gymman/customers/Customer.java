@@ -86,7 +86,7 @@ public final class Customer extends User {
             throw new InvalidValueException("cognome");
         }
 
-        if(password != null && !isValidPassword(password)) {
+        if (password != null && !isValidPassword(password)) {
             throw new InvalidValueException("password");
         }
 
@@ -157,7 +157,7 @@ public final class Customer extends User {
      * @return true, if birth date is valid
      */
     public static boolean isBirthdateValid(final LocalDate date) {
-    	final int lowerAgeLimit = 1900;
+        final int lowerAgeLimit = 1900;
         return date.isBefore(LocalDate.now()) && date.getYear() >= lowerAgeLimit;
     }
 

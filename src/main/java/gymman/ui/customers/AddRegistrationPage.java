@@ -8,7 +8,7 @@ import gymman.ui.AbstractPage;
 public class AddRegistrationPage extends AbstractPage {
 
     /**
-     * Instantiates a new adds the registration page.
+     * Instantiates a new page to add registrations.
      */
     public AddRegistrationPage() {
         super(AddRegistrationPage.class.getResource("creazioneIscrizione.fxml"));

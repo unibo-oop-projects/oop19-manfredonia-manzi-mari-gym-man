@@ -8,7 +8,7 @@ import gymman.ui.AbstractPage;
 public class AddSubscriptionPage extends AbstractPage {
 
     /**
-     * Instantiates a new adds the subscription page.
+     * Instantiates a new page to add subscriptions.
      */
     public AddSubscriptionPage() {
         super(AddSubscriptionPage.class.getResource("creazioneAbbonamento.fxml"));

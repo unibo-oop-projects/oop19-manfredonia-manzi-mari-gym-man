@@ -61,7 +61,7 @@ public final class AdditionalService extends BaseEntity {
      */
     @Override
     public String toString() {
-        return String.format("%s %s %s", this.name, this.description, String.valueOf(this.price));
+        return String.format("%s %s %s", this.name, ":", this.description, String.valueOf(this.price));
     }
 
 }

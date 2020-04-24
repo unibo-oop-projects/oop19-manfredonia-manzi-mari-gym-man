@@ -32,7 +32,7 @@ public final class CreateSubscriptionController implements Controller {
     /** The navigation service. */
     private final NavigationService navService;
 
-    /** The subscription. */
+    /** The subscription to modify if it is present. */
     private Optional<SubscriptionType> subscription = Optional.empty();
 
     /** The text field for userName. */
@@ -114,7 +114,7 @@ public final class CreateSubscriptionController implements Controller {
     }
 
     /**
-     * Method to deselect the fields of form.
+     * Method to clear the fields of form.
      */
     private void deselectAllfields() {
         this.txfUsername.setStyle("");
