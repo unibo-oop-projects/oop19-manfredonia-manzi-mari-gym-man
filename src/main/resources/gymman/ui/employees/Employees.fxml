@@ -10,9 +10,9 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane minHeight="400.0" minWidth="400.0" prefHeight="603.0" prefWidth="909.0" xmlns="http://javafx.com/javafx/8.0.202-ea" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane minHeight="400.0" minWidth="400.0" prefHeight="603.0" prefWidth="909.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <top>
-      <GridPane hgap="16.0" minHeight="70.0" prefHeight="70.0" BorderPane.alignment="CENTER">
+      <GridPane hgap="16.0" BorderPane.alignment="CENTER">
         <columnConstraints>
           <ColumnConstraints hgrow="NEVER" percentWidth="80.0" />
           <ColumnConstraints hgrow="NEVER" percentWidth="20.0" />
@@ -25,7 +25,9 @@
          </padding>
          <children>
             <TextField fx:id="txtSearch" onKeyReleased="#onSearchTextChanged" promptText="Cerca per nome...">
-            </TextField>
+               <font>
+                  <Font size="18.0" />
+               </font></TextField>
             <Button fx:id="btnNewEmployee" mnemonicParsing="false" onMouseClicked="#onNewEmployeeClicked" text="Nuovo dipendente" GridPane.columnIndex="1" />
          </children>
       </GridPane>
