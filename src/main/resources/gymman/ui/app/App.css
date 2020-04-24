@@ -1,15 +1,19 @@
 /* JavaFX CSS - Leave this comment until you have at least create one rule which uses -fx-Property */
 
+#mainWindow {
+	-fx-background-color: #eceff4;
+}
+
 .side-bar {
-	-fx-background-color: #83cdff;
+	-fx-background-color: #d8dee9;
 }
 
 .menu {
-	-fx-background-color: #6fb0db;
+	-fx-background-color: #e5e9f0;
 }
 
 .top-bar {
-	-fx-background-color: rgb(255, 152, 152);
+	-fx-background-color: #d8dee9;
 }
 
 .menu-button {
