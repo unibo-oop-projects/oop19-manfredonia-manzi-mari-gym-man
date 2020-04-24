@@ -32,7 +32,7 @@ public final class CreateServiceController implements Controller {
     /** The navigation service. */
     private final NavigationService navService;
 
-    /** The service. */
+    /** The service to modify if it is present. */
     private Optional<AdditionalService> service = Optional.empty();
 
     /** The text field for name. */
@@ -76,7 +76,6 @@ public final class CreateServiceController implements Controller {
                 return change;
             }
              return null;
-
         }));
     }
 
@@ -122,7 +121,7 @@ public final class CreateServiceController implements Controller {
     }
 
     /**
-     * Method to deselect the fields of form.
+     * Method to clear the fields of form.
      */
     private void deselectAllfields() {
         this.txfName.setStyle("");
@@ -170,5 +169,4 @@ public final class CreateServiceController implements Controller {
             this.txfPrice.setText(String.valueOf(service.getPrice()));
         }
     }
-
 }

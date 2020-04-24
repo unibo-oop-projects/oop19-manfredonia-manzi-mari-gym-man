@@ -29,7 +29,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 /**
- * The Class CustomerController implements the controller that manages customers.
+ * The Class CustomerController implements the controller that manage customers.
  */
 public final class CustomerController implements Controller {
 

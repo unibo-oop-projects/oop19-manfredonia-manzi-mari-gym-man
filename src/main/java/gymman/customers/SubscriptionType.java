@@ -53,6 +53,11 @@ public final class SubscriptionType extends BaseEntity {
         return subscription;
     }
 
+    /**
+     * To string.
+     *
+     * @return the string representation of the subscription.
+     */
     @Override
     public String toString() {
         return String.format(this.name);

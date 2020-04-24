@@ -12,13 +12,16 @@ import java.util.TimeZone;
 import lombok.Builder;
 import lombok.Getter;
 
-public class TermRegistration extends Registration {
+/**
+ * The Class TermRegistration implements the concept of term registration.
+ */
+public final class TermRegistration extends Registration {
 
-	@Getter private LocalDate signingDate;
+    @Getter private LocalDate signingDate;
 
-	@Getter private int duration;
+    @Getter private int duration;
 
-	/**
+    /**
      * Instantiates a new registration.
      */
     private TermRegistration() {
@@ -51,7 +54,7 @@ public class TermRegistration extends Registration {
         final TermRegistration termRegistration  = new TermRegistration();
 
         if (id != null) {
-        	termRegistration.id = id;
+            termRegistration.id = id;
         }
         if (!isSigningDateValid(signingDate)) {
             throw new InvalidValueException("giorno di inizio");
@@ -68,7 +71,7 @@ public class TermRegistration extends Registration {
         termRegistration.duration = duration;
         termRegistration.discount = discount;
         if (additionalService != null) {
-        	termRegistration.additionalService = additionalService;
+            termRegistration.additionalService = additionalService;
         }
 
         return termRegistration;
@@ -77,24 +80,24 @@ public class TermRegistration extends Registration {
     /**
      * {@inheritDoc}
      */
-	@Override
-	public boolean isActive(LocalDate date) {
-		final Calendar data = Calendar.getInstance(TimeZone.getTimeZone("Europe/Rome"), Locale.ITALY);
-        final Calendar d = Calendar.getInstance(TimeZone.getTimeZone("Europe/Rome"), Locale.ITALY);
+    @Override
+    public boolean isActive(final LocalDate date) {
+        final Calendar data = Calendar.getInstance(TimeZone.getTimeZone("Europe/Rome"), Locale.ITALY);
+        final Calendar today = Calendar.getInstance(TimeZone.getTimeZone("Europe/Rome"), Locale.ITALY);
         data.setTime(Date.from(this.getSigningDate().atStartOfDay(ZoneId.systemDefault()).toInstant()));
-        d.setTime(Date.from(date.atStartOfDay(ZoneId.systemDefault()).toInstant()));
+        today.setTime(Date.from(date.atStartOfDay(ZoneId.systemDefault()).toInstant()));
         data.add(Calendar.MONTH, duration);
-        return data.after(d);
-	}
+        return data.after(today);
+    }
 
-	/**
+    /**
      * {@inheritDoc}
      */
-	@Override
-	public double getPrice() {
-		return this.duration
+    @Override
+    public double getPrice() {
+        return this.duration
                 * (this.additionalService.stream().mapToDouble(e -> e.getPrice()).sum() + this.type.getUnitPrice()
                         * (1 - this.getDiscount() / 100));
-	}
+    }
 
 }

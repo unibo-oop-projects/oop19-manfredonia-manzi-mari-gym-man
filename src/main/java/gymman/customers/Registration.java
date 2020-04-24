@@ -11,13 +11,16 @@ import lombok.Getter;
  */
 public abstract class Registration extends BaseEntity {
 
-    @Getter
-	protected String idClient;
+    /** The client id to associate registration. */
+    @Getter protected String idClient;
 
+    /** The subscription type of registration. */
     @Getter protected SubscriptionType type;
 
+    /** The discount of registration. */
     @Getter protected double discount;
 
+    /** The additional services list for registration. */
     @Getter protected List<AdditionalService> additionalService = new ArrayList<>();
 
     /**

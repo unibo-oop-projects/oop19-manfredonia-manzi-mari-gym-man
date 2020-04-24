@@ -20,8 +20,12 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
+/**
+ * The Class RegistrationEntryController.
+ */
 public class RegistrationEntryController implements Controller {
 
+    /** The combo box filled with numbered registrations. */
     @FXML
     private ComboBox<NumberedRegistration> cmbRegistration;
 
@@ -58,6 +62,10 @@ public class RegistrationEntryController implements Controller {
         this.customerRepo = customerRepo;
     }
 
+    /**
+     * Method to research the customer for user name.
+     * If a customer is selected, will be shown his numbered subscription in the combo box.
+     */
     @FXML
     private void onSearch() {
         this.cmbRegistration.setItems(null);
@@ -82,14 +90,20 @@ public class RegistrationEntryController implements Controller {
      */
     @FXML
     private void onConfirm() {
-        final Alert alert = new Alert(AlertType.CONFIRMATION, "Confermare di volere scalare un ingresso?", ButtonType.YES, ButtonType.CANCEL);
+        final Alert alert = new Alert(AlertType.CONFIRMATION, "Confermare di volere scalare un ingresso?",
+                ButtonType.YES, ButtonType.CANCEL);
         alert.showAndWait();
         if(alert.getResult().equals(ButtonType.YES)) {
             final NumberedRegistration registration = this.cmbRegistration.getSelectionModel().getSelectedItem();
-            registration.addCountEntries();
-            this.lbDetails.setText("Sono stati effettuati "
-                            + registration.getEntriesCount() + "/"
-                            + registration.getMaxEntries());
+            if (registration.isActive(null)) {
+                registration.addCountEntries();
+                this.lbDetails.setText("Sono stati effettuati "
+                                + registration.getEntriesCount() + "/"
+                                + registration.getMaxEntries());
+            } else {
+                new Alert(AlertType.WARNING, "Gli ingressi per questo abbonamento sono terminati",
+                        ButtonType.CLOSE).show();
+            }
         }
     }
 

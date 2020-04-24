@@ -32,7 +32,7 @@ import javafx.scene.text.TextAlignment;
 
 /**
  * The Class RegistrationController implements the controller
- * that manages registrations about a customer.
+ * that manage registrations about a customer.
  */
 public final class RegistrationController implements Controller {
 
@@ -68,15 +68,19 @@ public final class RegistrationController implements Controller {
     @FXML
     private Label lbDiscount;
 
+    /** The label for the type of registration selected. */
     @FXML
     private Label lbTypeRegistration;
 
+    /** The label for the duration or the count of entries. */
     @FXML
     private Label lbDurationCount;
 
+    /** The label for customer's name and surname. */
     @FXML
     private Label lbClient;
 
+    /** The label for the date or the max entries. */
     @FXML
     private Label lbDateEntries;
 
@@ -102,6 +106,7 @@ public final class RegistrationController implements Controller {
     /** The list of registrations with which fill in the table. */
     private final ObservableList<Registration> registrationList = FXCollections.observableArrayList();
 
+    /** The customer selected. */
     private Customer customer;
 
 
@@ -161,15 +166,15 @@ public final class RegistrationController implements Controller {
         registrationTable.setItems(registrationList);
     }
 
-    private String setColumnValue(CellDataFeatures<Registration, String> cellData) {
-    	if(TermRegistration.class.isInstance(cellData.getValue())) {
-    		TermRegistration cellDataTerm = TermRegistration.class.cast(cellData.getValue());
-    		return cellDataTerm.getSigningDate().plusMonths(cellDataTerm.getDuration())
+    private String setColumnValue(final CellDataFeatures<Registration, String> cellData) {
+        if (TermRegistration.class.isInstance(cellData.getValue())) {
+            TermRegistration cellDataTerm = TermRegistration.class.cast(cellData.getValue());
+            return cellDataTerm.getSigningDate().plusMonths(cellDataTerm.getDuration())
                     .format(DateTimeFormatter.ofPattern("dd/MM/YYYY")).toString();
-    	}
+        }
 
-    	NumberedRegistration cellDataNumbered = NumberedRegistration.class.cast(cellData.getValue());
-    	return String.valueOf(cellDataNumbered.getMaxEntries()-cellDataNumbered.getEntriesCount());
+        NumberedRegistration cellDataNumbered = NumberedRegistration.class.cast(cellData.getValue());
+        return String.valueOf(cellDataNumbered.getMaxEntries() - cellDataNumbered.getEntriesCount());
 
     }
 
@@ -226,6 +231,9 @@ public final class RegistrationController implements Controller {
         }
    }
 
+    /**
+     * Method that clear the fields.
+     */
 	private void clearField() {
 		this.vboxService.getChildren().clear();
 		this.lbDiscount.setText("");

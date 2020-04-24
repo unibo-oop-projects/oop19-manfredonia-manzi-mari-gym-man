@@ -328,6 +328,18 @@ public class Main extends Application {
 					.fiscalCode("DNLMNF10F34M455F")
 					.build();
 
+			final Customer valentini = Customer.builder()
+                    .firstname("Manuel")
+                    .lastname("Valentini")
+                    .username("mVale")
+                    .password("manfredonia123")
+                    .gender(Gender.M)
+                    .birthdate(LocalDate.of(1999, 5, 07))
+                    .email("manuvale@gmail.com")
+                    .telephoneNumber("3208483790")
+                    .fiscalCode("MNLVLT07F67M494F")
+                    .build();
+
 			final Customer mari = Customer.builder()
 					.firstname("Mattia")
 					.lastname("Mari")
@@ -351,6 +363,18 @@ public class Main extends Application {
 					.telephoneNumber("3476589236")
 					.fiscalCode("MTOMAN34F67F325F")
 					.build();
+
+			final Customer alvisi = Customer.builder()
+                    .firstname("Martina")
+                    .lastname("Alvisi")
+                    .username("mAlvi")
+                    .password("alvisi123")
+                    .gender(Gender.F)
+                    .birthdate(LocalDate.of(2000, 05, 05))
+                    .email("martialvi@libero.it")
+                    .telephoneNumber("3336480468")
+                    .fiscalCode("MRTLVS44F89L030Q")
+                    .build();
 
 			final Customer guri = Customer.builder()
 					.firstname("Sokol")
@@ -388,47 +412,162 @@ public class Main extends Application {
 					.fiscalCode("TMSMRG48D84S234D")
 					.build();
 
+			final Customer lucchi = Customer.builder()
+                    .firstname("Sara")
+                    .lastname("Lucchi")
+                    .username("sLucchi")
+                    .password("lucchi123")
+                    .gender(Gender.F)
+                    .birthdate(LocalDate.of(1978, 5, 26))
+                    .email("saralucchi@gmail.com")
+                    .telephoneNumber("3456924640")
+                    .fiscalCode("SARLCC43F80T943C")
+                    .build();
+
+			final Customer zanuccoli = Customer.builder()
+                    .firstname("Giorgia")
+                    .lastname("Zanuccoli")
+                    .username("gZanu")
+                    .password("zanuccoli123")
+                    .gender(Gender.F)
+                    .birthdate(LocalDate.of(1985, 11, 5))
+                    .email("giorgiazanu@gmail.com")
+                    .telephoneNumber("3314805613")
+                    .fiscalCode("GRGZNC34K43L275K")
+                    .build();
+
 			customerRepo.add(manfredonia);
+			customerRepo.add(valentini);
 			customerRepo.add(mari);
 			customerRepo.add(manzi);
 			customerRepo.add(guri);
 			customerRepo.add(vavusotto);
 			customerRepo.add(morigi);
+			customerRepo.add(lucchi);
+			customerRepo.add(zanuccoli);
+			customerRepo.add(alvisi);
 
 			// subscription
 			final SubscriptionType salaPesi = SubscriptionType.builder()
-					.name("sala pesi")
-					.description("sollevare più pesi possibile per aumentare la massa muscolare.")
+					.name("Sala pesi")
+					.description("Sollevare più pesi possibile per aumentare la massa muscolare.")
 					.unitPrice(12)
 					.build();
 
 			final SubscriptionType yoga = SubscriptionType.builder()
-					.name("yoga")
+					.name("Yoga")
 					.description("una disciplina per il corpo, la mente e l’anima che serve a farci vivere meglio.")
 					.unitPrice(6)
 					.build();
 
 			final SubscriptionType pilates = SubscriptionType.builder()
-					.name("pilates")
-					.description("metodo di allenamento che insegna a prendere coscienza del proprio corpo,"
+					.name("Pilates")
+					.description("Metodo di allenamento che insegna a prendere coscienza del proprio corpo,"
 							+ " per rafforzarlo, correggere la postura "
 							+ "e migliorare la fluidità e la precisione dei movimenti.")
 					.unitPrice(10)
 					.build();
 
 			final SubscriptionType spinning = SubscriptionType.builder()
-					.name("spinning")
+					.name("Spinning")
 					.description("Gli allenamenti di spinning sono finalizzati principalmente"
 							+ " ad allenare la resistenza generale ma,"
 							+ " basandosi sulle variazioni di ritmo e sulle ripetute,"
 							+ " richiedendo quindi un dispendio energetico considerevole.")
-					.unitPrice(9)
+					.unitPrice(10)
 					.build();
+
+			final SubscriptionType heat = SubscriptionType.builder()
+                    .name("Heat")
+                    .description("Allenamento Aerobico ad Alta Energia.  "
+                            + "L’obiettivo è quello di creare un training aerobico "
+                            + "mirato al consumo di grassi e al potenziamento muscolare.")
+                    .unitPrice(12)
+                    .build();
+
+			final SubscriptionType workout = SubscriptionType.builder()
+                    .name("Intensive workout")
+                    .description("Corso ad alta intensità, mix tra aerobico e "
+                            + "tonificazione con interessamento di tutti i gruppi muscolari.")
+                    .unitPrice(13)
+                    .build();
+
+			final SubscriptionType freestyler = SubscriptionType.builder()
+                    .name("Freestyler")
+                    .description("Allenamento a 360° con l’uso di fasce di resistenza"
+                            + " che si allacciano alle quattro estremità del corpo"
+                            + " e di una lastra di base antisdrucciolevole."
+                            + " Crea una resistenza in tutte le direzioni possibili"
+                            + " in modo che ogni movimento conta! È sicuro da usare."
+                            + " È divertente e raggiunge i risultati di cui hai bisogno!")
+                    .unitPrice(15)
+                    .build();
+
+			final SubscriptionType wbs = SubscriptionType.builder()
+                    .name("WBS (wellBackSystem)")
+                    .description("Ginnastica posturale, l’attrezzo permetto all’utente di"
+                            + " assumere la posizione a “V” portando, in maniera rapida,"
+                            + " al rilasciamento delle tensioni muscolari,"
+                            + " rilassando il corpo nella sua globalità.")
+                    .unitPrice(8)
+                    .build();
+
+			final SubscriptionType piloga = SubscriptionType.builder()
+                    .name("Piloga")
+                    .description("L’obiettivo del Piloga è la messa a punto di un protocollo"
+                            + " di lavoro che esalta le caratteristiche di concentrazione"
+                            + " dello yoga fondendole insieme a quelle più spiccatamente"
+                            + " fisiche del Pilates. Un mix di movimenti specifici "
+                            + "per un allenamento globale del corpo, senza dimenticare"
+                            + " l’aspetto mentale.")
+                    .unitPrice(10)
+                    .build();
+
+			final SubscriptionType swat = SubscriptionType.builder()
+                    .name("SWAT")
+                    .description("Con la sua altissima versatilità e una gamma di oltre"
+                            + " 350 esercizi di forza, coordinazione, flessibilità e "
+                            + "stabilità del tronco vengono allenati contemporaneamente"
+                            + " moltissimi muscoli del corpo. È adatto a qualsiasi "
+                            + "livello di allenamento: dagli appassionati di fitness,"
+                            + " agli atleti amatoriali o atleti professionisti.")
+                    .unitPrice(12)
+                    .build();
+
+			final SubscriptionType addome = SubscriptionType.builder()
+                    .name("Addome & Posturalgym")
+                    .description("E' un allenamento della muscolatura addominale"
+                            + " con l’obiettivo di salvaguardare la colonna vertebrale"
+                            + " a cui si affianca una parte di stretching mirata "
+                            + "all’allungamento e alla flessibilità della muscolatura"
+                            + " e delle articolazioni del corpo attraverso l’esecuzione"
+                            + " di specifiche sequenze.")
+                    .unitPrice(11)
+                    .build();
+
+			final SubscriptionType totalBody = SubscriptionType.builder()
+                    .name("Total Body")
+                    .description("Allenamento completo che combina tecniche di esercizio"
+                            + " finalizzate al condizionamento muscolare, unitamente "
+                            + "al miglioramento dell’attività cardiovascolare e alla"
+                            + " forma estetica complessiva del corpo.")
+                    .unitPrice(11)
+                    .build();
+
+
 
 			subscriptionTypeRepo.add(salaPesi);
 			subscriptionTypeRepo.add(yoga);
 			subscriptionTypeRepo.add(pilates);
 			subscriptionTypeRepo.add(spinning);
+			subscriptionTypeRepo.add(heat);
+			subscriptionTypeRepo.add(workout);
+			subscriptionTypeRepo.add(freestyler);
+			subscriptionTypeRepo.add(wbs);
+			subscriptionTypeRepo.add(piloga);
+			subscriptionTypeRepo.add(swat);
+			subscriptionTypeRepo.add(totalBody);
+			subscriptionTypeRepo.add(addome);
 
 			// additional service
 			final AdditionalService sauna = AdditionalService.builder()
@@ -462,6 +601,8 @@ public class Main extends Application {
 					.price(10)
 					.build();
 
+
+
 			serviceRepo.add(sauna);
 			serviceRepo.add(nuotoLibero);
 			serviceRepo.add(bibiteIllimitate);
@@ -480,7 +621,7 @@ public class Main extends Application {
 			registrationRepo.add(TermRegistration.builder()
 					.idClient(manzi.getId())
 					.duration(2)
-					.type(yoga)
+					.type(freestyler)
 					.discount(5)
 					.additionalService(Arrays.asList(nuotoLibero,bibiteIllimitate))
 					.signingDate(LocalDate.of(2021, 01, 03))
@@ -516,7 +657,7 @@ public class Main extends Application {
 			registrationRepo.add(TermRegistration.builder()
 					.idClient(vavusotto.getId())
 					.duration(7)
-					.type(yoga)
+					.type(heat)
 					.discount(30)
 					.additionalService(Arrays.asList(sauna,sedutaMassaggi))
 					.signingDate(LocalDate.of(2021, 01, 03))
@@ -545,6 +686,59 @@ public class Main extends Application {
 					.discount(8)
 					.additionalService(Arrays.asList(nuotoLibero))
 					.build());
+
+			registrationRepo.add(NumberedRegistration.builder()
+                    .idClient(alvisi.getId())
+                    .maxEntries(20)
+                    .type(workout)
+                    .discount(3)
+                    .additionalService(Arrays.asList(nuotoLibero))
+                    .build());
+
+			registrationRepo.add(NumberedRegistration.builder()
+                    .idClient(lucchi.getId())
+                    .maxEntries(100)
+                    .type(wbs)
+                    .discount(20)
+                    .additionalService(null)
+                    .build());
+
+			registrationRepo.add(TermRegistration.builder()
+                    .idClient(zanuccoli.getId())
+                    .duration(20)
+                    .type(addome)
+                    .discount(10)
+                    .additionalService(null)
+                    .signingDate(LocalDate.of(2021, 05, 10))
+                    .build());
+
+			registrationRepo.add(TermRegistration.builder()
+                    .idClient(valentini.getId())
+                    .duration(12)
+                    .type(piloga)
+                    .discount(15)
+                    .additionalService(Arrays.asList(sauna,sedutaMassaggi))
+                    .signingDate(LocalDate.of(2022, 01, 03))
+                    .build());
+
+			registrationRepo.add(TermRegistration.builder()
+                    .idClient(valentini.getId())
+                    .duration(12)
+                    .type(totalBody)
+                    .discount(15)
+                    .additionalService(Arrays.asList(sauna))
+                    .signingDate(LocalDate.of(2022, 01, 03))
+                    .build());
+
+			registrationRepo.add(TermRegistration.builder()
+                    .idClient(zanuccoli.getId())
+                    .duration(20)
+                    .type(swat)
+                    .discount(10)
+                    .additionalService(null)
+                    .signingDate(LocalDate.of(2021, 05, 10))
+                    .build());
+
 
 
 

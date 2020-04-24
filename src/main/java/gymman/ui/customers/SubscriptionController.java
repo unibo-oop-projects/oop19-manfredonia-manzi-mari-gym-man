@@ -21,7 +21,7 @@ import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 /**
- * The Class SubscriptionController implements the controller that manages subscriptions.
+ * The Class SubscriptionController implements the controller that manage subscriptions.
  */
 public final class SubscriptionController implements Controller {
 

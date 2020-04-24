@@ -2,14 +2,13 @@ package gymman.ui.customers;
 
 import gymman.ui.AbstractPage;
 
-// TODO: Auto-generated Javadoc
 /**
  * The Class AddServicePage.
  */
 public class AddServicePage extends AbstractPage {
 
     /**
-     * Instantiates a new adds the service page.
+     * Instantiates a new page to add services.
      */
     public AddServicePage() {
         super(AddServicePage.class.getResource("creazioneServizioAggiuntivo.fxml"));
