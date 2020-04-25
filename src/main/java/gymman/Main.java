@@ -432,7 +432,7 @@ public class Main extends Application {
                     .build();
 
             final Tool tapisroulant = Tool.builder()
-                    .name("Tapisroulant")
+                    .name("Tapis Roulant")
                     .desc(" Un regolare allenamento si possono percepire miglioramenti dell’apparato cardio-circolatorio, "
                             + "della muscolatura delle gambe e dei glutei nonché un aumento della resistenza generale")
                     .numseriale("TPSR213")
