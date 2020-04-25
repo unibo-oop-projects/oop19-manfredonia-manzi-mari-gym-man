@@ -170,23 +170,21 @@ public class InfoClientController implements Controller {
                         new SimpleStringProperty(setColumnValue(cellData)));
 
         Tlbservice.setItems(registrationList);
-   //     nameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
-    //    descriptionCol.setCellValueFactory(new PropertyValueFactory<>("description"));
     }
 
-    private String setColumnValue(CellDataFeatures<Registration, String> cellData) {
-        if(TermRegistration.class.isInstance(cellData.getValue())) {
+    private String setColumnValue(final CellDataFeatures<Registration, String> cellData) {
+        if (TermRegistration.class.isInstance(cellData.getValue())) {
             TermRegistration cellDataTerm = TermRegistration.class.cast(cellData.getValue());
             return cellDataTerm.getSigningDate().plusMonths(cellDataTerm.getDuration())
                     .format(DateTimeFormatter.ofPattern("dd/MM/YYYY")).toString();
         }
 
         NumberedRegistration cellDataNumbered = NumberedRegistration.class.cast(cellData.getValue());
-        return String.valueOf(cellDataNumbered.getMaxEntries()-cellDataNumbered.getEntriesCount());
+        return String.valueOf(cellDataNumbered.getMaxEntries() - cellDataNumbered.getEntriesCount());
 
     }
-    /*
-     * Set all value on label
+    /**
+     * {@inheritDoc}
      */
     @Override
     public void onDisplay() {
@@ -194,7 +192,7 @@ public class InfoClientController implements Controller {
         //PRIMO SETTORE DATI PERSONALI
        // this.customer = Optional.empty();
         final Object customerObj = this.nav.getNavParams().get("customer");
-        if(customerObj != null && Customer.class.isInstance(customerObj)) {
+        if (customerObj != null && Customer.class.isInstance(customerObj)) {
             final Customer cust = Customer.class.cast(customerObj);
             this.customer = Optional.of(cust);
             this.lblEmail.setText(cust.getEmail().toString());
@@ -208,15 +206,15 @@ public class InfoClientController implements Controller {
 
             // SECONDO SETTORE CALCOLO BMI
             final Optional<Bmi> bmis = this.bmirepo.getByCustomerId(cust.getId()).stream()
-                    .sorted((a,b) -> b.getDate().compareTo(a.getDate()))
+                    .sorted((a, b) -> b.getDate().compareTo(a.getDate()))
                     .findFirst();
            styleclear();
-           if(bmis.isPresent()) {
+           if (bmis.isPresent()) {
                this.lblHeight.setText(
                        bmis.get().getHeight().toString());
                this.lblWeight.setText(
                        bmis.get().getWeight().toString());
-               final String valore = new BigDecimal(bmis.get().getBmicalc()).setScale(2,BigDecimal.ROUND_UP).toString();
+               final String valore = new BigDecimal(bmis.get().getBmicalc()).setScale(2, BigDecimal.ROUND_UP).toString();
                this.lblBMI.setText(valore + GetCalcBmi(Double.valueOf(valore)));
            }
         }
@@ -251,7 +249,7 @@ public class InfoClientController implements Controller {
     */
    public String GetCalcBmi(final Double media) {
        String messageBmi = "";
-      if(media < 18.5) {
+      if (media < 18.5) {
            this.lblBmi1.setStyle("-fx-background-color: #66c2ff ");
            this.lblBmi2.setStyle("-fx-background-color: #66c2ff ");
            messageBmi += " Sottopeso";
@@ -271,7 +269,8 @@ public class InfoClientController implements Controller {
            this.lblBmi9.setStyle("-fx-background-color: Orange");
            this.lblBmi10.setStyle("-fx-background-color: Orange");
            messageBmi += " Obesità di 2° classe";
-       } if (media >= 40.0) {
+       }
+      if (media >= 40.0) {
            this.lblBmi11.setStyle("-fx-background-color: #ff6666");
            this.lblBmi12.setStyle("-fx-background-color: #ff6666");
            messageBmi += " Obesità di 3° classe";

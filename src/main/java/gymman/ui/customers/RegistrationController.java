@@ -163,13 +163,13 @@ public final class RegistrationController implements Controller {
 
     private String setColumnValue(CellDataFeatures<Registration, String> cellData) {
     	if(TermRegistration.class.isInstance(cellData.getValue())) {
-    		TermRegistration cellDataTerm = TermRegistration.class.cast(cellData.getValue());
+    		TermRegistration cellDataTerm = TermRegistration.class.cast(cellData.getValue()) ;
     		return cellDataTerm.getSigningDate().plusMonths(cellDataTerm.getDuration())
-                    .format(DateTimeFormatter.ofPattern("dd/MM/YYYY")).toString();
+                    .format(DateTimeFormatter.ofPattern("dd/MM/YYYY")).toString() ;
     	}
 
-    	NumberedRegistration cellDataNumbered = NumberedRegistration.class.cast(cellData.getValue());
-    	return String.valueOf(cellDataNumbered.getMaxEntries()-cellDataNumbered.getEntriesCount());
+    	NumberedRegistration cellDataNumbered = NumberedRegistration.class.cast(cellData.getValue()) ;
+    	return String.valueOf(cellDataNumbered.getMaxEntries() - cellDataNumbered.getEntriesCount());
 
     }
 

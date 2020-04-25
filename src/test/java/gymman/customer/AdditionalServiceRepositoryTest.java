@@ -23,7 +23,7 @@ public class AdditionalServiceRepositoryTest {
 
     @Test
     public void testCanAddAdditionalService() {
-        AdditionalService addService=AdditionalService.builder().name("sauna").description("rilassarsi col vapore caldo").price(10).build();
+        AdditionalService addService= AdditionalService.builder().name("sauna").description("rilassarsi col vapore caldo").price(10).build();
         try {
             this.repo.add(addService);
         } catch (DuplicateEntityException e) {
@@ -49,7 +49,7 @@ public class AdditionalServiceRepositoryTest {
 
     @Test
     public void testCanGetExistingSubscriptionByName() throws DuplicateEntityException {
-        AdditionalService addService=AdditionalService.builder().name("sauna").description("rilassarsi col vapore caldo").price(10).build();
+        AdditionalService addService= AdditionalService.builder().name("sauna").description("rilassarsi col vapore caldo").price(10).build();
         this.repo.add(addService);
         assertThat(this.repo.getByName(addService.getName()).isPresent(), is(true));
     }

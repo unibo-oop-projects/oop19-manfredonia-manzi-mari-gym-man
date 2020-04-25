@@ -3,7 +3,7 @@ package gymman.employees;
 import org.junit.Test;
 
 public class EmployeeTest {
-    @Test(expected=IllegalArgumentException.class)
+    @Test(expected = IllegalArgumentException.class)
     public void testUsernameIsMandatory() {
         Employee.builder()
             .firstname("pippo")
@@ -12,7 +12,7 @@ public class EmployeeTest {
             .build();
     }
 
-    @Test(expected=IllegalArgumentException.class)
+    @Test(expected = IllegalArgumentException.class)
     public void testNameIsMandatory() {
         Employee.builder()
             .username("pippo")
@@ -20,7 +20,7 @@ public class EmployeeTest {
             .build();
     }
 
-    @Test(expected=IllegalArgumentException.class)
+    @Test(expected = IllegalArgumentException.class)
     public void testFiscalCodeIsMandatory() {
         Employee.builder()
             .username("pippo")

@@ -1,5 +1,5 @@
 /*
- * 
+ *
  */
 package gymman.infoclient;
 
@@ -13,19 +13,18 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 
-// TODO: Auto-generated Javadoc
 /**
  * The Class for make a Bmi,
  * take the weight and height value and calculate the BMI .
  */
-public final class Bmi extends BaseEntity{
+public final class Bmi extends BaseEntity {
 
-	/**
-	 * Gets the customerid.
-	 *
-	 * @return the customerid
-	 */
-	@Getter  /**
+    /**
+     * Gets the customerid.
+     *
+     * @return the customerid
+     */
+    @Getter  /**
    * Sets the customerid.
    *
    * @param customerid the new customerid
@@ -76,7 +75,7 @@ public final class Bmi extends BaseEntity{
     }
 
     /**
-     * Of.
+     * Build the Bmi.
      *
      * @param id the id
      * @param customerid the customerid
@@ -87,15 +86,6 @@ public final class Bmi extends BaseEntity{
      * @throws InvalidValueException the invalid value exception
      */
 
-    /*
-     * Build the Bmi
-     */
-    
-    /**
-     * To string.
-     *
-     * @return the java.lang. string
-     */
     @Builder
     public static Bmi of(
             final String id,
@@ -105,22 +95,22 @@ public final class Bmi extends BaseEntity{
             final LocalDateTime date
     ) throws InvalidValueException {
         final Bmi bmi = new Bmi();
-        if(id!=null) {
+        if (id != null) {
             bmi.id = id;
         }
-        if(!isWeightValueValid(weight)) {
+        if (!isWeightValueValid(weight)) {
             throw new InvalidValueException("weight");
         }
-        if(!isHeightValueValid(height)) {
+        if (!isHeightValueValid(height)) {
             throw new InvalidValueException("height");
         }
-        if(!checkValueWeight(weight)) {
+        if (!checkValueWeight(weight)) {
             throw new InvalidValueException("weight");
         }
-        if(!checkValueHeight(height)) {
+        if (!checkValueHeight(height)) {
             throw new InvalidValueException("height");
         }
-        if(checkValueDate(date)) {
+        if (checkValueDate(date)) {
             throw new InvalidValueException("date");
         }
 
@@ -140,7 +130,7 @@ public final class Bmi extends BaseEntity{
      * @return true, if successful
      */
     private static boolean checkValueDate(final LocalDateTime date) {
-        return date.isAfter(LocalDateTime.of(LocalDate.now(),LocalTime.now()));
+        return date.isAfter(LocalDateTime.of(LocalDate.now(), LocalTime.now()));
     }
 
     /**
@@ -165,13 +155,13 @@ public final class Bmi extends BaseEntity{
 
 
     /**
-     * Check that the height is valid .
+     * Check that the height is valid.
      *
      * @param height the height
      * @return true, if successful
      */
     public static boolean checkValueHeight(final double height) {
-        return height >= 0.50  && height <= 2.40 ;
+        return height >= 0.50  && height <= 2.40;
     }
 
     /**
@@ -181,15 +171,15 @@ public final class Bmi extends BaseEntity{
      * @return true, if successful
      */
     public static boolean checkValueWeight(final double weight) {
-        return weight >= 20  && weight <= 300 ;
+        return weight >= 20  && weight <= 300;
     }
 
     /**
-     * Method for make a Bmi, is given by BMI Weight * 1.3 / height ^ 2.5
+     * Method for make a Bmi, is given by BMI Weight * 1.3 / height ^ 2.5.
      *
      * @return the bmicalc
      */
     public Double getBmicalc() {
-        return (getWeight()*1.3)/ Math.pow(getHeight(),2.5);
+        return (getWeight()  * 1.3) / Math.pow(getHeight(), 2.5);
     }
 }

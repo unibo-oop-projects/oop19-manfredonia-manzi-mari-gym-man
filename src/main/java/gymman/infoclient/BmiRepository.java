@@ -11,10 +11,13 @@ import gymman.common.MemoryRepository;
 /**
  * The Class BmiRepository is Repository for BMI.
  */
-public class BmiRepository extends MemoryRepository<Bmi>{
+public class BmiRepository extends MemoryRepository<Bmi> {
 
     /*
      * Control for Duplicate Insert at the same times
+     */
+    /**
+     * {@inheritDoc}
      */
     @Override
     public void add(final Bmi bmi) throws DuplicateEntityException {

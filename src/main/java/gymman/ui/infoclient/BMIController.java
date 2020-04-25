@@ -70,7 +70,7 @@ public class BMIController implements Controller {
     private final Alert alertDuplicateBmi = new Alert(AlertType.WARNING, "Data Inserimento uguale");
 
     /** The alert Wrong Value BMI. */
-    private final Alert alertWrongValue= new Alert(AlertType.WARNING, "Valori Inseriti Errati");
+    private final Alert alertWrongValue = new Alert(AlertType.WARNING, "Valori Inseriti Errati");
 
     /**
      * Instantiates a new BMI controller.
@@ -80,8 +80,7 @@ public class BMIController implements Controller {
      */
     public BMIController(
             final BmiRepository bmirepo,
-            final NavigationService nav)
-    {
+            final NavigationService nav) {
         this.bmirepo = bmirepo;
         this.nav = nav;
     }
@@ -95,16 +94,16 @@ public class BMIController implements Controller {
         this.clmDate.setCellValueFactory(cellData ->
             new SimpleStringProperty(cellData.getValue().getDate().format(DateTimeFormatter.ofPattern("dd/MM/yyy")))
             );
-        final ButtonsCellFactory<Bmi> factory = new ButtonsCellFactory<>(4,4);
-        factory.addButton("Modifica", (bmi) ->{
+        final ButtonsCellFactory<Bmi> factory = new ButtonsCellFactory<>(4, 4);
+        factory.addButton("Modifica", (bmi) -> {
             bminew = Optional.of(bmi);
             this.txtHeight.setText(bmi.getHeight().toString());
             this.txtWeight.setText(bmi.getWeight().toString());
         });
         factory.addButton("Elimina", bmi -> {
-            final Alert alert = new Alert(AlertType.CONFIRMATION, "Sicuro di Cancellare?", ButtonType.YES,ButtonType.NO);
+            final Alert alert = new Alert(AlertType.CONFIRMATION, "Sicuro di Cancellare?", ButtonType.YES, ButtonType.NO);
             alert.showAndWait();
-            if(alert.getResult().equals(ButtonType.YES)) {
+            if (alert.getResult().equals(ButtonType.YES)) {
                 bmirepo.remove(bmi);
                 this.nav.getNavParams().set("customer", customer.get());
                 listbmi.remove(bmi);
@@ -119,12 +118,12 @@ public class BMIController implements Controller {
      * onDisplay()
      */
     @Override
-    public void onDisplay() {
+    public final void onDisplay() {
         cleartxt();
         this.listbmi.setAll(this.bmirepo.getAll());
         this.customer = Optional.empty();
         final Object customerObj = this.nav.getNavParams().get("customer");
-        if(customerObj != null && Customer.class.isInstance(customerObj)) {
+        if (customerObj != null && Customer.class.isInstance(customerObj)) {
             final Customer cust = Customer.class.cast(customerObj);
             this.customer = Optional.of(cust);
             this.lstBMI.setItems(
@@ -132,7 +131,7 @@ public class BMIController implements Controller {
             }
         this.bminew = Optional.empty();
         final Object bmiObj = this.nav.getNavParams().get("bmi");
-        if(bmiObj != null && Bmi.class.isInstance(bmiObj)){
+        if (bmiObj != null && Bmi.class.isInstance(bmiObj)) {
             final Bmi bmis = Bmi.class.cast(bmiObj);
             this.bminew = Optional.of(bmis);
             this.txtHeight.setText(bminew.get().getHeight().toString());
@@ -147,16 +146,16 @@ public class BMIController implements Controller {
      */
     @FXML
     public void create() {
-        if(this.isFilledOut()) {
-            final Alert alert = new Alert(AlertType.CONFIRMATION, "Aggiungere i dati?", ButtonType.YES,ButtonType.NO);
+        if (this.isFilledOut()) {
+            final Alert alert = new Alert(AlertType.CONFIRMATION, "Aggiungere i dati?", ButtonType.YES, ButtonType.NO);
             alert.showAndWait();
-            if(alert.getResult().equals(ButtonType.YES)) {
+            if (alert.getResult().equals(ButtonType.YES)) {
                 final Bmi.BmiBuilder bmiBuilder = Bmi.builder()
                         .weight(Double.valueOf(this.txtWeight.getText().trim()))
                         .height(Double.valueOf(this.txtHeight.getText().trim()))
                         .date(LocalDateTime.now())
                         .customerid(this.customer.get().getId());
-                if(this.bminew.isPresent()) {
+                if (this.bminew.isPresent()) {
                     bmiBuilder.id(this.bminew.get().getId());
                }
                 try {
@@ -165,9 +164,9 @@ public class BMIController implements Controller {
                     cleartxt();
                     this.nav.getNavParams().set("customer", customer.get());
                     this.nav.backOr("page_customer_info");
-                }catch (DuplicateEntityException e) {
+                } catch (DuplicateEntityException e) {
                     this.alertDuplicateBmi.showAndWait();
-                }catch (InvalidValueException e) {
+                } catch (InvalidValueException e) {
                     this.alertWrongValue.showAndWait();
                 }
             }
@@ -186,20 +185,20 @@ public class BMIController implements Controller {
         String error = "Errore nei i campi (inserire il punto non la virgola) \n";
         if (!this.txtHeight.getText().trim().matches("[0-9]+(\\.[0-9]+){0,1}")
             || Double.parseDouble(this.txtHeight.getText()) > 2.4
-            || Double.parseDouble(this.txtHeight.getText()) < 0.50){
+            || Double.parseDouble(this.txtHeight.getText()) < 0.50) {
             this.highlight(this.txtHeight);
             error += " - Altezza \n";
             test = true;
         }
-        if(!this.txtWeight.getText().trim().matches("[0-9]+(\\.[0-9]+){0,1}")
+        if (!this.txtWeight.getText().trim().matches("[0-9]+(\\.[0-9]+){0,1}")
            || Double.parseDouble(this.txtWeight.getText()) < 20
-           || Double.parseDouble(this.txtWeight.getText()) > 300 ){
+           || Double.parseDouble(this.txtWeight.getText()) > 300) {
             this.highlight(this.txtWeight);
             error += " - Peso \n";
             test = true;
         }
         if (test) {
-            final Alert alert=new Alert(AlertType.WARNING,error,ButtonType.OK);
+            final Alert alert = new Alert(AlertType.WARNING, error, ButtonType.OK);
             alert.showAndWait();
             return false;
         }

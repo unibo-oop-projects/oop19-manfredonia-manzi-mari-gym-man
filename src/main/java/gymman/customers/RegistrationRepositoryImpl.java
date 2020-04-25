@@ -39,7 +39,7 @@ public final class RegistrationRepositoryImpl extends MemoryRepository<Registrat
                 .collect(Collectors.toList());
         /* check if the registrations of the same type will still be active for the signing date of the new registration */
         List<Boolean> activeRegistration = Stream.of(false).collect(Collectors.toList());
-        if(registration instanceof TermRegistration) {
+        if (registration instanceof TermRegistration) {
             final TermRegistration termRegistration = TermRegistration.class.cast(registration);
         	activeRegistration = termExisting.stream()
                     .filter(e -> e.getType().equals(registration.getType()))

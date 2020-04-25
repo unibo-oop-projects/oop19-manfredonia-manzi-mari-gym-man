@@ -124,7 +124,7 @@ public final class CreateCustomerController implements Controller {
     public void initialize() {
         this.txfTelephoneNumber.setTextFormatter(new TextFormatter<String>((TextFormatter.Change change) -> {
             final String newText = change.getControlNewText();
-            if (newText.matches("[0-9]*")){
+            if (newText.matches("[0-9]*")) {
                 return change;
             }
 

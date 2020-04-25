@@ -13,15 +13,15 @@ import gymman.customers.InvalidValueException;
 
 public class ToolRepositoryTest {
 
-    ToolRepository repo;
+    private ToolRepository repo;
 
     @Before
-    public void setUp() throws Exception{
+    public void setUp() throws Exception {
         this.repo = new ToolRepository();
     }
 
     @Test
-    public void testCanAddTool() throws InvalidValueException{
+    public void testCanAddTool() throws InvalidValueException {
         Tool tool = Tool.builder()
                 .name("Tapirulan")
                 .desc("Serve Per correre e smaltire peso")

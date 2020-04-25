@@ -465,7 +465,7 @@ public class Main extends Application {
 					.duration(6)
 					.type(salaPesi)
 					.discount(20)
-					.additionalService(Arrays.asList(sauna,bibiteIllimitate))
+					.additionalService(Arrays.asList(sauna, bibiteIllimitate))
 					.signingDate(LocalDate.of(2021, 01, 01))
 					.build());
 
@@ -474,7 +474,7 @@ public class Main extends Application {
 					.duration(2)
 					.type(yoga)
 					.discount(5)
-					.additionalService(Arrays.asList(nuotoLibero,bibiteIllimitate))
+					.additionalService(Arrays.asList(nuotoLibero, bibiteIllimitate))
 					.signingDate(LocalDate.of(2021, 01, 03))
 					.build());
 
@@ -492,7 +492,7 @@ public class Main extends Application {
 					.duration(7)
 					.type(yoga)
 					.discount(30)
-					.additionalService(Arrays.asList(sauna,sedutaMassaggi))
+					.additionalService(Arrays.asList(sauna, sedutaMassaggi))
 					.signingDate(LocalDate.of(2021, 01, 03))
 					.build());
 

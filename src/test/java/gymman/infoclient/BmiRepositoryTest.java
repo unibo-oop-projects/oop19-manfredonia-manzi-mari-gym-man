@@ -13,10 +13,10 @@ import gymman.customers.InvalidValueException;
 
 public class BmiRepositoryTest {
 
-    BmiRepository repo;
+    private BmiRepository repo;
 
     @Before
-    public void setUp() throws Exception{
+    public void setUp() throws Exception {
         this.repo = new BmiRepository();
     }
 
@@ -73,7 +73,7 @@ public class BmiRepositoryTest {
     public void testPreventAddingInvalidHeight() throws InvalidValueException {
         Bmi a = Bmi.builder()
                 .weight(80.5)
-                .height((double)3)
+                .height((double) 3)
                 .date(LocalDateTime.of(2019, 10, 14, 19, 30, 40))
                 .build();
         try {
