@@ -11,16 +11,24 @@ import javafx.scene.control.Button;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 
+/**
+ * Controller for the login page
+ */
 public class LoginController implements Controller {
 
-    private AuthService auth;
-    private NavigationService navService;
+    private final AuthService auth;
+    private final NavigationService navService;
 
     @FXML private TextField txtUsername;
     @FXML private PasswordField txtPassword;
     @FXML private Button btnLogin;
 
-    public LoginController(AuthService auth, NavigationService navService) {
+    /**
+     *
+     * @param auth
+     * @param navService
+     */
+    public LoginController(final AuthService auth, final NavigationService navService) {
         this.auth = auth;
         this.navService = navService;
     }
@@ -46,7 +54,7 @@ public class LoginController implements Controller {
     }
 
     public void textChanged() {
-        boolean inputsAreEmpty = this.txtUsername.getText().trim().isEmpty()
+        final boolean inputsAreEmpty = this.txtUsername.getText().trim().isEmpty()
             || this.txtPassword.getText().trim().isEmpty();
         this.btnLogin.setDisable(inputsAreEmpty);
     }

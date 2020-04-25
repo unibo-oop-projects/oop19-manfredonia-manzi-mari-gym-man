@@ -1,9 +1,17 @@
 package gymman.auth;
 
+/**
+ * Default implementation of Permission
+ */
 public class PermissionImpl implements Permission {
 	private final String name;
-	private String description;
+	private final String description;
 
+	/**
+	 *
+	 * @param name
+	 * @param description
+	 */
 	public PermissionImpl(final String name, final String description) {
 		this.name = name;
 		this.description = description;

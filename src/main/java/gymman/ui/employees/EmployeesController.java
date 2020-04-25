@@ -22,6 +22,9 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.Pane;
 
+/**
+ *  Controller for the employee list
+ */
 public class EmployeesController implements Controller {
     @FXML private TextField txtSearch;
     @FXML private Button btnNewEmployee;
@@ -40,9 +43,9 @@ public class EmployeesController implements Controller {
     private final ObservableList<Employee> listData = FXCollections.observableArrayList();
 
     public EmployeesController(
-        EmployeeRepository employeeRepo,
-        NavigationService nav,
-        AuthService auth
+        final EmployeeRepository employeeRepo,
+        final NavigationService nav,
+        final AuthService auth
     ) {
         this.employeeRepo = employeeRepo;
         this.nav = nav;
@@ -65,6 +68,9 @@ public class EmployeesController implements Controller {
         this.btnNewEmployee.setDisable(!this.auth.userHasPermission(PERM_EMPLOYEE_ADD));
     }
 
+    /**
+     * Perform search when search string changes
+     */
     @FXML
     public void onSearchTextChanged() {
         final String text = this.txtSearch.getText();
@@ -88,8 +94,8 @@ public class EmployeesController implements Controller {
         );
     }
 
-    private Pane getCardForEmployee(Employee employee) {
-        EmployeeCard card = new EmployeeCard(employee);
+    private Pane getCardForEmployee(final Employee employee) {
+        final EmployeeCard card = new EmployeeCard(employee);
 
         card.onEdit(e -> {
             this.nav.getNavParams().set("employee", e);
@@ -97,7 +103,7 @@ public class EmployeesController implements Controller {
         });
 
         card.onDelete(e -> {
-            Optional<ButtonType> res = this.alertDelete.showAndWait();
+            final Optional<ButtonType> res = this.alertDelete.showAndWait();
             if (res.isPresent() && res.get() == ButtonType.OK) {
                 this.employeeRepo.remove(e);
                 this.listData.remove(e);

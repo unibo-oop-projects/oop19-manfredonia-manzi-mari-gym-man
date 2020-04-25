@@ -9,11 +9,14 @@ import gymman.common.DuplicateEntityException;
 import gymman.common.MemoryRepository;
 import gymman.common.SearchUtils;
 
+/**
+ * In-memory storage implementation of the EmployeeRepository
+ */
 public class EmployeeRepositoryImpl extends MemoryRepository<Employee> implements EmployeeRepository {
 
     @Override
-    public void add(Employee employee) throws DuplicateEntityException {
-        Optional<Employee> existing = this.items.stream()
+    public void add(final Employee employee) throws DuplicateEntityException {
+        final Optional<Employee> existing = this.items.stream()
             .filter(e -> (e.getFiscalCode().equals(employee.getFiscalCode())
                 || e.getUsername().equals(employee.getUsername()))
                 && !e.getId().equals(employee.getId())
@@ -28,22 +31,22 @@ public class EmployeeRepositoryImpl extends MemoryRepository<Employee> implement
     }
 
     @Override
-    public List<Employee> searchByName(String name) {
+    public List<Employee> searchByName(final String name) {
         return this.items.stream()
             .filter(e -> SearchUtils.containsAllWordsCaseInsensitive(e.getFirstname() + " " + e.getLastname(), name))
             .collect(Collectors.toList());
     }
 
     @Override
-    public Optional<Employee> getEmployeeByUsername(String username) {
+    public Optional<Employee> getEmployeeByUsername(final String username) {
         return this.items.stream()
             .filter(e -> e.getUsername().equals(username))
             .findFirst();
     }
 
 	@Override
-	public Optional<User> getUserByUsername(String username) {
-		Optional<Employee> employee = this.getEmployeeByUsername(username);
+	public Optional<User> getUserByUsername(final String username) {
+		final Optional<Employee> employee = this.getEmployeeByUsername(username);
 
 		if (!employee.isPresent()) {
 			return Optional.empty();
@@ -53,13 +56,13 @@ public class EmployeeRepositoryImpl extends MemoryRepository<Employee> implement
 	}
 
 	@Override
-	public boolean hasUsername(String username) {
+	public boolean hasUsername(final String username) {
 		return this.getUserByUsername(username).isPresent();
 	}
 
 	@Override
-	public Optional<User> getUserById(String id) {
-		Optional<Employee> employee = this.get(id);
+	public Optional<User> getUserById(final String id) {
+		final Optional<Employee> employee = this.get(id);
 
 		if (!employee.isPresent()) {
 			return Optional.empty();

@@ -18,6 +18,9 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
+/**
+ * Main application controller
+ */
 public class AppController implements Controller {
     private static final Logger logger = LogManager.getLogger("gymman");
 
@@ -28,6 +31,9 @@ public class AppController implements Controller {
 	@FXML private VBox sideMenu;
     @FXML private Pane content;
 
+    /**
+     * This defines which and in which order the pages are to be displayed in the main menu
+     */
     private final List<String> menuEntries = Arrays.asList(
         "page_dashboard",
         "page_employee_list",
@@ -40,6 +46,11 @@ public class AppController implements Controller {
         "page_registration_entry"
     );
 
+    /**
+     *
+     * @param navService
+     * @param authService
+     */
 	public AppController(
         final NavigationService navService,
         final AuthService authService
@@ -58,9 +69,11 @@ public class AppController implements Controller {
 
     @Override
     public void onDisplay() {
-
     }
 
+    /**
+     * When the back arrow is clicked
+     */
     @FXML
     public void onBackClicked() {
         this.navService.back();
@@ -96,7 +109,7 @@ public class AppController implements Controller {
             .map(page -> this.createMenuButton(page))
             .forEach(btn -> this.sideMenu.getChildren().add(btn));
 
-        Button btnLogout = new Button("Esci");
+        final Button btnLogout = new Button("Esci");
         btnLogout.getStyleClass().add("menu-button");
         btnLogout.setOnAction(event -> {
             this.authService.logout();
@@ -109,8 +122,8 @@ public class AppController implements Controller {
         this.sideMenu.getChildren().clear();
     }
 
-    private Button createMenuButton(Page page) {
-        Button btn = new Button(page.getTitle());
+    private Button createMenuButton(final Page page) {
+        final Button btn = new Button(page.getTitle());
         btn.getStyleClass().add("menu-button");
         btn.setOnAction(event -> this.navService.navigate(page));
         return btn;

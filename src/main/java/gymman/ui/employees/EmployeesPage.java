@@ -2,6 +2,9 @@ package gymman.ui.employees;
 
 import gymman.ui.AbstractPage;
 
+/**
+ *  Employee list page
+ */
 public class EmployeesPage extends AbstractPage {
     public EmployeesPage() {
         super(EmployeesPage.class.getResource("Employees.fxml"));

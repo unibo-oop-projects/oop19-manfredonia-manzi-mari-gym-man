@@ -1,5 +1,8 @@
 package gymman.common;
 
+/**
+ * Base class for Entity types. Handles ID generation and compare
+ */
 public abstract class BaseEntity implements Entity {
 	protected String id;
 
@@ -30,7 +33,7 @@ public abstract class BaseEntity implements Entity {
 			return false;
 		}
 
-		BaseEntity otherEntity = (BaseEntity)other;
+		final BaseEntity otherEntity = (BaseEntity)other;
 		return this.getId().equals(otherEntity.getId());
 	}
 }

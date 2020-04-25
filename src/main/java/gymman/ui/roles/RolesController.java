@@ -22,6 +22,9 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
+/**
+ * Controller for the roles list
+ */
 public class RolesController implements Controller {
     @FXML private TextField txtSearch;
     @FXML private Button btnNewRole;
@@ -33,16 +36,22 @@ public class RolesController implements Controller {
     private final RoleRepository roleRepo;
     private final NavigationService nav;
 
-    private ObservableList<Role> listData = FXCollections.observableArrayList();
+    private final ObservableList<Role> listData = FXCollections.observableArrayList();
 
     private static final Permission PERM_ROLE_ADD = new PermissionImpl("role_add", "Può aggiungere nuovi ruoli");
 
     private final Alert alertDelete = new Alert(AlertType.CONFIRMATION, "Vuoi davvero cancellare questo ruolo?");
 
+    /**
+     *
+     * @param roleRepo
+     * @param nav
+     * @param auth
+     */
     public RolesController(
-        RoleRepository roleRepo,
-        NavigationService nav,
-        AuthService auth
+        final RoleRepository roleRepo,
+        final NavigationService nav,
+        final AuthService auth
     ) {
         this.roleRepo = roleRepo;
         this.nav = nav;
@@ -68,7 +77,7 @@ public class RolesController implements Controller {
         });
 
         buttonsFactory.addButton("Elimina", role -> {
-            Optional<ButtonType> res = this.alertDelete.showAndWait();
+            final Optional<ButtonType> res = this.alertDelete.showAndWait();
             if (res.isPresent() && res.get() == ButtonType.OK) {
                 this.roleRepo.remove(role);
                 this.refreshList();

@@ -30,6 +30,9 @@ import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
+/**
+ * Controller for the work shift editor
+ */
 public class EditWorkShiftController implements Controller {
     private final AuthService authService;
     private final NavigationService nav;
@@ -54,16 +57,23 @@ public class EditWorkShiftController implements Controller {
     @FXML private TextArea txtComment;
     @FXML private Button btnSave;
 
-    private Map<DayOfWeek, CheckBox> days = new HashMap<>();
+    private final Map<DayOfWeek, CheckBox> days = new HashMap<>();
 
     private final DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private final DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("H:mm");
 
+    /**
+     *
+     * @param auth
+     * @param nav
+     * @param shiftRepo
+     * @param employeeRepo
+     */
     public EditWorkShiftController(
-        AuthService auth,
-        NavigationService nav,
-        WorkShiftRepository shiftRepo,
-        EmployeeRepository employeeRepo
+        final AuthService auth,
+        final NavigationService nav,
+        final WorkShiftRepository shiftRepo,
+        final EmployeeRepository employeeRepo
     ) {
         this.authService = auth;
         this.nav = nav;
@@ -80,7 +90,7 @@ public class EditWorkShiftController implements Controller {
             final WorkShift shift = WorkShift.class.cast(shiftObj);
             this.shift = Optional.of(shift);
 
-            Employee employee = this.employeeRepo.get(shift.getEmployeeId()).get();
+            final Employee employee = this.employeeRepo.get(shift.getEmployeeId()).get();
 
             this.lstEmployee.getItems().add(employee);
             this.lstEmployee.getSelectionModel().select(employee);
@@ -93,10 +103,10 @@ public class EditWorkShiftController implements Controller {
 
             this.txtComment.setText(shift.getComment());
 
-            if (!shift.isRecurring()) {
-                this.dateOneTime.setValue(shift.getDate().get());
-            } else {
+            if (shift.isRecurring()) {
                 this.setSelectedDays(shift.getWeekDays());
+            } else {
+                this.dateOneTime.setValue(shift.getDate().get());
             }
 
         }
@@ -114,7 +124,7 @@ public class EditWorkShiftController implements Controller {
 
         this.lstEmployee.setCellFactory(listView -> new ListCell<Employee>() {
             @Override
-            public void updateItem(Employee item, boolean empty) {
+            public void updateItem(final Employee item, final boolean empty) {
                 super.updateItem(item, empty);
 
                 if (empty) {
@@ -128,9 +138,12 @@ public class EditWorkShiftController implements Controller {
         });
     }
 
+    /**
+     * Run when the save button is clicked
+     */
     @FXML
     public void onSaveClicked() {
-        WorkShift.WorkShiftBuilder workShiftBuilder = WorkShift.builder()
+        final WorkShift.WorkShiftBuilder workShiftBuilder = WorkShift.builder()
                 .employeeId(this.lstEmployee.getSelectionModel().getSelectedItem().getId())
                 .comment(this.txtComment.getText());
 
@@ -169,6 +182,9 @@ public class EditWorkShiftController implements Controller {
 
     }
 
+    /**
+     * Enable or disable the save button depending on the form state
+     */
     public void onFormInputChange() {
         boolean filledOut = lstEmployee.getSelectionModel().getSelectedItem() != null
                 && !isEmpty(txtTimeStart)
@@ -201,6 +217,9 @@ public class EditWorkShiftController implements Controller {
         this.btnSave.setDisable(true);
     }
 
+    /**
+     * Perform a search when the text is changed
+     */
     public void onSearchTextChanged() {
         String query = this.txtSearchEmployee.getText();
         query = query.trim();
@@ -210,7 +229,7 @@ public class EditWorkShiftController implements Controller {
             return;
         }
 
-        List<Employee> result = this.employeeRepo.searchByName(query);
+        final List<Employee> result = this.employeeRepo.searchByName(query);
         this.lstEmployee.getItems().setAll(result);
     }
 
@@ -221,14 +240,14 @@ public class EditWorkShiftController implements Controller {
                 .collect(Collectors.toList());
     }
 
-    private void setSelectedDays(Set<DayOfWeek> days) {
+    private void setSelectedDays(final Set<DayOfWeek> days) {
         this.days.entrySet().stream()
                 .filter(e -> days.contains(e.getKey()))
                 .map(e -> e.getValue())
                 .forEach(e -> e.setSelected(true));
     }
 
-    private static boolean isEmpty(TextField field) {
+    private static boolean isEmpty(final TextField field) {
         return field.getText().trim().isEmpty();
     }
 }

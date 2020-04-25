@@ -7,24 +7,32 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.function.Consumer;
 
+/**
+ * AuthService implementation
+ */
 public class AuthServiceImpl implements AuthService {
 	private final UserRepository userRepo;
 	private final RoleRepository roleRepo;
 
 	private Optional<User> user;
-	private boolean loggedIn = false;
+	private boolean loggedIn;
 	private final Set<Permission> permissions = new HashSet<>();
-	private List<Consumer<User>> onLoginHandlers = new ArrayList<>();
-	private List<Consumer<User>> onLogoutHandlers = new ArrayList<>();
+	private final List<Consumer<User>> onLoginHandlers = new ArrayList<>();
+	private final List<Consumer<User>> onLogoutHandlers = new ArrayList<>();
 
+	/**
+	 *
+	 * @param userRepo
+	 * @param roleRepo
+	 */
 	public AuthServiceImpl(final UserRepository userRepo, final RoleRepository roleRepo) {
 		this.userRepo = userRepo;
 		this.roleRepo = roleRepo;
 	}
 
 	@Override
-	public void login(final String username, final String password) {
-		Optional<User> user = this.userRepo.getUserByUsername(username);
+    public final void login(final String username, final String password) {
+		final Optional<User> user = this.userRepo.getUserByUsername(username);
 		if (!user.isPresent()) {
 			throw new LoginException(String.format("User '%s' not found", username));
 		}
@@ -36,32 +44,32 @@ public class AuthServiceImpl implements AuthService {
 		this.user = user;
 		this.loggedIn = true;
 
-		for (Consumer<User> handler : this.onLoginHandlers) {
+		for (final Consumer<User> handler : this.onLoginHandlers) {
 			handler.accept(user.get());
 		}
 	}
 
 	@Override
-	public void logout() {
+    public final void logout() {
 		if (!this.isLoggedIn()) {
 			return;
 		}
-		User tmp = this.user.get();
+		final User tmp = this.user.get();
 		this.user = Optional.empty();
 		this.loggedIn = false;
 
-		for (Consumer<User> handler : this.onLogoutHandlers) {
+		for (final Consumer<User> handler : this.onLogoutHandlers) {
 			handler.accept(tmp);
 		}
 	}
 
 	@Override
-	public boolean isLoggedIn() {
+    public final boolean isLoggedIn() {
 		return this.loggedIn;
 	}
 
 	@Override
-	public User getLoggedInUser() {
+    public final User getLoggedInUser() {
 		if (!this.loggedIn) {
 			throw new NotLoggedInException();
 		}
@@ -69,12 +77,12 @@ public class AuthServiceImpl implements AuthService {
 	}
 
 	@Override
-	public Set<Permission> getUserPermissions() {
+    public final Set<Permission> getUserPermissions() {
 		if (!this.loggedIn) {
 			return new HashSet<>();
 		}
 
-		Optional<Role> role = this.roleRepo.getByName(this.user.get().getRole());
+		final Optional<Role> role = this.roleRepo.getByName(this.user.get().getRole());
 
 		if (!role.isPresent()) {
 			return new HashSet<>();
@@ -85,7 +93,7 @@ public class AuthServiceImpl implements AuthService {
 	}
 
 	@Override
-	public boolean userHasPermission(final Permission permission) {
+    public final boolean userHasPermission(final Permission permission) {
 		if (!this.isLoggedIn()) {
 			return false;
 		}
@@ -94,7 +102,7 @@ public class AuthServiceImpl implements AuthService {
 	}
 
 	@Override
-	public boolean userHasPermission(String permissionId) {
+    public final boolean userHasPermission(final String permissionId) {
 		if (!this.isLoggedIn()) {
 			return false;
 		}
@@ -106,22 +114,22 @@ public class AuthServiceImpl implements AuthService {
 	}
 
 	@Override
-	public void registerPermission(Permission permission) {
+    public final void registerPermission(final Permission permission) {
 		this.permissions.add(permission);
 	}
 
 	@Override
-	public List<Permission> getRegisteredPermissions() {
+    public final List<Permission> getRegisteredPermissions() {
 		return new ArrayList<>(this.permissions);
 	}
 
 	@Override
-	public void addOnLoginHandler(Consumer<User> handler) {
+    public final void addOnLoginHandler(final Consumer<User> handler) {
 		this.onLoginHandlers.add(handler);
 	}
 
 	@Override
-	public void addOnLogoutHandler(Consumer<User> handler) {
+    public final void addOnLogoutHandler(final Consumer<User> handler) {
 		this.onLogoutHandlers.add(handler);
 	}
 }

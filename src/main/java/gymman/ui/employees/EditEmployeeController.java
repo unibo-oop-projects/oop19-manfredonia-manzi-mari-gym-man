@@ -20,6 +20,9 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 
+/**
+ * Controller for the Employee Editor
+ */
 public class EditEmployeeController implements Controller {
     private final AuthService authService;
     private final EmployeeRepository employeeRepo;
@@ -41,11 +44,18 @@ public class EditEmployeeController implements Controller {
 
     private final DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
-    private Alert alertDuplicateEmployee = new Alert(AlertType.WARNING,
+    private final Alert alertDuplicateEmployee = new Alert(AlertType.WARNING,
             "Username già esistente");
 
-    public EditEmployeeController(AuthService auth, EmployeeRepository employeeRepo,
-            NavigationService nav, RoleRepository roleRepo) {
+    /**
+     *
+     * @param auth
+     * @param employeeRepo
+     * @param nav
+     * @param roleRepo
+     */
+    public EditEmployeeController(final AuthService auth, final EmployeeRepository employeeRepo,
+            final NavigationService nav, final RoleRepository roleRepo) {
         this.authService = auth;
         this.employeeRepo = employeeRepo;
         this.nav = nav;
@@ -80,6 +90,9 @@ public class EditEmployeeController implements Controller {
     public void initialize() {
     }
 
+    /**
+     * Invoked when the save button is clicked
+     */
     @FXML
     public void onSaveClicked() {
         if (!this.txtPassword.getText().isEmpty()
@@ -88,7 +101,7 @@ public class EditEmployeeController implements Controller {
             return;
         }
 
-        Employee.EmployeeBuilder employeeBuilder = Employee.builder()
+        final Employee.EmployeeBuilder employeeBuilder = Employee.builder()
             .username(this.txtUsername.getText())
             .firstname(this.txtFirstname.getText())
             .lastname(this.txtLastname.getText())
@@ -121,8 +134,11 @@ public class EditEmployeeController implements Controller {
         }
     }
 
+    /**
+     * Enable or disable the save button based on the current form state
+     */
     public void onFormInputChange() {
-        boolean filledOut = !isEmpty(this.txtUsername)
+        final boolean filledOut = !isEmpty(this.txtUsername)
             && !isEmpty(this.txtFirstname)
             && !isEmpty(this.txtLastname)
             && !isEmpty(this.txtBirthdate)
@@ -147,7 +163,7 @@ public class EditEmployeeController implements Controller {
         this.cmbRole.setValue(null);
     }
 
-    private static boolean isEmpty(TextField field) {
+    private static boolean isEmpty(final TextField field) {
         return field.getText().trim().isEmpty();
     }
 }

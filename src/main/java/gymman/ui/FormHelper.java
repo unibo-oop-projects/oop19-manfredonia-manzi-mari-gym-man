@@ -6,7 +6,9 @@ import javafx.scene.control.TextField;
 
 public class FormHelper {
 
-    public static boolean isFilledOut(Node form) {
+    private FormHelper() {}
+
+    public static boolean isFilledOut(final Node form) {
         return form.lookupAll("TextField").stream()
                 .filter(TextField.class::isInstance)
                 .filter(e -> !e.isDisabled())
@@ -16,7 +18,7 @@ public class FormHelper {
                 .reduce(true, (a, b) -> a = a && b);
     }
 
-    public static void highlightWrongField(Control cont) {
+    public static void highlightWrongField(final Control cont) {
         cont.setStyle("-fx-border-color: red");
     }
 

@@ -10,19 +10,18 @@ import java.util.Set;
 import java.util.Stack;
 import gymman.ui.Page;
 
+/**
+ * Default NavigationService implementation
+ */
 public class NavigationServiceImpl implements NavigationService {
-    private Stack<Page> stack = new Stack<>();
-    private Set<Page> pages = new HashSet<>();
-    private List<PageChangeHandler> pageChangeHandlers = new ArrayList<>();
-    private NavigationParams navParams = new NavigationParams();
-
-    public NavigationServiceImpl() {
-
-    }
+    private final Stack<Page> stack = new Stack<>();
+    private final Set<Page> pages = new HashSet<>();
+    private final List<PageChangeHandler> pageChangeHandlers = new ArrayList<>();
+    private final NavigationParams navParams = new NavigationParams();
 
     @Override
-    public void navigate(String pageId) {
-        Optional<Page> page = this.findById(pageId);
+    public void navigate(final String pageId) {
+        final Optional<Page> page = this.findById(pageId);
         if (!page.isPresent()) {
             throw new NoSuchElementException(String.format("No page found with ID '%s'", pageId));
         }
@@ -31,7 +30,7 @@ public class NavigationServiceImpl implements NavigationService {
     }
 
     @Override
-    public void navigate(Page page) {
+    public void navigate(final Page page) {
         try {
             if (this.getCurrentPage().equals(page)) {
                 return;
@@ -58,7 +57,7 @@ public class NavigationServiceImpl implements NavigationService {
     }
 
     @Override
-    public void backOr(String pageId) {
+    public void backOr(final String pageId) {
         if (this.stack.size() < 2) {
             this.navigate(pageId);
             return;
@@ -73,7 +72,7 @@ public class NavigationServiceImpl implements NavigationService {
     }
 
     @Override
-    public void registerPage(Page page) {
+    public void registerPage(final Page page) {
         this.pages.add(page);
     }
 
@@ -88,12 +87,12 @@ public class NavigationServiceImpl implements NavigationService {
     }
 
     @Override
-    public Optional<Page> findById(String id) {
+    public Optional<Page> findById(final String id) {
         return this.pages.stream().filter(p -> p.getId() == id).findFirst();
     }
 
     @Override
-    public void addOnPageChangeHandler(PageChangeHandler handler) {
+    public void addOnPageChangeHandler(final PageChangeHandler handler) {
         this.pageChangeHandlers.add(handler);
     }
 

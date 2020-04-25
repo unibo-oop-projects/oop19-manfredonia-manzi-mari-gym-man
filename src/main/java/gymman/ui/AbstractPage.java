@@ -7,6 +7,9 @@ import java.util.Optional;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.layout.Pane;
 
+/**
+ * Base {@code Page} implementation that handles loading of fxml files
+ */
 public abstract class AbstractPage implements Page {
 
     private FXMLLoader loader;
@@ -21,12 +24,12 @@ public abstract class AbstractPage implements Page {
     @Override
     abstract public boolean hasMenuEntry();
 
-    public AbstractPage(URL fxml) {
+    public AbstractPage(final URL fxml) {
         this.loader = new FXMLLoader(fxml);
     }
 
     @Override
-    public void setController(Controller controller) {
+    public void setController(final Controller controller) {
         this.loader.setController(controller);
     }
 

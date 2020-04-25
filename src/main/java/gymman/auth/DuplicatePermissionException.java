@@ -7,7 +7,7 @@ public class DuplicatePermissionException extends Exception {
         super();
     }
 
-    public DuplicatePermissionException(String permissionName) {
+    public DuplicatePermissionException(final String permissionName) {
         super(String.format("Permission '%s' already registered", permissionName));
     }
 }

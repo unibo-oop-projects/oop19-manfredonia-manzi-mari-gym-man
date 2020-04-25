@@ -9,27 +9,27 @@ import gymman.common.MemoryRepository;
 
 public class RoleRepositoryImpl extends MemoryRepository<Role> implements RoleRepository {
 	@Override
-	public void add(Role role) throws DuplicateEntityException {
+    public final void add(final Role role) throws DuplicateEntityException {
 		Optional<Role> existing = this.items.stream()
 			.filter(e -> e.getName().equals(role.getName()) && !e.getId().equals(role.getId()))
 			.findFirst();
-		
+
 		if (existing.isPresent()) {
 			throw new DuplicateEntityException(role.toString(), existing.get().toString());
 		}
-		
+
 		super.add(role);
 	}
-	
+
 	@Override
-	public Optional<Role> getByName(String name) {
+    public final Optional<Role> getByName(final String name) {
 		return this.items.stream()
 			.filter(e -> e.getName().equals(name))
 			.findFirst();
 	}
 
 	@Override
-	public List<Role> searchByName(String name) {
+    public final List<Role> searchByName(final String name) {
 		return this.items.stream()
 			.filter(e -> e.getName().contains(name))
 			.collect(Collectors.toList());

@@ -10,16 +10,27 @@ import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.VBox;
 import lombok.Getter;
 
+/**
+ * Custom JavaFX component for displaying a calendar entry
+ */
 public class CalendarEntry extends VBox {
     @Getter private LocalDate date;
     @Getter private LocalTime time;
 
-    public CalendarEntry(LocalDate date, LocalTime time, String label) {
+    /**
+     *
+     * @param date
+     * @param time
+     * @param label
+     */
+    public CalendarEntry(final LocalDate date, final LocalTime time, final String label) {
+        super();
+
         this.date = date;
         this.time = time;
         getChildren().add(new Label(label));
 
-        BackgroundFill background = new BackgroundFill(ColorGenerator.colorFrom(label.hashCode()),
+        final BackgroundFill background = new BackgroundFill(ColorGenerator.colorFrom(label.hashCode()),
                 CornerRadii.EMPTY, Insets.EMPTY);
         setBackground(new Background(background));
     }

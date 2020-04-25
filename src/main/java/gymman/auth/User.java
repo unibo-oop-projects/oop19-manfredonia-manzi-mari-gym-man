@@ -17,7 +17,9 @@ public class User extends BaseEntity {
 	/**
 	 * Creates a blank user. Can be used when the child class uses the builder pattern
 	 */
-	public User() { }
+	public User() {
+	    super();
+	}
 
 	/**
 	 * Creates a new user, without providing a password.
@@ -27,6 +29,7 @@ public class User extends BaseEntity {
 	 * @param role
 	 */
 	public User(final String username, final String role) {
+	    super();
 		this.username = username;
 		this.role = role;
 	}

@@ -6,14 +6,14 @@ import java.util.Random;
  * Simple generator for entity IDs.
  */
 public final class IdGenerator {
-    private IdGenerator() {}
-
     private static final String CHARSET = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
     private static final int DEFAULT_LENGTH = 16;
 
+    private IdGenerator() {}
+
     /**
      * Generate an ID of the default length
-     * 
+     *
      * @return the generated ID
      */
     public static String generate() {
@@ -22,11 +22,11 @@ public final class IdGenerator {
 
     /**
      * Generate an ID of the specified length
-     * 
+     *
      * @param length
      * @return the generated ID
      */
-    public static String generate(int length) {
+    public static String generate(final int length) {
         return new Random().ints(0, CHARSET.length())
             .limit(length)
             .map(i -> CHARSET.charAt(i))

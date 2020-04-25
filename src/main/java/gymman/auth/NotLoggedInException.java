@@ -11,7 +11,7 @@ public class NotLoggedInException extends RuntimeException {
 		super();
 	}
 
-	public NotLoggedInException(String message) {
+	public NotLoggedInException(final String message) {
 		super(message);
 	}
 }

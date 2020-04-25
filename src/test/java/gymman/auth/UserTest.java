@@ -30,6 +30,6 @@ public class UserTest {
 
 	@Test(expected=IllegalArgumentException.class)
 	public void testErrorOnInvalidPassword() {
-		User user = new User("pippo", "ROLE_1", "abc"); // password is not long enough
+		new User("pippo", "ROLE_1", "abc"); // password is not long enough
 	}
 }

@@ -11,7 +11,7 @@ public class LoginException extends RuntimeException {
 		super();
 	}
 
-	public LoginException(String message) {
+	public LoginException(final String message) {
 		super(message);
 	}
 }

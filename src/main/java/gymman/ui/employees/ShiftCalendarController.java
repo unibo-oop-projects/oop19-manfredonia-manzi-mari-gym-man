@@ -20,6 +20,9 @@ import javafx.fxml.FXML;
 import javafx.scene.Cursor;
 import javafx.scene.layout.BorderPane;
 
+/**
+ * Controller for the calendar page
+ */
 public class ShiftCalendarController implements Controller {
 
     private final CalendarService calendarService;
@@ -29,9 +32,9 @@ public class ShiftCalendarController implements Controller {
     @FXML private BorderPane content;
 
     public ShiftCalendarController(
-        CalendarService calendarService,
-        NavigationService navService,
-        EmployeeRepository employeeRepo
+        final CalendarService calendarService,
+        final NavigationService navService,
+        final EmployeeRepository employeeRepo
     ) {
         this.calendarService = calendarService;
         this.navService = navService;
@@ -40,27 +43,27 @@ public class ShiftCalendarController implements Controller {
 
     @Override
     public void onDisplay() {
-        LocalDate startDate = LocalDate.now();
+        final LocalDate startDate = LocalDate.now();
         startDate.minusDays(startDate.getDayOfWeek().getValue() - 1);
-        List<CalendarEntry> entries = new ArrayList<>();
-        
-        for (CalendarDay day : calendarService.getWeekCalendar(startDate)) {
-            for (WorkShift shift : day.getShifts()) {
+        final List<CalendarEntry> entries = new ArrayList<>();
+
+        for (final CalendarDay day : calendarService.getWeekCalendar(startDate)) {
+            for (final WorkShift shift : day.getShifts()) {
                 entries.addAll(workShiftToCalendarEntry(shift, day.getDate()));
             }
         }
 
-        WeekView calendar = CalendarFactory.week(entries);
+        final WeekView calendar = CalendarFactory.week(entries);
         content.setCenter(calendar);
     }
-    
+
     public void btnNewShiftClicked() {
         this.navService.getNavParams().remove("workshift");
         this.navService.navigate("page_workshift_edit");
     }
 
-    private List<CalendarEntry> workShiftToCalendarEntry(WorkShift shift, LocalDate startDate) {
-        Employee employee = employeeRepo.get(shift.getEmployeeId()).get();
+    private List<CalendarEntry> workShiftToCalendarEntry(final WorkShift shift, final LocalDate startDate) {
+        final Employee employee = employeeRepo.get(shift.getEmployeeId()).get();
 
         return IntStream.range(shift.getTimeStart().getHour(), shift.getTimeEnd().getHour() + 1)
                 .mapToObj(hour -> {
@@ -73,7 +76,7 @@ public class ShiftCalendarController implements Controller {
                 .collect(Collectors.toList());
     }
 
-    private void onCalendarEntryClick(WorkShift shift) {
+    private void onCalendarEntryClick(final WorkShift shift) {
         this.navService.getNavParams().set("workshift", shift);
         this.navService.navigate("page_workshift_edit");
     }

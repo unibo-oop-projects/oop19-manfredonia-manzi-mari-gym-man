@@ -2,6 +2,9 @@ package gymman.ui.employees;
 
 import gymman.ui.AbstractPage;
 
+/**
+ *  Work shift editor page
+ */
 public class EditWorkShiftPage extends AbstractPage {
     public EditWorkShiftPage() {
         super(EditWorkShiftPage.class.getResource("EditWorkShift.fxml"));

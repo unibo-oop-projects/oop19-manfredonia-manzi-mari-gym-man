@@ -13,7 +13,10 @@ import lombok.Getter;
 import lombok.NonNull;
 import lombok.Singular;
 
-public class WorkShift extends BaseEntity {
+/**
+ * Represents an employee's work shift
+ */
+public final class WorkShift extends BaseEntity {
     @Getter private String employeeId;
     @Getter private Set<DayOfWeek> weekDays;
     @Getter private Optional<LocalDate> date;
@@ -21,21 +24,27 @@ public class WorkShift extends BaseEntity {
     @Getter private LocalTime timeEnd;
     @Getter private String comment;
 
-    private WorkShift() {}
+    private WorkShift() {
+        super();
+    }
 
+    /**
+     * Work shift is recurring
+     * @return true if recurring, false otherwise
+     */
     public boolean isRecurring() {
         return this.weekDays.size() > 0;
     }
 
     @Builder
     private static WorkShift of(
-        String id,
-        @NonNull String employeeId,
-        @Singular Set<DayOfWeek> weekDays,
-        LocalDate date,
-        @NonNull LocalTime timeStart,
-        @NonNull LocalTime timeEnd,
-        String comment
+        final String id,
+        @NonNull final String employeeId,
+        @Singular final Set<DayOfWeek> weekDays,
+        final LocalDate date,
+        @NonNull final LocalTime timeStart,
+        @NonNull final LocalTime timeEnd,
+        final String comment
     ) {
         WorkShift shift = new WorkShift();
 
@@ -74,7 +83,7 @@ public class WorkShift extends BaseEntity {
         if (comment != null) {
             shift.comment = comment;
         }
-        
+
         return shift;
     }
 }

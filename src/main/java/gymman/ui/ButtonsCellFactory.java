@@ -12,33 +12,55 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.layout.HBox;
 import javafx.util.Callback;
 
+/**
+ * Factory for embedding buttons in table cells
+ */
 public class ButtonsCellFactory<T> {
 
     private int padding;
     private int spacing;
-    private List<ButtonFactory> buttonFactories = new LinkedList<>();
+    private final List<ButtonFactory> buttonFactories = new LinkedList<>();
 
+    /**
+     * Make a {@code ButtonsCellFactory} with a default zero padding and spacing
+     */
     public ButtonsCellFactory() {
         this(0, 0);
     }
 
-    public ButtonsCellFactory(int padding, int spacing) {
+    /**
+     *
+     * @param padding
+     * @param spacing
+     */
+    public ButtonsCellFactory(final int padding, final int spacing) {
         this.padding = padding;
         this.spacing = spacing;
     }
 
-    public void addButton(String label, Consumer<T> onClick) {
+    /**
+     * Add a button, enabled by default
+     * @param label
+     * @param onClick
+     */
+    public void addButton(final String label, final Consumer<T> onClick) {
         this.addButton(label, true, onClick);
     }
 
-    public void addButton(String label, boolean enabled, Consumer<T> onClick) {
+    /**
+     * Add a button
+     * @param label
+     * @param enabled
+     * @param onClick
+     */
+    public void addButton(final String label, final boolean enabled, final Consumer<T> onClick) {
         this.buttonFactories.add(new ButtonFactory(label, enabled, onClick));
     }
 
-    public Callback<TableColumn<T,Void>, TableCell<T, Void>> getFactory() {
+    public Callback<TableColumn<T, Void>, TableCell<T, Void>> getFactory() {
         return col -> new TableCell<T, Void>() {
             @Override
-            public void updateItem(Void item, boolean empty) {
+            public void updateItem(final Void item, final boolean empty) {
                 if (empty) {
                     this.setGraphic(null);
                 } else {
@@ -49,7 +71,7 @@ public class ButtonsCellFactory<T> {
         };
     }
 
-    private HBox getButtonsForItem(T item) {
+    private HBox getButtonsForItem(final T item) {
         final HBox buttons = new HBox();
         buttons.setPadding(new Insets(padding));
         buttons.setSpacing(spacing);
@@ -64,17 +86,17 @@ public class ButtonsCellFactory<T> {
     }
 
     private class ButtonFactory {
-        private String label;
-        private boolean enabled;
-        private Consumer<T> onClick;
+        private final String label;
+        private final boolean enabled;
+        private final Consumer<T> onClick;
 
-        public ButtonFactory(String label, boolean enabled, Consumer<T> onClick) {
+        public ButtonFactory(final String label, final boolean enabled, final Consumer<T> onClick) {
             this.label = label;
             this.enabled = enabled;
             this.onClick = onClick;
         }
 
-        public Button getButtonForItem(T item) {
+        public Button getButtonForItem(final T item) {
             final Button btn = new Button(this.label);
             btn.setDisable(!enabled);
             btn.setOnMouseClicked(event -> this.onClick.accept(item));

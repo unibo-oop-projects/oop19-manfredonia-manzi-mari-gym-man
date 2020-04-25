@@ -9,7 +9,10 @@ import gymman.auth.User;
 import lombok.Builder;
 import lombok.Getter;
 
-public class Employee extends User {
+/**
+ * The Employee entity
+ */
+public final class Employee extends User {
     @Getter private String firstname;
     @Getter private String lastname;
     @Getter private LocalDate birthdate;
@@ -17,48 +20,70 @@ public class Employee extends User {
     @Getter private String address;
     @Getter private String phone;
 
-    private Employee() {}
+    private Employee() {
+        super();
+    }
 
     public String getName() {
         return this.firstname + " " + this.lastname;
     }
 
-    public static boolean isValidUsername(String username) {
+    /**
+     * Checks if the String provided is a formally valid username
+     * @param username
+     * @return
+     */
+    public static boolean isValidUsername(final String username) {
         return username != null
             && !username.trim().isEmpty();
     }
 
-    public static boolean isValidName(String name) {
+    /**
+     * Checks if the String provided is a formally valid person name
+     * @param name
+     * @return
+     */
+    public static boolean isValidName(final String name) {
         return name != null
             && !name.trim().isEmpty()
             && name.matches("^[a-zA-Zèéòàùì' ]+$");
     }
 
-    public static boolean isValidPhone(String phone) {
+    /**
+     * Checks if the String provided is a formally valid phone number
+     * @param phone
+     * @return
+     */
+    public static boolean isValidPhone(final String phone) {
         return phone != null
             && phone.matches("^\\+{0,1}([0-9]+ *)+$");
     }
 
-    public static boolean isValidFiscalCode(String code) {
+    /**
+     * Checks if the String provided is a formally valid fiscal code
+     * @param code
+     * @return
+     */
+    public static boolean isValidFiscalCode(final String code) {
         return code != null
             && code.toUpperCase(Locale.ITALIAN).matches("^[A-Z]{6}\\d{2}[A-Z]\\d{2}[A-Z]\\d{3}[A-Z]$");
     }
 
     @Builder
     private static Employee of(
-        String id,
-        String username,
-        String password,
-        HashCode passwordHash,
-        String firstname,
-        String lastname,
-        LocalDate birthdate,
-        String fiscalCode,
-        String address,
-        String phone,
-        String role
+        final String id,
+        final String username,
+        final String password,
+        final HashCode passwordHash,
+        final String firstname,
+        final String lastname,
+        final LocalDate birthdate,
+        final String fiscalCode,
+        final String address,
+        final String phone,
+        final String role
     ) {
-        Employee employee = new Employee();
+        final Employee employee = new Employee();
 
         if (id != null) {
             employee.id = id;

@@ -12,7 +12,7 @@ public interface AuthService {
 
     /**
      * Logs the user in using a username and plaintext password
-     * 
+     *
      * @param username
      * @param password
      */
@@ -25,21 +25,21 @@ public interface AuthService {
 
     /**
      * Check if some user is logged in
-     * 
+     *
      * @return true if the user is logged in, false otherwise
      */
     boolean isLoggedIn();
 
     /**
      * Get the logged in User
-     * 
+     *
      * @return A User instance if logged in, null otherwise
      */
     User getLoggedInUser();
-    
+
     /**
      * Get the logged in User's permissions
-     * 
+     *
      * @return A Set of Permission instances, null otherwise
      */
     Set<Permission> getUserPermissions();
@@ -81,4 +81,5 @@ public interface AuthService {
      * @param handler
      */
     void addOnLogoutHandler(Consumer<User> handler);
+
 }

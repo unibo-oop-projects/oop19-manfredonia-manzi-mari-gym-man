@@ -2,6 +2,9 @@ package gymman.ui.employees;
 
 import gymman.ui.AbstractPage;
 
+/**
+ * Calendar page
+ */
 public class ShiftCalendarPage extends AbstractPage {
 
     public ShiftCalendarPage() {

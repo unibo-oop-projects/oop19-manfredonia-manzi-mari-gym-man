@@ -18,6 +18,9 @@ import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
+/**
+ * Controller for the role editor page
+ */
 public class NewRoleController implements Controller {
     private final AuthService authService;
     private final RoleRepository roleRepo;
@@ -28,13 +31,19 @@ public class NewRoleController implements Controller {
     @FXML private TextArea txtDescription;
     @FXML private SelectableList<Permission> lstPermissions;
 
-    private Alert alertMissingName = new Alert(AlertType.WARNING, "'Name' needs to be filled out.");
-    private Alert alertDuplicateRole = new Alert(AlertType.WARNING, "A role with the same name already exists.");
+    private final Alert alertMissingName = new Alert(AlertType.WARNING, "'Name' needs to be filled out.");
+    private final Alert alertDuplicateRole = new Alert(AlertType.WARNING, "A role with the same name already exists.");
 
+    /**
+     *
+     * @param auth
+     * @param roleRepo
+     * @param nav
+     */
     public NewRoleController(
-        AuthService auth,
-        RoleRepository roleRepo,
-        NavigationService nav
+        final AuthService auth,
+        final RoleRepository roleRepo,
+        final NavigationService nav
     ) {
         this.authService = auth;
         this.roleRepo = roleRepo;
@@ -44,7 +53,7 @@ public class NewRoleController implements Controller {
     @Override
     public void onDisplay() {
         this.clearForm();
-        List<Permission> permissions = this.authService.getRegisteredPermissions();
+        final List<Permission> permissions = this.authService.getRegisteredPermissions();
         permissions.sort((a, b) -> a.getName().compareTo(b.getName()));
         this.lstPermissions.setItems(permissions);
 
@@ -62,6 +71,9 @@ public class NewRoleController implements Controller {
     public void initialize() {
     }
 
+    /**
+     * Invoked when the save button is pressed
+     */
     @FXML
     public void onSaveClicked() {
         if (this.txtName.getText().trim().isEmpty()) {
@@ -69,7 +81,7 @@ public class NewRoleController implements Controller {
             return;
         }
 
-        Role.RoleBuilder roleBuilder = Role.builder().name(this.txtName.getText().trim())
+        final Role.RoleBuilder roleBuilder = Role.builder().name(this.txtName.getText().trim())
             .description(this.txtDescription.getText().trim())
             .permissions(new HashSet<>(this.lstPermissions.getSelectedItems()));
 
