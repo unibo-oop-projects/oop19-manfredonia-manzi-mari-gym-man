@@ -29,6 +29,7 @@ import gymman.employees.EmployeeRepositoryImpl;
 import gymman.employees.WorkShiftRepository;
 import gymman.employees.WorkShiftRepositoryImpl;
 import gymman.infoclient.BmiRepository;
+import gymman.tool.Tool;
 import gymman.tool.ToolRepository;
 import gymman.ui.Controller;
 import gymman.ui.Page;
@@ -280,6 +281,7 @@ public class Main extends Application {
 				.phone("+39 123 456 7890")
                 .build());
 
+
 			// customer
 			final Customer manfredonia = Customer.builder()
 					.firstname("Daniele")
@@ -317,23 +319,12 @@ public class Main extends Application {
 					.fiscalCode("MTOMAN34F67F325F")
 					.build();
 
-			final Customer guri = Customer.builder()
-					.firstname("Sokol")
-					.lastname("Guri")
-					.username("sGuri")
-					.password("manzi123")
-					.gender(Gender.M)
-					.birthdate(LocalDate.of(1997, 5, 12))
-					.email("sokolguri@gmail.com")
-					.telephoneNumber("3475939485")
-					.fiscalCode("SKLGRI39F75H374G")
-					.build();
 
 			final Customer vavusotto = Customer.builder()
 					.firstname("Matteo")
 					.lastname("Vavusotto")
 					.username("mVavu")
-					.password("manzi123")
+					.password("vavus123")
 					.gender(Gender.M)
 					.birthdate(LocalDate.of(1996, 10, 20))
 					.email("matteovavu@gmail.com")
@@ -356,7 +347,6 @@ public class Main extends Application {
 			customerRepo.add(manfredonia);
 			customerRepo.add(mari);
 			customerRepo.add(manzi);
-			customerRepo.add(guri);
 			customerRepo.add(vavusotto);
 			customerRepo.add(morigi);
 
@@ -432,6 +422,43 @@ public class Main extends Application {
 			serviceRepo.add(bibiteIllimitate);
 			serviceRepo.add(sedutaMassaggi);
 
+
+			 // tool
+            final Tool panca = Tool.builder()
+                    .name("Panca")
+                    .desc("Usata per sollevare pesi")
+                    .numseriale("ASD25ASGG")
+                    .maintenance(12)
+                    .build();
+
+            final Tool tapisroulant = Tool.builder()
+                    .name("Tapisroulant")
+                    .desc(" Un regolare allenamento si possono percepire miglioramenti dell’apparato cardio-circolatorio, "
+                            + "della muscolatura delle gambe e dei glutei nonché un aumento della resistenza generale")
+                    .numseriale("TPSR213")
+                    .maintenance(12)
+                    .build();
+
+            final Tool elastici = Tool.builder()
+                    .name("Elastici")
+                    .desc("Finalizzati all'uso di allenamenti total body ")
+                    .numseriale("LSTC23")
+                    .maintenance(1)
+                    .build();
+
+            final Tool vogatore = Tool.builder()
+                    .name("Vogatore")
+                    .desc("Utile per l'allenamento per le braccia")
+                    .numseriale("VGTR213")
+                    .maintenance(4)
+                    .build();
+
+            toolrepository.add(panca);
+            toolrepository.add(tapisroulant);
+            toolrepository.add(elastici);
+            toolrepository.add(vogatore);
+
+
 			// registration
 			registrationRepo.add(TermRegistration.builder()
 					.idClient(manfredonia.getId())
@@ -458,24 +485,6 @@ public class Main extends Application {
 					.discount(0)
 					.additionalService(Arrays.asList(sedutaMassaggi))
 					.signingDate(LocalDate.of(2021, 01, 03))
-					.build());
-
-			registrationRepo.add(TermRegistration.builder()
-					.idClient(guri.getId())
-					.duration(12)
-					.type(pilates)
-					.discount(5)
-					.additionalService(null)
-					.signingDate(LocalDate.of(2021, 01, 28))
-					.build());
-
-			registrationRepo.add(TermRegistration.builder()
-					.idClient(guri.getId())
-					.duration(3)
-					.type(spinning)
-					.discount(50)
-					.additionalService(Arrays.asList(bibiteIllimitate))
-					.signingDate(LocalDate.of(2021, 01, 01))
 					.build());
 
 			registrationRepo.add(TermRegistration.builder()
