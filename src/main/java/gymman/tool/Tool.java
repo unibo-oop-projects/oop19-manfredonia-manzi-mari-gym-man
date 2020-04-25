@@ -55,9 +55,6 @@ public final class Tool extends BaseEntity {
         if(!checkValue(maintenance)) {
             throw new InvalidValueException("maintenance");
         }
-        if(!isNameValueValid(name)) {
-            throw new InvalidValueException("nome");
-        }
         if(isEmptyValue(name)) {
             throw new InvalidValueException("nome");
         }
@@ -83,16 +80,6 @@ public final class Tool extends BaseEntity {
      */
     private static boolean isEmptyValue(final String tmp) {
         return tmp.trim().isEmpty();
-    }
-
-    /**
-     * Checks if is name value valid.
-     *
-     * @param name the name
-     * @return true, if is name value valid
-     */
-    private static boolean isNameValueValid(final String name) {
-        return name.matches("[a-zA-Z]*");
     }
 
     /**

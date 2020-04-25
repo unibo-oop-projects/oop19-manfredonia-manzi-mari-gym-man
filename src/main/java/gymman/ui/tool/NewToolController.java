@@ -125,8 +125,7 @@ public class NewToolController implements Controller{
         clearSetStyleAll();
         Boolean test = false;
         String error = "Errore nei i campi\n";
-        if (this.txtname.getText().trim().length() == 0
-            || !this.txtname.getText().trim().matches("[a-zA-Z]*")) {
+        if (this.txtname.getText().trim().length() == 0) {
             this.highlight(this.txtname);
             error += "- Nome \n";
             test = true;
