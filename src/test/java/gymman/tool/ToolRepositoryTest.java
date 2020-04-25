@@ -73,20 +73,6 @@ public class ToolRepositoryTest {
         }
     }
 
-    @Test(expected = InvalidValueException.class)
-    public void testPreventAddingWrongName() throws DuplicateEntityException, InvalidValueException {
-        Tool a = Tool.builder()
-            .name("Vasd22")
-            .desc("Serve per posizionarci i pesi e sollevarlo")
-            .maintenance(2)
-            .numseriale("ASDASD123ASD2")
-            .build();
-        try {
-            this.repo.add(a);
-        } catch (DuplicateEntityException e) {
-            fail();
-        }
-    }
 
     @Test(expected = InvalidValueException.class)
     public void testPreventAddingNullName() throws InvalidValueException {
