@@ -71,7 +71,7 @@ public class RegistrationEntryController implements Controller {
         this.cmbRegistration.setItems(null);
         this.lbDetails.setText("");
         final Optional<Customer> customerSelected = customerRepo.getByUserName(this.txfSearch.getText());
-        if(customerSelected.isPresent()) {
+        if (customerSelected.isPresent()) {
             final List<Registration> registrations = registrationRepo.getByIdClient(customerSelected.get().getId());
             this.cmbRegistration.show();
             this.cmbRegistration.setItems(FXCollections.observableArrayList(registrations.
@@ -79,7 +79,7 @@ public class RegistrationEntryController implements Controller {
                     .filter(e -> e instanceof NumberedRegistration)
                     .map(e -> (NumberedRegistration) e)
                     .collect(Collectors.toList())));
-        }else {
+        } else {
             new Alert(AlertType.ERROR, "Username non valido", ButtonType.CLOSE).show();
         }
     }
@@ -93,7 +93,7 @@ public class RegistrationEntryController implements Controller {
         final Alert alert = new Alert(AlertType.CONFIRMATION, "Confermare di volere scalare un ingresso?",
                 ButtonType.YES, ButtonType.CANCEL);
         alert.showAndWait();
-        if(alert.getResult().equals(ButtonType.YES)) {
+        if (alert.getResult().equals(ButtonType.YES)) {
             final NumberedRegistration registration = this.cmbRegistration.getSelectionModel().getSelectedItem();
             if (registration.isActive(null)) {
                 registration.addCountEntries();

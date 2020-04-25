@@ -15,7 +15,7 @@ import gymman.common.SearchUtils;
 public final class ToolRepository extends MemoryRepository<Tool> {
 
     /**
-     * Control insert to Duplicate the same Tool with name and NumSerial equals
+     * Control insert to Duplicate the same Tool with name and NumSerial equals.
      * @param Tool the tool
      *
      */

@@ -14,18 +14,25 @@ public class BMIPage extends AbstractPage {
         super(BMIPage.class.getResource("BMI.fxml"));
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String getId() {
         return "page_bmi";
     }
 
-
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String getTitle() {
         return "BMI Cliente";
     }
 
-
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public boolean hasMenuEntry() {
         return false;

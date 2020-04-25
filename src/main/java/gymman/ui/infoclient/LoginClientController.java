@@ -16,7 +16,6 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Alert.AlertType;
 
-// TODO: Auto-generated Javadoc
 /**
  * The Class LoginClientController.
  */
@@ -46,7 +45,7 @@ public class LoginClientController implements Controller {
      * @param custRepo the cust repo
      * @param nav the nav
      */
-    public LoginClientController(final CustomerRepository custRepo,final NavigationService nav) {
+    public LoginClientController(final CustomerRepository custRepo, final NavigationService nav) {
         this.custRepo = custRepo;
         this.nav = nav;
     }
@@ -69,11 +68,11 @@ public class LoginClientController implements Controller {
      */
     @FXML
     public void loginClient() {
-        if(login()) {
+        if (login()) {
             this.nav.getNavParams().set("customer", customer.get());
             this.nav.navigate("page_customer_info");
             clear();
-        }else{
+        } else {
             final Alert alert = new Alert(AlertType.WARNING, "Dati Immessi Errati", ButtonType.OK);
             alert.showAndWait();
         }

@@ -75,7 +75,9 @@ public class User extends BaseEntity {
 	public boolean verifyPassword(final String password) {
 		return getHash(password).equals(this.password);
 	}
-
+	/**
+	 * {@inheritDoc}
+	 */
 	@Override
 	public String toString() {
 		return String.format("User<id='%s' username='%s'>", this.id, this.username);

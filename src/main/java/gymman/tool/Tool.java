@@ -49,19 +49,19 @@ public final class Tool extends BaseEntity {
             final Integer maintenance
             ) throws InvalidValueException {
         final Tool tool = new Tool();
-        if (id!= null) {
+        if (id != null) {
             tool.id = id;
         }
-        if(!checkValue(maintenance)) {
+        if (!checkValue(maintenance)) {
             throw new InvalidValueException("maintenance");
         }
-        if(isEmptyValue(name)) {
+        if (isEmptyValue(name)) {
             throw new InvalidValueException("nome");
         }
-        if(isEmptyValue(numseriale)) {
+        if (isEmptyValue(numseriale)) {
             throw new InvalidValueException("numseriale");
         }
-        if(isEmptyValue(String.valueOf(maintenance))) {
+        if (isEmptyValue(String.valueOf(maintenance))) {
             throw new InvalidValueException("maintenance");
         }
 
@@ -89,7 +89,7 @@ public final class Tool extends BaseEntity {
      * @return true, if successful
      */
     public static boolean checkValue(final int months) {
-        return months <= 12 && months >= 0 ;
+        return months <= 12 && months >= 0;
     }
 
 }

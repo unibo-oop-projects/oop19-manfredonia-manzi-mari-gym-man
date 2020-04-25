@@ -55,7 +55,7 @@ public class SubscriptionRepositoryTest {
     }
 
     @Test(expected = NumberFormatException.class)
-    public void testPreventAddingInvalidValuePrice() throws NumberFormatException{
+    public void testPreventAddingInvalidValuePrice() throws NumberFormatException {
         SubscriptionType.builder().name("sala pesi").description("tirare su pesi").unitPrice(Double.valueOf("val")).build();
     }
 

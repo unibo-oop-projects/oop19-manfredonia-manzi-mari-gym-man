@@ -72,7 +72,7 @@ public class ToolController implements Controller {
      * @param nav the nav
      * @param authService the auth service
      */
-    public ToolController(final ToolRepository toolRepo,final  NavigationService nav,
+    public ToolController(final ToolRepository toolRepo, final  NavigationService nav,
             final AuthService authService) {
         this.toolRepo = toolRepo;
         this.nav = nav;
@@ -96,7 +96,7 @@ public class ToolController implements Controller {
         this.colMaintenance.setCellValueFactory(cellTool -> new ReadOnlyStringWrapper(
                 cellTool.getValue().getMaintenance().toString()));
 
-        final ButtonsCellFactory<Tool> factory = new ButtonsCellFactory<>(0,0);
+        final ButtonsCellFactory<Tool> factory = new ButtonsCellFactory<>(0, 0);
         factory.addButton("Modifica", this.authService.userHasPermission(editTool),
                 tool -> {
             this.nav.getNavParams().set("tool", tool);
@@ -104,9 +104,9 @@ public class ToolController implements Controller {
         });
         factory.addButton("Elimina", this.authService.userHasPermission(deleteTool),
                 tool -> {
-            final Alert alert = new Alert(AlertType.CONFIRMATION, "Sicuro di Cancellare?", ButtonType.YES,ButtonType.NO);
+            final Alert alert = new Alert(AlertType.CONFIRMATION, "Sicuro di Cancellare?", ButtonType.YES, ButtonType.NO);
             alert.showAndWait();
-            if(alert.getResult()==ButtonType.YES) {
+            if (alert.getResult() == ButtonType.YES) {
             toolRepo.remove(tool);
             lstTools.getItems().remove(tool);
             }
@@ -115,11 +115,13 @@ public class ToolController implements Controller {
 
         this.lstTools.setItems(this.listTool);
     }
-
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void onDisplay() {
         this.listTool.setAll(this.toolRepo.getAll());
-        if(!this.authService.userHasPermission(createTool)) {
+        if (!this.authService.userHasPermission(createTool)) {
             this.btnNewTool.setDisable(true);
             }
     }
@@ -130,7 +132,7 @@ public class ToolController implements Controller {
     @FXML
     public void onSearchTextChanged() {
         final String text = this.txtSearch.getText().toLowerCase(Locale.getDefault());
-        if(text.trim().isEmpty()) {
+        if (text.trim().isEmpty()) {
             this.listTool.setAll(this.toolRepo.getAll());
             return;
         }

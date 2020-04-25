@@ -21,7 +21,7 @@ import javafx.scene.control.TextField;
 /**
  * The Class NewToolController.
  */
-public class NewToolController implements Controller{
+public class NewToolController implements Controller {
 
 
     /** The btncrea. */
@@ -64,6 +64,9 @@ public class NewToolController implements Controller{
     private void initialize() {
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void onDisplay() {
         this.tool = Optional.empty();
@@ -76,8 +79,8 @@ public class NewToolController implements Controller{
             this.txtdescrizione.setText(tool.getDesc());
             this.txtmanutenzione.setText(tool.getMaintenance().toString());
             this.txtidentificativo.setText(tool.getNumseriale());
-        }else {
-        	clearAll();
+        } else {
+            clearAll();
         }
 
     }
@@ -89,27 +92,27 @@ public class NewToolController implements Controller{
      */
     @FXML public void create() throws InvalidValueException  {
     if (this.isFilledOut()) {
-            Alert alert = new Alert(AlertType.CONFIRMATION, "Creare l'attrezzo?", ButtonType.YES,ButtonType.NO);
+            Alert alert = new Alert(AlertType.CONFIRMATION, "Creare l'attrezzo?", ButtonType.YES, ButtonType.NO);
             alert.showAndWait();
-            if(alert.getResult()==ButtonType.YES) {
-        		final Tool.ToolBuilder toolBuilder = Tool.builder()
+            if (alert.getResult() == ButtonType.YES) {
+                final Tool.ToolBuilder toolBuilder = Tool.builder()
                           .name(this.txtname.getText().toLowerCase(Locale.getDefault()).trim())
                           .desc(this.txtdescrizione.getText().trim())
                           .numseriale(this.txtidentificativo.getText().toUpperCase(Locale.getDefault()).trim())
                           .maintenance(Integer.valueOf(this.txtmanutenzione.getText()));
-                   if(this.tool.isPresent()) {
+                   if (this.tool.isPresent()) {
                        toolBuilder.id(tool.get().getId());
                    }
                try {
-            	    clearAll();
+                   clearAll();
                     this.toolRepositoryImpl.add(toolBuilder.build());
                     this.nav.backOr("page_tool_list");
 
                 } catch (DuplicateEntityException e) {
-                    alert = new Alert(AlertType.WARNING,"Esiste già un Attrezzo con questo Nome - Seriale",ButtonType.OK);
+                    alert = new Alert(AlertType.WARNING, "Esiste già un Attrezzo con questo Nome - Seriale", ButtonType.OK);
                     alert.showAndWait();
                 } catch (NumberFormatException e) {
-                    alert = new Alert(AlertType.WARNING,"Valore Manutenzione Errato",ButtonType.OK);
+                    alert = new Alert(AlertType.WARNING, "Valore Manutenzione Errato", ButtonType.OK);
                     alert.showAndWait();
                 }
             }
@@ -130,7 +133,7 @@ public class NewToolController implements Controller{
             error += "- Nome \n";
             test = true;
         }
-        if(!this.txtmanutenzione.getText().trim().matches("[0-9]+(\\[0-9]+){0,1}")
+        if (!this.txtmanutenzione.getText().trim().matches("[0-9]+(\\[0-9]+){0,1}")
             || Integer.valueOf(this.txtmanutenzione.getText()) > 12
             || Integer.valueOf(this.txtmanutenzione.getText()) < 0
                 ) {
@@ -138,13 +141,13 @@ public class NewToolController implements Controller{
             error += "- Periodo manutenzione \n";
             test = true;
         }
-        if(this.txtidentificativo.getText().trim().length()== 0) {
+        if (this.txtidentificativo.getText().trim().length() == 0) {
             this.highlight(this.txtidentificativo);
             error += "- Seriale \n";
             test = true;
         }
         if (test) {
-            final Alert alert=new Alert(AlertType.WARNING,error,ButtonType.OK);
+            final Alert alert = new Alert(AlertType.WARNING, error, ButtonType.OK);
             alert.showAndWait();
             return false;
         }
