@@ -1,6 +1,8 @@
 package gymman.ui.tool;
 
 import java.util.Locale;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import gymman.auth.AuthService;
 import gymman.auth.Permission;
@@ -127,11 +129,13 @@ public class ToolController implements Controller {
      */
     @FXML
     public void onSearchTextChanged() {
-        if (this.txtSearch.getText().toLowerCase(Locale.getDefault()).trim().isEmpty()) {
+        final String text = this.txtSearch.getText().toLowerCase(Locale.getDefault());
+        if(text.trim().isEmpty()) {
             this.listTool.setAll(this.toolRepo.getAll());
             return;
         }
-        this.listTool.setAll(this.toolRepo.searchByName(this.txtSearch.getText().toLowerCase(Locale.getDefault())));
+        this.listTool.setAll(Stream.of(this.toolRepo.searchByName(text).stream(),
+                this.toolRepo.searchByName(text).stream()).flatMap(e -> e).distinct().collect(Collectors.toList()));
     }
 
     /**

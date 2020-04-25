@@ -6,6 +6,7 @@ import java.util.stream.Collectors;
 
 import gymman.common.DuplicateEntityException;
 import gymman.common.MemoryRepository;
+import gymman.common.SearchUtils;
 
 
 /**
@@ -49,7 +50,7 @@ public final class ToolRepository extends MemoryRepository<Tool> {
      */
     public List<Tool> searchByName(final String name) {
         return this.items.stream()
-            .filter(e -> e.getName().contains(name))
-            .collect(Collectors.toList());
+                .filter(e -> SearchUtils.containsAllWordsCaseInsensitive(e.getName(), name))
+                .collect(Collectors.toList());
+        }
     }
-}
