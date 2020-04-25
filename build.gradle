@@ -1,8 +1,8 @@
 plugins {
+	id 'com.github.johnrengelman.shadow' version '5.2.0'
     id 'java'
     id 'eclipse'
     id 'application'
-    id 'com.github.johnrengelman.shadow' version '5.1.0'
     id "io.freefair.lombok" version "4.1.0"
     id 'org.openjfx.javafxplugin' version '0.0.8'
 }
@@ -29,6 +29,10 @@ dependencies {
 
     testImplementation 'junit:junit:4.12'
     testImplementation 'org.mockito:mockito-core:3.+'
+    
+    runtimeOnly 'org.openjfx:javafx-graphics:$javafx.version:linux'
+    runtimeOnly 'org.openjfx:javafx-graphics:$javafx.version:win'
+    runtimeOnly 'org.openjfx:javafx-graphics:$javafx.version:mac'
 }
 
 //import org.gradle.plugins.ide.eclipse.model.AccessRule
@@ -44,11 +48,6 @@ dependencies {
     }
 }*/
 
-javafx {
-    version = "11.0.2"
-    modules = [ 'javafx.base', 'javafx.fxml', 'javafx.controls', 'javafx.graphics' ]
-}
-
 java {
     sourceCompatibility = JavaVersion.VERSION_11
     targetCompatibility = JavaVersion.VERSION_11
@@ -58,3 +57,9 @@ application {
     // Define the main class for the application
     mainClassName = 'gymman.Main'
 }
+
+javafx {
+    version = "11.0.2"
+    modules = [ 'javafx.fxml', 'javafx.controls' ]
+}
+
