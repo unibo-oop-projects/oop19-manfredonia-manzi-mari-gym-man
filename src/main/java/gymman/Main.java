@@ -1,10 +1,13 @@
 package gymman;
 
+import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.Arrays;
 import java.util.HashSet;
 import gymman.auth.AuthService;
 import gymman.auth.AuthServiceImpl;
+import gymman.auth.PermissionImpl;
 import gymman.auth.Role;
 import gymman.auth.RoleRepository;
 import gymman.auth.RoleRepositoryImpl;
@@ -26,6 +29,7 @@ import gymman.employees.CalendarService;
 import gymman.employees.Employee;
 import gymman.employees.EmployeeRepository;
 import gymman.employees.EmployeeRepositoryImpl;
+import gymman.employees.WorkShift;
 import gymman.employees.WorkShiftRepository;
 import gymman.employees.WorkShiftRepositoryImpl;
 import gymman.infoclient.BmiRepository;
@@ -270,9 +274,9 @@ public class Main extends Application {
                 .permissions(new HashSet<>(authService.getRegisteredPermissions()))
                 .build());
 			employeeRepo.add(Employee.builder()
-				.firstname("Admin")
-				.lastname("Admin")
-				.username("superadmin")
+				.firstname("Gestore")
+				.lastname("Gestore")
+				.username("gestore")
 				.password("admin123")
 				.role("super_admin")
 				.fiscalCode("ABCDEF99A67E123K")
@@ -281,6 +285,96 @@ public class Main extends Application {
 				.phone("+39 123 456 7890")
                 .build());
 
+			// addetti cassa
+			final Role roleCassa = Role.builder()
+		        .name("cassa")
+		        .description("creazione di iscrizioni e clienti")
+		        .build();
+			roleCassa.addPermission(new PermissionImpl("page_dashboard"));
+			roleCassa.addPermission(new PermissionImpl("page_login"));
+			roleCassa.addPermission(new PermissionImpl("page_customers_list"));
+			roleCassa.addPermission(new PermissionImpl("subscription_create"));
+			roleCassa.addPermission(new PermissionImpl("page_customer_info"));
+			roleCassa.addPermission(new PermissionImpl("subscription_delete"));
+			roleCassa.addPermission(new PermissionImpl("page_customer_creation"));
+			roleCassa.addPermission(new PermissionImpl("registration_create"));
+			roleCassa.addPermission(new PermissionImpl("registration_edit"));
+			roleCassa.addPermission(new PermissionImpl("customer_create"));
+			roleCassa.addPermission(new PermissionImpl("registration_delete"));
+			roleCassa.addPermission(new PermissionImpl("page_registrations_list"));
+			roleCassa.addPermission(new PermissionImpl("page_registration_entry"));
+			roleCassa.addPermission(new PermissionImpl("page_subscription_creation"));
+			roleCassa.addPermission(new PermissionImpl("page_shift_calendar"));
+
+			roleRepo.add(roleCassa);
+
+			employeeRepo.add(Employee.builder()
+			    .id("idmrossi")
+                .firstname("Mario")
+                .lastname("Rossi")
+                .username("mrossi")
+                .password("mrossi123")
+                .role("cassa")
+                .fiscalCode("ABCDEF99A67E123A")
+                .birthdate(LocalDate.of(1990, 1, 1))
+                .address("abc")
+                .phone("+39 123 456 7890")
+                .build());
+
+			employeeRepo.add(Employee.builder()
+		        .id("idlbianchi")
+                .firstname("Luca")
+                .lastname("Bianchi")
+                .username("lbianchi")
+                .password("lbianchi123")
+                .role("cassa")
+                .fiscalCode("ABCDEF99A67E123B")
+                .birthdate(LocalDate.of(1990, 1, 1))
+                .address("abc")
+                .phone("+39 123 456 7890")
+                .build());
+
+			// tecnico attrezzi
+			final Role roleTecnico = Role.builder()
+	                .name("tecnico")
+	                .description("gestione attrezzi")
+	                .build();
+			roleTecnico.addPermission(new PermissionImpl("page_dashboard"));
+			roleTecnico.addPermission(new PermissionImpl("page_login"));
+			roleTecnico.addPermission(new PermissionImpl("page_tool_list"));
+			roleTecnico.addPermission(new PermissionImpl("page_tool_edit"));
+			roleTecnico.addPermission(new PermissionImpl("create_tool"));
+			roleTecnico.addPermission(new PermissionImpl("delete_tool"));
+			roleTecnico.addPermission(new PermissionImpl("edit_tool"));
+
+	        roleRepo.add(roleTecnico);
+
+            employeeRepo.add(Employee.builder()
+                .firstname("Giovanni")
+                .lastname("Neve")
+                .username("gneve")
+                .password("gneve123")
+                .role("tecnico")
+                .fiscalCode("ABCDEF99A67E123C")
+                .birthdate(LocalDate.of(1990, 1, 1))
+                .address("abc")
+                .phone("+39 123 456 7890")
+                .build());
+
+            // turni di lavoro
+            workshiftRepo.add(WorkShift.builder()
+                    .weekDays(Arrays.asList(DayOfWeek.MONDAY, DayOfWeek.THURSDAY))
+                    .timeStart(LocalTime.of(8, 0))
+                    .timeEnd(LocalTime.of(18, 30))
+                    .employeeId("idmrossi")
+                    .build());
+
+            workshiftRepo.add(WorkShift.builder()
+                    .weekDays(Arrays.asList(DayOfWeek.TUESDAY, DayOfWeek.FRIDAY))
+                    .timeStart(LocalTime.of(9, 0))
+                    .timeEnd(LocalTime.of(18, 00))
+                    .employeeId("idlbianchi")
+                    .build());
 
 			// customer
 			final Customer manfredonia = Customer.builder()
