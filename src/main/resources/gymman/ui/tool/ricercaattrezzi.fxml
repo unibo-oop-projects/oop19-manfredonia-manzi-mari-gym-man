@@ -42,9 +42,9 @@
               <columns>
                 <TableColumn fx:id="colName" prefWidth="128.6666316986084" text="Nome" />
                 <TableColumn fx:id="colDescription" prefWidth="193.9999237060547" text="Descrizione" />
-               <TableColumn fx:id="colSerial" prefWidth="122.0" text="Seriale" />
-               <TableColumn fx:id="colMaintenance" prefWidth="121.33334350585938" text="Manutenzione" />
-               <TableColumn fx:id="colButtons" prefWidth="120.00006103515625" text="" />
+               <TableColumn fx:id="colSerial" prefWidth="105.3333740234375" text="Seriale" />
+               <TableColumn fx:id="colMaintenance" prefWidth="114.00009155273438" text="Manutenzione" />
+               <TableColumn fx:id="colButtons" prefWidth="145.9998779296875" text="" />
               </columns>
             </TableView>
          </children>
