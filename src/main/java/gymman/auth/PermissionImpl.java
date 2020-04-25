@@ -10,6 +10,14 @@ public class PermissionImpl implements Permission {
 	/**
 	 *
 	 * @param name
+	 */
+	public PermissionImpl(final String name) {
+        this(name, "");
+    }
+
+	/**
+	 *
+	 * @param name
 	 * @param description
 	 */
 	public PermissionImpl(final String name, final String description) {

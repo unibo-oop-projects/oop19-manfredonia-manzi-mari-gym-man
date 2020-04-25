@@ -89,7 +89,6 @@ public class AuthServiceImpl implements AuthService {
 		}
 
 		return role.get().getPermissions();
-
 	}
 
 	@Override
@@ -132,4 +131,10 @@ public class AuthServiceImpl implements AuthService {
     public final void addOnLogoutHandler(final Consumer<User> handler) {
 		this.onLogoutHandlers.add(handler);
 	}
+
+    @Override
+    public Optional<Permission> getPermissionByName(String name) {
+        return this.permissions.stream().filter(p -> p.getName().equals(name)).findFirst();
+    }
+
 }

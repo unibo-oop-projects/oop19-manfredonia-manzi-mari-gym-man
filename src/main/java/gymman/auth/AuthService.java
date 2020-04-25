@@ -1,6 +1,7 @@
 package gymman.auth;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.function.Consumer;
 
@@ -69,6 +70,13 @@ public interface AuthService {
      * @return the list of Permission
      */
     List<Permission> getRegisteredPermissions();
+
+    /**
+     * Get a Permission by its name
+     * @param name
+     * @return Permission
+     */
+    Optional<Permission> getPermissionByName(String name);
 
     /**
      * Register a callback to be run on successful login
