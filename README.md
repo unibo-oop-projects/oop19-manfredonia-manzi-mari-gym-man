@@ -3,6 +3,8 @@ Software gestionale per palestre.
 
 Autori: Mattia Mari, Daniele Manfredonia, Matteo Manzi
 
+Avvertenza: è necessario installare [Lombok](https://projectlombok.org/setup/eclipse) per far si che Eclipse funzioni correttamente.
+
 ## Demo
 Sono disponibili 4 impiegati demo:
 
