@@ -3,8 +3,13 @@ plugins {
     id 'java'
     id 'eclipse'
     id 'application'
-    id "io.freefair.lombok" version "4.1.0"
+    id 'pmd'
+    id 'checkstyle'
+    id 'build-dashboard'
+    id "io.freefair.lombok" version "5.0.1"
     id 'org.openjfx.javafxplugin' version '0.0.8'
+    id "de.aaschmid.cpd" version "3.1"
+    id "com.github.spotbugs" version "4.0.5"
 }
 
 repositories {
@@ -63,3 +68,46 @@ javafx {
     modules = [ 'javafx.fxml', 'javafx.controls' ]
 }
 
+spotbugs {
+    setEffort("max")
+    setReportLevel("low")
+    showProgress.set(true)
+    def excludeFile = file("${project.rootProject.projectDir}/config/spotbugs/excludes.xml")
+    if (excludeFile.exists()) {
+        excludeFilter.set(excludeFile)
+    }
+}
+
+tasks.withType(com.github.spotbugs.snom.SpotBugsTask.class) {
+    ignoreFailures = true
+    reports {
+        create("html") {
+            enabled = true
+        }
+    }
+}
+
+pmd {
+    ruleSets = []
+    ruleSetConfig = resources.text.fromFile("${project.rootProject.projectDir}/config/pmd/pmd.xml")
+    ignoreFailures = true
+}
+
+cpd {
+    ignoreFailures = true
+}
+
+tasks.withType(de.aaschmid.gradle.plugins.cpd.Cpd.class) {
+    reports {
+        xml.setEnabled(false)
+        text.setEnabled(true)
+    }
+    language = "java"
+    minimumTokenCount = 50
+    ignoreFailures = true
+    source = sourceSets.main.allJava
+}
+
+checkstyle {
+    ignoreFailures = true
+}
